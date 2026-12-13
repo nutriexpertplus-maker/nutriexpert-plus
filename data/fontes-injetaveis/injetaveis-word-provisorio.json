@@ -1,0 +1,4118 @@
+{
+ "meta": {
+  "status": "PROVISORIO - extraido do Word Injet_veis.docx enviado pela Lucimar em 13/12/2026; NAO importado para a base definitiva",
+  "fonte": "Injet_veis.docx (1 tabela, 55 celulas, 56 fichas - NAD+ fundida na celula do Acido Alfa-Lipoico)",
+  "fichas": 56,
+  "cobertura_resumo": "56/56 do resumo Injetaveis.pdf, sem faltantes nem excedentes",
+  "conteudo_clinico_conferido": false,
+  "observacao": "Transcricao fiel. Campos ausentes nao foram completados nem inventados. Protocolos citados sao mencoes (titulo/objetivo/frequencia), sem composicao - nao sao protocolos completos."
+ },
+ "fichas": [
+  {
+   "nome": "Vitamina B12 (Cobalamina)",
+   "resumo": "Reposição parenteral de cobalamina para deficiência, anemia megaloblástica e suporte neurológico.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel",
+    "Cobalamina (vitamina B12)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Hidroxocobalamina",
+    "Metilcobalamina",
+    "Cianocobalamina",
+    "Adenosilcobalamina"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel essencial para a síntese de DNA, formação de hemácias e integridade da bainha de mielina. A via injetável é a forma de eleição quando há má absorção (anemia perniciosa, pós-gastrectomia/bariátrica, ressecção ileal, Crohn, doença celíaca) ou deficiência sintomática grave. As formas clínicas incluem cianocobalamina (mais comum no Brasil), hidrocobalamina (depósito mais duradouro) e metilcobalamina (forma coenzimática, popular em ortomolecular).",
+   "beneficios": [
+    "Correção da anemia megaloblástica/perniciosa",
+    "Melhora de parestesias e sintomas neurológicos por deficiência",
+    "Recuperação de energia e cognição em deficientes",
+    "Redução da homocisteína",
+    "Suporte em má absorção e pós-bariátrica"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "24-72 horas",
+     "descricao": "Melhora subjetiva de energia e início da resposta reticulocitária"
+    },
+    {
+     "periodo": "1-2 semanas",
+     "descricao": "Pico de reticulócitos e ascensão da hemoglobina"
+    },
+    {
+     "periodo": "4-8 semanas",
+     "descricao": "Normalização do hemograma; melhora neurológica pode levar meses e nem sempre é total"
+    }
+   ],
+   "observacoes": "CONTRAINDICAÇÕES: hipersensibilidade ao cobalto/cobalamina; cautela na doença de Leber (a cianocobalamina pode acelerar atrofia óptica - preferir hidrocobalamina). CAUTELAS: a correção rápida pode desencadear hipocalemia e trombocitose - monitorar potássio em deficiências graves. Pode mascarar/agravar deficiência de folato e vice-versa (corrigir B12 ANTES de folato em anemia megaloblástica, para não precipitar dano neurológico). Hidrocobalamina é o antídoto de escolha na intoxicação por cianeto (doses muito maiores). SINERGIAS: folato e B6 no metabolismo da homocisteína.",
+   "classificacao": "Cobalamina (vitamina B12)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "~6 dias plasmática; reservas hepáticas duram meses a anos (cianocobalamina). Hidrocobalamina tem retenção tecidual maior que a cianocobalamina.",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Anemia perniciosa / deficiência sem neuropatia",
+     "dose": "1000 mcg (0,25-1 mg)",
+     "frequencia": "Em dias alternados por 1-2 semanas; depois 1000 mcg/semana até normalizar hemograma; manutenção 1000 mcg/mês indefinidamente",
+     "via": "IM"
+    },
+    {
+     "indicacao": "Deficiência com manifestações neurológicas",
+     "dose": "1000 mcg",
+     "frequencia": "Em dias alternados até melhora; manutenção 1000 mcg/mês (ou a cada 2 meses com hidrocobalamina)",
+     "via": "IM"
+    },
+    {
+     "indicacao": "Manutenção pós-correção (cianocobalamina)",
+     "dose": "1000 mcg",
+     "frequencia": "1x/mês",
+     "via": "IM"
+    },
+    {
+     "indicacao": "Manutenção (hidrocobalamina)",
+     "dose": "1000 mcg",
+     "frequencia": "A cada 1-2 meses (depósito mais prolongado)",
+     "via": "IM"
+    }
+   ],
+   "mecanismo": "Atua como cofator da metionina sintase e da metilmalonil-CoA mutase, sendo indispensável para a síntese de DNA, metabolismo da homocisteína e mielinização neuronal.",
+   "dose_tipica": "1000 mcg IM/SC profundo; ataque diário ou em dias alternados por 1-2 semanas, seguido de manutenção semanal e depois mensal.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Anemia (Reposição)",
+     "objetivo": "Reposição de ferro e cofatores da eritropoese",
+     "frequencia_uso": "Conforme déficit; reavaliar ferritina e hemograma após o ciclo"
+    },
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    },
+    {
+     "titulo": "Energia / Performance / Antifadiga",
+     "objetivo": "Combate à fadiga, baixa disposição e suporte ao metabolismo energético",
+     "frequencia_uso": "Infusão de 30 min a 2-4 h (se NAD+); 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Dor Crônica",
+     "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+     "frequencia_uso": "1 sessão por semana, 4 a 8 semanas"
+    },
+    {
+     "titulo": "Myers' Cocktail Clássico",
+     "objetivo": "Bem-estar geral, fadiga, enxaqueca, fibromialgia e suporte nutricional intravenoso",
+     "frequencia_uso": "Sessão de 15-30 min (push lento) ou 30-60 min em soro; 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Emagrecimento / Lipotrópico (MIC)",
+     "objetivo": "Suporte ao metabolismo de gordura como adjuvante de dieta e exercício",
+     "frequencia_uso": "Aplicação IM 1-2x/semana por 8-12 semanas (adjuvante)"
+    },
+    {
+     "titulo": "Estresse / Burnout / Suporte Adrenal",
+     "objetivo": "Manejo de estresse crônico, exaustão e suporte ao eixo de estresse",
+     "frequencia_uso": "Infusão de 30-45 min; 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Ansiedade",
+     "objetivo": "Modular neurotransmissores inibitórios (GABA/serotonina) e reduzir excitabilidade neuronal",
+     "frequencia_uso": "Semanal ou quinzenal, 4 a 8 sessões"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 4640,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Complexo B injetável",
+   "resumo": "Associação injetável de B1, B6 e B12 para neuropatias, neuralgias e reposição do complexo B.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel (associação)",
+    "Associação de vitaminas do complexo B (tiamina + piridoxina + cianocobalamina)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Citoneurin",
+    "Neurobion",
+    "Cronobê",
+    "Complexo B (B1+B6+B12)"
+   ],
+   "o_que_e": "Associação parenteral clássica contendo cloridrato de tiamina (B1), cloridrato de piridoxina (B6) e cianocobalamina (B12). Indicada como auxiliar no tratamento de neuralgias e neurites, e como suplemento do complexo B em idosos, dietas restritivas, doenças agudas/crônicas e convalescença. Apresentações típicas combinam ampola I + ampola II aplicadas em IM profundo.",
+   "beneficios": [
+    "Alívio de neuralgias e neurites",
+    "Reposição combinada do complexo B",
+    "Suporte em convalescença e dietas inadequadas",
+    "Coadjuvante em dor neuropática (lombalgia, ciática)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias",
+     "descricao": "Alívio sintomático de dor neuropática/neuralgia em muitos pacientes"
+    },
+    {
+     "periodo": "Semanas",
+     "descricao": "Reposição dos estoques e melhora dos sintomas de deficiência"
+    }
+   ],
+   "observacoes": "CONTRAINDICAÇÕES: doença de Parkinson em uso de levodopa (a piridoxina reduz o efeito da levodopa quando sem carbidopa); hipersensibilidade à tiamina ou a qualquer componente. CAUTELAS: tiamina parenteral pode causar reações anafiláticas raras (preferir IM ou IV lenta com observação); o uso prolongado de B6 em doses altas pode causar neuropatia sensorial - não usar cronicamente em altas doses; interfere em exames se contiver biotina. Não exceder a duração recomendada sem reavaliação.",
+   "classificacao": "Associação de vitaminas do complexo B (tiamina + piridoxina + cianocobalamina)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável por componente (B1 horas; B6 dias; B12 dias a meses)",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel (associação)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Neuralgia/neurite (quadro agudo)",
+     "dose": "1 ampola (I+II)",
+     "frequencia": "Diária por alguns dias, depois espaçar",
+     "via": "IM"
+    },
+    {
+     "indicacao": "Reposição/manutenção do complexo B",
+     "dose": "1 ampola (I+II)",
+     "frequencia": "1-3x/semana conforme necessidade clínica",
+     "via": "IM"
+    },
+    {
+     "indicacao": "Suporte em anemia perniciosa (auxiliar)",
+     "dose": "1 ampola (I+II)",
+     "frequencia": "A cada 2-3 dias até normalização do hemograma",
+     "via": "IM"
+    }
+   ],
+   "mecanismo": "Fornece simultaneamente cofatores do metabolismo energético neuronal (B1), do metabolismo de aminoácidos e neurotransmissores (B6) e da mielinização e síntese de DNA (B12).",
+   "dose_tipica": "1 aplicação = ampola I + ampola II misturadas na mesma seringa no momento da aplicação (I+II), IM profundo no glúteo; em quadros agudos diário ou em dias alternados, espaçando conforme melhora.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Recuperação / Pós-Treino (Atletas)",
+     "objetivo": "Reidratação, recuperação muscular e reposição pós-exercício intenso",
+     "frequencia_uso": "Infusão de 30-60 min; pontual pós-evento ou 1x/semana em ciclos de treino"
+    },
+    {
+     "titulo": "Energia / Performance / Antifadiga",
+     "objetivo": "Combate à fadiga, baixa disposição e suporte ao metabolismo energético",
+     "frequencia_uso": "Infusão de 30 min a 2-4 h (se NAD+); 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Pré/Pós-Operatório (Cicatrização)",
+     "objetivo": "Otimização nutricional para cicatrização e recuperação cirúrgica",
+     "frequencia_uso": "Infusão de 30-60 min; algumas sessões pré-op e no pós-op imediato (semanas 1-4)"
+    },
+    {
+     "titulo": "Antioxidante / Longevidade",
+     "objetivo": "Suporte antioxidante sistêmico e protocolos de longevidade celular",
+     "frequencia_uso": "Infusão de 1-4 h (NAD+); 1x/semana ou ciclos de loading por 2-6 semanas"
+    },
+    {
+     "titulo": "Candidíase",
+     "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+     "frequencia_uso": "12 sessões, 1 por semana"
+    },
+    {
+     "titulo": "Detox / Suporte Hepático",
+     "objetivo": "Suporte antioxidante hepático e fases de detoxificação",
+     "frequencia_uso": "Infusão de 30-60 min; 1-2x/semana por 4-6 semanas"
+    },
+    {
+     "titulo": "Myers' Cocktail Clássico",
+     "objetivo": "Bem-estar geral, fadiga, enxaqueca, fibromialgia e suporte nutricional intravenoso",
+     "frequencia_uso": "Sessão de 15-30 min (push lento) ou 30-60 min em soro; 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Imunidade / Antiviral",
+     "objetivo": "Suporte imunológico em infecções virais recorrentes e convalescença",
+     "frequencia_uso": "Infusão de 30-60 min; 1-3x/semana durante quadro agudo ou 1x/semana de manutenção"
+    },
+    {
+     "titulo": "Estresse / Burnout / Suporte Adrenal",
+     "objetivo": "Manejo de estresse crônico, exaustão e suporte ao eixo de estresse",
+     "frequencia_uso": "Infusão de 30-45 min; 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Ativação da Tireoide",
+     "objetivo": "Suporte à síntese de hormônios tireoidianos (T3/T4) e hipotireoidismo subclínico",
+     "frequencia_uso": "1 sessão por semana por 4 semanas; reavaliar exames"
+    },
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    },
+    {
+     "titulo": "Anti-inflamatório (Protocolo Base)",
+     "objetivo": "Controle de inflamação aguda e crônica — protocolo de entrada, baixo custo",
+     "frequencia_uso": "Semanal ou conforme necessidade clínica"
+    },
+    {
+     "titulo": "Inflamação Crônica",
+     "objetivo": "Modular a inflamação sistêmica de baixo grau (PCR/citocinas)",
+     "frequencia_uso": "Intensiva: 2x/semana por 4 semanas; manutenção: 1 a cada 15 dias (3-12 meses)"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "Complexo B injetável + Vitamina C (Ácido ascórbico)",
+     "descricao": "Vitamina C alta dose degrada componentes do complexo B (especialmente B12); preferir vias/momentos separados ou bolsa exclusiva, protegida da luz."
+    },
+    {
+     "par": "Resveratrol injetável + Complexo B injetável",
+     "descricao": "Pela característica da molécula, o resveratrol deve ser associado a no máximo +1 item na mesma seringa. Não associar com Complexo B (com/sem B1), Trio Metilador, Fatores Mitocondriais nem Cofatores Vitaminas."
+    }
+   ],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 5264,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina B1 (Tiamina)",
+   "resumo": "Reposição de tiamina e tratamento da encefalopatia de Wernicke - SEMPRE antes da glicose.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel",
+    "Tiamina (vitamina B1)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Tiamina",
+    "Cloridrato de tiamina",
+    "Aneurina"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel essencial ao metabolismo dos carboidratos e à função neuronal. A via parenteral é mandatória no tratamento da encefalopatia de Wernicke e na profilaxia em alcoolistas, desnutridos, pós-bariátricos, hiperêmese e pacientes críticos. A administração de glicose a um paciente deficiente sem tiamina pode precipitar ou agravar a encefalopatia de Wernicke.",
+   "beneficios": [
+    "Tratamento e prevenção da encefalopatia de Wernicke",
+    "Reversão de neuropatia e cardiopatia por beribéri",
+    "Suporte no paciente crítico/séptico e na abstinência alcoólica",
+    "Correção rápida da deficiência"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Horas a dias",
+     "descricao": "Reversão da oftalmoplegia (rápida); melhora da confusão em dias"
+    },
+    {
+     "periodo": "Semanas",
+     "descricao": "Recuperação parcial da ataxia; déficit de memória (Korsakoff) pode ser permanente"
+    }
+   ],
+   "observacoes": "REGRA CRÍTICA: administrar tiamina ANTES ou junto da glicose EV em pacientes de risco - a glicose isolada pode precipitar Wernicke. CONTRAINDICAÇÕES: hipersensibilidade à tiamina. CAUTELAS: reações anafiláticas raras com administração parenteral (especialmente IV em bolus) - infundir diluída e lenta com observação. Dose tóxica é praticamente inexistente (eliminação renal do excesso). SINERGIA: usada com B6 e B12 (complexo B) e com magnésio (cofator) na abstinência alcoólica.",
+   "classificacao": "Tiamina (vitamina B1)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta (~horas); reservas corporais limitadas (~2-3 semanas)",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Encefalopatia de Wernicke (tratamento)",
+     "dose": "500 mg em 100 mL SF em 30 min",
+     "frequencia": "3x/dia por 2-3 dias; depois 250 mg/dia por 3-5 dias",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Profilaxia em alcoolista/desnutrido/risco",
+     "dose": "100-300 mg",
+     "frequencia": "1x/dia (SEMPRE antes de glicose EV)",
+     "via": "IV ou IM"
+    },
+    {
+     "indicacao": "Deficiência/beribéri",
+     "dose": "50-100 mg",
+     "frequencia": "1x/dia até melhora, depois reposição oral",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Como tiamina-pirofosfato, é cofator da piruvato desidrogenase, alfa-cetoglutarato desidrogenase e transcetolase, sendo crítica para o metabolismo energético cerebral.",
+   "dose_tipica": "Profilaxia: 100-300 mg/dia IM/IV. Wernicke estabelecida: 500 mg IV 3x/dia por 2-3 dias, depois redução escalonada.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Dor Crônica",
+     "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+     "frequencia_uso": "1 sessão por semana, 4 a 8 semanas"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2735,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina B6 (Piridoxina)",
+   "resumo": "Cofator do metabolismo de aminoácidos e neurotransmissores - com teto de segurança por risco de neuropatia.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel",
+    "Piridoxina (vitamina B6)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Piridoxina",
+    "Cloridrato de piridoxina",
+    "Piridoxal-5-fosfato (P5P)"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel envolvida no metabolismo de aminoácidos, na síntese de neurotransmissores (serotonina, GABA, dopamina) e de hemoglobina. A via injetável é usada na deficiência, em convulsões piridoxino-dependentes do recém-nascido e como antídoto na intoxicação por isoniazida e por certos cogumelos. Doses altas e prolongadas causam neuropatia sensorial, limitando seu uso crônico.",
+   "beneficios": [
+    "Correção da deficiência de B6",
+    "Tratamento de convulsões piridoxino-dependentes",
+    "Antídoto na intoxicação por isoniazida",
+    "Coadjuvante em náusea gravídica (oral)",
+    "Suporte no metabolismo da homocisteína"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Minutos",
+     "descricao": "Cessação de convulsões piridoxino-dependentes (uso diagnóstico/terapêutico)"
+    },
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Correção de sintomas de deficiência (dermatite, glossite, neuropatia)"
+    }
+   ],
+   "observacoes": "CONTRAINDICAÇÕES: hipersensibilidade; uso de levodopa sem carbidopa (reduz efeito da levodopa). CAUTELA MAIOR: neuropatia sensorial dose-dependente - megadoses (>500 mg/dia, e até doses médias >50 mg/dia por 6-12 meses) podem causar neuropatia sensitiva grave, às vezes irreversível. Monitorar pacientes em uso prolongado. Inibe a lactação em altas doses. SINERGIA: B9/B12 na homocisteína.",
+   "classificacao": "Piridoxina (vitamina B6)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável; P5P plasmático com meia-vida de dias",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Deficiência de B6",
+     "dose": "10-50 mg",
+     "frequencia": "1x/dia até correção",
+     "via": "IM ou IV"
+    },
+    {
+     "indicacao": "Intoxicação por isoniazida (antídoto)",
+     "dose": "1 g de B6 por grama de INH ingerida (ou 5 g empírico)",
+     "frequencia": "Dose única, repetir conforme necessário; máx ~5 g a 0,5-1 g/min",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Convulsão piridoxino-dependente (neonato)",
+     "dose": "50-100 mg",
+     "frequencia": "Dose teste sob monitorização",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "",
+   "dose_tipica": "",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Anemia (Reposição)",
+     "objetivo": "Reposição de ferro e cofatores da eritropoese",
+     "frequencia_uso": "Conforme déficit; reavaliar ferritina e hemograma após o ciclo"
+    },
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    },
+    {
+     "titulo": "Ansiedade",
+     "objetivo": "Modular neurotransmissores inibitórios (GABA/serotonina) e reduzir excitabilidade neuronal",
+     "frequencia_uso": "Semanal ou quinzenal, 4 a 8 sessões"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2736,
+   "faltas_formato": [
+    "mecanismo",
+    "dose_tipica",
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Ácido Fólico / Folato (Vitamina B9)",
+   "resumo": "Reposição de folato para anemia megaloblástica e situações de alta demanda - corrigir B12 antes.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel",
+    "Folato (vitamina B9)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Ácido fólico",
+    "Folato",
+    "Vitamina B9",
+    "Ácido folínico (leucovorina)",
+    "Metilfolato (5-MTHF)"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel essencial à síntese de DNA, divisão celular e metabolismo da homocisteína. A via parenteral é reservada a má absorção grave, nutrição parenteral ou impossibilidade de via oral. O ácido folínico (leucovorina) é a forma usada como resgate do metotrexato. O metilfolato é a forma ativa, preferida em portadores de polimorfismo MTHFR ou intolerância.",
+   "beneficios": [
+    "Correção da anemia megaloblástica por deficiência de folato",
+    "Prevenção de defeitos do tubo neural (uso oral periconcepcional)",
+    "Redução da homocisteína",
+    "Suporte em alta demanda (gravidez, hemólise crônica, diálise)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "24-72 horas",
+     "descricao": "Início da resposta reticulocitária e melhora de sintomas"
+    },
+    {
+     "periodo": "1-4 semanas",
+     "descricao": "Normalização progressiva do hemograma"
+    }
+   ],
+   "observacoes": "CAUTELA CRÍTICA: NUNCA tratar anemia megaloblástica com folato isolado sem antes excluir/corrigir deficiência de B12 - o folato corrige a anemia mas pode mascarar e agravar o dano neurológico da deficiência de B12. CONTRAINDICAÇÕES: hipersensibilidade. INTERAÇÕES: reduz níveis de fenitoína (pode aumentar convulsões); antagonizado por metotrexato, trimetoprima e sulfassalazina. Metilfolato preferível em polimorfismo MTHFR. SINERGIA: B6 e B12.",
+   "classificacao": "Folato (vitamina B9)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável; reservas corporais de semanas a poucos meses",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Deficiência de folato (parenteral)",
+     "dose": "0,25-1 mg",
+     "frequencia": "1x/dia até correção",
+     "via": "IM, IV ou SC profundo"
+    },
+    {
+     "indicacao": "Prevenção de defeitos do tubo neural (baixo risco)",
+     "dose": "0,4-0,8 mg",
+     "frequencia": "1x/dia (1 mês pré-concepção e 1º trimestre)",
+     "via": "PO"
+    },
+    {
+     "indicacao": "Alto risco (gestação prévia com DTN)",
+     "dose": "4-5 mg",
+     "frequencia": "1x/dia (pré-concepção e 1º trimestre)",
+     "via": "PO"
+    }
+   ],
+   "mecanismo": "Como tetra-hidrofolato, transfere unidades de um carbono na síntese de purinas/pirimidinas e na remetilação da homocisteína em metionina.",
+   "dose_tipica": "0,25-1 mg/dia IM/IV/SC profundo na deficiência; gravidez 0,4-5 mg/dia VO conforme risco.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Anemia (Reposição)",
+     "objetivo": "Reposição de ferro e cofatores da eritropoese",
+     "frequencia_uso": "Conforme déficit; reavaliar ferritina e hemograma após o ciclo"
+    },
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    },
+    {
+     "titulo": "Ansiedade",
+     "objetivo": "Modular neurotransmissores inibitórios (GABA/serotonina) e reduzir excitabilidade neuronal",
+     "frequencia_uso": "Semanal ou quinzenal, 4 a 8 sessões"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 3166,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina C (Ácido ascórbico)",
+   "resumo": "Antioxidante e cofator de colágeno; em alta dose IV exige triagem de G6PD, função renal e história de litíase.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel / antioxidante",
+    "Ácido ascórbico (vitamina C)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Ácido ascórbico",
+    "Ascorbato",
+    "Vitamina C IV alta dose"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel antioxidante, cofator da síntese de colágeno, carnitina e neurotransmissores, e facilitadora da absorção de ferro. A via IV permite atingir concentrações plasmáticas farmacológicas inatingíveis pela via oral. Em baixa dose corrige escorbuto/deficiência; em alta dose (gramas a 1-1,5 g/kg) é usada de forma off-label em oncologia integrativa e sepse. A FDA não aprovou a vitamina C IV como tratamento de câncer.",
+   "beneficios": [
+    "Tratamento do escorbuto e deficiência",
+    "Suporte antioxidante e à síntese de colágeno",
+    "Coadjuvante (off-label) em oncologia integrativa - fadiga e qualidade de vida",
+    "Possível papel adjuvante em sepse (em estudo)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias",
+     "descricao": "Resolução rápida de sintomas de escorbuto (sangramento gengival, fadiga)"
+    },
+    {
+     "periodo": "Semanas (alta dose)",
+     "descricao": "Possível melhora de fadiga e qualidade de vida em contexto oncológico (evidência limitada)"
+    }
+   ],
+   "observacoes": "CONTRAINDICAÇÕES/CAUTELAS DE ALTA DOSE IV: deficiência de G6PD (risco de hemólise grave - rastrear obrigatoriamente); insuficiência renal e história de nefrolitíase por oxalato (parte do ascorbato é metabolizada a oxalato - risco de oxalose, necrose tubular aguda e IRA); pode causar sobrecarga osmótica/hídrica. Pode causar resultados FALSOS em glicemia capilar e em alguns exames laboratoriais. Cuidado em hemocromatose (aumenta absorção de ferro). Doses crônicas >2 g/dia aumentam risco de cálculos. Houve relato de óbitos em pacientes de risco não triados.",
+   "classificacao": "Ácido ascórbico (vitamina C)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta em doses fisiológicas; dose-dependente em altas concentrações",
+   "reconstituicao": "Médio",
+   "categoria": "Vitamina hidrossolúvel / antioxidante",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Deficiência/escorbuto",
+     "dose": "100-500 mg",
+     "frequencia": "1x/dia até correção",
+     "via": "IV ou IM"
+    },
+    {
+     "indicacao": "Alta dose integrativa (off-label)",
+     "dose": "Média ~25-28 g por sessão (escalonar de 15 g); protocolos até 1,5 g/kg",
+     "frequencia": "2-3x/semana conforme protocolo, após triagem",
+     "via": "IV (diluída, infusão lenta)"
+    },
+    {
+     "indicacao": "Suporte em sepse (em pesquisa)",
+     "dose": "1,5 g a cada 6 h (protocolo de estudo)",
+     "frequencia": "Conforme protocolo institucional",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Em altas concentrações plasmáticas atua como pró-oxidante gerando peróxido de hidrogênio nos tecidos; em doses fisiológicas é antioxidante e cofator enzimático.",
+   "dose_tipica": "Reposição: 100-500 mg/dia IM/IV. Alta dose oncológica (off-label): 25-75 g por infusão, escalonando; estudos descrevem até 1,5 g/kg sob triagem.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Recuperação / Pós-Treino (Atletas)",
+     "objetivo": "Reidratação, recuperação muscular e reposição pós-exercício intenso",
+     "frequencia_uso": "Infusão de 30-60 min; pontual pós-evento ou 1x/semana em ciclos de treino"
+    },
+    {
+     "titulo": "Pré/Pós-Operatório (Cicatrização)",
+     "objetivo": "Otimização nutricional para cicatrização e recuperação cirúrgica",
+     "frequencia_uso": "Infusão de 30-60 min; algumas sessões pré-op e no pós-op imediato (semanas 1-4)"
+    },
+    {
+     "titulo": "Antioxidante / Longevidade",
+     "objetivo": "Suporte antioxidante sistêmico e protocolos de longevidade celular",
+     "frequencia_uso": "Infusão de 1-4 h (NAD+); 1x/semana ou ciclos de loading por 2-6 semanas"
+    },
+    {
+     "titulo": "Detox / Suporte Hepático",
+     "objetivo": "Suporte antioxidante hepático e fases de detoxificação",
+     "frequencia_uso": "Infusão de 30-60 min; 1-2x/semana por 4-6 semanas"
+    },
+    {
+     "titulo": "Myers' Cocktail Clássico",
+     "objetivo": "Bem-estar geral, fadiga, enxaqueca, fibromialgia e suporte nutricional intravenoso",
+     "frequencia_uso": "Sessão de 15-30 min (push lento) ou 30-60 min em soro; 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Imunidade / Antiviral",
+     "objetivo": "Suporte imunológico em infecções virais recorrentes e convalescença",
+     "frequencia_uso": "Infusão de 30-60 min; 1-3x/semana durante quadro agudo ou 1x/semana de manutenção"
+    },
+    {
+     "titulo": "Beauty — Pele, Cabelo e Unhas",
+     "objetivo": "Suporte estético: brilho da pele, queda capilar e fortalecimento ungueal",
+     "frequencia_uso": "Infusão/aplicação de 20-40 min; 1x/semana por 8-12 semanas"
+    },
+    {
+     "titulo": "Estresse / Burnout / Suporte Adrenal",
+     "objetivo": "Manejo de estresse crônico, exaustão e suporte ao eixo de estresse",
+     "frequencia_uso": "Infusão de 30-45 min; 1x/semana por 4-8 semanas"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Vitamin C pharmacokinetics: implications for oral and intravenous use",
+     "fonte": "Ann Intern Med • 2004"
+    },
+    {
+     "titulo": "Vitamin C: intravenous use by complementary and alternative medicine practitioners and adverse effects",
+     "fonte": "PLoS One • 2010"
+    },
+    {
+     "titulo": "Intravenously administered vitamin C as cancer therapy: three cases",
+     "fonte": "CMAJ • 2006"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 4536,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Vitamina D3 (Colecalciferol) IM",
+   "resumo": "Dose de ataque IM para correção rápida da hipovitaminose D, especialmente em má absorção ou má adesão oral.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina lipossolúvel / pró-hormônio",
+    "Colecalciferol (vitamina D3)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Colecalciferol",
+    "Vitamina D3",
+    "Colecalciferol 600.000 UI injetável"
+   ],
+   "o_que_e": "Pró-hormônio lipossolúvel essencial à homeostase do cálcio, mineralização óssea e função imune. A apresentação IM de alta dose (tipicamente 600.000 UI/mL) é usada como dose de ataque para elevar rapidamente os níveis de 25(OH)D, sendo útil em má absorção, pós-bariátrica ou má adesão à via oral. Estudos randomizados mostram correção eficaz e sustentada da deficiência com dose única IM.",
+   "beneficios": [
+    "Correção rápida e sustentada da hipovitaminose D",
+    "Alternativa à via oral em má absorção/má adesão",
+    "Suporte à saúde óssea e muscular",
+    "Manutenção dos níveis por vários meses com dose única"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "1 mês",
+     "descricao": "Elevação significativa de 25(OH)D após dose IM única"
+    },
+    {
+     "periodo": "3-6 meses",
+     "descricao": "Manutenção de níveis adequados; reavaliar com exame para nova dose"
+    }
+   ],
+   "observacoes": "CONTRAINDICAÇÕES: hipercalcemia, hipervitaminose D, nefrolitíase cálcica, sarcoidose e outras doenças granulomatosas (risco de hipercalcemia), insuficiência renal grave. CAUTELAS: monitorar cálcio e 25(OH)D para evitar intoxicação; dose de ataque deve ser individualizada e guiada por nível sérico (evitar empilhar doses). Interage com tiazídicos (risco de hipercalcemia) e com digitálicos. A correção pode levar meses; manutenção é mais bem feita por via oral diária. Cautela na gravidez com megadoses.",
+   "classificacao": "Colecalciferol (vitamina D3)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "25(OH)D ~2-3 semanas; efeito de dose única IM mantido por meses",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina lipossolúvel / pró-hormônio",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Deficiência (dose de ataque)",
+     "dose": "600.000 UI",
+     "frequencia": "Dose única; reavaliar 25(OH)D em 2-3 meses",
+     "via": "IM profundo"
+    },
+    {
+     "indicacao": "Deficiência por má absorção / pós-bariátrica",
+     "dose": "600.000 UI",
+     "frequencia": "Repetir conforme níveis (ex.: a cada 2-3 meses guiado por exame)",
+     "via": "IM"
+    },
+    {
+     "indicacao": "Manutenção",
+     "dose": "1.000-2.000 UI/dia (ou esquemas semanais)",
+     "frequencia": "Diária (preferível para manutenção)",
+     "via": "PO"
+    }
+   ],
+   "mecanismo": "É hidroxilado no fígado a 25(OH)D e no rim a 1,25(OH)2D (calcitriol), que regula a absorção intestinal de cálcio/fósforo e a mineralização óssea via receptor de vitamina D.",
+   "dose_tipica": "600.000 UI IM profundo em dose única de ataque; repetir conforme controle de 25(OH)D. Manutenção habitual por via oral.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Efficacy and safety of high dose intramuscular or oral cholecalciferol in vitamin D deficient/insufficient elderly",
+     "fonte": "Maturitas • 2012"
+    },
+    {
+     "titulo": "Long-term bioavailability after a single oral or intramuscular administration of 600,000 IU of ergocalciferol or cholecalciferol",
+     "fonte": "J Clin Endocrinol Metab • 2013"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3167,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Vitamina K (Fitomenadiona)",
+   "resumo": "Essencial à coagulação; K1 injetável reverte sangramento por anticoagulantes cumarínicos e previne doença hemorrágica do RN.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina lipossolúvel",
+    "Fitomenadiona (vitamina K1) / menaquinona (K2)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Vitamina K1 (fitomenadiona/filoquinona)",
+    "Vitamina K2 (menaquinona)",
+    "Kanakion"
+   ],
+   "o_que_e": "Vitamina lipossolúvel essencial à síntese de fatores de coagulação dependentes de vitamina K (II, VII, IX, X) e de proteínas C e S. A K1 injetável (fitomenadiona) é usada para reverter o efeito de anticoagulantes cumarínicos, tratar coagulopatias por deficiência e prevenir a doença hemorrágica do recém-nascido. A K2 (menaquinona) é mais associada à saúde óssea/vascular (uso oral em medicina funcional).",
+   "beneficios": [
+    "Reversão de sangramento/INR elevado por cumarínicos",
+    "Prevenção da doença hemorrágica do recém-nascido",
+    "Correção de coagulopatia por deficiência/má absorção de vitamina K",
+    "Suporte na hepatopatia colestática"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "4-6 horas",
+     "descricao": "Início da queda do INR após dose IV"
+    },
+    {
+     "periodo": "12-24 horas",
+     "descricao": "Efeito máximo sobre a coagulação"
+    }
+   ],
+   "observacoes": "CAUTELAS: a via IV em bolus rápido pode causar reações anafilactoides graves (rubor, hipotensão, colapso) - administrar diluída e LENTA, idealmente reservando IV para urgências. CONTRAINDICAÇÕES: hipersensibilidade. NEONATOS/PREMATUROS: risco de hemólise, hiperbilirrubinemia e kernicterus com doses excessivas. INTERAÇÕES: antagoniza varfarina/femprocumona (usar a menor dose eficaz ao reverter em paciente que precisará manter anticoagulação). Em deficiência grave de fatores com sangramento ativo, associar plasma/complexo protrombínico.",
+   "classificacao": "Fitomenadiona (vitamina K1) / menaquinona (K2)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta (K1 ~1,5-3 h plasmática); efeito clínico na coagulação em horas",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina lipossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Profilaxia da doença hemorrágica do RN",
+     "dose": "1 mg",
+     "frequencia": "Dose única; em RN <2,5 kg não exceder 0,4 mg/kg",
+     "via": "IM (ao nascer)"
+    },
+    {
+     "indicacao": "Reversão de anticoagulante cumarínico (sangramento)",
+     "dose": "1-10 mg",
+     "frequencia": "Conforme INR e gravidade; repetir em 6-12 h se necessário",
+     "via": "IV lenta (diluída)"
+    },
+    {
+     "indicacao": "Deficiência por má absorção/colestase",
+     "dose": "10 mg",
+     "frequencia": "Conforme coagulograma",
+     "via": "IM ou IV lenta"
+    }
+   ],
+   "mecanismo": "É cofator da gama-carboxilase hepática, que ativa os fatores de coagulação II, VII, IX, X e as proteínas C e S.",
+   "dose_tipica": "RN profilaxia: 1 mg IM ao nascer. Reversão de cumarínico: 1-10 mg IV lenta conforme INR e sangramento.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2825,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Biotina (Vitamina B7)",
+   "resumo": "Cofator de carboxilases; popular em estética capilar - principal cautela é a interferência em exames laboratoriais.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel",
+    "Biotina (vitamina B7)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Biotina",
+    "Vitamina B7",
+    "Vitamina H",
+    "Vitamina B8"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel cofator de carboxilases no metabolismo de ácidos graxos, glicose e aminoácidos. A deficiência verdadeira é rara. É muito usada em estética (cabelo, pele e unhas) em altas doses, contexto em que sua principal relevância clínica passou a ser a interferência em ensaios laboratoriais que usam a tecnologia biotina-estreptavidina.",
+   "beneficios": [
+    "Correção da deficiência de biotina (rara)",
+    "Tratamento de defeitos do metabolismo da biotina (ex.: deficiência de biotinidase)",
+    "Uso estético em cabelo/unhas (evidência limitada)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Melhora de sintomas dermatológicos na deficiência verdadeira"
+    },
+    {
+     "periodo": "Meses",
+     "descricao": "Eventuais efeitos estéticos em cabelo/unhas (resposta variável e pouco comprovada)"
+    }
+   ],
+   "observacoes": "CAUTELA PRINCIPAL: INTERFERÊNCIA EM EXAMES LABORATORIAIS - altas doses competem no sistema biotina-estreptavidina e podem causar resultados FALSOS (TSH falsamente baixo simulando hipertireoidismo; troponina falsamente baixa podendo atrasar diagnóstico de infarto; alterações em testes tireoidianos, reprodutivos e PTH). Recomenda-se SUSPENDER a biotina por 48-72 horas antes de coletar exames e informar o laboratório/médico. CONTRAINDICAÇÕES: hipersensibilidade. Toxicidade direta é muito baixa (excesso eliminado na urina).",
+   "classificacao": "Biotina (vitamina B7)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; não se acumula, excesso eliminado rapidamente na urina",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Deficiência de biotina",
+     "dose": "5-10 mg",
+     "frequencia": "1x/dia",
+     "via": "PO, IM ou IV"
+    },
+    {
+     "indicacao": "Deficiência de biotinidase (erro inato)",
+     "dose": "5-20 mg (ou conforme protocolo)",
+     "frequencia": "1x/dia, contínuo",
+     "via": "PO"
+    },
+    {
+     "indicacao": "Uso estético (cabelo/unhas)",
+     "dose": "2,5-10 mg",
+     "frequencia": "1x/dia (evidência fraca)",
+     "via": "PO ou IM"
+    }
+   ],
+   "mecanismo": "Atua como grupo prostético de carboxilases (piruvato carboxilase, acetil-CoA carboxilase, etc.), participando da gliconeogênese e do metabolismo de ácidos graxos e aminoácidos.",
+   "dose_tipica": "Reposição/estética: 5-10 mg/dia. Erros inatos do metabolismo: doses de 5-20 mg/dia ou mais conforme indicação.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Queda de Cabelo",
+     "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+     "frequencia_uso": "1 sessão a cada 10 dias (ciclo de 4); manutenção mensal"
+    },
+    {
+     "titulo": "Beauty — Pele, Cabelo e Unhas",
+     "objetivo": "Suporte estético: brilho da pele, queda capilar e fortalecimento ungueal",
+     "frequencia_uso": "Infusão/aplicação de 20-40 min; 1x/semana por 8-12 semanas"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Biotin Interference With Routine Clinical Immunoassays: Understand the Causes and Mitigate the Risks",
+     "fonte": "Endocr Pract • 2017"
+    },
+    {
+     "titulo": "Comprehensive assessment of biotin interference in immunoassays",
+     "fonte": "Clin Chim Acta • 2018"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3030,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Magnésio (Sulfato de Magnésio)",
+   "resumo": "Eletrólito essencial com ação anticonvulsivante, antiarrítmica e relaxante da musculatura lisa.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Mineral / Eletrólito",
+    "Sal mineral injetável (cátion bivalente Mg2+) — antiarrítmico, anticonvulsivante, repositor eletrolítico",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Sulfato de magnésio heptaidratado",
+    "MgSO4",
+    "Magnesium sulfate"
+   ],
+   "o_que_e": "O sulfato de magnésio é a forma injetável de reposição de magnésio, cátion intracelular envolvido em mais de 300 reações enzimáticas. É amplamente usado em medicina hospitalar (eclâmpsia/pré-eclâmpsia, torsades de pointes, broncoespasmo grave, hipomagnesemia) e empregado em medicina funcional/ortomolecular em protocolos IV diluídos para reposição. Apresentações usuais: solução a 10% (100 mg/mL) e 50% (500 mg/mL). 1 g de MgSO4 ≈ 8,12 mEq ≈ 4 mmol de Mg elementar.",
+   "beneficios": [
+    "Prevenção e tratamento de convulsões na pré-eclâmpsia/eclâmpsia",
+    "Tratamento de torsades de pointes e arritmias por hipomagnesemia",
+    "Broncodilatação na crise asmática grave refratária",
+    "Correção de hipomagnesemia sintomática",
+    "Antagonismo do cálcio com efeito vasodilatador/relaxante muscular"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Minutos",
+     "descricao": "Efeito antiarrítmico/anticonvulsivante e broncodilatador após dose IV"
+    },
+    {
+     "periodo": "Horas",
+     "descricao": "Normalização da magnesemia e melhora de sintomas neuromusculares"
+    },
+    {
+     "periodo": "Dias",
+     "descricao": "Repleção dos estoques corporais com doses repetidas"
+    }
+   ],
+   "observacoes": "RISCOS: monitorar reflexo patelar, frequência respiratória e diurese durante infusão. Sinais de toxicidade progressiva: perda do reflexo patelar (~4–6 mEq/L), depressão respiratória (~10 mEq/L), parada cardíaca (>12 mEq/L). ANTÍDOTO: gluconato de cálcio IV. CONTRAINDICAÇÕES: insuficiência renal (acúmulo), bloqueio cardíaco/dano miocárdico, depressão respiratória, miastenia gravis. Cautela com bloqueadores neuromusculares e bloqueadores de canal de cálcio. Velocidade IV excessiva causa rubor, hipotensão e bradicardia.",
+   "classificacao": "Sal mineral injetável (cátion bivalente Mg2+) — antiarrítmico, anticonvulsivante, repositor eletrolítico",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Meia-vida de eliminação ~4 horas em função renal normal; excreção quase exclusivamente renal (acúmulo rápido na insuficiência renal).",
+   "reconstituicao": "Fácil",
+   "categoria": "Mineral / Eletrólito",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Eclâmpsia/pré-eclâmpsia (esquema Zuspan)",
+     "dose": "Ataque 4–6 g IV em 15–20 min, depois manutenção 1–2 g/h IV contínua",
+     "frequencia": "Infusão contínua por 24 h após o parto/última convulsão",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Hipomagnesemia sintomática",
+     "dose": "1–2 g (8–16 mEq) diluídos em SG5% ou SF0,9%",
+     "frequencia": "Infusão lenta; repetir conforme magnesemia",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Torsades de pointes",
+     "dose": "1–2 g IV em 5–20 min",
+     "frequencia": "Dose única, repetível",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Asma grave refratária",
+     "dose": "2 g IV diluídos em 20 min",
+     "frequencia": "Dose única",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Atua como cofator enzimático (ATPases, síntese proteica) e antagonista fisiológico do cálcio: bloqueia canais de cálcio e receptores NMDA, estabiliza a membrana neuronal e cardíaca, promove vasodilatação e relaxamento da musculatura lisa e eleva o limiar convulsivo.",
+   "dose_tipica": "Reposição de hipomagnesemia: 1–2 g IV diluídos, infusão lenta. Velocidade IV não deve exceder ~150 mg/min, exceto em eclâmpsia grave.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Recuperação / Pós-Treino (Atletas)",
+     "objetivo": "Reidratação, recuperação muscular e reposição pós-exercício intenso",
+     "frequencia_uso": "Infusão de 30-60 min; pontual pós-evento ou 1x/semana em ciclos de treino"
+    },
+    {
+     "titulo": "Energia / Performance / Antifadiga",
+     "objetivo": "Combate à fadiga, baixa disposição e suporte ao metabolismo energético",
+     "frequencia_uso": "Infusão de 30 min a 2-4 h (se NAD+); 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Estresse / Burnout / Suporte Adrenal",
+     "objetivo": "Manejo de estresse crônico, exaustão e suporte ao eixo de estresse",
+     "frequencia_uso": "Infusão de 30-45 min; 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Protocolo Mitocondrial",
+     "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+     "frequencia_uso": "1 a 2 sessões por semana, em ciclos"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Do women with pre-eclampsia, and their babies, benefit from magnesium sulphate? The Magpie Trial",
+     "fonte": "Lancet • 2002"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 4091,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Cálcio (Gluconato de Cálcio)",
+   "resumo": "Reposição de cálcio e antídoto de membrana com menor risco de necrose que o cloreto.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Mineral / Eletrólito",
+    "Sal de cálcio injetável (cátion bivalente Ca2+) — repositor eletrolítico / antídoto",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Gliconato de cálcio",
+    "Calcium gluconate",
+    "Gluconato de cálcio 10%"
+   ],
+   "o_que_e": "O gluconato de cálcio 10% (100 mg/mL) é a forma injetável preferencial de reposição de cálcio, por ser menos irritante/vesicante que o cloreto de cálcio. Indicado em hipocalcemia sintomática (tetania, convulsão), hipercalemia com alterações no ECG, intoxicação por magnésio ou por bloqueadores de canal de cálcio, e em queimaduras por ácido fluorídrico. 10 mL de gluconato de cálcio 10% ≈ 93 mg (4,65 mEq) de cálcio elementar.",
+   "beneficios": [
+    "Correção rápida de hipocalcemia sintomática (tetania, convulsões)",
+    "Estabilização de membrana cardíaca na hipercalemia",
+    "Antídoto para intoxicação por magnésio e por bloqueadores de canal de cálcio",
+    "Tratamento de queimaduras por ácido fluorídrico",
+    "Menor risco de necrose tecidual que o cloreto de cálcio"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Minutos",
+     "descricao": "Estabilização de membrana cardíaca e melhora de sintomas neuromusculares"
+    },
+    {
+     "periodo": "Horas",
+     "descricao": "Necessidade de doses repetidas pela curta duração do efeito"
+    }
+   ],
+   "observacoes": "RISCOS GRAVES: administrar SEMPRE IV lento e em veia calibrosa — injeção rápida causa bradicardia, arritmias, hipotensão, vasodilatação e parada cardíaca. EXTRAVASAMENTO: solução vesicante, risco de necrose/calcinose — interromper imediatamente. INCOMPATIBILIDADE CRÍTICA: cálcio + fosfato (e bicarbonato) precipitam — nunca infundir na mesma linha. Cautela em pacientes digitalizados (potencializa toxicidade digitálica).",
+   "classificacao": "Sal de cálcio injetável (cátion bivalente Ca2+) — repositor eletrolítico / antídoto",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Cálcio sérico regulado homeostaticamente (PTH, vitamina D, calcitonina); efeito IV transitório (minutos a 1–2 horas), exigindo doses repetidas ou infusão contínua.",
+   "reconstituicao": "Fácil",
+   "categoria": "Mineral / Eletrólito",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Hipocalcemia sintomática (tetania/convulsão)",
+     "dose": "100–200 mg/kg (1–2 mL/kg da solução 10%), IV muito lento",
+     "frequencia": "Repetir conforme calcemia; pode seguir infusão contínua",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Hipercalemia com alterações no ECG",
+     "dose": "1–2 g (10–20 mL a 10%) IV em 2–5 min",
+     "frequencia": "Repetir se persistirem alterações no ECG",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Intoxicação por bloqueador de canal de cálcio",
+     "dose": "1–3 g IV, repetível",
+     "frequencia": "Conforme resposta hemodinâmica",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Repõe o cátion cálcio essencial para excitabilidade neuromuscular, contração muscular/cardíaca, coagulação e liberação de neurotransmissores. Como antídoto de membrana, eleva o limiar do potencial dos cardiomiócitos, estabilizando-os na hipercalemia, e antagoniza magnésio e bloqueadores de canal de cálcio.",
+   "dose_tipica": "Hipocalcemia sintomática: 1–2 g (10–20 mL de solução a 10%) IV lento; ou 1 mL/kg da solução 10%, muito lentamente. Velocidade máxima ~200 mg/min.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 3272,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Fósforo (Fosfato de potássio / sódio)",
+   "resumo": "Reposição de fosfato essencial para ATP, com risco crítico de precipitação com cálcio.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Mineral / Eletrólito",
+    "Sal de fosfato injetável — repositor eletrolítico",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Fosfato de potássio (KH2PO4)",
+    "Fosfato de sódio",
+    "Glicerofosfato de sódio",
+    "Phosphate"
+   ],
+   "o_que_e": "As soluções injetáveis de fosfato (fosfato de potássio, fosfato de sódio ou glicerofosfato de sódio) são usadas para reposição de fósforo na hipofosfatemia e como aporte em nutrição parenteral. O fosfato é fundamental para a produção de ATP, integridade de membranas (fosfolipídios), 2,3-DPG e tamponamento ácido-base. A escolha entre o sal de potássio e o de sódio depende do potássio sérico e da função renal.",
+   "beneficios": [
+    "Correção de hipofosfatemia (incluindo síndrome de realimentação)",
+    "Aporte de fósforo em nutrição parenteral",
+    "Reposição combinada de potássio (sal de potássio) na hipocalemia + hipofosfatemia",
+    "Suporte à produção de ATP e função muscular/respiratória"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Horas",
+     "descricao": "Início da correção da fosfatemia com infusão lenta"
+    },
+    {
+     "periodo": "Dias",
+     "descricao": "Repleção completa em hipofosfatemia grave, com doses repetidas e monitorização"
+    }
+   ],
+   "observacoes": "RISCOS: NUNCA administrar em bolus — infundir sempre diluído e lentamente. INCOMPATIBILIDADE CRÍTICA: fosfato + cálcio (e magnésio) PRECIPITAM (fosfato de cálcio) — não infundir na mesma linha/solução. A infusão rápida ou excessiva causa hipocalcemia (tetania/arritmia), hiperfosfatemia, hipercalemia (sal de K) e hipotensão. Preferir fosfato de sódio na insuficiência renal ou K+ elevado. Monitorar cálcio, fósforo, potássio e função renal.",
+   "classificacao": "Sal de fosfato injetável — repositor eletrolítico",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Homeostase regulada por PTH, vitamina D e FGF-23; excreção renal. Repleção exige correção gradual e monitorada.",
+   "reconstituicao": "Médio",
+   "categoria": "Mineral / Eletrólito",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Hipofosfatemia (reposição IV)",
+     "dose": "0,5 mmol/kg de fósforo, diluído",
+     "frequencia": "Infundir em ~6 horas; reavaliar fosfatemia",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Insuficiência renal ou K+ > 4 mEq/L",
+     "dose": "Preferir fosfato de sódio",
+     "frequencia": "Conforme déficit, com monitorização",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Aporte em NPT",
+     "dose": "Conforme necessidade diária de fósforo",
+     "frequencia": "Diária (na bolsa de NPT)",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Repõe o ânion fosfato, componente essencial do ATP/ADP, dos ácidos nucleicos, dos fosfolipídios de membrana, do 2,3-difosfoglicerato e dos sistemas-tampão intracelulares e urinários.",
+   "dose_tipica": "Reposição IV: ~0,5 mmol de fósforo/kg infundido em ~6 horas, sempre diluído.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2861,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Zinco (Oligoelemento injetável)",
+   "resumo": "Oligoelemento essencial para imunidade, cicatrização e centenas de metaloenzimas.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Oligoelemento essencial",
+    "Microelemento traço injetável para nutrição parenteral / reposição",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Sulfato de zinco",
+    "Cloreto de zinco",
+    "Zn"
+   ],
+   "o_que_e": "O zinco injetável (geralmente como sulfato ou cloreto de zinco) é usado como suplemento em nutrição parenteral total (NPT) e na reposição de estados carenciais. Componente de mais de 300 metaloenzimas, é essencial para síntese proteica, função imune, cicatrização, paladar/olfato e crescimento.",
+   "beneficios": [
+    "Prevenção/correção de deficiência em nutrição parenteral",
+    "Suporte à cicatrização de feridas",
+    "Reposição em perdas gastrointestinais (fístulas, estomas, diarreia)",
+    "Suporte à função imune e à síntese proteica",
+    "Correção de acrodermatite, alopecia e disgeusia por deficiência"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias",
+     "descricao": "Melhora de disgeusia/disosmia e da cicatrização com reposição adequada"
+    },
+    {
+     "periodo": "Semanas",
+     "descricao": "Recuperação de lesões cutâneas (acrodermatite) e normalização da fosfatase alcalina"
+    }
+   ],
+   "observacoes": "RISCOS: administrar diluído em NPT/soro, nunca em bolus concentrado. Excesso de zinco induz deficiência secundária de cobre (anemia, neuropatia) e prejudica a imunidade. CAUTELA em insuficiência renal (zinco e cromo acumulam por via renal). Monitorar zinco sérico, cobre e fosfatase alcalina em uso prolongado.",
+   "classificacao": "Microelemento traço injetável para nutrição parenteral / reposição",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Sem meia-vida plasmática única bem definida (ligação à albumina e redistribuição tecidual); homeostase regulada por absorção/excreção intestinal e renal.",
+   "reconstituicao": "Fácil",
+   "categoria": "Oligoelemento essencial",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Manutenção em NPT (adulto estável)",
+     "dose": "2,5–4,0 mg Zn/dia",
+     "frequencia": "Diária (na bolsa de NPT)",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Deficiência estabelecida",
+     "dose": "~1 mg/kg/dia",
+     "frequencia": "Por 5–10 dias",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Perdas intestinais (fístula/estoma/diarreia)",
+     "dose": "~12 mg por litro de perda GI",
+     "frequencia": "Conforme perdas",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Atua como cofator estrutural e catalítico de metaloenzimas (anidrase carbônica, fosfatase alcalina, superóxido dismutase, polimerases), estabiliza membranas e participa de fatores de transcrição (dedos de zinco), modulando proliferação celular e resposta imune.",
+   "dose_tipica": "Manutenção em NPT (adulto estável): 2,5–5 mg de zinco elementar/dia, diluído na bolsa de nutrição parenteral.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Queda de Cabelo",
+     "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+     "frequencia_uso": "1 sessão a cada 10 dias (ciclo de 4); manutenção mensal"
+    },
+    {
+     "titulo": "Pré/Pós-Operatório (Cicatrização)",
+     "objetivo": "Otimização nutricional para cicatrização e recuperação cirúrgica",
+     "frequencia_uso": "Infusão de 30-60 min; algumas sessões pré-op e no pós-op imediato (semanas 1-4)"
+    },
+    {
+     "titulo": "Candidíase",
+     "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+     "frequencia_uso": "12 sessões, 1 por semana"
+    },
+    {
+     "titulo": "Imunidade / Antiviral",
+     "objetivo": "Suporte imunológico em infecções virais recorrentes e convalescença",
+     "frequencia_uso": "Infusão de 30-60 min; 1-3x/semana durante quadro agudo ou 1x/semana de manutenção"
+    },
+    {
+     "titulo": "Beauty — Pele, Cabelo e Unhas",
+     "objetivo": "Suporte estético: brilho da pele, queda capilar e fortalecimento ungueal",
+     "frequencia_uso": "Infusão/aplicação de 20-40 min; 1x/semana por 8-12 semanas"
+    },
+    {
+     "titulo": "Ativação da Tireoide",
+     "objetivo": "Suporte à síntese de hormônios tireoidianos (T3/T4) e hipotireoidismo subclínico",
+     "frequencia_uso": "1 sessão por semana por 4 semanas; reavaliar exames"
+    },
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 3895,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Selênio (Selenito de sódio)",
+   "resumo": "Oligoelemento antioxidante central da glutationa peroxidase.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Oligoelemento essencial / Antioxidante",
+    "Microelemento traço injetável para nutrição parenteral / antioxidante",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Selenito de sódio pentaidratado",
+    "Ácido selenioso",
+    "Sodium selenite",
+    "Se"
+   ],
+   "o_que_e": "O selênio injetável (selenito de sódio pentaidratado ou ácido selenioso) é indicado como suplemento em nutrição parenteral total/parcial e na correção de deficiência. Apresentações usuais: 50 mcg/mL e 60 mcg/mL. 333 mcg de selenito de sódio pentaidratado ≈ 100 mcg de selênio elementar.",
+   "beneficios": [
+    "Prevenção/correção de deficiência de selênio em NPT",
+    "Manutenção dos níveis plasmáticos e das reservas endógenas",
+    "Suporte à defesa antioxidante (glutationa peroxidase)",
+    "Suporte ao metabolismo tireoidiano"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Elevação dos níveis plasmáticos de selênio e da atividade de glutationa peroxidase"
+    },
+    {
+     "periodo": "Semanas a meses",
+     "descricao": "Reconstituição das reservas teciduais (cinética lenta)"
+    }
+   ],
+   "observacoes": "RISCOS: doses elevadas crônicas causam selenose (alterações ungueais e capilares, dermatite, hálito de alho, sintomas GI e neurológicos). Diluir antes da infusão IV; não administrar bolus concentrado. Evitar megadoses em sepse fora de protocolo. Monitorar selênio sérico em uso prolongado/altas doses.",
+   "classificacao": "Microelemento traço injetável para nutrição parenteral / antioxidante",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Cinética multifásica após dose IV: fase com meia-vida de ~20 dias e fase terminal de ~115 dias (forte retenção tecidual).",
+   "reconstituicao": "Fácil",
+   "categoria": "Oligoelemento essencial / Antioxidante",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Manutenção em NPT total",
+     "dose": "100 mcg/dia (1 ampola)",
+     "frequencia": "Diária (na bolsa de NPT)",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Reposição habitual / deficiência leve",
+     "dose": "100–200 mcg/dia",
+     "frequencia": "Diária",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Deficiência acentuada (curto prazo, monitorado)",
+     "dose": "até 500 mcg/dia",
+     "frequencia": "Diária por período limitado",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Componente do aminoácido selenocisteína presente no sítio ativo de selenoproteínas, notadamente a glutationa peroxidase e a tiorredoxina redutase, atuando na defesa antioxidante e no metabolismo dos hormônios tireoidianos (deiodinases).",
+   "dose_tipica": "Manutenção em NPT: 100 mcg/dia (até 100–200 mcg/dia). Em deficiência documentada, até ~500 mcg/dia por curto período, com monitorização.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Candidíase",
+     "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+     "frequencia_uso": "12 sessões, 1 por semana"
+    },
+    {
+     "titulo": "Ativação da Tireoide",
+     "objetivo": "Suporte à síntese de hormônios tireoidianos (T3/T4) e hipotireoidismo subclínico",
+     "frequencia_uso": "1 sessão por semana por 4 semanas; reavaliar exames"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Effects of high doses of selenium, as sodium selenite, in septic shock: a placebo-controlled, randomized, double-blind, phase II study",
+     "fonte": "Critical Care • 2007"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3145,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Cobre (Oligoelemento injetável)",
+   "resumo": "Oligoelemento essencial para hematopoiese, tecido conjuntivo e defesa antioxidante.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Oligoelemento essencial",
+    "Microelemento traço injetável para nutrição parenteral",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Cloreto de cobre",
+    "Sulfato de cobre",
+    "Cu"
+   ],
+   "o_que_e": "O cobre injetável (cloreto ou sulfato de cobre) é usado como suplemento em nutrição parenteral, frequentemente em soluções multioligoelementos. É essencial para a formação de hemoglobina, integridade do tecido conjuntivo e vascular, função neurológica e defesa antioxidante. A deficiência manifesta-se com anemia, neutropenia e alterações ósseas/neurológicas.",
+   "beneficios": [
+    "Prevenção/correção de deficiência em NPT",
+    "Suporte à hematopoiese (corrige anemia e neutropenia por deficiência)",
+    "Suporte à integridade do tecido conjuntivo e vascular",
+    "Cofator de defesa antioxidante e função neurológica"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Correção de neutropenia e anemia por deficiência"
+    },
+    {
+     "periodo": "Semanas",
+     "descricao": "Manutenção dos níveis em NPT prolongada"
+    }
+   ],
+   "observacoes": "RISCOS: cobre e manganês exigem cuidado especial na insuficiência hepática/colestase (excreção biliar) — reduzir ou omitir. Excesso causa hepatotoxicidade. Reposição excessiva de zinco pode induzir deficiência secundária de cobre — monitorar ambos. Contraindicado na doença de Wilson (acúmulo de cobre).",
+   "classificacao": "Microelemento traço injetável para nutrição parenteral",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Excreção predominantemente biliar; homeostase via ceruloplasmina.",
+   "reconstituicao": "Fácil",
+   "categoria": "Oligoelemento essencial",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Manutenção em NPT (adulto)",
+     "dose": "0,3–0,5 mg/dia",
+     "frequencia": "Diária (na bolsa de NPT)",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Colestase / disfunção hepática",
+     "dose": "Reduzir / monitorar (excreção biliar)",
+     "frequencia": "Conforme função hepática",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Cofator de cuproenzimas como ceruloplasmina (transporte de ferro), citocromo c oxidase (cadeia respiratória), superóxido dismutase (antioxidante), lisil oxidase (síntese de colágeno/elastina) e dopamina-beta-hidroxilase (neurotransmissores).",
+   "dose_tipica": "Manutenção em NPT (adulto): ~0,3–0,5 mg/dia (300–500 mcg/dia).",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Anemia (Reposição)",
+     "objetivo": "Reposição de ferro e cofatores da eritropoese",
+     "frequencia_uso": "Conforme déficit; reavaliar ferritina e hemograma após o ciclo"
+    },
+    {
+     "titulo": "Candidíase",
+     "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+     "frequencia_uso": "12 sessões, 1 por semana"
+    },
+    {
+     "titulo": "Ativação da Tireoide",
+     "objetivo": "Suporte à síntese de hormônios tireoidianos (T3/T4) e hipotireoidismo subclínico",
+     "frequencia_uso": "1 sessão por semana por 4 semanas; reavaliar exames"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2738,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Manganês (Oligoelemento injetável)",
+   "resumo": "Oligoelemento cofator enzimático com toxicidade hepática e neurológica por acúmulo.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Oligoelemento essencial",
+    "Microelemento traço injetável para nutrição parenteral",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Cloreto de manganês",
+    "Sulfato de manganês",
+    "Mn"
+   ],
+   "o_que_e": "O manganês injetável (cloreto ou sulfato) é usado como suplemento em nutrição parenteral, geralmente em soluções multioligoelementos. Participa de enzimas do metabolismo de carboidratos, lipídios, formação óssea e defesa antioxidante. É excretado primariamente pela bile, o que o torna perigoso em colestase/insuficiência hepática.",
+   "beneficios": [
+    "Prevenção de deficiência em nutrição parenteral prolongada",
+    "Suporte ao metabolismo de carboidratos e lipídios",
+    "Cofator da defesa antioxidante mitocondrial",
+    "Suporte à formação óssea e de tecido conjuntivo"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Manutenção dos níveis em NPT prolongada"
+    },
+    {
+     "periodo": "Meses",
+     "descricao": "Risco de acúmulo e hipermanganesemia em uso prolongado, especialmente com colestase"
+    }
+   ],
+   "observacoes": "RISCOS: o excesso causa toxicidade hepática e neurotoxicidade (manganismo, com sintomas parkinsonianos por depósito em gânglios da base), especialmente em pediatria e colestase. REDUZIR OU OMITIR em colestase significativa. Cautela em insuficiência hepática. Monitorar manganês sérico e RM em uso prolongado se houver suspeita de acúmulo.",
+   "classificacao": "Microelemento traço injetável para nutrição parenteral",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Excreção predominantemente biliar; acumula-se em colestase. Risco de retenção no SNC.",
+   "reconstituicao": "Fácil",
+   "categoria": "Oligoelemento essencial",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Manutenção em NPT (adulto)",
+     "dose": "~55 mcg/dia",
+     "frequencia": "Diária (na bolsa de NPT)",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Colestase / disfunção hepática",
+     "dose": "Reduzir ou omitir o manganês",
+     "frequencia": "Conforme função hepática",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Cofator de enzimas como Mn-superóxido dismutase, glutamina sintetase, arginase e enzimas da gliconeogênese, participando do metabolismo energético, da formação óssea/conjuntiva e da defesa antioxidante mitocondrial.",
+   "dose_tipica": "Manutenção em NPT (adulto): ~55 mcg/dia (recomendações modernas tendem a doses baixas).",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2439,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Cromo (Oligoelemento injetável)",
+   "resumo": "Oligoelemento ligado à potencialização da ação da insulina.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Oligoelemento essencial",
+    "Microelemento traço injetável para nutrição parenteral",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Cloreto de cromo",
+    "Cromo trivalente",
+    "Cr (III)"
+   ],
+   "o_que_e": "O cromo trivalente injetável (cloreto de cromo) é usado como suplemento em nutrição parenteral, em geral em soluções multioligoelementos. Está associado à manutenção da tolerância à glicose. A deficiência em NPT prolongada pode manifestar-se como intolerância à glicose, neuropatia periférica e perda de peso.",
+   "beneficios": [
+    "Prevenção de deficiência em nutrição parenteral prolongada",
+    "Suporte à tolerância à glicose / ação insulínica",
+    "Suporte ao metabolismo de lipídios e proteínas"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Manutenção da tolerância à glicose em NPT prolongada"
+    }
+   ],
+   "observacoes": "RISCOS: cautela em insuficiência renal (cromo e zinco acumulam por via renal). Usar a forma trivalente (Cr III) — o cromo hexavalente é tóxico/carcinogênico e não é usado terapeuticamente. Diluir em NPT; não administrar concentrado.",
+   "classificacao": "Microelemento traço injetável para nutrição parenteral",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Excreção renal; sem meia-vida plasmática única clinicamente estabelecida.",
+   "reconstituicao": "Fácil",
+   "categoria": "Oligoelemento essencial",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Manutenção em NPT (adulto)",
+     "dose": "10–15 mcg/dia",
+     "frequencia": "Diária (na bolsa de NPT)",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Insuficiência renal",
+     "dose": "Reduzir / monitorar (risco de acúmulo)",
+     "frequencia": "Conforme função renal",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "O cromo trivalente potencializa a ação da insulina (associado à cromodulina/fator de tolerância à glicose), favorecendo a captação periférica de glicose; participa também do metabolismo de lipídios e proteínas.",
+   "dose_tipica": "Manutenção em NPT (adulto): ~10–15 mcg/dia.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2100,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Glutationa reduzida (injetável)",
+   "resumo": "O antioxidante mestre endógeno administrado por via parenteral para suporte redox e detoxificação hepática.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Tripeptídeo endógeno (glutamato-cisteína-glicina); antioxidante intracelular mestre",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "GSH",
+    "L-glutationa reduzida",
+    "Tationil"
+   ],
+   "o_que_e": "A glutationa reduzida (GSH) é o principal antioxidante hidrossolúvel intracelular. Atua na neutralização de espécies reativas de oxigênio, regeneração de outros antioxidantes (vitaminas C e E), conjugação hepática de xenobióticos (fase II) e modulação imune. Por via oral tem biodisponibilidade limitada, o que motiva o uso parenteral (IV lento ou IM) em medicina funcional. No Brasil é usada de forma manipulada/off-label para suporte antioxidante, detox e, controversamente, clareamento cutâneo (sem respaldo de eficácia e com alertas de segurança).",
+   "beneficios": [
+    "Suporte ao sistema antioxidante endógeno e equilíbrio redox",
+    "Apoio à detoxificação hepática (conjugação de fase II)",
+    "Neuroproteção adjuvante (reduz neurotoxicidade de platinas em quimioterapia)",
+    "Uso empírico em fadiga, pele e bem-estar (baixa evidência)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Imediato (minutos)",
+     "descricao": "Pico plasmático de glutationa logo após a infusão; efeito transitório pela meia-vida curta"
+    },
+    {
+     "periodo": "Semanas",
+     "descricao": "Em protocolos repetidos, relato subjetivo de melhora de bem-estar/energia (baixa evidência objetiva)"
+    }
+   ],
+   "observacoes": "ALERTA DE SEGURANÇA: risco de broncoespasmo em asmáticos e sensíveis a sulfitos. IV deve ser SEMPRE diluída e infundida LENTAMENTE. Relatos de anafilaxia, hepatotoxicidade e SIRS, sobretudo com produtos sem padronização. NÃO recomendada por via IV para clareamento cutâneo. Pode formar precipitado com vitamina C em alta concentração — atenção a incompatibilidades. Uso off-label/manipulado no Brasil; exige prescrição e rastreabilidade.",
+   "classificacao": "Tripeptídeo endógeno (glutamato-cisteína-glicina); antioxidante intracelular mestre",
+   "evidencia": "Manipulação",
+   "meia_vida": "~14 minutos (glutationa exógena IV) — meia-vida curta, efeito plasmático transitório.",
+   "reconstituicao": "Médio",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte antioxidante / detox (medicina funcional, off-label)",
+     "dose": "600–1200 mg",
+     "frequencia": "1–2x por semana, em ciclos",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Neuroproteção adjuvante em quimioterapia (platinas)",
+     "dose": "1,5 g/m² (máx ~2,5 g/dose)",
+     "frequencia": "Antes de cada ciclo de quimioterapia, em 15 min",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Aplicação IM (manipulada)",
+     "dose": "600 mg",
+     "frequencia": "1–3x por semana",
+     "via": "IM"
+    }
+   ],
+   "mecanismo": "Doador de elétrons via grupamento tiol (-SH); cofator da glutationa peroxidase e da glutationa-S-transferase (conjugação de fase II). Mantém o equilíbrio redox celular e regenera ascorbato e tocoferol oxidados.",
+   "dose_tipica": "600–2400 mg IV lento (diluído), 1–2x/semana em protocolos funcionais; 600 mg IM em alguns protocolos.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Recuperação / Pós-Treino (Atletas)",
+     "objetivo": "Reidratação, recuperação muscular e reposição pós-exercício intenso",
+     "frequencia_uso": "Infusão de 30-60 min; pontual pós-evento ou 1x/semana em ciclos de treino"
+    },
+    {
+     "titulo": "Pré/Pós-Operatório (Cicatrização)",
+     "objetivo": "Otimização nutricional para cicatrização e recuperação cirúrgica",
+     "frequencia_uso": "Infusão de 30-60 min; algumas sessões pré-op e no pós-op imediato (semanas 1-4)"
+    },
+    {
+     "titulo": "Antioxidante / Longevidade",
+     "objetivo": "Suporte antioxidante sistêmico e protocolos de longevidade celular",
+     "frequencia_uso": "Infusão de 1-4 h (NAD+); 1x/semana ou ciclos de loading por 2-6 semanas"
+    },
+    {
+     "titulo": "Detox / Suporte Hepático",
+     "objetivo": "Suporte antioxidante hepático e fases de detoxificação",
+     "frequencia_uso": "Infusão de 30-60 min; 1-2x/semana por 4-6 semanas"
+    },
+    {
+     "titulo": "Imunidade / Antiviral",
+     "objetivo": "Suporte imunológico em infecções virais recorrentes e convalescença",
+     "frequencia_uso": "Infusão de 30-60 min; 1-3x/semana durante quadro agudo ou 1x/semana de manutenção"
+    },
+    {
+     "titulo": "Beauty — Pele, Cabelo e Unhas",
+     "objetivo": "Suporte estético: brilho da pele, queda capilar e fortalecimento ungueal",
+     "frequencia_uso": "Infusão/aplicação de 20-40 min; 1x/semana por 8-12 semanas"
+    },
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "High-dose intravenous glutathione in man. Pharmacokinetics and effects on cyst(e)ine in plasma and urine",
+     "fonte": "European Journal of Clinical Investigation • 1991"
+    },
+    {
+     "titulo": "Nebulized glutathione induces bronchoconstriction in patients with mild asthma",
+     "fonte": "American Journal of Respiratory and Critical Care Medicine • 1997"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 4459,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Ácido Alfa-Lipoico (injetável)",
+   "resumo": "Antioxidante universal anfipático com evidência clínica IV para neuropatia diabética.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Cofator de enzimas mitocondriais; antioxidante anfipático",
+    "Aprovado (outros países)"
+   ],
+   "apelidos": [
+    "ALA",
+    "ácido tióctico",
+    "thioctic acid"
+   ],
+   "o_que_e": "O ácido alfa-lipoico é cofator das desidrogenases mitocondriais e potente antioxidante que atua em meio aquoso e lipídico, regenerando glutationa, vitaminas C e E e quelando metais. É o item com melhor lastro de evidência injetável deste grupo: estudos randomizados (linha ALADIN) mostram redução de sintomas de neuropatia diabética periférica com infusão IV de 600 mg/dia por ~3 semanas.",
+   "beneficios": [
+    "Redução de dor, parestesia e dormência na neuropatia diabética periférica (IV)",
+    "Melhora da sensibilidade à insulina e do metabolismo glicídico",
+    "Ação antioxidante anfipática e regeneração de glutationa/vitaminas C e E",
+    "Suporte hepático e quelação de metais"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "~19 dias / 3 semanas",
+     "descricao": "Redução significativa de escores de sintomas neuropáticos (dor, dormência) nos RCTs IV"
+    },
+    {
+     "periodo": "Semanas a meses",
+     "descricao": "Melhora metabólica/sensibilidade insulínica com uso continuado"
+    }
+   ],
+   "observacoes": "ALERTAS: risco de HIPOGLICEMIA, especialmente em diabéticos usando insulina ou hipoglicemiantes — monitorar glicemia. Em risco de DEFICIÊNCIA DE TIAMINA (alcoolistas, desnutridos), administrar tiamina ANTES do ALA. Pode interferir/competir com biotina. Solução fotossensível — proteger da luz. Síndrome insulínica autoimune relatada, sobretudo em populações asiáticas.",
+   "classificacao": "Cofator de enzimas mitocondriais; antioxidante anfipático",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Curta — ~30 minutos no plasma; justifica esquema de doses repetidas.",
+   "reconstituicao": "Médio",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Neuropatia diabética periférica sintomática",
+     "dose": "600 mg/dia",
+     "frequencia": "Diário (5x/semana) por 2–3 semanas; depois manutenção oral",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Suporte antioxidante/metabólico (funcional, off-label)",
+     "dose": "300–600 mg",
+     "frequencia": "1–3x por semana, em ciclos",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Par redox ácido lipoico/di-hidrolipoico sequestra radicais livres e regenera outros antioxidantes; quela metais de transição; cofator do complexo piruvato desidrogenase; aumenta captação de glicose via GLUT4 e a sensibilidade à insulina.",
+   "dose_tipica": "600 mg/dia IV diluído em SF 0,9%, infusão lenta (~30 min), por 2–4 semanas; manutenção oral 600 mg/dia.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Antioxidante / Longevidade",
+     "objetivo": "Suporte antioxidante sistêmico e protocolos de longevidade celular",
+     "frequencia_uso": "Infusão de 1-4 h (NAD+); 1x/semana ou ciclos de loading por 2-6 semanas"
+    },
+    {
+     "titulo": "Dor Crônica",
+     "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+     "frequencia_uso": "1 sessão por semana, 4 a 8 semanas"
+    },
+    {
+     "titulo": "Detox / Suporte Hepático",
+     "objetivo": "Suporte antioxidante hepático e fases de detoxificação",
+     "frequencia_uso": "Infusão de 30-60 min; 1-2x/semana por 4-6 semanas"
+    },
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    },
+    {
+     "titulo": "Protocolo Mitocondrial",
+     "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+     "frequencia_uso": "1 a 2 sessões por semana, em ciclos"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Alpha-lipoic acid in the treatment of diabetic peripheral and cardiac autonomic neuropathy",
+     "fonte": "Diabetes • 1997"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3581,
+   "faltas_formato": []
+  },
+  {
+   "nome": "NAD+ injetável",
+   "resumo": "Coenzima central do metabolismo energético e da sinalização de longevidade, em infusão IV obrigatoriamente lenta.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Longevidade / Antioxidante (suporte redox-energético)",
+    "Coenzima de oxirredução / precursor de sirtuínas; molécula de longevidade",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "NAD+",
+    "nicotinamida adenina dinucleotídeo",
+    "beta-NAD"
+   ],
+   "o_que_e": "NAD+ é coenzima essencial em centenas de reações redox (glicólise, ciclo de Krebs, fosforilação oxidativa) e substrato de enzimas de sinalização ligadas ao envelhecimento (sirtuínas, PARPs, CD38). Seus níveis declinam com a idade, o que motivou o uso de reposição IV/SC em clínicas de longevidade. A evidência humana é incipiente: o estudo-piloto de Grant et al. (2019) demonstrou a PK de uma infusão IV de 750 mg em 6 horas, mostrando que o NAD+ é rapidamente metabolizado e que a infusão LENTA é essencial para tolerabilidade.",
+   "beneficios": [
+    "Suporte ao metabolismo energético mitocondrial",
+    "Ativação de vias de longevidade (sirtuínas) e reparo de DNA (mecanístico)",
+    "Uso relatado em fadiga, recuperação, neuroproteção e dependência química (baixa evidência)",
+    "Possível suporte cognitivo e antienvelhecimento (não comprovado em desfechos)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Durante/horas após infusão",
+     "descricao": "Elevação plasmática de NAD+ ~2 h após início; metabólitos urinários elevados em 6 h"
+    },
+    {
+     "periodo": "Subjetivo (variável)",
+     "descricao": "Relatos de mais energia/clareza mental — não validados por desfechos controlados"
+    }
+   ],
+   "observacoes": "ALERTA CRÍTICO: a INFUSÃO RÁPIDA causa flushing, náusea, vômito, cãibras abdominais, dor/aperto torácico, cefaleia e tontura. A infusão deve ser LENTA (tipicamente 2 mg/min, total em 2–6 h); reduzir a velocidade resolve os sintomas. Garantir hidratação. Faltam dados de segurança de longo prazo; uso off-label. Cautela em cardiopatas. Não há padronização regulatória de produto injetável.",
+   "classificacao": "Coenzima de oxirredução / precursor de sirtuínas; molécula de longevidade",
+   "evidencia": "Manipulação",
+   "meia_vida": "Plasma: clearance rápido — NAD+ exógeno é metabolizado em nicotinamida/metilnicotinamida em horas.",
+   "reconstituicao": "Médio",
+   "categoria": "Longevidade / Antioxidante (suporte redox-energético)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Protocolo de longevidade / energia (off-label)",
+     "dose": "500–750 mg",
+     "frequencia": "1x/semana ou ciclos",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Manutenção / aplicação SC",
+     "dose": "50–100 mg",
+     "frequencia": "1–3x por semana",
+     "via": "SC"
+    }
+   ],
+   "mecanismo": "Atua como par redox NAD+/NADH na produção de ATP; é substrato de sirtuínas (regulação de reparo de DNA, metabolismo e senescência), PARPs (reparo de DNA) e CD38. A reposição visa restaurar o NAD+ tecidual reduzido com o envelhecimento.",
+   "dose_tipica": "250–750 mg IV por infusão, em 2–6 horas (taxa lenta ~2 mg/min). Início conservador e escalonamento conforme tolerância. Doses SC menores fracionadas também usadas.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Energia / Performance / Antifadiga",
+     "objetivo": "Combate à fadiga, baixa disposição e suporte ao metabolismo energético",
+     "frequencia_uso": "Infusão de 30 min a 2-4 h (se NAD+); 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Antioxidante / Longevidade",
+     "objetivo": "Suporte antioxidante sistêmico e protocolos de longevidade celular",
+     "frequencia_uso": "Infusão de 1-4 h (NAD+); 1x/semana ou ciclos de loading por 2-6 semanas"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "NAD+ injetável + Infusão rápida (qualquer veículo)",
+     "descricao": "NAD+ infundido rapidamente causa rubor, aperto torácico, náusea e ansiedade (vasodilatação/contração de musculatura lisa). Infundir lentamente (2-4 h, titulando ~25-50 mg/h) reduz os efeitos."
+    }
+   ],
+   "referencias": [
+    {
+     "titulo": "A Pilot Study Investigating Changes in the Human Plasma and Urine NAD+ Metabolome During a 6 Hour Intravenous Infusion of NAD+",
+     "fonte": "Frontiers in Aging Neuroscience • 2019"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3659,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Coenzima Q10 injetável (ubiquinona/ubiquinol)",
+   "resumo": "Antioxidante mitocondrial lipossolúvel, com forma parenteral porém evidência humana injetável limitada.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Quinona lipossolúvel; transportador de elétrons mitocondrial e antioxidante lipídico",
+    "Experimental"
+   ],
+   "apelidos": [
+    "CoQ10",
+    "ubiquinona",
+    "ubiquinol",
+    "ubidecarenona"
+   ],
+   "o_que_e": "A coenzima Q10 é componente da cadeia transportadora de elétrons mitocondrial e potente antioxidante lipídico de membranas. A forma reduzida (ubiquinol) tem maior atividade antioxidante. Tradicionalmente usada por via oral (baixa biodisponibilidade por ser lipofílica), o que motivou o desenvolvimento de formas parenterais. A evidência clínica robusta concentra-se na via oral (insuficiência cardíaca, estatino-miopatia, enxaqueca); para a forma injetável os dados humanos são limitados/experimentais.",
+   "beneficios": [
+    "Suporte bioenergético mitocondrial (produção de ATP)",
+    "Antioxidante lipídico de membranas; protege LDL da oxidação",
+    "Suporte em insuficiência cardíaca e miopatia associada a estatinas (evidência oral)",
+    "Uso funcional antienvelhecimento (mecanístico)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas a meses",
+     "descricao": "Benefícios clínicos (cardíacos/musculares) tipicamente após uso continuado (dados orais)"
+    }
+   ],
+   "observacoes": "⚠ FORMULAÇÃO OLEOSA: SOMENTE IM — NUNCA EV ou SC (risco de embolia). Evidência da forma injetável é limitada/experimental; a base clínica é oral. Pode reduzir o efeito da varfarina (semelhança com vitamina K — monitorar INR).",
+   "classificacao": "Quinona lipossolúvel; transportador de elétrons mitocondrial e antioxidante lipídico",
+   "evidencia": "Experimental",
+   "meia_vida": "Prolongada para o composto (acúmulo tecidual); plasma oral ~33 h. Para injetável, dados de PK humanos escassos.",
+   "reconstituicao": "Complexo",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte bioenergético/antioxidante (oral, base de evidência)",
+     "dose": "100–300 mg/dia",
+     "frequencia": "Diário (com refeição gordurosa; ubiquinol melhor absorvido)",
+     "via": "PO"
+    },
+    {
+     "indicacao": "Uso injetável (experimental/off-label; SOMENTE IM)",
+     "dose": "1 ampola (~10 mg/mL)",
+     "frequencia": "1x/semana ou conforme protocolo",
+     "via": "IM (oleosa) — NUNCA EV/SC"
+    }
+   ],
+   "mecanismo": "Transferência de elétrons na fosforilação oxidativa (produção de ATP); antioxidante lipossolúvel que protege membranas e LDL da peroxidação e regenera a vitamina E. Ubiquinol é o estado antioxidante mais ativo.",
+   "dose_tipica": "Sem dose injetável padronizada validada em humanos; formulações de ~10 mg/mL. Doses orais de referência: 100–300 mg/dia.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Inflamação Crônica",
+     "objetivo": "Modular a inflamação sistêmica de baixo grau (PCR/citocinas)",
+     "frequencia_uso": "Intensiva: 2x/semana por 4 semanas; manutenção: 1 a cada 15 dias (3-12 meses)"
+    },
+    {
+     "titulo": "Protocolo Mitocondrial",
+     "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+     "frequencia_uso": "1 a 2 sessões por semana, em ciclos"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2984,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "DMAE injetável (dimetilaminoetanol)",
+   "resumo": "Precursor de colina usado em mesoterapia para firmeza e tônus da pele, com evidência modesta e aplicação dolorosa.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Estética / Antienvelhecimento (firmeza cutânea)",
+    "Análogo da colina; precursor de acetilcolina; agente de mesoterapia revitalizante",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "DMAE",
+    "deanol",
+    "dimetilaminoetanol",
+    "deanol aceglumato"
+   ],
+   "o_que_e": "DMAE é um análogo da colina e precursor de acetilcolina, popular em estética para firmeza, tônus e efeito tensor da pele. É usado sobretudo por mesoterapia (microinjeções intradérmicas/IM locais). Estudos clínicos sustentam principalmente o gel tópico a 3%; para a forma injetável a evidência é mais escassa e parte do efeito decorre de leve dano/edema tecidual com estímulo de colágeno. Uso off-label/cosmiátrico no Brasil.",
+   "beneficios": [
+    "Efeito tensor / aumento de firmeza e tônus cutâneo (mesoterapia)",
+    "Estímulo de síntese e remodelação de colágeno; melhora de textura",
+    "Redução de rugas finas (melhor evidência: tópico 3%)",
+    "Uso em revitalização e contorno facial/corporal (mesoterapia)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Sessões seriadas (semanas)",
+     "descricao": "Melhora progressiva de firmeza/textura ao longo de sessões repetidas"
+    }
+   ],
+   "observacoes": "ALERTAS: a aplicação por mesoterapia costuma ser DOLOROSA; pode causar edema, eritema e dor no local. Efeito anti-idade decorre em parte de dano/edema tecidual — atenção à dose. Efeito colerético leve: evitar em problemas de vesícula/vias biliares. CONTRAINDICAÇÕES: gestação, lactação e esquizofrenia. Riscos gerais da mesoterapia: infecção, necrose e granulomas se técnica inadequada. Uso cosmiátrico off-label; alinhar expectativas.",
+   "classificacao": "Análogo da colina; precursor de acetilcolina; agente de mesoterapia revitalizante",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada em uso injetável cosmiátrico (dados de PK escassos).",
+   "reconstituicao": "Médio",
+   "categoria": "Estética / Antienvelhecimento (firmeza cutânea)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Mesoterapia facial/corporal revitalizante (firmeza)",
+     "dose": "Pequenos volumes locais (protocolo do produto, ex.: solução ~3%)",
+     "frequencia": "Sessões seriadas (ex.: semanais/quinzenais, em ciclos)",
+     "via": "IM"
+    }
+   ],
+   "mecanismo": "Como precursor de colina/acetilcolina pode aumentar o tônus muscular local; estimula síntese e remodelação de colágeno na derme (efeito tensor). Parte do efeito firmador decorre de discreta injúria celular e edema que estimulam reparo.",
+   "dose_tipica": "Sem dose sistêmica padronizada; em mesoterapia usam-se pequenos volumes de solução (ex.: 3%) em microinjeções locais conforme protocolo.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2835,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "MIC (Metionina + Inositol + Colina)",
+   "resumo": "Coquetel lipotrópico de doadores de metila para suporte ao metabolismo hepático de gordura.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Lipotrópico injetável",
+    "Composto lipotrópico (doadores de metila + agente lipotrópico)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Lipo-MIC",
+    "Lipo-C",
+    "Injeção lipotrópica",
+    "MIC-B12"
+   ],
+   "o_que_e": "Combinação de metionina (aminoácido sulfurado essencial), inositol e colina, frequentemente associada à vitamina B12, usada em medicina estética/emagrecimento como adjuvante metabólico. Atua predominantemente de forma SISTÊMICA (SC ou IM). NÃO é um agente de lipólise localizada — não dissolve gordura no ponto de aplicação. A evidência clínica robusta para perda de peso da combinação injetável é limitada e de baixa qualidade; uso majoritariamente off-label.",
+   "beneficios": [
+    "Suporte ao metabolismo hepático de lipídios (efeito lipotrópico)",
+    "Possível auxílio na mobilização de gordura como adjuvante a dieta e exercício",
+    "Suporte à detoxificação hepática (doadores de metila e glutationa)",
+    "Aumento subjetivo de energia quando associado à vitamina B12"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "4-8 semanas",
+     "descricao": "Possível percepção de maior disposição; alterações de composição corporal apenas com déficit calórico e atividade física"
+    },
+    {
+     "periodo": "12 semanas+",
+     "descricao": "Efeitos sobre peso/composição dependem fortemente de adesão a dieta e exercício; isoladamente o efeito é incerto"
+    }
+   ],
+   "observacoes": "NÃO é lipólise local: aplicação sistêmica, não dissolve gordura no ponto de injeção. Uso off-label, sem aprovação ANVISA/FDA para emagrecimento. Cautela em hepatopatia, insuficiência renal e deficiência de B12 mascarada por folato. Evitar sobredose de metionina (risco de hiper-homocisteinemia). Efeitos adversos: dor/ardência local, eritema, raramente alergia. Não substitui mudança de estilo de vida.",
+   "classificacao": "Composto lipotrópico (doadores de metila + agente lipotrópico)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Variável por componente; colina e metionina têm meia-vida plasmática curta (horas).",
+   "reconstituicao": "Fácil",
+   "categoria": "Lipotrópico injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Adjuvante em emagrecimento / suporte metabólico",
+     "dose": "~1 mL da formulação manipulada (concentrações variam por farmácia)",
+     "frequencia": "1 a 2x por semana",
+     "via": "SC ou IM"
+    }
+   ],
+   "mecanismo": "Colina e metionina atuam como doadores de grupos metila e agentes lipotrópicos, favorecendo o transporte de lipídios para fora do fígado e a síntese de fosfolipídios; metionina fornece enxofre para a síntese de glutationa; inositol participa da sinalização da insulina e do metabolismo de lipídios. B12 dá suporte energético quando associada.",
+   "dose_tipica": "Tipicamente 1 mL (formulação combinada) por aplicação SC ou IM, até 2x/semana, como adjuvante a dieta e exercício.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Emagrecimento / Lipotrópico (MIC)",
+     "objetivo": "Suporte ao metabolismo de gordura como adjuvante de dieta e exercício",
+     "frequencia_uso": "Aplicação IM 1-2x/semana por 8-12 semanas (adjuvante)"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 3066,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "L-Carnitina injetável",
+   "resumo": "Transportador de ácidos graxos de cadeia longa para a mitocôndria — suporte à oxidação de gordura.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido / cofator metabólico injetável (uso sistêmico)",
+    "Derivado de aminoácido (transportador mitocondrial de ácidos graxos)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Levocarnitina",
+    "L-carnitine",
+    "Levocarnitine injection"
+   ],
+   "o_que_e": "Composto derivado dos aminoácidos lisina e metionina, essencial ao metabolismo lipídico. Possui indicação aprovada (levocarnitina) para deficiência primária e secundária de carnitina; em medicina estética/esportiva é usada de forma sistêmica (IV/IM) para suporte à oxidação de gordura e fadiga, com evidência modesta para perda de peso.",
+   "beneficios": [
+    "Suporte à oxidação mitocondrial de ácidos graxos",
+    "Redução modesta de peso, IMC e massa gorda em sobrepeso/obesidade (adjuvante)",
+    "Possível redução de fadiga e melhora de desempenho/recuperação",
+    "Reposição em estados de deficiência de carnitina (hemodiálise, ácido valproico)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "1-4 semanas",
+     "descricao": "Possível melhora de disposição/fadiga e recuperação"
+    },
+    {
+     "periodo": "8-12 semanas+",
+     "descricao": "Efeito modesto sobre composição corporal, dependente de dieta e exercício"
+    }
+   ],
+   "observacoes": "Uso sistêmico (IV/IM), não é lipólise local. Infusão IV deve ser lenta. Efeitos adversos: náusea, dor abdominal, odor corporal de peixe (trimetilamina) em doses altas, raramente convulsões em predispostos. Cautela em insuficiência renal/hemodiálise (ajuste). Não dissolve gordura localizada.",
+   "classificacao": "Derivado de aminoácido (transportador mitocondrial de ácidos graxos)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Eliminação predominantemente renal; depuração renal dose-dependente (reabsorção tubular saturável).",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido / cofator metabólico injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Adjuvante em emagrecimento / desempenho",
+     "dose": "500–2000 mg por sessão",
+     "frequencia": "1 a 3x por semana, conforme protocolo",
+     "via": "IV (infusão lenta) ou IM"
+    },
+    {
+     "indicacao": "Deficiência de carnitina (uso aprovado)",
+     "dose": "Até 50 mg/kg/dose IV",
+     "frequencia": "Conforme prescrição clínica",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Transporta ácidos graxos de cadeia longa através da membrana mitocondrial interna (sistema carnitina-palmitoiltransferase), permitindo sua beta-oxidação e geração de energia; reduz acúmulo de acil-CoA citosólico.",
+   "dose_tipica": "Uso estético/esportivo: 500–2000 mg por aplicação IV/IM. Deficiência (levocarnitina): até 50 mg/kg IV.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    },
+    {
+     "titulo": "Recuperação / Pós-Treino (Atletas)",
+     "objetivo": "Reidratação, recuperação muscular e reposição pós-exercício intenso",
+     "frequencia_uso": "Infusão de 30-60 min; pontual pós-evento ou 1x/semana em ciclos de treino"
+    },
+    {
+     "titulo": "Energia / Performance / Antifadiga",
+     "objetivo": "Combate à fadiga, baixa disposição e suporte ao metabolismo energético",
+     "frequencia_uso": "Infusão de 30 min a 2-4 h (se NAD+); 1x/semana por 4-8 semanas"
+    },
+    {
+     "titulo": "Emagrecimento / Lipotrópico (MIC)",
+     "objetivo": "Suporte ao metabolismo de gordura como adjuvante de dieta e exercício",
+     "frequencia_uso": "Aplicação IM 1-2x/semana por 8-12 semanas (adjuvante)"
+    },
+    {
+     "titulo": "Protocolo Mitocondrial",
+     "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+     "frequencia_uso": "1 a 2 sessões por semana, em ciclos"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "L-Carnitina injetável + MIC (Metionina + Inositol + Colina)",
+     "descricao": "Ambas elevam a produção de TMAO; em pacientes com alto risco cardiovascular essa associação merece cautela (sinal epidemiológico de risco aterosclerótico)."
+    }
+   ],
+   "referencias": [
+    {
+     "titulo": "Effects of l-carnitine supplementation on weight loss and body composition: A systematic review and meta-analysis of 37 randomized controlled clinical trials",
+     "fonte": "Clinical Nutrition ESPEN • 2020"
+    },
+    {
+     "titulo": "L-carnitine ameliorated fasting-induced fatigue, hunger, and metabolic abnormalities in patients with metabolic syndrome: a randomized controlled study",
+     "fonte": "Nutrition Journal • 2014"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3897,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Taurina injetável",
+   "resumo": "Aminoácido sulfurado citoprotetor com efeitos cardiovasculares e antioxidantes.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido sulfurado injetável (uso sistêmico)",
+    "Aminossulfonato condicionalmente essencial (não proteinogênico)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Taurine",
+    "L-taurina",
+    "Ácido 2-aminoetanossulfônico"
+   ],
+   "o_que_e": "Aminoácido sulfurado naturalmente presente em altas concentrações em coração, músculo e SNC. Usado de forma sistêmica (IM/IV) em protocolos de bem-estar/energia e estudado para condições cardiovasculares e metabólicas. Excelente perfil de segurança em doses usuais.",
+   "beneficios": [
+    "Ação citoprotetora e antioxidante",
+    "Suporte à função cardiovascular (estudada em insuficiência cardíaca e hipertensão)",
+    "Possível melhora de energia/desempenho e recuperação",
+    "Estabilização de membranas e osmorregulação"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Possíveis efeitos sobre pressão arterial e marcadores metabólicos em uso continuado (dados majoritariamente de via oral)"
+    }
+   ],
+   "observacoes": "Uso sistêmico, não é lipólise local. Perfil de segurança excelente em doses usuais. A maior parte da evidência clínica vem da via ORAL — extrapolação para a via injetável estética deve ser cautelosa. Cautela em doses muito altas e em distúrbios hidroeletrolíticos.",
+   "classificacao": "Aminossulfonato condicionalmente essencial (não proteinogênico)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta a moderada; eliminação renal, regulada por osmorregulação tecidual.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido sulfurado injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte de energia/bem-estar (uso injetável)",
+     "dose": "Conforme protocolo da farmácia (ex.: 250–500 mg/sessão)",
+     "frequencia": "1 a 2x por semana",
+     "via": "IM ou IV"
+    },
+    {
+     "indicacao": "Hipertensão (evidência oral)",
+     "dose": "3–6 g/dia",
+     "frequencia": "Diário, 1–8 semanas",
+     "via": "PO"
+    }
+   ],
+   "mecanismo": "Estabiliza membranas celulares, modula fluxos de cálcio, possui ação antioxidante, osmorregulação e conjugação de ácidos biliares; contribui para função contrátil cardíaca e neuromodulação.",
+   "dose_tipica": "Estudos clínicos: 1–6 g/dia (oral). Via injetável de bem-estar: doses menores por sessão IM/IV conforme protocolo.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Ansiedade",
+     "objetivo": "Modular neurotransmissores inibitórios (GABA/serotonina) e reduzir excitabilidade neuronal",
+     "frequencia_uso": "Semanal ou quinzenal, 4 a 8 sessões"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Functional Role of Taurine in Aging and Cardiovascular Health: An Updated Overview",
+     "fonte": "Nutrients • 2023"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 2514,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Arginina injetável",
+   "resumo": "Precursor de óxido nítrico — suporte endotelial e vasodilatação.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico)",
+    "Aminoácido condicionalmente essencial (precursor de óxido nítrico)",
+    "Aprovado (outros países)"
+   ],
+   "apelidos": [
+    "L-arginina",
+    "L-arginine",
+    "Cloridrato de arginina"
+   ],
+   "o_que_e": "Aminoácido semi-essencial precursor do óxido nítrico (NO). Usado por via IV/IM como suporte vascular, em performance e em protocolos funcionais. Também é matéria-prima de soluções de aminoácidos e tem uso diagnóstico (teste de estímulo de GH).",
+   "beneficios": [
+    "Aumento da produção de óxido nítrico e vasodilatação endotelial",
+    "Melhora da função endotelial em hipercolesterolêmicos (evidência IV)",
+    "Possível redução modesta da pressão arterial",
+    "Suporte a desempenho e recuperação; estímulo de GH (uso diagnóstico)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Agudo (minutos)",
+     "descricao": "Vasodilatação dependente do endotélio após infusão IV"
+    },
+    {
+     "periodo": "Semanas",
+     "descricao": "Possível redução modesta da pressão arterial com uso continuado"
+    }
+   ],
+   "observacoes": "Uso sistêmico, não é lipólise local. Infusão IV rápida pode causar hipotensão, rubor, náusea e, em doses altas, hipercalemia/acidose — administrar lentamente e com diluição adequada. Cautela em insuficiência renal/hepática, pós-infarto e herpes (arginina pode favorecer replicação viral). Evitar em acidose metabólica.",
+   "classificacao": "Aminoácido condicionalmente essencial (precursor de óxido nítrico)",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Curta (minutos a poucas horas) por metabolização hepática/renal e captação tecidual.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Função endotelial / vascular (pesquisa)",
+     "dose": "Até 30 g em infusão IV (15 min)",
+     "frequencia": "Conforme protocolo de estudo",
+     "via": "IV"
+    },
+    {
+     "indicacao": "Suporte funcional / performance",
+     "dose": "Doses menores por sessão conforme protocolo",
+     "frequencia": "Conforme protocolo",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Substrato da óxido nítrico sintase endotelial (eNOS), gerando NO, que promove vasodilatação dependente do endotélio, inibe agregação plaquetária e adesão leucocitária; também é precursora de creatina, ureia e poliaminas.",
+   "dose_tipica": "Suporte vascular/funcional: doses variáveis IM/IV. Estudos de função endotelial usaram infusão IV de até 30 g em 15 min.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Pré/Pós-Operatório (Cicatrização)",
+     "objetivo": "Otimização nutricional para cicatrização e recuperação cirúrgica",
+     "frequencia_uso": "Infusão de 30-60 min; algumas sessões pré-op e no pós-op imediato (semanas 1-4)"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "Arginina injetável + Anti-hipertensivos / hipotensão",
+     "descricao": "Arginina é precursora de óxido nítrico (vasodilatador); pode potencializar quedas pressóricas com anti-hipertensivos ou em pacientes hipotensos/sépticos."
+    },
+    {
+     "par": "Arginina injetável + Histórico de herpes (HSV)",
+     "descricao": "Arginina é substrato para replicação do vírus herpes; pode favorecer reativação em pacientes propensos. Evitar em surtos ativos ou herpes recorrente frequente."
+    }
+   ],
+   "referencias": [
+    {
+     "titulo": "Effect of l-Arginine Supplementation on Blood Pressure in Adults: A Systematic Review and Dose-Response Meta-analysis of Randomized Clinical Trials",
+     "fonte": "Advances in Nutrition • 2021"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3123,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Glutamina injetável",
+   "resumo": "Aminoácido condicionalmente essencial para imunidade, trofismo intestinal e recuperação.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico / nutrição parenteral)",
+    "Aminoácido condicionalmente essencial (combustível de enterócitos e linfócitos)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "L-glutamina",
+    "L-glutamine",
+    "Dipeptídeo alanil-glutamina (Dipeptiven)"
+   ],
+   "o_que_e": "Aminoácido mais abundante no plasma, combustível preferencial de enterócitos e células imunes. Por via parenteral (em geral como dipeptídeo alanil-glutamina, mais estável e solúvel), é usado em nutrição clínica de pacientes críticos/cirúrgicos; em contexto funcional/esportivo é empregado para recuperação e suporte imune/intestinal.",
+   "beneficios": [
+    "Suporte ao trofismo e barreira intestinal",
+    "Suporte imunológico (precursor de glutationa)",
+    "Redução de complicações infecciosas e tempo de internação em críticos sob NP",
+    "Auxílio à recuperação muscular e cicatrização"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Em terapia nutricional, redução de complicações infecciosas e tempo de internação em críticos"
+    }
+   ],
+   "observacoes": "Uso sistêmico, não é lipólise local. NÃO exceder 0,5 g/kg/dia. CONTRAINDICADO/evitar na fase aguda precoce de doença crítica com falência de múltiplos órgãos, choque não ressuscitado ou uso significativo de vasopressores. Cautela em insuficiência renal e hepática (encefalopatia). Preferir dipeptídeo por estabilidade.",
+   "classificacao": "Aminoácido condicionalmente essencial (combustível de enterócitos e linfócitos)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; rápida captação e metabolização tecidual (dipeptídeo é hidrolisado liberando glutamina livre).",
+   "reconstituicao": "Médio",
+   "categoria": "Aminoácido injetável (uso sistêmico / nutrição parenteral)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Paciente crítico sob nutrição parenteral",
+     "dose": "0,3–0,5 g/kg/dia (como alanil-glutamina)",
+     "frequencia": "Infusão contínua diária",
+     "via": "IV (em NP)"
+    },
+    {
+     "indicacao": "Suporte funcional / recuperação",
+     "dose": "Conforme protocolo, doses menores",
+     "frequencia": "Conforme protocolo",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Substrato energético para enterócitos e leucócitos, precursor de glutationa e nucleotídeos; preserva a integridade da barreira intestinal, modula resposta inflamatória e síntese proteica.",
+   "dose_tipica": "Parenteral em crítico: 0,3–0,5 g/kg/dia (não exceder 0,5 g/kg/dia).",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Saúde Intestinal (Leaky Gut)",
+     "objetivo": "Cicatrizar a mucosa intestinal, reduzir inflamação e restaurar a barreira",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 12 semanas"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "Parenteral glutamine supplementation in critical illness: a systematic review",
+     "fonte": "Critical Care • 2014"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 2724,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Glicina injetável",
+   "resumo": "Aminoácido mais simples — precursor de glutationa, creatina e colágeno.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico)",
+    "Aminoácido não essencial (proteinogênico, neuromodulador inibitório)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Glycine",
+    "Aminoacético",
+    "Glicocola"
+   ],
+   "o_que_e": "Aminoácido não essencial mais simples, representa cerca de 11,5% dos aminoácidos plasmáticos. Componente de soluções de nutrição parenteral e investigado em neuropsiquiatria (coagonista do receptor NMDA). Em contexto funcional é usado por sua participação na síntese de colágeno, glutationa e creatina.",
+   "beneficios": [
+    "Precursor de glutationa (antioxidante) e colágeno",
+    "Suporte à qualidade do sono e relaxamento (ação inibitória no SNC)",
+    "Componente de suporte proteico em nutrição parenteral",
+    "Possível efeito citoprotetor (estudado em lesão tecidual e choque)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Possíveis efeitos sobre sono e bem-estar; efeitos metabólicos dependem do contexto clínico"
+    }
+   ],
+   "observacoes": "Uso sistêmico, não é lipólise local. Geralmente bem tolerada em doses baixas. Doses altas ou infusão rápida podem causar sedação/sonolência, tontura, náusea leve. Cautela em uso de clozapina (glicina pode reduzir eficácia antipsicótica) e em insuficiência renal. Evitar infusão rápida.",
+   "classificacao": "Aminoácido não essencial (proteinogênico, neuromodulador inibitório)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta; metabolização endógena ativa e regulação plasmática estreita.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte funcional / antioxidante (injetável)",
+     "dose": "Conforme protocolo da farmácia, doses baixas",
+     "frequencia": "Conforme protocolo",
+     "via": "IV ou SC"
+    },
+    {
+     "indicacao": "Componente de nutrição parenteral",
+     "dose": "Parte da fórmula de aminoácidos",
+     "frequencia": "Conforme prescrição",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Bloco construtor de proteínas e precursor de glutationa, creatina, colágeno, heme e ácidos nucleicos; atua como neurotransmissor inibitório e coagonista do receptor NMDA.",
+   "dose_tipica": "Suplementação geral: 1–3 g/dia (dividido). Pesquisa em esquizofrenia titula até ~0,8 g/kg/dia (oral).",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2361,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Complexo de aminoácidos (pool injetável)",
+   "resumo": "Mistura balanceada de aminoácidos para suporte proteico sistêmico.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácidos injetáveis (uso sistêmico / nutrição parenteral)",
+    "Mistura balanceada de aminoácidos essenciais e não essenciais",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Pool de aminoácidos",
+    "Solução de aminoácidos",
+    "Amino acid injection",
+    "Aminosyn"
+   ],
+   "o_que_e": "Solução injetável combinando os nove aminoácidos essenciais com aminoácidos não essenciais e arginina, fornecendo fonte proteica por via parenteral. Base do suporte nutricional em nutrição parenteral; em contexto funcional/estético é usada para suporte proteico, recuperação e síntese de colágeno.",
+   "beneficios": [
+    "Fonte proteica direta para síntese tecidual e balanço nitrogenado positivo",
+    "Suporte à recuperação, cicatrização e massa magra",
+    "Fornecimento balanceado dos nove aminoácidos essenciais",
+    "Formulações especializadas para insuficiência hepática, renal e doença crítica"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Melhora do balanço nitrogenado e suporte à recuperação/cicatrização em contexto nutricional"
+    }
+   ],
+   "observacoes": "Uso sistêmico, não é lipólise local. Atenção à osmolaridade (soluções concentradas exigem ACESSO VENOSO CENTRAL). Cautela e formulações específicas em INSUFICIÊNCIA HEPÁTICA (risco de encefalopatia — fórmulas ricas em aminoácidos de cadeia ramificada) e RENAL. Risco de síndrome de realimentação em desnutridos — progredir gradualmente e monitorar eletrólitos. Não indicado para erros inatos do metabolismo de aminoácidos sem formulação específica.",
+   "classificacao": "Mistura balanceada de aminoácidos essenciais e não essenciais",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável por aminoácido; captação tecidual rápida quando infundido na velocidade adequada.",
+   "reconstituicao": "Médio",
+   "categoria": "Aminoácidos injetáveis (uso sistêmico / nutrição parenteral)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte proteico / nutrição parenteral",
+     "dose": "~1,0 g/kg/dia (proteína)",
+     "frequencia": "Infusão contínua diária",
+     "via": "IV (acesso central para altas concentrações)"
+    },
+    {
+     "indicacao": "Suporte funcional / recuperação",
+     "dose": "Conforme protocolo, doses menores",
+     "frequencia": "Conforme protocolo",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Fornece substrato direto para a síntese proteica tecidual sem passar pela digestão; o padrão balanceado de aminoácidos sustenta o balanço nitrogenado positivo e a síntese de proteínas estruturais e funcionais.",
+   "dose_tipica": "Necessidade proteica adulta ~0,8 g/kg/dia; solução de aminoácidos infundida a ~1,0 g/kg/dia para atingir o aporte.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2898,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Ácido Deoxicólico (Desoxicolato de sódio)",
+   "resumo": "Ácido biliar citolítico para gordura localizada (ex.: papada) — aprovado no exterior, off-label no Brasil.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Lipólise injetável local (uso subcutâneo localizado)",
+    "Ácido biliar citolítico (agente de lise de adipócitos)",
+    "Aprovado (outros países)"
+   ],
+   "apelidos": [
+    "Deoxicolato de sódio",
+    "Desoxicolato de sódio",
+    "Deoxycholic acid",
+    "ATX-101",
+    "Kybella",
+    "Belkyra"
+   ],
+   "o_que_e": "Ácido biliar secundário endógeno com ação detergente/citolítica sobre adipócitos. Formulação padronizada (ATX-101/Kybella) é aprovada pela FDA para redução de gordura submentual (papada). No Brasil, o uso para lipólise é considerado OFF-LABEL/estético e deve-se verificar o status regulatório do produto específico junto à ANVISA. É o componente citolítico também presente nas formulações de PPC.",
+   "beneficios": [
+    "Redução de gordura submentual (papada) com destruição definitiva de adipócitos na área tratada",
+    "Resultados mantidos a longo prazo (seguimento de até 3 anos nos estudos REFINE)",
+    "Alternativa não cirúrgica para gordura localizada em áreas selecionadas"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Após 2-4 sessões",
+     "descricao": "Redução visível da gordura submentual na maioria dos respondedores"
+    },
+    {
+     "periodo": "Até 3 anos",
+     "descricao": "Manutenção do resultado (estudos de seguimento REFINE)"
+    }
+   ],
+   "observacoes": "DISTINÇÃO: uso LOCAL/subcutâneo (lipólise), NÃO sistêmico. STATUS REGULATÓRIO: aprovado pela FDA (Kybella) e em outros países (Belkyra) para papada; no Brasil o uso para lipólise é considerado OFF-LABEL/estético — verificar registro do produto na ANVISA antes do uso. EFEITOS ADVERSOS LOCAIS: edema, hematoma, dor, dormência, eritema e endurecimento são comuns. Riscos graves: ULCERAÇÃO e NECROSE no local, e LESÃO DO NERVO MARGINAL MANDIBULAR (~4% nos ensaios, com sorriso assimétrico, em geral reversível) e disfagia. Exige conhecimento anatômico rigoroso e demarcação correta. Evitar em infecção local e áreas com estruturas nobres.",
+   "classificacao": "Ácido biliar citolítico (agente de lise de adipócitos)",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "O desoxicolato injetado é rapidamente metabolizado/incorporado ao pool endógeno de ácidos biliares; ação clínica determinada pela citólise local.",
+   "reconstituicao": "Fácil",
+   "categoria": "Lipólise injetável local (uso subcutâneo localizado)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Gordura submentual / papada",
+     "dose": "2 mg/cm² (0,2 mL/ponto), até 10 mL por sessão",
+     "frequencia": "Sessões espaçadas ≥1 mês, até 6 sessões",
+     "via": "Subcutânea local (pontos demarcados)"
+    }
+   ],
+   "mecanismo": "Ao ser injetado no tecido adiposo subcutâneo, rompe fisicamente a membrana dos adipócitos, causando lise celular (citólise), necrose adipocitária e resposta inflamatória local, seguida de fagocitose dos restos celulares e remodelamento tecidual.",
+   "dose_tipica": "Submentual (Kybella/ATX-101): 0,2 mL por ponto (2 mg/cm²), pontos espaçados ~1 cm, até 10 mL (50 pontos) por sessão.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [
+    {
+     "titulo": "REFINE-1, a Multicenter, Randomized, Double-Blind, Placebo-Controlled, Phase 3 Trial With ATX-101, an Injectable Drug for Submental Fat Reduction",
+     "fonte": "Dermatologic Surgery • 2016"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3275,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Procaína / Gerovital H3 (histórico)",
+   "resumo": "Anestésico éster tornado elixir antienvelhecimento histórico — evidência de benefício fraca e perfil regulatório restritivo.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Longevidade (histórico/controverso)",
+    "Anestésico local tipo éster; alegado geroprotetor (formulação Aslan)",
+    "Experimental"
+   ],
+   "apelidos": [
+    "procaína",
+    "cloridrato de procaína",
+    "novocaína",
+    "GH3",
+    "Gerovital H3",
+    "KH3"
+   ],
+   "o_que_e": "A procaína é um anestésico local do tipo éster que, a partir da formulação Gerovital H3 (GH3) de Ana Aslan, foi promovida como agente rejuvenescedor/geroprotetor. A literatura crítica e revisão Cochrane mostram evidência FRACA ou ausente de benefício antienvelhecimento/cognitivo. Incluída apenas por relevância histórica/ortomolecular; uso atual desaconselhado por falta de eficácia e por restrições regulatórias (banida nos EUA desde 1982).",
+   "beneficios": [
+    "Alegações históricas (não comprovadas) de bem-estar, humor e rejuvenescimento",
+    "Uso ortomolecular histórico (relevância documental, não baseada em evidência)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "N/A",
+     "descricao": "Sem desfechos antienvelhecimento comprovados"
+    }
+   ],
+   "observacoes": "ALERTAS: evidência de benefício antienvelhecimento/cognitivo é FRACA ou inexistente (revisão Cochrane aponta mais dano que benefício). Risco de hipersensibilidade ao éster/PABA e a sulfitos. Não usar com inibidores da colinesterase/sulfonamidas e cautela com outros inibidores de MAO. Gerovital H3 é BANIDO de importação/distribuição nos EUA pela FDA desde 1982. Incluído apenas por relevância histórica — uso clínico atual desaconselhado.",
+   "classificacao": "Anestésico local tipo éster; alegado geroprotetor (formulação Aslan)",
+   "evidencia": "Experimental",
+   "meia_vida": "Procaína: muito curta no plasma (~minutos) por rápida hidrólise por pseudocolinesterase.",
+   "reconstituicao": "Fácil",
+   "categoria": "Longevidade (histórico/controverso)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Antienvelhecimento/ortomolecular (histórico, NÃO recomendado)",
+     "dose": "Esquemas históricos GH3 (~100 mg IM em séries) — sem validação",
+     "frequencia": "Séries históricas — desaconselhado",
+     "via": "IM"
+    }
+   ],
+   "mecanismo": "Procaína é hidrolisada a PABA e dietilaminoetanol (DEAE); postulou-se inibição reversível fraca da monoaminoxidase (MAO) — base mecanística para alegações antienvelhecimento, sem suporte clínico robusto.",
+   "dose_tipica": "Sem indicação antienvelhecimento validada; formulações históricas GH3 ~2% (procaína ~100 mg) IM em séries — NÃO recomendado.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2664,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Resveratrol injetável",
+   "resumo": "Polifenol antioxidante popular em longevidade, porém com evidência injetável muito limitada e metabolismo extenso.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Polifenol (estilbeno) fitoquímico; ativador putativo de sirtuínas",
+    "Experimental"
+   ],
+   "apelidos": [
+    "trans-resveratrol",
+    "resveratrol IV"
+   ],
+   "o_que_e": "O resveratrol é um polifenol (estilbeno) com propriedades antioxidantes e anti-inflamatórias, popularizado como mimético da restrição calórica e ativador de sirtuínas (SIRT1). Seu maior problema é farmacocinético: por via oral a biodisponibilidade do resveratrol nativo é <1% por intensa glucuronidação/sulfatação de primeira passagem. A forma injetável é proposta para contornar o metabolismo intestinal, MAS estudos mostram que mesmo a via IV sofre metabolismo sistêmico muito eficiente (sulfatação rápida), de modo que o benefício clínico injetável permanece sem comprovação robusta. Uso off-label/experimental.",
+   "beneficios": [
+    "Ação antioxidante e anti-inflamatória (in vitro / mecanística)",
+    "Potencial ativação de sirtuínas / vias de longevidade (não confirmado clinicamente por via IV)",
+    "Interesse em saúde cardiovascular e metabólica (evidência fraca e majoritariamente oral)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Indeterminado",
+     "descricao": "Sem desfechos clínicos consistentes demonstrados para a forma injetável"
+    }
+   ],
+   "observacoes": "ALERTA: a evidência para resveratrol IV é LIMITADA — não há eficácia clínica nem dose injetável validada, e mesmo por via IV o composto é extensamente metabolizado (sulfatação/glucuronidação). Desafios de solubilidade, estabilidade e fotossensibilidade dificultam formulação injetável segura. Possíveis interações: inibição de CYP (CYP3A4, CYP2C9) e efeito antiplaquetário (cautela com anticoagulantes/antiagregantes). Uso parenteral deve ser considerado experimental.",
+   "classificacao": "Polifenol (estilbeno) fitoquímico; ativador putativo de sirtuínas",
+   "evidencia": "Experimental",
+   "meia_vida": "Composto íntegro: curta — rápida conjugação (sulfato/glucuronídeo) já em ~2 h; metabólitos com meia-vida mais longa porém de atividade incerta.",
+   "reconstituicao": "Complexo",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Uso antioxidante/longevidade (experimental, off-label)",
+     "dose": "Não padronizada — sem consenso de dose IV validada",
+     "frequencia": "Indefinida",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Sequestro direto de radicais livres; modulação de vias anti-inflamatórias (NF-κB) e ativação putativa de SIRT1/AMPK. A maior parte circula como conjugados sulfato/glucuronídeo de atividade incerta.",
+   "dose_tipica": "Sem dose injetável padronizada/validada — uso experimental; protocolos clínicos consolidados inexistem.",
+   "protocolos_mencionados": [],
+   "interacoes": [
+    {
+     "par": "Ácido Fólico / Folato (Vitamina B9) + Resveratrol injetável",
+     "descricao": "Ácido fólico/metilfolato é incompatível com resveratrol. Se a aplicação for EV e estiverem na mesma prescrição, infundir o folato em bolsa de soro menor (50 mL) separadamente (não precisa trocar o acesso)."
+    },
+    {
+     "par": "Resveratrol injetável + Complexo B injetável",
+     "descricao": "Pela característica da molécula, o resveratrol deve ser associado a no máximo +1 item na mesma seringa. Não associar com Complexo B (com/sem B1), Trio Metilador, Fatores Mitocondriais nem Cofatores Vitaminas."
+    }
+   ],
+   "referencias": [
+    {
+     "titulo": "High absorption but very low bioavailability of oral resveratrol in humans",
+     "fonte": "Drug Metabolism and Disposition • 2004"
+    }
+   ],
+   "referencias_status": "reais",
+   "_tamanho_chars": 3413,
+   "faltas_formato": []
+  },
+  {
+   "nome": "Vitamina B2 (Riboflavina)",
+   "resumo": "Cofator flavina (FAD/FMN) do metabolismo energético e da cadeia respiratória.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel",
+    "Riboflavina (vitamina B2)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Riboflavina",
+    "Vitamina B2"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel precursora das coenzimas FAD e FMN, essenciais ao metabolismo de gorduras, proteínas e à produção de ATP. Usada em protocolos de energia, enxaqueca e suporte ao detox hepático (cofator de fase I/II). Fotossensível.",
+   "beneficios": [
+    "Suporte ao metabolismo energético mitocondrial",
+    "Profilaxia de enxaqueca (evidência oral)",
+    "Saúde de pele, mucosas e visão",
+    "Cofator das reações de detox hepático"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Melhora de sintomas de deficiência e disposição"
+    }
+   ],
+   "observacoes": "FOTOSSENSÍVEL: proteger seringa/bolsa da luz. Toxicidade muito baixa. Pode causar urina amarela intensa (inofensivo). Componente clássico do Complexo B.",
+   "classificacao": "Riboflavina (vitamina B2)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; excesso eliminado na urina (cromatúria amarela é normal).",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Reposição / suporte energético",
+     "dose": "5-10 mg",
+     "frequencia": "1x/semana ou conforme protocolo",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Como FAD/FMN, é cofator de flavoenzimas da cadeia respiratória e do metabolismo de ácidos graxos e aminoácidos.",
+   "dose_tipica": "Reposição: 5-10 mg IM/IV. Em protocolos energéticos, parte do Complexo B.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Dor Crônica",
+     "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+     "frequencia_uso": "1 sessão por semana, 4 a 8 semanas"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1762,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina B3 (Niacina / Nicotinamida)",
+   "resumo": "Precursora de NAD/NADP — energia mitocondrial e reparo de DNA.",
+   "cabecalho_bruto": [],
+   "apelidos": [
+    "Niacina",
+    "Nicotinamida",
+    "Niacinamida",
+    "Vitamina B3"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel precursora dos cofatores NAD/NADP. A forma nicotinamida (sem rubor) é preferida em injetáveis. Suporta o metabolismo energético, o reparo de DNA e a saúde da pele. A forma niacina (ácido nicotínico) causa flushing por vasodilatação.",
+   "beneficios": [
+    "Suporte energético mitocondrial (via NAD)",
+    "Reparo de DNA e saúde celular",
+    "Saúde da pele",
+    "Suporte ao perfil lipídico (niacina, evidência oral)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte energético e dermatológico com uso continuado"
+    }
+   ],
+   "observacoes": "A forma NIACINA (ácido nicotínico) causa flushing/rubor e prurido por vasodilatação — preferir NICOTINAMIDA em injetável. Doses altas de niacina podem elevar transaminases e glicemia — monitorar em hepatopatas e diabéticos.",
+   "classificacao": "Niacina (vitamina B3)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; eliminação renal.",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte energético / pele",
+     "dose": "50-100 mg (nicotinamida)",
+     "frequencia": "Conforme protocolo",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Precursora de NAD+/NADP+, coenzimas de centenas de reações redox do metabolismo energético e do reparo de DNA.",
+   "dose_tipica": "Nicotinamida 50-100 mg IM/IV em protocolos. Preferir nicotinamida para evitar flushing.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1704,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina B5 (Ácido Pantotênico / Dexpantenol)",
+   "resumo": "Precursor da Coenzima A — cicatrização, suprarrenais e estrutura capilar.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina hidrossolúvel",
+    "Ácido pantotênico (vitamina B5)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Ácido pantotênico",
+    "Pantotenato de cálcio",
+    "Dexpantenol",
+    "D-Pantenol",
+    "Vitamina B5"
+   ],
+   "o_que_e": "Vitamina hidrossolúvel precursora da Coenzima A, central no metabolismo energético e na resposta adrenal ao estresse. O dexpantenol (pró-vitamina B5) é muito usado em protocolos capilares e de cicatrização. Componente de coquetéis de estresse/burnout e de queda de cabelo.",
+   "beneficios": [
+    "Suporte à cicatrização e regeneração tecidual",
+    "Suporte adrenal/resposta ao estresse",
+    "Estrutura capilar e da pele (dexpantenol)",
+    "Cofator do metabolismo energético"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Melhora de pele/cabelo e disposição com uso continuado"
+    }
+   ],
+   "observacoes": "Boa tolerância. Pode causar leve sensação de calor. Sinérgico com biotina e silício em protocolos capilares.",
+   "classificacao": "Ácido pantotênico (vitamina B5)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; eliminação renal.",
+   "reconstituicao": "Fácil",
+   "categoria": "Vitamina hidrossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte adrenal / estresse",
+     "dose": "250-500 mg",
+     "frequencia": "1x/semana",
+     "via": "IM ou IV"
+    },
+    {
+     "indicacao": "Capilar (dexpantenol)",
+     "dose": "1 ampola",
+     "frequencia": "Sessões seriadas",
+     "via": "IM ou pápulas no couro cabeludo"
+    }
+   ],
+   "mecanismo": "Precursor da Coenzima A, essencial à síntese de ácidos graxos, hormônios esteroides e energia; melhora a estrutura de pele e cabelo.",
+   "dose_tipica": "250-500 mg IM/IV em protocolos de estresse, cicatrização ou capilar.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Queda de Cabelo",
+     "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+     "frequencia_uso": "1 sessão a cada 10 dias (ciclo de 4); manutenção mensal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1955,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina A (Palmitato de Retinol)",
+   "resumo": "Visão, imunidade e integridade epitelial — formulação oleosa, SOMENTE IM.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina lipossolúvel",
+    "Retinol (vitamina A)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Palmitato de retinol",
+    "Retinol",
+    "Vitamina A"
+   ],
+   "o_que_e": "Vitamina lipossolúvel essencial à visão, diferenciação celular, imunidade inata e integridade de pele e mucosas. Em injetável vem em formulação oleosa (palmitato de retinol), parte do complexo ADEK. Sinérgica com D3 e K2.",
+   "beneficios": [
+    "Suporte imune (mucosas e imunidade inata)",
+    "Saúde da visão e da pele",
+    "Diferenciação celular",
+    "Componente do complexo ADEK"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas a meses",
+     "descricao": "Suporte imune e epitelial com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ FORMULAÇÃO OLEOSA: SOMENTE IM — NUNCA EV ou SC (risco de embolia lipídica). CONTRAINDICADA/cautela máxima em GESTANTES (teratogênica em doses altas). Risco de hipervitaminose A em uso crônico (hepatotoxicidade, cefaleia). Sinérgica com D3 e K2.",
+   "classificacao": "Retinol (vitamina A)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Armazenamento hepático prolongado.",
+   "reconstituicao": "Médio",
+   "categoria": "Vitamina lipossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte imune / pele (ADEK)",
+     "dose": "Conforme ampola ADEK",
+     "frequencia": "1x/mês",
+     "via": "IM profundo (oleosa)"
+    }
+   ],
+   "mecanismo": "Regula a expressão gênica via receptores nucleares (RAR/RXR), a diferenciação epitelial e a resposta imune; precursora do retinal (visão).",
+   "dose_tipica": "Parte do ADEK (200.000-300.000 UI por ampola combinada) IM, 1x/mês.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Saúde Intestinal (Leaky Gut)",
+     "objetivo": "Cicatrizar a mucosa intestinal, reduzir inflamação e restaurar a barreira",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 12 semanas"
+    },
+    {
+     "titulo": "Inflamação Crônica",
+     "objetivo": "Modular a inflamação sistêmica de baixo grau (PCR/citocinas)",
+     "frequencia_uso": "Intensiva: 2x/semana por 4 semanas; manutenção: 1 a cada 15 dias (3-12 meses)"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1996,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina E (Tocoferóis)",
+   "resumo": "Antioxidante de membranas — preferir mistura completa, formulação oleosa SOMENTE IM.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina lipossolúvel",
+    "Tocoferóis (vitamina E)",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "Tocoferol",
+    "Mistura de tocoferóis",
+    "Alfa-tocoferol",
+    "Vitamina E"
+   ],
+   "o_que_e": "Vitamina lipossolúvel antioxidante de membranas celulares, com ação anti-inflamatória e antiagregante plaquetária. Injetável em formulação oleosa (parte do ADEK). Preferir mistura completa de tocoferóis (α,β,γ,δ); sinérgica com selênio.",
+   "beneficios": [
+    "Antioxidante de membranas",
+    "Ação anti-inflamatória",
+    "Proteção cardiovascular (antiagregante)",
+    "Componente do complexo ADEK"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte antioxidante com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ FORMULAÇÃO OLEOSA: SOMENTE IM — NUNCA EV ou SC. Efeito antiagregante: cautela em uso de anticoagulantes/antiagregantes e no perioperatório. Preferir mistura completa de tocoferóis; sinérgica com selênio.",
+   "classificacao": "Tocoferóis (vitamina E)",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Armazenamento tecidual prolongado.",
+   "reconstituicao": "Médio",
+   "categoria": "Vitamina lipossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Antioxidante (ADEK)",
+     "dose": "Conforme ampola ADEK",
+     "frequencia": "1x/mês",
+     "via": "IM profundo (oleosa)"
+    }
+   ],
+   "mecanismo": "Antioxidante lipofílico que protege os ácidos graxos das membranas da peroxidação; regenerada pela vitamina C.",
+   "dose_tipica": "Parte do ADEK IM, 1x/mês.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1674,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Vitamina K2 (Menaquinona-7 / MK-7)",
+   "resumo": "Direciona o cálcio para o osso e protege a artéria — SEMPRE com D3, SOMENTE IM.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Vitamina lipossolúvel",
+    "Menaquinona-7 (vitamina K2)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Menaquinona-7",
+    "MK-7",
+    "Vitamina K2"
+   ],
+   "o_que_e": "Forma K2 de cadeia longa (MK-7) que ativa a osteocalcina e a MGP, direcionando o cálcio para os ossos e evitando a calcificação arterial. Distinta da K1 (coagulação): a K2 é focada em saúde óssea e cardiovascular. Injetável oleosa, sempre associada à D3.",
+   "beneficios": [
+    "Saúde óssea (ativa osteocalcina)",
+    "Proteção arterial contra calcificação",
+    "Sinergia essencial com vitamina D3",
+    "Suporte ao metabolismo do cálcio"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Meses",
+     "descricao": "Benefício ósseo/vascular com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ FORMULAÇÃO OLEOSA: SOMENTE IM. SEMPRE associar à D3 (nunca prescrever D3 isolada em dose alta sem K2). Cautela em uso de anticoagulantes cumarínicos (antagonismo da varfarina).",
+   "classificacao": "Menaquinona-7 (vitamina K2)",
+   "evidencia": "Manipulação",
+   "meia_vida": "MK-7: prolongada (vantagem sobre MK-4).",
+   "reconstituicao": "Médio",
+   "categoria": "Vitamina lipossolúvel",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Saúde óssea/vascular (com D3)",
+     "dose": "Conforme ampola (oleosa)",
+     "frequencia": "1x/mês",
+     "via": "IM profundo"
+    }
+   ],
+   "mecanismo": "Carboxila a osteocalcina (fixa cálcio no osso) e a Matrix-Gla-Protein (inibe calcificação vascular); MK-7 tem meia-vida maior que MK-4.",
+   "dose_tipica": "Parte do ADEK / sempre associada à D3, IM, 1x/mês.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1703,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Ferro injetável (Sacarato / Carboximaltose férrica) EV",
+   "resumo": "Reposição de ferro na anemia ferropriva e ferritina baixa — EV lento, com kit de emergência.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Oligoelemento essencial",
+    "Ferro parenteral",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Ferro",
+    "Bisglicinato ferroso",
+    "Ferro endovenoso",
+    "Sacarato de hidróxido férrico"
+   ],
+   "o_que_e": "Reposição parenteral de ferro indicada em anemia ferropriva, ferritina baixa e intolerância/refratariedade à via oral. Essencial à síntese de hemoglobina, transporte de O2 e energia celular. A via EV exige infusão lenta, diluição e disponibilidade de kit de emergência (risco de reação de hipersensibilidade).",
+   "beneficios": [
+    "Correção rápida da anemia ferropriva",
+    "Reposição quando a via oral falha/é intolerável",
+    "Melhora de fadiga e queda capilar por ferritina baixa",
+    "Suporte à performance cognitiva e física"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "2-4 semanas",
+     "descricao": "Resposta reticulocitária e ascensão da hemoglobina"
+    },
+    {
+     "periodo": "Semanas a meses",
+     "descricao": "Reposição dos estoques (ferritina-alvo 70-150 ng/mL)"
+    }
+   ],
+   "observacoes": "⚠ SEMPRE ter kit de emergência (risco de reação de hipersensibilidade/anafilaxia). Infundir LENTO e diluído (1 ampola por 250 mL SF). CONTRAINDICADO em sobrecarga de ferro/hemocromatose e infecção ativa. Queda capilar começa com ferritina <50 ng/mL. Não associar com altas doses simultâneas de vitamina C IV na mesma via.",
+   "classificacao": "Ferro parenteral",
+   "evidencia": "Manipulação",
+   "meia_vida": "Incorporação à eritropoese ao longo de dias a semanas.",
+   "reconstituicao": "Médio",
+   "categoria": "Oligoelemento essencial",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Anemia ferropriva / ferritina baixa",
+     "dose": "1 ampola diluída em 250 mL SF",
+     "frequencia": "Conforme déficit; reavaliar ferritina e hemograma",
+     "via": "IV lento"
+    }
+   ],
+   "mecanismo": "Repõe o ferro para a síntese de hemoglobina e mioglobina e para enzimas dependentes de ferro do metabolismo energético.",
+   "dose_tipica": "Diluir 1 ampola em ~250 mL de SF 0,9% e infundir EV lento. Dose total guiada por déficit/ferritina.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Queda de Cabelo",
+     "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+     "frequencia_uso": "1 sessão a cada 10 dias (ciclo de 4); manutenção mensal"
+    },
+    {
+     "titulo": "Anemia (Reposição)",
+     "objetivo": "Reposição de ferro e cofatores da eritropoese",
+     "frequencia_uso": "Conforme déficit; reavaliar ferritina e hemograma após o ciclo"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2433,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "NAC (N-Acetilcisteína)",
+   "resumo": "Precursor direto da glutationa — detox hepático, pulmão e antioxidante sistêmico.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Precursor de glutationa / mucolítico",
+    "Aprovado ANVISA"
+   ],
+   "apelidos": [
+    "NAC",
+    "N-Acetilcisteína",
+    "Acetilcisteína"
+   ],
+   "o_que_e": "Aminoácido modificado precursor direto da glutationa, com potente ação antioxidante e mucolítica. Usado em detox hepático, doenças pulmonares, inflamação, suporte ao SNC e como antídoto da intoxicação por paracetamol. Pode elevar a glutationa em até ~35%. Odor sulfuroso é normal.",
+   "beneficios": [
+    "Eleva a glutationa intracelular (antioxidante mestre)",
+    "Detox e hepatoproteção",
+    "Suporte pulmonar/mucolítico",
+    "Antídoto da intoxicação por paracetamol (uso aprovado)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Aumento do status antioxidante e suporte hepático/respiratório"
+    }
+   ],
+   "observacoes": "Odor sulfuroso é normal. EV deve ser infundida em ~60 min (infusão rápida pode causar reação anafilactoide/broncoespasmo) — CAUTELA em asmáticos. Precursor da glutationa: sinérgico com ALA e selênio.",
+   "classificacao": "Precursor de glutationa / mucolítico",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; metabolização rápida.",
+   "reconstituicao": "Fácil",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Detox / antioxidante (funcional)",
+     "dose": "600-1200 mg",
+     "frequencia": "1-2x/semana",
+     "via": "IM ou IV (60 min)"
+    },
+    {
+     "indicacao": "Suporte hepático/pulmonar",
+     "dose": "600 mg",
+     "frequencia": "Conforme protocolo",
+     "via": "IV"
+    }
+   ],
+   "mecanismo": "Doa cisteína para a síntese de glutationa, eleva o status antioxidante intracelular e rompe pontes dissulfeto (efeito mucolítico).",
+   "dose_tipica": "600-1200 mg IM/IV; EV diluído em SF, infusão em ~60 min.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    },
+    {
+     "titulo": "Saúde Intestinal (Leaky Gut)",
+     "objetivo": "Cicatrizar a mucosa intestinal, reduzir inflamação e restaurar a barreira",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 12 semanas"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2325,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "BCAA injetável (Valina + Leucina + Isoleucina)",
+   "resumo": "Síntese proteica muscular e redução da fadiga central.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico)",
+    "Aminoácidos de cadeia ramificada (BCAA)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "BCAA",
+    "Aminoácidos de cadeia ramificada",
+    "Valina",
+    "Leucina",
+    "Isoleucina"
+   ],
+   "o_que_e": "Aminoácidos essenciais de cadeia ramificada que estimulam a síntese proteica muscular (via mTOR/leucina) e reduzem a fadiga central. Usados em sarcopenia, performance, recuperação pós-exercício e suporte muscular durante restrição calórica.",
+   "beneficios": [
+    "Estímulo à síntese proteica muscular",
+    "Preservação de massa magra (déficit calórico, caquexia)",
+    "Redução da fadiga central",
+    "Recuperação pós-exercício"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte à recuperação e à massa magra com treino e proteína adequada"
+    }
+   ],
+   "observacoes": "Uso sistêmico. Cautela em insuficiência hepática e renal e em distúrbios do metabolismo de aminoácidos. Adjuvante — depende de treino de força e ingestão proteica.",
+   "classificacao": "Aminoácidos de cadeia ramificada (BCAA)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta; captação tecidual rápida.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Massa magra / recuperação",
+     "dose": "1 ampola",
+     "frequencia": "1-2x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "A leucina ativa a via mTOR (síntese proteica); reduzem a captação de triptofano cerebral (menos fadiga central) e servem de substrato energético muscular.",
+   "dose_tipica": "1 ampola IM/IV conforme protocolo (recuperação, emagrecimento, idoso).",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1824,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "HMB (Beta-Hidroxi-Beta-Metilbutirato)",
+   "resumo": "Metabólito da leucina — preserva massa muscular e combate o catabolismo.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico)",
+    "Metabólito da leucina (anticatabólico)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "HMB",
+    "Beta-hidroxi-beta-metilbutirato",
+    "Hidroxi-metilbutirato"
+   ],
+   "o_que_e": "Metabólito da leucina com ação anticatabólica: inibe a proteólise e estimula a síntese proteica. Indicado em preservação de massa muscular, caquexia, sarcopenia do idoso e suporte durante restrição calórica.",
+   "beneficios": [
+    "Preservação de massa muscular (anticatabólico)",
+    "Suporte em caquexia e sarcopenia",
+    "Recuperação e performance",
+    "Suporte na restrição calórica"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte à massa muscular com treino e proteína"
+    }
+   ],
+   "observacoes": "Uso sistêmico, bem tolerado. Sinérgico com BCAA. Adjuvante — não substitui treino de força e aporte proteico.",
+   "classificacao": "Metabólito da leucina (anticatabólico)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Preservação muscular",
+     "dose": "1 ampola",
+     "frequencia": "1-2x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Inibe a degradação proteica (via ubiquitina-proteassoma) e estimula a mTOR, preservando a massa muscular.",
+   "dose_tipica": "1 ampola IM/IV conforme protocolo.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1589,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "L-Tirosina",
+   "resumo": "Precursora de dopamina, noradrenalina e T3/T4 — foco, energia e tireoide.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico)",
+    "Aminoácido precursor de catecolaminas e hormônios tireoidianos",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "L-Tirosina",
+    "Tirosina"
+   ],
+   "o_que_e": "Aminoácido precursor direto da dopamina, noradrenalina, adrenalina e dos hormônios tireoidianos (T3/T4). Usada em fadiga mental, foco/TDAH, hipotireoidismo subclínico e protocolos de ativação da tireoide e energia.",
+   "beneficios": [
+    "Suporte à síntese de dopamina/noradrenalina (foco, alerta)",
+    "Precursora dos hormônios tireoidianos",
+    "Combate à fadiga mental",
+    "Suporte em hipotireoidismo subclínico"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte cognitivo/tireoidiano com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ CAUTELA com medicações que atuam na dopamina (metilfenidato/Ritalina, Concerta, bupropiona) e em hipertireoidismo, ansiedade grave, melanoma e uso de IMAO. Aplicar pela manhã (efeito estimulante).",
+   "classificacao": "Aminoácido precursor de catecolaminas e hormônios tireoidianos",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Ativação tireoidiana / foco",
+     "dose": "1 ampola",
+     "frequencia": "1x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Substrato da via tirosina→L-DOPA→dopamina→noradrenalina e da síntese de tiroxina; sustenta catecolaminas sob estresse/demanda cognitiva.",
+   "dose_tipica": "1 ampola IM/IV em protocolos de tireoide, cognição ou energia.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    },
+    {
+     "titulo": "Ativação da Tireoide",
+     "objetivo": "Suporte à síntese de hormônios tireoidianos (T3/T4) e hipotireoidismo subclínico",
+     "frequencia_uso": "1 sessão por semana por 4 semanas; reavaliar exames"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "L-Tirosina + Estimulantes dopaminérgicos (Ritalina/Bupropiona)",
+     "descricao": "Tirosina/Fenilalanina são precursores de catecolaminas — cautela com medicações de recaptação/ação dopaminérgica (metilfenidato, bupropiona) e IMAO; risco de hiperestimulação/hipertensão."
+    }
+   ],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2192,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "L-Fenilalanina",
+   "resumo": "Precursor de tirosina/catecolaminas e potencializador da analgesia endógena.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico)",
+    "Aminoácido essencial precursor de catecolaminas",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "L-Fenilalanina",
+    "Fenilalanina"
+   ],
+   "o_que_e": "Aminoácido essencial precursor da tirosina e das catecolaminas, e potencializador da analgesia endógena (inibe a degradação de encefalinas). Usado em dor crônica, depressão e foco cognitivo.",
+   "beneficios": [
+    "Potencializa a analgesia endógena (dor crônica)",
+    "Suporte ao humor e foco",
+    "Precursor de catecolaminas"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte analgésico/humor com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ CONTRAINDICADA na FENILCETONÚRIA (PKU). Cautela com IMAO, hipertensão, ansiedade e uso de estimulantes dopaminérgicos. Aplicar pela manhã.",
+   "classificacao": "Aminoácido essencial precursor de catecolaminas",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Dor crônica / humor",
+     "dose": "1 ampola",
+     "frequencia": "1x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Convertida em tirosina (catecolaminas); inibe a carboxipeptidase que degrada encefalinas, prolongando a analgesia opioide endógena.",
+   "dose_tipica": "1 ampola IM/IV em protocolos de dor.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Dor Crônica",
+     "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+     "frequencia_uso": "1 sessão por semana, 4 a 8 semanas"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1587,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Baicalina",
+   "resumo": "Flavonoide anti-inflamatório (NF-kB), antiviral e ansiolítico GABA-érgico.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Fitoterápico injetável",
+    "Flavonoide (Scutellaria baicalensis)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Baicalina",
+    "Scutellaria baicalensis"
+   ],
+   "o_que_e": "Flavonoide extraído da Scutellaria baicalensis com ação anti-inflamatória (inibe NF-kB), neuroprotetora, antiviral (influenza, coronavírus) e ansiolítica GABA-érgica. Usado em inflamação crônica, viroses, ansiedade, endometriose e candidíase.",
+   "beneficios": [
+    "Anti-inflamatório sistêmico (NF-kB, IL-6, TNF-α)",
+    "Ação antiviral (influenza, coronavírus)",
+    "Ansiolítico GABA-érgico",
+    "Neuroproteção e suporte antifúngico"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Redução de marcadores inflamatórios e sintomas com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ INCOMPATÍVEL na mesma seringa com Silício Orgânico (e produtos capilares à base de silício) — aplicar em mesclas separadas. Cautela em gestação e em uso de sedativos (efeito GABA-érgico aditivo). Uso fitoterápico manipulado.",
+   "classificacao": "Flavonoide (Scutellaria baicalensis)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para a forma injetável.",
+   "reconstituicao": "Fácil",
+   "categoria": "Fitoterápico injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Inflamação crônica / virose / ansiedade",
+     "dose": "1-2 ampolas",
+     "frequencia": "Semanal ou conforme protocolo",
+     "via": "IM, IV ou SC"
+    }
+   ],
+   "mecanismo": "Inibe a via NF-kB e citocinas pró-inflamatórias (IL-6, TNF-α), modula receptores GABA e tem atividade antiviral direta.",
+   "dose_tipica": "1 a 2 ampolas IM/IV/SC conforme protocolo.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    },
+    {
+     "titulo": "Candidíase",
+     "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+     "frequencia_uso": "12 sessões, 1 por semana"
+    },
+    {
+     "titulo": "Dor Crônica",
+     "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+     "frequencia_uso": "1 sessão por semana, 4 a 8 semanas"
+    },
+    {
+     "titulo": "Ansiedade",
+     "objetivo": "Modular neurotransmissores inibitórios (GABA/serotonina) e reduzir excitabilidade neuronal",
+     "frequencia_uso": "Semanal ou quinzenal, 4 a 8 sessões"
+    },
+    {
+     "titulo": "Anti-inflamatório (Protocolo Base)",
+     "objetivo": "Controle de inflamação aguda e crônica — protocolo de entrada, baixo custo",
+     "frequencia_uso": "Semanal ou conforme necessidade clínica"
+    },
+    {
+     "titulo": "Inflamação Crônica",
+     "objetivo": "Modular a inflamação sistêmica de baixo grau (PCR/citocinas)",
+     "frequencia_uso": "Intensiva: 2x/semana por 4 semanas; manutenção: 1 a cada 15 dias (3-12 meses)"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "Baicalina + Silício Orgânico",
+     "descricao": "Baicalina e Silício Orgânico são incompatíveis na mesma mescla. Aplicar em mesclas/seringas separadas."
+    }
+   ],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2787,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Curcumina lipossômica",
+   "resumo": "Anti-inflamatório potente (COX-2/NF-kB) e hepatoprotetor — sempre lipossômica.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Fitoterápico injetável",
+    "Polifenol (Curcuma longa)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Curcumina",
+    "Cúrcuma",
+    "Curcumina lipossômica",
+    "Curcumina fosfolipídica"
+   ],
+   "o_que_e": "Polifenol da Curcuma longa com potente ação anti-inflamatória (inibe COX-2 e NF-kB), antioxidante e hepatoprotetora. Comparável a AINEs em dor crônica. Em injetável DEVE ser lipossômica/fosfolipídica (a biodisponibilidade oral é ~1%). Usada em dor, artrite, detox hepático, inflamação crônica e endometriose.",
+   "beneficios": [
+    "Anti-inflamatório potente (COX-2/NF-kB) — comparável a AINEs",
+    "Hepatoproteção e indução do detox de fase II",
+    "Analgesia em dor crônica e articular",
+    "Suporte em endometriose e inflamação adiposa"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Redução de dor e marcadores inflamatórios com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ SEMPRE usar forma LIPOSSÔMICA/fosfolipídica (a forma livre tem biodisponibilidade desprezível). Proteger da luz. Efeito antiplaquetário leve: cautela com anticoagulantes e no perioperatório. INCOMPATÍVEL com Carnosina na mesma seringa.",
+   "classificacao": "Polifenol (Curcuma longa)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta (composto livre); formulação lipossômica melhora a exposição.",
+   "reconstituicao": "Médio",
+   "categoria": "Fitoterápico injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Dor / inflamação / detox",
+     "dose": "1 ampola (lipossômica)",
+     "frequencia": "1-2x/semana",
+     "via": "IM, IV ou SC"
+    }
+   ],
+   "mecanismo": "Inibe COX-2 e a via NF-kB (reduz citocinas pró-inflamatórias), induz a fase II do detox hepático e sequestra radicais livres.",
+   "dose_tipica": "1 ampola lipossômica IM/IV/SC conforme protocolo.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Dor Crônica",
+     "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+     "frequencia_uso": "1 sessão por semana, 4 a 8 semanas"
+    },
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    },
+    {
+     "titulo": "Saúde Intestinal (Leaky Gut)",
+     "objetivo": "Cicatrizar a mucosa intestinal, reduzir inflamação e restaurar a barreira",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 12 semanas"
+    },
+    {
+     "titulo": "Anti-inflamatório (Protocolo Base)",
+     "objetivo": "Controle de inflamação aguda e crônica — protocolo de entrada, baixo custo",
+     "frequencia_uso": "Semanal ou conforme necessidade clínica"
+    },
+    {
+     "titulo": "Inflamação Crônica",
+     "objetivo": "Modular a inflamação sistêmica de baixo grau (PCR/citocinas)",
+     "frequencia_uso": "Intensiva: 2x/semana por 4 semanas; manutenção: 1 a cada 15 dias (3-12 meses)"
+    },
+    {
+     "titulo": "Endometriose / Saúde Pélvica",
+     "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+     "frequencia_uso": "Fase intensiva 2x/semana por 4 semanas; manutenção quinzenal"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "Curcumina lipossômica + Carnosina",
+     "descricao": "Curcumina e Carnosina são incompatíveis na mesma seringa. Aplicar separadamente."
+    }
+   ],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2846,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Geranilgeraniol (GGOH)",
+   "resumo": "Precursor endógeno da CoQ10 — suporte mitocondrial, ideal em usuários de estatina. Oleoso, SOMENTE IM.",
+   "cabecalho_bruto": [
+    "Voltar para Biblioteca de Ativos",
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Diterpeno precursor da CoQ10",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Geranilgeraniol",
+    "GGOH",
+    "Geranil Geraniol"
+   ],
+   "o_que_e": "Diterpeno precursor endógeno da síntese de CoQ10, com ação anti-inflamatória e suporte à produção hormonal. Especialmente útil em pacientes em uso de estatinas (que reduzem a CoQ10). Formulação oleosa de uso exclusivo IM.",
+   "beneficios": [
+    "Suporte à síntese endógena de CoQ10",
+    "Ideal em pacientes em uso de estatinas",
+    "Suporte mitocondrial e energético",
+    "Ação anti-inflamatória"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte energético mitocondrial com uso continuado"
+    }
+   ],
+   "observacoes": "⚠ FORMULAÇÃO OLEOSA: SOMENTE IM — NUNCA EV ou SC (risco de embolia). Agitar antes de aspirar. Sinérgico com CoQ10, NADH e PQQ (tríade mitocondrial).",
+   "classificacao": "Diterpeno precursor da CoQ10",
+   "evidencia": "Manipulação",
+   "meia_vida": "Prolongada (depósito oleoso IM).",
+   "reconstituicao": "Médio",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte mitocondrial / estatina",
+     "dose": "1 ampola",
+     "frequencia": "1x/semana ou conforme protocolo",
+     "via": "IM (oleosa, agitar)"
+    }
+   ],
+   "mecanismo": "Repõe o substrato da via do mevalonato (bloqueada por estatinas), favorecendo a síntese endógena de CoQ10 e a prenilação de proteínas.",
+   "dose_tipica": "1 ampola oleosa IM (parte do protocolo mitocondrial).",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Protocolo Mitocondrial",
+     "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+     "frequencia_uso": "1 a 2 sessões por semana, em ciclos"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1789,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Morosil (Citrus sinensis moro)",
+   "resumo": "Antocianinas que inibem a adipogênese e reduzem a circunferência abdominal.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Fitoterápico injetável",
+    "Extrato de laranja moro (antocianinas)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Morosil",
+    "Laranja Moro",
+    "Citrus sinensis moro",
+    "Antocianinas de laranja moro"
+   ],
+   "o_que_e": "Extrato padronizado de laranja moro rico em antocianinas, com evidência clínica de redução de gordura visceral e circunferência abdominal. Inibe a adipogênese e modula a inflamação do tecido adiposo. Usado em protocolos de emagrecimento e síndrome metabólica.",
+   "beneficios": [
+    "Redução de circunferência abdominal e gordura visceral (estudos clínicos do extrato)",
+    "Inibição da adipogênese",
+    "Suporte na síndrome metabólica",
+    "Ação anti-inflamatória metabólica"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas a meses",
+     "descricao": "Redução de circunferência abdominal como adjuvante a dieta e exercício"
+    }
+   ],
+   "observacoes": "Aquoso, sem restrições especiais de via. Adjuvante — depende de déficit calórico e atividade física. A evidência clínica robusta é do extrato oral padronizado.",
+   "classificacao": "Extrato de laranja moro (antocianinas)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para a forma injetável.",
+   "reconstituicao": "Fácil",
+   "categoria": "Fitoterápico injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Emagrecimento / síndrome metabólica",
+     "dose": "1 ampola",
+     "frequencia": "1-2x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Antocianinas inibem a diferenciação de adipócitos (adipogênese) e reduzem o acúmulo de gordura visceral, com ação anti-inflamatória metabólica.",
+   "dose_tipica": "1 ampola IM/IV em protocolo de emagrecimento.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1856,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "NADH",
+   "resumo": "Coenzima reduzida que doa elétrons ao Complexo I — ATP rápido e antifadiga.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Forma reduzida do NAD (doador de elétrons)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "NADH",
+    "Nicotinamida adenina dinucleotídeo (reduzido)",
+    "Coenzima 1"
+   ],
+   "o_que_e": "Forma reduzida do NAD que doa elétrons ao Complexo I da cadeia respiratória, aumentando rapidamente a produção de ATP. Diferente do NAD+ (que precisa ser reduzido), o NADH já entra pronto na cadeia. Usado em fadiga crônica, Parkinson, foco e protocolos mitocondriais; pode ser autoaplicado SC.",
+   "beneficios": [
+    "Aumento rápido de ATP (efeito antifadiga)",
+    "Suporte mitocondrial (tríade com CoQ10 e PQQ)",
+    "Foco e clareza mental",
+    "Suporte em Parkinson e fadiga crônica"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Dias a semanas",
+     "descricao": "Melhora de energia e foco; efeito antifadiga relativamente rápido"
+    }
+   ],
+   "observacoes": "Preparar NA HORA e proteger da luz (EV em SF gelado). Compõe a tríade mitocondrial (CoQ10 + ALA + NADH); PQQ cria novas mitocôndrias. Diferente do NAD+ (que exige infusão lenta por flushing). Uso manipulado.",
+   "classificacao": "Forma reduzida do NAD (doador de elétrons)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta; preparar na hora.",
+   "reconstituicao": "Médio",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Fadiga / mitocondrial",
+     "dose": "Conforme protocolo",
+     "frequencia": "1-3x/semana",
+     "via": "IM, IV ou SC"
+    }
+   ],
+   "mecanismo": "Doa elétrons diretamente ao Complexo I mitocondrial, acelerando a fosforilação oxidativa e a síntese de ATP; suporta a produção de dopamina.",
+   "dose_tipica": "IM/IV/SC conforme protocolo; EV em SF gelado, preparar na hora.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cognição e Memória (Idoso / TDAH)",
+     "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+     "frequencia_uso": "Inicial: 1 sessão/semana por 4 semanas; manutenção: 1 a cada 15-21 dias"
+    },
+    {
+     "titulo": "Protocolo Mitocondrial",
+     "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+     "frequencia_uso": "1 a 2 sessões por semana, em ciclos"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 2114,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "PQQ (Pirroloquinolina quinona)",
+   "resumo": "Cria novas mitocôndrias (biogênese) e ativa SIRT3/PGC-1α — memória e longevidade.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Cofator redox / biogênese mitocondrial",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "PQQ",
+    "Pirroloquinolina quinona"
+   ],
+   "o_que_e": "Cofator redox que estimula a biogênese mitocondrial (formação de novas mitocôndrias) via ativação de SIRT3 e PGC-1α, com ação neuroprotetora. Complementa a CoQ10 (que alimenta as mitocôndrias existentes). Usado em fadiga, memória, longevidade; pode ser autoaplicado SC.",
+   "beneficios": [
+    "Biogênese mitocondrial (novas mitocôndrias)",
+    "Neuroproteção e memória",
+    "Suporte energético e de longevidade",
+    "Sinergia com CoQ10 e NADH"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte energético e cognitivo com uso continuado"
+    }
+   ],
+   "observacoes": "pH neutro; protocolo mitocondrial domiciliar (SC) possível. ⚠ INCOMPATÍVEL na mesma seringa com BHB, HMB e Fatores Mitocondriais Minerais — aplicar separado. Uso manipulado.",
+   "classificacao": "Cofator redox / biogênese mitocondrial",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para injetável.",
+   "reconstituicao": "Fácil",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Mitocondrial / cognição",
+     "dose": "1-10 mg",
+     "frequencia": "1-3x/semana",
+     "via": "IM, IV ou SC"
+    }
+   ],
+   "mecanismo": "Ativa PGC-1α e SIRT3, promovendo a biogênese mitocondrial e a defesa antioxidante; neuroprotetor.",
+   "dose_tipica": "1-10 mg IM/IV/SC conforme protocolo mitocondrial.",
+   "protocolos_mencionados": [],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1682,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Timomodulina",
+   "resumo": "Fração tímica que matura linfócitos T — imunidade em infecções recorrentes.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Imunomodulador injetável",
+    "Fração proteica tímica (imunomodulador)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Timomodulina",
+    "Fração tímica",
+    "Extrato de timo bovino"
+   ],
+   "o_que_e": "Fração proteica extraída do timo bovino com ação imunomoduladora: estimula a maturação de linfócitos T (timócitos) e reequilibra a resposta imune. Usada em imunossupressão, infecções recorrentes, pós-viral, candidíase e protocolos de imunidade.",
+   "beneficios": [
+    "Estímulo à maturação de linfócitos T",
+    "Suporte em infecções de repetição e pós-viral",
+    "Imunomodulação em quadros autoimunes",
+    "Ação antifúngica imunomediada (candidíase)"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Redução da frequência de infecções com uso continuado"
+    }
+   ],
+   "observacoes": "Produto de origem bovina (fração tímica) — atenção a hipersensibilidade. Preferência pela via IM; reservar EV para imunossupressão grave. Uso manipulado/imunomodulador.",
+   "classificacao": "Fração proteica tímica (imunomodulador)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não caracterizada para injetável.",
+   "reconstituicao": "Fácil",
+   "categoria": "Imunomodulador injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Imunidade / infecções recorrentes",
+     "dose": "1 ampola",
+     "frequencia": "1x/semana a 1-2x/mês",
+     "via": "IM (preferencial) ou IV"
+    }
+   ],
+   "mecanismo": "Estimula a diferenciação e maturação de linfócitos T, modulando a imunidade celular e a resposta a infecções.",
+   "dose_tipica": "1 ampola IM/IV; preferência IM (EV em imunossupressão grave).",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Candidíase",
+     "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+     "frequencia_uso": "12 sessões, 1 por semana"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1816,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "SAMe (S-Adenosilmetionina)",
+   "resumo": "Doador universal de metila — hepatoproteção, humor e articulações.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Antioxidante / Longevidade",
+    "Doador universal de metila / hepatoprotetor",
+    "Aprovado (outros países)"
+   ],
+   "apelidos": [
+    "SAMe",
+    "S-Adenosilmetionina",
+    "Ademetionina"
+   ],
+   "o_que_e": "Doador universal de grupos metila e precursor da glutationa hepática, com ação hepatoprotetora (colestase), antidepressiva e condroprotetora. Usado em suporte hepático (TGP/GGT), detox e humor.",
+   "beneficios": [
+    "Hepatoproteção (colestase, esteatose)",
+    "Suporte ao humor (efeito antidepressivo)",
+    "Suporte articular (condroprotetor)",
+    "Precursor de glutationa via transsulfuração"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Melhora de marcadores hepáticos e humor com uso continuado"
+    }
+   ],
+   "observacoes": "CAUTELA no transtorno bipolar (risco de virada maníaca) e em uso de antidepressivos serotoninérgicos (risco de síndrome serotoninérgica). Tomar pela manhã (pode ativar). Sinérgico com B12/folato na metilação.",
+   "classificacao": "Doador universal de metila / hepatoprotetor",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Curta.",
+   "reconstituicao": "Fácil",
+   "categoria": "Antioxidante / Longevidade",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Suporte hepático / humor",
+     "dose": "1 ampola",
+     "frequencia": "1-2x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Transfere grupos metila em centenas de reações (metilação de DNA, neurotransmissores, fosfolipídios) e alimenta a via da transsulfuração para glutationa.",
+   "dose_tipica": "1 ampola IM/IV em protocolo hepático.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1855,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "L-Prolina",
+   "resumo": "Aminoácido estrutural do colágeno — cicatrização, intestino e pele.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Aminoácido injetável (uso sistêmico)",
+    "Aminoácido estrutural do colágeno",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "L-Prolina",
+    "Prolina"
+   ],
+   "o_que_e": "Aminoácido estrutural essencial à síntese de colágeno, fundamental na cicatrização, na integridade da parede intestinal e na saúde da pele. Usado em protocolos de cicatrização, saúde intestinal (leaky gut) e capilar.",
+   "beneficios": [
+    "Síntese de colágeno (cicatrização)",
+    "Reparo da parede/mucosa intestinal",
+    "Suporte à pele e ao folículo capilar",
+    "Cofator estrutural do tecido conjuntivo"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte à cicatrização e à mucosa com uso continuado"
+    }
+   ],
+   "observacoes": "Uso sistêmico, bem tolerado. Sinérgica com vitamina C (cofator da síntese de colágeno) e com glutamina no reparo intestinal.",
+   "classificacao": "Aminoácido estrutural do colágeno",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta.",
+   "reconstituicao": "Fácil",
+   "categoria": "Aminoácido injetável (uso sistêmico)",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Cicatrização / intestino / capilar",
+     "dose": "1 ampola",
+     "frequencia": "1-2x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Substrato direto (com a vitamina C) da hidroxiprolina e da síntese de colágeno, base do tecido conjuntivo e da mucosa intestinal.",
+   "dose_tipica": "1 ampola IM/IV conforme protocolo.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Queda de Cabelo",
+     "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+     "frequencia_uso": "1 sessão a cada 10 dias (ciclo de 4); manutenção mensal"
+    },
+    {
+     "titulo": "Saúde Intestinal (Leaky Gut)",
+     "objetivo": "Cicatrizar a mucosa intestinal, reduzir inflamação e restaurar a barreira",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 12 semanas"
+    }
+   ],
+   "interacoes": [],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1776,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Silício Orgânico",
+   "resumo": "Fortalece a bainha capilar e estimula fibroblastos — cabelo, pele e unhas.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Fitoterápico injetável",
+    "Silício biodisponível (estrutura conjuntiva)",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Silício Orgânico",
+    "Silício",
+    "Ácido ortossilícico"
+   ],
+   "o_que_e": "Forma biodisponível de silício que fortalece a estrutura de cabelo, pele e unhas e estimula fibroblastos e a síntese de colágeno. Muito usado em protocolos capilares (microinjeções no couro cabeludo) e de pele.",
+   "beneficios": [
+    "Fortalece a bainha capilar (queda de cabelo)",
+    "Estimula fibroblastos e colágeno",
+    "Saúde de pele e unhas",
+    "Suporte à matriz conjuntiva"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas a meses",
+     "descricao": "Fortalecimento capilar/ungueal com sessões seriadas"
+    }
+   ],
+   "observacoes": "⚠ INCOMPATÍVEL na mesma seringa com Baicalina, Picnogenol, Tripeptídeo 41 Plus e Ultra Lipo — aplicar em mesclas separadas. Via EV possível em bolsa de soro pequena (50 mL) separada. Uso manipulado.",
+   "classificacao": "Silício biodisponível (estrutura conjuntiva)",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para injetável.",
+   "reconstituicao": "Fácil",
+   "categoria": "Fitoterápico injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Capilar / pele",
+     "dose": "1 ampola",
+     "frequencia": "1 sessão a cada 10 dias (ciclo)",
+     "via": "Pápulas no couro cabeludo + IM"
+    }
+   ],
+   "mecanismo": "Participa da reticulação do colágeno e da elastina e estimula fibroblastos, reforçando a matriz extracelular e a bainha do folículo.",
+   "dose_tipica": "1 ampola; pápulas no couro cabeludo + restante IM.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Queda de Cabelo",
+     "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+     "frequencia_uso": "1 sessão a cada 10 dias (ciclo de 4); manutenção mensal"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "Baicalina + Silício Orgânico",
+     "descricao": "Baicalina e Silício Orgânico são incompatíveis na mesma mescla. Aplicar em mesclas/seringas separadas."
+    }
+   ],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1897,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Colina",
+   "resumo": "Lipotrófico hepático e precursor de acetilcolina — fígado e cognição.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Lipotrópico injetável",
+    "Lipotrópico / precursor de acetilcolina e fosfolipídios",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Colina",
+    "Citicolina",
+    "Bitartarato de colina"
+   ],
+   "o_que_e": "Nutriente lipotrópico precursor de fosfolipídios (fosfatidilcolina) e do neurotransmissor acetilcolina. Favorece a exportação de gordura do fígado (antiesteatose) e o metabolismo cerebral. Componente do MIC e de protocolos hepáticos/detox e de melasma.",
+   "beneficios": [
+    "Lipotrófico hepático (antiesteatose)",
+    "Suporte ao detox e ao melasma hepático",
+    "Precursora de acetilcolina (cognição)",
+    "Componente do MIC"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte hepático/cutâneo com uso continuado"
+    }
+   ],
+   "observacoes": "Cautela cardiovascular: colina (como L-carnitina) eleva TMAO. Sinérgica com metionina, inositol e NAC no detox hepático.",
+   "classificacao": "Lipotrópico / precursor de acetilcolina e fosfolipídios",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta.",
+   "reconstituicao": "Fácil",
+   "categoria": "Lipotrópico injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Detox hepático / melasma",
+     "dose": "1 ampola",
+     "frequencia": "1x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Doadora de metila e precursora de fosfatidilcolina (exporta lipídios do fígado) e de acetilcolina (cognição); lipotrófico hepático.",
+   "dose_tipica": "1 ampola IM/IV em protocolo hepático/detox.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Esteatose Hepática",
+     "objetivo": "Suporte hepático na esteatose",
+     "frequencia_uso": "Cápsula"
+    },
+    {
+     "titulo": "Reposição para Gestantes",
+     "objetivo": "Reposição nutricional para gestantes",
+     "frequencia_uso": "Sachê"
+    },
+    {
+     "titulo": "Suporte Hepático (TGP / GGT)",
+     "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+     "frequencia_uso": "1 a 2 sessões por semana, 4 a 8 semanas; reavaliação laboratorial ao final"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "Colina + Inositol",
+     "descricao": "Sinergia: Colina + Inositol. Inositol (suporte hepatico/lipotropico)"
+    },
+    {
+     "par": "Colina + Metionina",
+     "descricao": "Sinergia: Colina + Metionina. Metionina"
+    }
+   ],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1947,
+   "faltas_formato": [
+    "referencias"
+   ]
+  },
+  {
+   "nome": "Metionina",
+   "resumo": "Aminoácido sulfurado lipotrófico — detox hepático e precursor de SAMe/glutationa.",
+   "cabecalho_bruto": [
+    "Injetável",
+    "Lipotrópico injetável",
+    "Aminoácido sulfurado lipotrópico / doador de metila",
+    "Manipulação"
+   ],
+   "apelidos": [
+    "Metionina",
+    "L-Metionina",
+    "DL-Metionina"
+   ],
+   "o_que_e": "Aminoácido sulfurado essencial, doador de metila e precursor de SAMe, cisteína e glutationa. Lipotrófico hepático usado em detox, melasma e suporte capilar. Componente do MIC.",
+   "beneficios": [
+    "Lipotrófico hepático (detox/melasma)",
+    "Precursora de SAMe e glutationa",
+    "Suporte à estrutura capilar (enxofre)",
+    "Componente do MIC"
+   ],
+   "linha_tempo_resultados": [
+    {
+     "periodo": "Semanas",
+     "descricao": "Suporte hepático/cutâneo com uso continuado"
+    }
+   ],
+   "observacoes": "Evitar sobredose (excesso eleva homocisteína) — associar B6/B9/B12 na metilação. Sinérgica com colina e inositol (MIC). Uso manipulado.",
+   "classificacao": "Aminoácido sulfurado lipotrópico / doador de metila",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta.",
+   "reconstituicao": "Fácil",
+   "categoria": "Lipotrópico injetável",
+   "dose_por_indicacao": [
+    {
+     "indicacao": "Detox hepático / melasma",
+     "dose": "1 ampola",
+     "frequencia": "1x/semana",
+     "via": "IM ou IV"
+    }
+   ],
+   "mecanismo": "Doadora de metila (via SAMe) e fonte de enxofre para a síntese de cisteína e glutationa; lipotrófico hepático.",
+   "dose_tipica": "1 ampola IM/IV em protocolo hepático/detox.",
+   "protocolos_mencionados": [
+    {
+     "titulo": "Prevenção Cabelo Branco",
+     "objetivo": "Prevenção do cabelo branco e fortalecimento dos fios",
+     "frequencia_uso": "Cápsula"
+    }
+   ],
+   "interacoes": [
+    {
+     "par": "Colina + Metionina",
+     "descricao": "Sinergia: Colina + Metionina. Metionina"
+    },
+    {
+     "par": "Cisteína + Metionina",
+     "descricao": "Sinergia: Cisteína + Metionina. Metionina (aminoácido sulfurado precursor)"
+    },
+    {
+     "par": "Fosfatilcolina + Metionina",
+     "descricao": "Sinergia: Fosfatilcolina + Metionina. Metionina"
+    }
+   ],
+   "referencias": [],
+   "referencias_status": "placeholder 'Referências serão adicionadas em breve.'",
+   "_tamanho_chars": 1716,
+   "faltas_formato": [
+    "referencias"
+   ]
+  }
+ ]
+}

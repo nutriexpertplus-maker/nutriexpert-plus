@@ -16,3 +16,17 @@ const CATEGORIAS: Record<string, string> = {
 export function rotuloCategoria(categoria: string): string {
   return CATEGORIAS[normalizar(categoria)] ?? categoria;
 }
+
+export function rotuloVia(via: string): string {
+  return (
+    { oral: "Oral", injetavel: "Injetável", peptideo: "Peptídeo", topico: "Tópico" }[via] ??
+    via
+  );
+}
+
+export const ROTULOS_SELO: Record<string, string> = {
+  ficha_incompleta: "Ficha incompleta — em complementação",
+  ficha_magra: "Ficha magra — em complementação",
+  revisao_clinica: "Revisão clínica pendente",
+  ampola_sem_concentracao: "Dose em ampola sem concentração — revisar",
+};

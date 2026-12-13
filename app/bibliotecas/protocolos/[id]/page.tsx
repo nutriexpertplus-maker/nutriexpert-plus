@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Pill, ScrollText } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
-import { buscarAtivo } from "@/lib/ativos";
+import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 import { buscarProtocolo } from "@/lib/protocolos";
 
 function Lista({ itens }: { itens: string[] }) {
@@ -35,6 +35,7 @@ export default async function ProtocoloPage({
       {ativoOrigem ? (
         <Link className="voltar voltar-destaque" href={`/bibliotecas/ativos/${ativoOrigem.id}?aba=protocolos`}>
           <ArrowLeft size={18} aria-hidden /> Voltar para {ativoOrigem.nome}
+          {ativoOrigem.via !== "oral" ? ` (apresentação ${rotuloVia(ativoOrigem.via).toLowerCase()})` : ""}
         </Link>
       ) : (
         <Link className="voltar" href="/bibliotecas/protocolos">

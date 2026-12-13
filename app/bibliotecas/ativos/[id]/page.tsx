@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
 import FichaAtivo from "@/components/FichaAtivo";
-import { buscarAtivo } from "@/lib/ativos";
+import {
+  apresentacoesDaSubstancia,
+  buscarAtivo,
+  ROTULOS_SELO,
+  rotuloVia,
+} from "@/lib/ativos";
 import { protocolosDoAtivo } from "@/lib/protocolos";
 import { rotuloCategoria } from "@/lib/texto";
 
@@ -19,6 +24,12 @@ export default async function FichaAtivoPage({
   const ativo = buscarAtivo(id);
   if (!ativo) notFound();
 
+  const outrasApresentacoes = apresentacoesDaSubstancia(ativo);
+  const relacionadas = ativo.relacoes
+    .map((relacaoId) => buscarAtivo(relacaoId))
+    .filter((a) => a !== undefined);
+  const abaQuery = aba === "protocolos" ? "?aba=protocolos" : "";
+
   return (
     <PaginaInterna>
       <Link className="voltar" href="/bibliotecas"><ArrowLeft size={17} aria-hidden /> Voltar para a Biblioteca de Ativos</Link>
@@ -29,18 +40,55 @@ export default async function FichaAtivoPage({
         </div>
         <div className="ficha-selos">
           <span className="selo selo-categoria">{rotuloCategoria(ativo.categoria)}</span>
+          <span className="selo">Apresentação {rotuloVia(ativo.via).toLowerCase()}</span>
           <span className="selo">{ativo.evidencia || "Evidência não informada"}</span>
-          {ativo.completude !== "completa" && <span className="selo selo-incompleta">Ficha incompleta — em complementação</span>}
+          {ativo.selos.map((selo) => (
+            <span key={selo} className="selo selo-incompleta">{ROTULOS_SELO[selo] ?? selo}</span>
+          ))}
         </div>
       </div>
+
+      {(outrasApresentacoes.length > 0 || relacionadas.length > 0) && (
+        <nav className="apresentacoes" aria-label="Apresentações e formas relacionadas">
+          {outrasApresentacoes.length > 0 && (
+            <p>
+              <strong>Mesma substância, outra apresentação:</strong>{" "}
+              {outrasApresentacoes.map((outra) => (
+                <Link
+                  key={outra.id}
+                  className="apresentacao-link"
+                  href={`/bibliotecas/ativos/${outra.id}${abaQuery}`}
+                >
+                  {outra.nome} — {rotuloVia(outra.via).toLowerCase()}
+                </Link>
+              ))}
+            </p>
+          )}
+          {relacionadas.length > 0 && (
+            <p>
+              <strong>Formas relacionadas</strong> (substância/sal diferente, sem fusão):{" "}
+              {relacionadas.map((relacionada) => (
+                <Link
+                  key={relacionada.id}
+                  className="apresentacao-link"
+                  href={`/bibliotecas/ativos/${relacionada.id}${abaQuery}`}
+                >
+                  {relacionada.nome} — {rotuloVia(relacionada.via).toLowerCase()}
+                </Link>
+              ))}
+            </p>
+          )}
+        </nav>
+      )}
+
       <dl className="ficha-resumo">
-        <div><dt>Dose típica</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
+        <div><dt>Dose típica ({rotuloVia(ativo.via).toLowerCase()})</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
         <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>
         <div><dt>Meia-vida</dt><dd>{ativo.meia_vida || "Não informado"}</dd></div>
       </dl>
       <FichaAtivo
         ativo={ativo}
-        protocolos={protocolosDoAtivo(ativo.id)}
+        protocolos={protocolosDoAtivo(ativo.substancia_id)}
         abaInicial={aba === "protocolos" ? "protocolos" : "geral"}
       />
     </PaginaInterna>

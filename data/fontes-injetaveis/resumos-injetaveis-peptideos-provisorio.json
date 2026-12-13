@@ -1,0 +1,1233 @@
+{
+ "meta": {
+  "status": "PROVISORIO - aguardando Word com fichas completas",
+  "fonte": [
+   "Injetaveis.pdf (10 paginas, 56 cards)",
+   "Peptideos.pdf (11 paginas, 65 cards)"
+  ],
+  "extraido_em": "2026-12-13",
+  "campos_por_card": [
+   "categoria_bruta",
+   "nome",
+   "subtitulo",
+   "dose_tipica",
+   "evidencia",
+   "meia_vida"
+  ],
+  "nao_importar_ainda": true
+ },
+ "injetaveis": [
+  {
+   "via": "injetavel",
+   "pagina": 1,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Vitamina B12 (Cobalamina)",
+   "subtitulo": "Cobalamina (vitamina B12)",
+   "dose_tipica": "1000 mcg IM/SC profundo; ataque diário ou em dias alternados por 1-2 semanas, seguido de manutenção semanal e depois mensal.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "~6 dias plasmática; reservas hepáticas duram meses a anos (cianocobalamina). Hidrocobalamina tem retenção tecidual maior que a cianocobalamina."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 1,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL (ASSOCIAÇÃO)",
+   "nome": "Complexo B injetável",
+   "subtitulo": "Associação de vitaminas do complexo B (tiamina + piridoxina + cianocobalamina)",
+   "dose_tipica": "1 aplicação = ampola I + ampola II misturadas na mesma seringa no momento da aplicação (I+II), IM profundo no glúteo; em quadros agudos diário ou em dias alternados, espaçando conforme melhora.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável por componente (B1 horas; B6 dias; B12 dias a meses)"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 1,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Vitamina B1 (Tiamina)",
+   "subtitulo": "Tiamina (vitamina B1)",
+   "dose_tipica": "Profilaxia: 100-300 mg/dia IM/IV. Wernicke estabelecida: 500 mg IV 3x/dia por 2-3 dias, depois redução escalonada.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta (~horas); reservas corporais limitadas (~2- 3 semanas)"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 1,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Vitamina B6 (Piridoxina)",
+   "subtitulo": "Piridoxina (vitamina B6)",
+   "dose_tipica": "Deficiência: 10-50 mg/dia. Antídoto isoniazida: 1 g por grama de isoniazida ingerida (IV). NÃO usar cronicamente em altas doses.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável; P5P plasmático com meia-vida de dias"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 1,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Ácido Fólico / Folato (Vitamina B9)",
+   "subtitulo": "Folato (vitamina B9)",
+   "dose_tipica": "0,25-1 mg/dia IM/IV/SC profundo na deficiência; gravidez 0,4-5 mg/dia VO conforme risco.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável; reservas corporais de semanas a poucos meses"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 1,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL / ANTIOXIDANTE",
+   "nome": "Vitamina C (Ácido ascórbico)",
+   "subtitulo": "Ácido ascórbico (vitamina C)",
+   "dose_tipica": "Reposição: 100-500 mg/dia IM/IV. Alta dose oncológica (off-label): 25-75 g por infusão, escalonando; estudos descrevem até 1,5 g/kg sob triagem.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta em doses fisiológicas; dose-dependente em altas concentrações"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 2,
+   "categoria_bruta": "VITAMINA LIPOSSOLÚVEL / PRÓ-HORMÔNIO",
+   "nome": "Vitamina D3 (Colecalciferol) IM",
+   "subtitulo": "Colecalciferol (vitamina D3)",
+   "dose_tipica": "600.000 UI IM profundo em dose única de ataque; repetir conforme controle de 25(OH)D. Manutenção habitual por via oral.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "25(OH)D ~2-3 semanas; efeito de dose única IM mantido por meses"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 2,
+   "categoria_bruta": "VITAMINA LIPOSSOLÚVEL",
+   "nome": "Vitamina K (Fitomenadiona)",
+   "subtitulo": "Fitomenadiona (vitamina K1) / menaquinona (K2)",
+   "dose_tipica": "RN profilaxia: 1 mg IM ao nascer. Reversão de cumarínico: 1-10 mg IV lenta conforme INR e sangramento.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta (K1 ~1,5-3 h plasmática); efeito clínico na coagulação em horas"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 2,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Biotina (Vitamina B7)",
+   "subtitulo": "Biotina (vitamina B7)",
+   "dose_tipica": "Reposição/estética: 5-10 mg/dia. Erros inatos do metabolismo: doses de 5-20 mg/dia ou mais conforme indicação.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; não se acumula, excesso eliminado rapidamente na urina"
+  },
+  {
+   "via": "injetavel",
+   "pagina": 2,
+   "categoria_bruta": "MINERAL / ELETRÓLITO",
+   "nome": "Magnésio (Sulfato de Magnésio)",
+   "subtitulo": "Sal mineral injetável (cátion bivalente Mg2+) — antiarrítmico, anticonvulsivante, repositor eletrolítico",
+   "dose_tipica": "Reposição de hipomagnesemia: 1–2 g IV diluídos, infusão lenta. Velocidade IV não deve exceder ~150 mg/min, exceto em eclâmpsia grave.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Meia-vida de eliminação ~4 horas em função renal normal; excreção quase exclusivamente renal (acúmulo rápido na insuficiência renal)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 2,
+   "categoria_bruta": "MINERAL / ELETRÓLITO",
+   "nome": "Cálcio (Gluconato de Cálcio)",
+   "subtitulo": "Sal de cálcio injetável (cátion bivalente Ca2+) — repositor eletrolítico / antídoto",
+   "dose_tipica": "Hipocalcemia sintomática: 1–2 g (10–20 mL de solução a 10%) IV lento; ou 1 mL/kg da solução 10%, muito lentamente. Velocidade máxima ~200 mg/min.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Cálcio sérico regulado homeostaticamente (PTH, vitamina D, calcitonina); efeito IV transitório (minutos a 1–2 horas), exigindo doses repetidas ou infusão contínua."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 2,
+   "categoria_bruta": "MINERAL / ELETRÓLITO",
+   "nome": "Fósforo (Fosfato de potássio / sódio)",
+   "subtitulo": "Sal de fosfato injetável — repositor eletrolítico",
+   "dose_tipica": "Reposição IV: ~0,5 mmol de fósforo/kg infundido em ~6 horas, sempre diluído.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Homeostase regulada por PTH, vitamina D e FGF-23; excreção renal. Repleção exige correção gradual e monitorada."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 3,
+   "categoria_bruta": "OLIGOELEMENTO ESSENCIAL",
+   "nome": "Zinco (Oligoelemento injetável)",
+   "subtitulo": "Microelemento traço injetável para nutrição parenteral / reposição",
+   "dose_tipica": "Manutenção em NPT (adulto estável): 2,5–5 mg de zinco elementar/dia, diluído na bolsa de nutrição parenteral.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Sem meia-vida plasmática única bem definida (ligação à albumina e redistribuição tecidual); homeostase regulada por absorção/excreção intestinal e renal."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 3,
+   "categoria_bruta": "OLIGOELEMENTO ESSENCIAL / ANTIOXIDANTE",
+   "nome": "Selênio (Selenito de sódio)",
+   "subtitulo": "Microelemento traço injetável para nutrição parenteral / antioxidante",
+   "dose_tipica": "Manutenção em NPT: 100 mcg/dia (até 100–200 mcg/dia). Em deficiência documentada, até ~500 mcg/dia por curto período, com monitorização.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Cinética multifásica após dose IV: fase com meia- vida de ~20 dias e fase terminal de ~115 dias (forte retenção tecidual)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 3,
+   "categoria_bruta": "OLIGOELEMENTO ESSENCIAL",
+   "nome": "Cobre (Oligoelemento injetável)",
+   "subtitulo": "Microelemento traço injetável para nutrição parenteral",
+   "dose_tipica": "Manutenção em NPT (adulto): ~0,3–0,5 mg/dia (300–500 mcg/dia).",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Excreção predominantemente biliar; homeostase via ceruloplasmina."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 3,
+   "categoria_bruta": "OLIGOELEMENTO ESSENCIAL",
+   "nome": "Manganês (Oligoelemento injetável)",
+   "subtitulo": "Microelemento traço injetável para nutrição parenteral",
+   "dose_tipica": "Manutenção em NPT (adulto): ~55 mcg/dia (recomendações modernas tendem a doses baixas).",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Excreção predominantemente biliar; acumula-se em colestase. Risco de retenção no SNC."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 3,
+   "categoria_bruta": "OLIGOELEMENTO ESSENCIAL",
+   "nome": "Cromo (Oligoelemento injetável)",
+   "subtitulo": "Microelemento traço injetável para nutrição parenteral",
+   "dose_tipica": "Manutenção em NPT (adulto): ~10–15 mcg/dia.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Excreção renal; sem meia-vida plasmática única clinicamente estabelecida."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 3,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "Glutationa reduzida (injetável)",
+   "subtitulo": "Tripeptídeo endógeno (glutamato-cisteína-glicina); antioxidante intracelular mestre",
+   "dose_tipica": "600–2400 mg IV lento (diluído), 1–2x/semana em protocolos funcionais; 600 mg IM em alguns protocolos.",
+   "evidencia": "Manipulação",
+   "meia_vida": "~14 minutos (glutationa exógena IV) — meia-vida curta, efeito plasmático transitório."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 4,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "Ácido Alfa-Lipoico (injetável)",
+   "subtitulo": "Cofator de enzimas mitocondriais; antioxidante anfipático",
+   "dose_tipica": "600 mg/dia IV diluído em SF 0,9%, infusão lenta (~30 min), por 2–4 semanas; manutenção oral 600 mg/dia.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Curta — ~30 minutos no plasma; justifica esquema de doses repetidas."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 4,
+   "categoria_bruta": "LONGEVIDADE / ANTIOXIDANTE (SUPORTE REDOX-ENERGÉTICO)",
+   "nome": "NAD+ injetável",
+   "subtitulo": "Coenzima de oxirredução / precursor de sirtuínas; molécula de longevidade",
+   "dose_tipica": "250–750 mg IV por infusão, em 2–6 horas (taxa lenta ~2 mg/min). Início conservador e escalonamento conforme tolerância. Doses SC menores fracionadas também usadas.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Plasma: clearance rápido — NAD+ exógeno é metabolizado em nicotinamida/metilnicotinamida em horas."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 4,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "Coenzima Q10 injetável (ubiquinona/ubiquinol)",
+   "subtitulo": "Quinona lipossolúvel; transportador de elétrons mitocondrial e antioxidante lipídico",
+   "dose_tipica": "Sem dose injetável padronizada validada em humanos; formulações de ~10 mg/mL. Doses orais de referência: 100–300 mg/dia.",
+   "evidencia": "Experimental",
+   "meia_vida": "Prolongada para o composto (acúmulo tecidual); plasma oral ~33 h. Para injetável, dados de PK humanos escassos."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 4,
+   "categoria_bruta": "ESTÉTICA / ANTIENVELHECIMENTO (FIRMEZA CUTÂNEA)",
+   "nome": "DMAE injetável (dimetilaminoetanol)",
+   "subtitulo": "Análogo da colina; precursor de acetilcolina; agente de mesoterapia revitalizante",
+   "dose_tipica": "Sem dose sistêmica padronizada; em mesoterapia usam-se pequenos volumes de solução (ex.: 3%) em microinjeções locais conforme protocolo.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada em uso injetável cosmiátrico (dados de PK escassos)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 4,
+   "categoria_bruta": "LIPOTRÓPICO INJETÁVEL",
+   "nome": "MIC (Metionina + Inositol + Colina)",
+   "subtitulo": "Composto lipotrópico (doadores de metila + agente lipotrópico)",
+   "dose_tipica": "Tipicamente 1 mL (formulação combinada) por aplicação SC ou IM, até 2x/semana, como adjuvante a dieta e exercício.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Variável por componente; colina e metionina têm meia-vida plasmática curta (horas)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 4,
+   "categoria_bruta": "AMINOÁCIDO / COFATOR METABÓLICO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "L-Carnitina injetável",
+   "subtitulo": "Derivado de aminoácido (transportador mitocondrial de ácidos graxos)",
+   "dose_tipica": "Uso estético/esportivo: 500–2000 mg por aplicação IV/IM. Deficiência (levocarnitina): até 50 mg/kg IV.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Eliminação predominantemente renal; depuração renal dose-dependente (reabsorção tubular saturável)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 5,
+   "categoria_bruta": "AMINOÁCIDO SULFURADO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "Taurina injetável",
+   "subtitulo": "Aminossulfonato condicionalmente essencial (não proteinogênico)",
+   "dose_tipica": "Estudos clínicos: 1–6 g/dia (oral). Via injetável de bem-estar: doses menores por sessão IM/IV conforme protocolo.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta a moderada; eliminação renal, regulada por osmorregulação tecidual."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 5,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "Arginina injetável",
+   "subtitulo": "Aminoácido condicionalmente essencial (precursor de óxido nítrico)",
+   "dose_tipica": "Suporte vascular/funcional: doses variáveis IM/IV. Estudos de função endotelial usaram infusão IV de até 30 g em 15 min.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Curta (minutos a poucas horas) por metabolização hepática/renal e captação tecidual."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 5,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO / NUTRIÇÃO PARENTERAL)",
+   "nome": "Glutamina injetável",
+   "subtitulo": "Aminoácido condicionalmente essencial (combustível de enterócitos e linfócitos)",
+   "dose_tipica": "Parenteral em crítico: 0,3–0,5 g/kg/dia (não exceder 0,5 g/kg/dia).",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; rápida captação e metabolização tecidual (dipeptídeo é hidrolisado liberando glutamina livre)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 5,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "Glicina injetável",
+   "subtitulo": "Aminoácido não essencial (proteinogênico, neuromodulador inibitório)",
+   "dose_tipica": "Suplementação geral: 1–3 g/dia (dividido). Pesquisa em esquizofrenia titula até ~0,8 g/kg/dia (oral).",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta; metabolização endógena ativa e regulação plasmática estreita."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 5,
+   "categoria_bruta": "AMINOÁCIDOS INJETÁVEIS (USO SISTÊMICO / NUTRIÇÃO PARENTERAL)",
+   "nome": "Complexo de aminoácidos (pool injetável)",
+   "subtitulo": "Mistura balanceada de aminoácidos essenciais e não essenciais",
+   "dose_tipica": "Necessidade proteica adulta ~0,8 g/kg/dia; solução de aminoácidos infundida a ~1,0 g/kg/dia para atingir o aporte.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Variável por aminoácido; captação tecidual rápida quando infundido na velocidade adequada."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 5,
+   "categoria_bruta": "LIPÓLISE INJETÁVEL LOCAL (USO SUBCUTÂNEO LOCALIZADO)",
+   "nome": "Ácido Deoxicólico (Desoxicolato de sódio)",
+   "subtitulo": "Ácido biliar citolítico (agente de lise de adipócitos)",
+   "dose_tipica": "Submentual (Kybella/ATX-101): 0,2 mL por ponto (2 mg/cm²), pontos espaçados ~1 cm, até 10 mL (50 pontos) por sessão.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "O desoxicolato injetado é rapidamente metabolizado/incorporado ao pool endógeno de ácidos biliares; ação clínica determinada pela citólise local."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 6,
+   "categoria_bruta": "LONGEVIDADE (HISTÓRICO/CONTROVERSO)",
+   "nome": "Procaína / Gerovital H3 (histórico)",
+   "subtitulo": "Anestésico local tipo éster; alegado geroprotetor (formulação Aslan)",
+   "dose_tipica": "Sem indicação antienvelhecimento validada; formulações históricas GH3 ~2% (procaína ~100 mg) IM em séries — NÃO recomendado.",
+   "evidencia": "Experimental",
+   "meia_vida": "Procaína: muito curta no plasma (~minutos) por rápida hidrólise por pseudocolinesterase."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 6,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "Resveratrol injetável",
+   "subtitulo": "Polifenol (estilbeno) fitoquímico; ativador putativo de sirtuínas",
+   "dose_tipica": "Sem dose injetável padronizada/validada — uso experimental; protocolos clínicos consolidados inexistem.",
+   "evidencia": "Experimental",
+   "meia_vida": "Composto íntegro: curta — rápida conjugação (sulfato/glucuronídeo) já em ~2 h; metabólitos com meia- vida mais longa porém de atividade incerta."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 6,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Vitamina B2 (Riboflavina)",
+   "subtitulo": "Riboflavina (vitamina B2)",
+   "dose_tipica": "Reposição: 5-10 mg IM/IV. Em protocolos energéticos, parte do Complexo B.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; excesso eliminado na urina (cromatúria amarela é normal)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 6,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Vitamina B3 (Niacina / Nicotinamida)",
+   "subtitulo": "Niacina (vitamina B3)",
+   "dose_tipica": "Nicotinamida 50-100 mg IM/IV em protocolos. Preferir nicotinamida para evitar flushing.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; eliminação renal."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 6,
+   "categoria_bruta": "VITAMINA HIDROSSOLÚVEL",
+   "nome": "Vitamina B5 (Ácido Pantotênico / Dexpantenol)",
+   "subtitulo": "Ácido pantotênico (vitamina B5)",
+   "dose_tipica": "250-500 mg IM/IV em protocolos de estresse, cicatrização ou capilar.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; eliminação renal."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 6,
+   "categoria_bruta": "VITAMINA LIPOSSOLÚVEL",
+   "nome": "Vitamina A (Palmitato de Retinol)",
+   "subtitulo": "Retinol (vitamina A)",
+   "dose_tipica": "Parte do ADEK (200.000-300.000 UI por ampola combinada) IM, 1x/mês.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Armazenamento hepático prolongado."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 7,
+   "categoria_bruta": "VITAMINA LIPOSSOLÚVEL",
+   "nome": "Vitamina E (Tocoferóis)",
+   "subtitulo": "Tocoferóis (vitamina E)",
+   "dose_tipica": "Parte do ADEK IM, 1x/mês.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Armazenamento tecidual prolongado."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 7,
+   "categoria_bruta": "VITAMINA LIPOSSOLÚVEL",
+   "nome": "Vitamina K2 (Menaquinona-7 / MK-7)",
+   "subtitulo": "Menaquinona-7 (vitamina K2)",
+   "dose_tipica": "Parte do ADEK / sempre associada à D3, IM, 1x/mês.",
+   "evidencia": "Manipulação",
+   "meia_vida": "MK-7: prolongada (vantagem sobre MK-4)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 7,
+   "categoria_bruta": "OLIGOELEMENTO ESSENCIAL",
+   "nome": "Ferro injetável (Sacarato / Carboximaltose férrica) EV",
+   "subtitulo": "Ferro parenteral",
+   "dose_tipica": "Diluir 1 ampola em ~250 mL de SF 0,9% e infundir EV lento. Dose total guiada por déficit/ferritina.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Incorporação à eritropoese ao longo de dias a semanas."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 7,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "NAC (N-Acetilcisteína)",
+   "subtitulo": "Precursor de glutationa / mucolítico",
+   "dose_tipica": "600-1200 mg IM/IV; EV diluído em SF, infusão em ~60 min.",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Curta; metabolização rápida."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 7,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "BCAA injetável (Valina + Leucina + Isoleucina)",
+   "subtitulo": "Aminoácidos de cadeia ramificada (BCAA)",
+   "dose_tipica": "1 ampola IM/IV conforme protocolo (recuperação, emagrecimento, idoso).",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta; captação tecidual rápida."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 7,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "HMB (Beta-Hidroxi-Beta-Metilbutirato)",
+   "subtitulo": "Metabólito da leucina (anticatabólico)",
+   "dose_tipica": "1 ampola IM/IV conforme protocolo.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 8,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "L-Tirosina",
+   "subtitulo": "Aminoácido precursor de catecolaminas e hormônios tireoidianos",
+   "dose_tipica": "1 ampola IM/IV em protocolos de tireoide, cognição ou energia.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 8,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "L-Fenilalanina",
+   "subtitulo": "Aminoácido essencial precursor de catecolaminas",
+   "dose_tipica": "1 ampola IM/IV em protocolos de dor.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 8,
+   "categoria_bruta": "FITOTERÁPICO INJETÁVEL",
+   "nome": "Baicalina",
+   "subtitulo": "Flavonoide (Scutellaria baicalensis)",
+   "dose_tipica": "1 a 2 ampolas IM/IV/SC conforme protocolo.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para a forma injetável."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 8,
+   "categoria_bruta": "FITOTERÁPICO INJETÁVEL",
+   "nome": "Curcumina lipossômica",
+   "subtitulo": "Polifenol (Curcuma longa)",
+   "dose_tipica": "1 ampola lipossômica IM/IV/SC conforme protocolo.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta (composto livre); formulação lipossômica melhora a exposição."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 8,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "Geranilgeraniol (GGOH)",
+   "subtitulo": "Diterpeno precursor da CoQ10",
+   "dose_tipica": "1 ampola oleosa IM (parte do protocolo mitocondrial).",
+   "evidencia": "Manipulação",
+   "meia_vida": "Prolongada (depósito oleoso IM)."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 8,
+   "categoria_bruta": "FITOTERÁPICO INJETÁVEL",
+   "nome": "Morosil (Citrus sinensis moro)",
+   "subtitulo": "Extrato de laranja moro (antocianinas)",
+   "dose_tipica": "1 ampola IM/IV em protocolo de emagrecimento.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para a forma injetável."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 9,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "NADH",
+   "subtitulo": "Forma reduzida do NAD (doador de elétrons)",
+   "dose_tipica": "IM/IV/SC conforme protocolo; EV em SF gelado, preparar na hora.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta; preparar na hora."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 9,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "PQQ (Pirroloquinolina quinona)",
+   "subtitulo": "Cofator redox / biogênese mitocondrial",
+   "dose_tipica": "1-10 mg IM/IV/SC conforme protocolo mitocondrial.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para injetável."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 9,
+   "categoria_bruta": "IMUNOMODULADOR INJETÁVEL",
+   "nome": "Timomodulina",
+   "subtitulo": "Fração proteica tímica (imunomodulador)",
+   "dose_tipica": "1 ampola IM/IV; preferência IM (EV em imunossupressão grave).",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não caracterizada para injetável."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 9,
+   "categoria_bruta": "ANTIOXIDANTE / LONGEVIDADE",
+   "nome": "SAMe (S-Adenosilmetionina)",
+   "subtitulo": "Doador universal de metila / hepatoprotetor",
+   "dose_tipica": "1 ampola IM/IV em protocolo hepático.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Curta."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 9,
+   "categoria_bruta": "AMINOÁCIDO INJETÁVEL (USO SISTÊMICO)",
+   "nome": "L-Prolina",
+   "subtitulo": "Aminoácido estrutural do colágeno",
+   "dose_tipica": "1 ampola IM/IV conforme protocolo.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 9,
+   "categoria_bruta": "FITOTERÁPICO INJETÁVEL",
+   "nome": "Silício Orgânico",
+   "subtitulo": "Silício biodisponível (estrutura conjuntiva)",
+   "dose_tipica": "1 ampola; pápulas no couro cabeludo + restante IM.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Não bem caracterizada para injetável."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 10,
+   "categoria_bruta": "LIPOTRÓPICO INJETÁVEL",
+   "nome": "Colina",
+   "subtitulo": "Lipotrópico / precursor de acetilcolina e fosfolipídios",
+   "dose_tipica": "1 ampola IM/IV em protocolo hepático/detox.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta."
+  },
+  {
+   "via": "injetavel",
+   "pagina": 10,
+   "categoria_bruta": "LIPOTRÓPICO INJETÁVEL",
+   "nome": "Metionina",
+   "subtitulo": "Aminoácido sulfurado lipotrópico / doador de metila",
+   "dose_tipica": "1 ampola IM/IV em protocolo hepático/detox.",
+   "evidencia": "Manipulação",
+   "meia_vida": "Curta."
+  }
+ ],
+ "peptideos": [
+  {
+   "via": "peptideo",
+   "pagina": 1,
+   "categoria_bruta": "RECUPERAÇÃO 1ª linha",
+   "nome": "BPC-157",
+   "subtitulo": "Pentadecapeptídeo regenerativo (15 aa)",
+   "dose_tipica": "Reparo tecidual: 200-600 mcg/dia SC (escalonamento gradual). Pós-cirurgia/ruptura: 500-750 mcg/dia. GI/SIBO: 250-500 mcg 1-2x/dia VO (preferencial em jejum). Nervo/neuropatia: 200-500 mcg/dia SC. Cardiovascular: 250-500 mcg/dia SC em ciclos 12 sem.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~30 min (plasma) / efeito sistêmico prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 1,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "Tirzepatida",
+   "subtitulo": "Agonista dual de receptores GIP/GLP-1",
+   "dose_tipica": "Titulação: 2.5mg → 5 → 7.5 → 10 → 12.5 → 15mg semanal. Manutenção 5-15mg conforme objetivo.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~5 dias"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 1,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "Semaglutida",
+   "subtitulo": "Agonista de receptor GLP-1",
+   "dose_tipica": "Titulação: 0.25mg (sem 1-4) → 0.5mg (sem 5-8) → 1mg (sem 9-12) → 1.7mg (sem 13-16) → 2.4mg manutenção. SC semanal.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~7 dias"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 1,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "Retatrutide",
+   "subtitulo": "Agonista triplo GLP-1 / GIP / Glucagon",
+   "dose_tipica": "Conforme protocolos fase III.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6 dias"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 1,
+   "categoria_bruta": "METABOLISMO",
+   "nome": "5-Amino-1MQ",
+   "subtitulo": "—",
+   "dose_tipica": "50-150 mg VO/dia.",
+   "evidencia": "—",
+   "meia_vida": "—"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 1,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "Adamax",
+   "subtitulo": "Análogo modificado de Selank com cadeia lipídica para meia- vida estendida",
+   "dose_tipica": "Conforme protocolos do fabricante.",
+   "evidencia": "Experimental",
+   "meia_vida": "~24-48 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 2,
+   "categoria_bruta": "PERFORMANCE",
+   "nome": "AICAR",
+   "subtitulo": "—",
+   "dose_tipica": "50 mg SC pré-treino.",
+   "evidencia": "—",
+   "meia_vida": "—"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 2,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "AOD-9604",
+   "subtitulo": "Fragmento sintético do GH humano (hGH 177-191) modificado",
+   "dose_tipica": "250-500 mcg SC ao acordar em jejum, diariamente × 8-12 semanas.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~30 min (efeito biológico prolongado)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 2,
+   "categoria_bruta": "NEUROPROTEÇÃO",
+   "nome": "Ara-290",
+   "subtitulo": "Peptídeo de 11 aa derivado de hélice B da eritropoetina (EPO)",
+   "dose_tipica": "4 mg SC/dia × 28 dias (em ensaios fase II).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2 min plasma; efeito tecidual prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 2,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "Cagrilintide",
+   "subtitulo": "Análogo da amilina (agonista do receptor de amilina/calcitonina)",
+   "dose_tipica": "Titulação: 0.16mg → 0.30 → 0.60 → 1.2 → 2.4mg semanal SC.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~7 dias"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 2,
+   "categoria_bruta": "CARDIOVASCULAR",
+   "nome": "Cardiogen",
+   "subtitulo": "Tripeptídeo biorregulador derivado de miocárdio (Ala-Glu-Asp)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 2,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Cartalax",
+   "subtitulo": "Tripeptídeo biorregulador derivado de cartilagem (Ala-Glu-Asp)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 3,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "Cerebrolysin",
+   "subtitulo": "Mistura de peptídeos de baixo peso molecular derivados de cérebro suíno",
+   "dose_tipica": "5-30 mL IV ou IM, ciclos de 10-20 dias, 2-3x/ano.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Variável (mistura complexa)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 3,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Chonluten",
+   "subtitulo": "Tripeptídeo biorregulador derivado de mucosa brônquica (Glu- Asp-Gly)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 3,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "CJC-1295 DAC",
+   "subtitulo": "Análogo sintético do GHRH (1-29) com modificações + DAC (Lys- MPA)",
+   "dose_tipica": "1-2 mg SC 1x/semana ou dividido em 2x.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6-8 dias"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 3,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "CJC-1295 (sem DAC)",
+   "subtitulo": "Análogo sintético do GHRH (1-29) modificado, sem DAC",
+   "dose_tipica": "100 mcg SC 2-3x/dia (manhã, pré-treino, pré- sono). 12 sem ON / 4 sem OFF. Combinar com Ipamorelin.",
+   "evidencia": "Experimental",
+   "meia_vida": "~30 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 3,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "Cortagen",
+   "subtitulo": "Tetrapeptídeo biorregulador derivado de córtex cerebral (Ala- Glu-Asp-Pro)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 3,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Crystagen",
+   "subtitulo": "Tripeptídeo biorregulador derivado do timo (Glu-Asp-Pro)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 4,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "Dihexa",
+   "subtitulo": "Hexapeptídeo derivado da Angiotensina IV (N-hexanoic-Tyr-Ile- (6) AHPP)",
+   "dose_tipica": "8-45 mg VO/dia (oral é viável — peptidomimético).",
+   "evidencia": "Pré-clínico",
+   "meia_vida": "Atravessa BHE; t½ não totalmente caracterizada"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 4,
+   "categoria_bruta": "SONO / RECUPERAÇÃO",
+   "nome": "DSIP",
+   "subtitulo": "Nonapeptídeo indutor de sono delta (DSIP)",
+   "dose_tipica": "100-500 mcg SC ou intranasal antes de dormir × 5-14 dias.",
+   "evidencia": "Experimental",
+   "meia_vida": "~7-20 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 4,
+   "categoria_bruta": "ANTI-AGING",
+   "nome": "Epitalon",
+   "subtitulo": "Tetrapeptídeo biorregulador da pineal (Ala-Glu-Asp-Gly)",
+   "dose_tipica": "5-10 mg SC/dia × 10 dias consecutivos, ciclo a cada 6 meses.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 4,
+   "categoria_bruta": "ANTI-AGING",
+   "nome": "FOXO4-DRI",
+   "subtitulo": "Peptídeo D-retro-inverso derivado do FOXO4 (D-isomers)",
+   "dose_tipica": "5 mg SC × 3 dias consecutivos, 1x/mês (protocolos experimentais).",
+   "evidencia": "Pré-clínico",
+   "meia_vida": "Não totalmente caracterizada (resistente a proteases)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 4,
+   "categoria_bruta": "ANTI-AGING",
+   "nome": "GHK-Cu",
+   "subtitulo": "Tripeptídeo-Cu (Gly-His-Lys complexado com cobre divalente)",
+   "dose_tipica": "Tópico: creme/serum 0.05-0.5%, 2x/dia. SC: 1-2 mg/dia × 4-8 sem.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~5 min plasma / efeito tecidual sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 4,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "GHRP-2",
+   "subtitulo": "Hexapeptídeo agonista do receptor de ghrelina (GHSR-1a)",
+   "dose_tipica": "100-300 mcg SC 2-3x/dia.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~15-60 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 5,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "GHRP-6",
+   "subtitulo": "Hexapeptídeo agonista do receptor de ghrelina (GHSR-1a)",
+   "dose_tipica": "100-200 mcg SC 2-3x/dia.",
+   "evidencia": "Experimental",
+   "meia_vida": "~15-60 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 5,
+   "categoria_bruta": "ANTIOXIDANTE",
+   "nome": "Glutathione",
+   "subtitulo": "Tripeptídeo endógeno (Glu-Cys-Gly) — antioxidante mestre celular",
+   "dose_tipica": "IV (ambiente clínico): 600-2400 mg, 1-2x/sem. SC: 200-600 mg.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~10 min (IV) / efeito celular sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 5,
+   "categoria_bruta": "HORMONAL",
+   "nome": "Gonadorelin",
+   "subtitulo": "Decapeptídeo análogo do GnRH/LHRH endógeno",
+   "dose_tipica": "Conforme protocolo endocrinológico.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~10-40 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 5,
+   "categoria_bruta": "HORMONAL",
+   "nome": "HCG",
+   "subtitulo": "Glicoproteína gonadotrófica (subunidades α e β) — análogo de LH",
+   "dose_tipica": "Conforme protocolo (varia por indicação).",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~36 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 5,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "HGH 191AA",
+   "subtitulo": "Somatropina (hGH recombinante 191 aa idêntico ao nativo)",
+   "dose_tipica": "Off-label: 1-4 UI/dia SC. Terapêutico: conforme endocrinologia.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~2-3 h (efeito biológico ~24 h)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 5,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "HGH Fragment 176-191",
+   "subtitulo": "Fragmento C-terminal do hGH (resíduos 176-191)",
+   "dose_tipica": "250-500 mcg SC ao acordar em jejum, diariamente.",
+   "evidencia": "Experimental",
+   "meia_vida": "~30 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 6,
+   "categoria_bruta": "HORMONAL",
+   "nome": "HMG",
+   "subtitulo": "Gonadotrofinas menopáusicas humanas (75 UI FSH + 75 UI LH)",
+   "dose_tipica": "Conforme protocolo de reprodução assistida.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "FSH ~36 h / LH ~20 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 6,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "IGF-1 LR3",
+   "subtitulo": "Análogo recombinante do IGF-1 com Arg³ e extensão de 13 aa N-terminal",
+   "dose_tipica": "20-50 mcg SC localmente pós-treino (uso atlético, não terapêutico regulamentado).",
+   "evidencia": "Experimental",
+   "meia_vida": "~20-30 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 6,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "Ipamorelin",
+   "subtitulo": "Pentapeptídeo agonista seletivo do receptor de ghrelina (GHSR- 1a)",
+   "dose_tipica": "200-300 mcg SC 2-3x/dia (manhã, pré-treino, pré-sono). 12 sem ON / 4 sem OFF.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2 horas"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 6,
+   "categoria_bruta": "HORMONAL",
+   "nome": "Kisspeptin",
+   "subtitulo": "Peptídeo hipotalâmico produto do gene KISS1, ativador upstream do GnRH",
+   "dose_tipica": "1-10 nmol/kg IV bolus em ambiente clínico.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~28 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 6,
+   "categoria_bruta": "RECUPERAÇÃO",
+   "nome": "KLOW",
+   "subtitulo": "Blend de peptídeos regenerativos (composição variável por fornecedor)",
+   "dose_tipica": "Conforme composição do fabricante.",
+   "evidencia": "Experimental",
+   "meia_vida": "Variável (cada componente)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 6,
+   "categoria_bruta": "IMUNIDADE",
+   "nome": "KPV",
+   "subtitulo": "Tripeptídeo derivado do C-terminal da α-MSH (Lys-Pro-Val)",
+   "dose_tipica": "200-500 mcg SC/dia ou oral; tópico em pomada para pele.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "Curta no plasma; efeito local prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 7,
+   "categoria_bruta": "METABOLISMO",
+   "nome": "L-Carnitine",
+   "subtitulo": "—",
+   "dose_tipica": "200-500 mg SC pré-treino. 1-3 g VO/dia.",
+   "evidencia": "—",
+   "meia_vida": "—"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 7,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Livagen",
+   "subtitulo": "Tetrapeptídeo biorregulador derivado de fígado (Lys-Glu-Asp- Ala)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 7,
+   "categoria_bruta": "IMUNIDADE",
+   "nome": "LL-37",
+   "subtitulo": "Peptídeo antimicrobiano catelicidina (37 aa, derivado de hCAP18)",
+   "dose_tipica": "Sistêmico SC: 200-500 mcg/dia ou dias alternados. Irrigação nasal: 200 mcg em 10 mL salina, 2x/dia. Tópico (feridas): 200-300 mcg em solução, 2x/dia. Oral GI (SIBO/disbiose): 500- 1000 mcg/dia em jejum 30-60 min antes refeição.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~30 min no plasma; efeito tecidual prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 7,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "Mazdutide",
+   "subtitulo": "Agonista dual de receptores GLP-1 e glucagon (GCGR)",
+   "dose_tipica": "Conforme protocolos fase III (em definição).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6-8 dias"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 7,
+   "categoria_bruta": "ESTÉTICA",
+   "nome": "Melanotan-II",
+   "subtitulo": "—",
+   "dose_tipica": "Loading: 250-500 mcg SC/dia × 5-10 dias. Manutenção: 250 mcg 2x/semana.",
+   "evidencia": "—",
+   "meia_vida": "—"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 7,
+   "categoria_bruta": "RECUPERAÇÃO",
+   "nome": "MGF",
+   "subtitulo": "Isoforma IGF-1Ec (splice variant induzido por exercício)",
+   "dose_tipica": "200 mcg SC localmente pós-treino, 3- 5x/semana. Ciclo 4-6 semanas.",
+   "evidencia": "Experimental",
+   "meia_vida": "~5-7 min (PEG-MGF: ~3-4 dias)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 8,
+   "categoria_bruta": "METABOLISMO",
+   "nome": "MOTS-c",
+   "subtitulo": "—",
+   "dose_tipica": "5-10 mg SC, 2-3x/semana × 6-12 semanas.",
+   "evidencia": "—",
+   "meia_vida": "—"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 8,
+   "categoria_bruta": "ANTI-AGING",
+   "nome": "NAD+",
+   "subtitulo": "Dinucleotídeo (não-peptídico) — coenzima essencial NAD⁺",
+   "dose_tipica": "IV alta dose: 500-1000 mg em 2-4h (ambiente clínico). SC: 100-500 mg/dia × 5-10 dias loading; manutenção 100 mg 2x/sem.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2-8 min (IV); efeito metabólico sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 8,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Ovagen",
+   "subtitulo": "Dipeptídeo biorregulador derivado de ovário (His-Asp)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 8,
+   "categoria_bruta": "HORMONAL",
+   "nome": "Oxytocin",
+   "subtitulo": "Nonapeptídeo hipotalâmico (hormônio neuropeptídeo)",
+   "dose_tipica": "10-40 UI spray nasal, 1-2x/dia (off-label). IV/IM em obstetrícia.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~3-5 min (sistêmica) / 30 min (intranasal)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 8,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "P21 (Cerebrolysin Mimético)",
+   "subtitulo": "Peptídeo neurogênico derivado de CNTF (fragmento ativo)",
+   "dose_tipica": "1 mg SC/dia × 10-14 dias.",
+   "evidencia": "Experimental",
+   "meia_vida": "Não totalmente caracterizada"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 8,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "PE-22-28",
+   "subtitulo": "Heptapeptídeo derivado da spadin (bloqueador seletivo de TREK-1)",
+   "dose_tipica": "100-500 mcg SC/dia (dose pré-clínica).",
+   "evidencia": "Experimental",
+   "meia_vida": "~7 dias (biodisponibilidade prolongada)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 9,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "Pinealon",
+   "subtitulo": "Tripeptídeo biorregulador derivado de extrato de glândula pineal (Glu-Asp-Arg)",
+   "dose_tipica": "10 mg SC/dia × 10 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 9,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Prostamax",
+   "subtitulo": "Pentapeptídeo biorregulador derivado de próstata",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 9,
+   "categoria_bruta": "SEXUAL",
+   "nome": "PT-141 (Bremelanotide)",
+   "subtitulo": "Heptapeptídeo análogo da α-MSH, agonista de MC3R/MC4R",
+   "dose_tipica": "1.25-1.75 mg SC, 30-60 min antes da atividade sexual. Máximo 8 doses/mês.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~2-3 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 9,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "Selank",
+   "subtitulo": "Heptapeptídeo análogo da tuftsina (Thr-Lys-Pro-Arg-Pro-Gly- Pro)",
+   "dose_tipica": "Spray nasal: 250-500 mcg/narina, 2-3x/dia × 14- 21 dias. SC: 100-250 mcg/dia.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "~15-30 min (intranasal); efeito 18-24 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 9,
+   "categoria_bruta": "NOOTRÓPICOS",
+   "nome": "Semax",
+   "subtitulo": "Heptapeptídeo análogo do fragmento ACTH (4-10) (Met-Glu- His-Phe-Pro-Gly-Pro)",
+   "dose_tipica": "Spray nasal: 250-500 mcg/narina, 2x/dia × 10-14 dias.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "~15-30 min (intranasal); efeito 20-24 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 9,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "Sermorelin",
+   "subtitulo": "Análogo do GHRH humano (fragmento 1-29) — aprovado FDA",
+   "dose_tipica": "200-500 mcg SC ao deitar. 12 sem ON / 4 sem OFF.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~10-20 min"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 10,
+   "categoria_bruta": "PERFORMANCE",
+   "nome": "SLU-PP-332",
+   "subtitulo": "—",
+   "dose_tipica": "5-15 mg SC, 3x/semana.",
+   "evidencia": "—",
+   "meia_vida": "—"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 10,
+   "categoria_bruta": "ESTÉTICA",
+   "nome": "SNAP-8",
+   "subtitulo": "Octapeptídeo cosmético derivado da SNAP-25",
+   "dose_tipica": "Tópico em creme/serum 5-10%, 2x/dia.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "Tópico; sem absorção sistêmica relevante"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 10,
+   "categoria_bruta": "ANTI-AGING",
+   "nome": "SS-31 (Elamipretide)",
+   "subtitulo": "Tetrapeptídeo cationic-cell-penetrating com afinidade por cardiolipina mitocondrial",
+   "dose_tipica": "5-40 mg SC/dia (em ensaios).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 10,
+   "categoria_bruta": "EMAGRECIMENTO",
+   "nome": "Survodutide",
+   "subtitulo": "Agonista dual GLP-1R/GCGR (Boehringer Ingelheim)",
+   "dose_tipica": "Conforme protocolos fase III.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~7 dias"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 10,
+   "categoria_bruta": "RECUPERAÇÃO",
+   "nome": "TB-500 (Timosina β4)",
+   "subtitulo": "Análogo sintético da Timosina β4 (Tβ4) — peptídeo de 43 aa",
+   "dose_tipica": "Loading: 2.5-5 mg SC 1-2x/semana × 4-6 sem. Manutenção: 2.5 mg/semana × 4-6 sem. Recuperação cardíaca: 2-4 mg/semana 6-12 sem (4 mg 2x/sem nas primeiras 4-6 sem pós-evento agudo).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2-3 h (efeito tecidual prolongado)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 10,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "Tesamorelin",
+   "subtitulo": "Análogo do GHRH (44 aa, modificado N-terminal trans-3- hexenoyl)",
+   "dose_tipica": "1-2 mg SC ao deitar × 12-26 semanas.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~26-38 min (efeito biológico ~12 h)"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 11,
+   "categoria_bruta": "GH / SECRETAGOGOS",
+   "nome": "Tesamorelin + Ipamorelin (Blend 10mg)",
+   "subtitulo": "Blend de Tesamorelin (5mg) + Ipamorelin (5mg) — coadministração via única",
+   "dose_tipica": "Conforme dose individual de cada componente.",
+   "evidencia": "Experimental",
+   "meia_vida": "Tesamorelin ~26-38 min / Ipamorelin ~2 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 11,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Testagen",
+   "subtitulo": "Tripeptídeo biorregulador derivado de testículo (Lys-Glu-Asp)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 11,
+   "categoria_bruta": "IMUNIDADE",
+   "nome": "Thymosin Alpha-1",
+   "subtitulo": "Polipeptídeo de 28 aa derivado da pro-timosina α",
+   "dose_tipica": "1.5-3.2 mg SC 2x/semana × 8-12 semanas.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "~2 h"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 11,
+   "categoria_bruta": "CARDIOVASCULAR",
+   "nome": "Vesugen",
+   "subtitulo": "Tripeptídeo biorregulador vascular (Lys-Glu-Asp)",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  },
+  {
+   "via": "peptideo",
+   "pagina": 11,
+   "categoria_bruta": "BIORREGULADOR",
+   "nome": "Vilon",
+   "subtitulo": "Dipeptídeo biorregulador (Lys-Glu) — Vilon",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado"
+  }
+ ]
+}

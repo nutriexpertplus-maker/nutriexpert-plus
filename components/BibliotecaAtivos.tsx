@@ -3,11 +3,11 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Clock3, Pill, Search } from "lucide-react";
-import { normalizar, rotuloCategoria } from "@/lib/texto";
+import { normalizar, rotuloCategoria, ROTULOS_SELO, rotuloVia } from "@/lib/texto";
 export type AtivoResumo = {
   id: string; nome: string; apelidos: string[]; via: string; categoria: string;
   dose_tipica: string; evidencia: string; meia_vida: string; completude: string;
-  descricao_curta?: string;
+  descricao_curta?: string; selos: string[]; componentes: string[];
 };
 
 const ABAS = [
@@ -46,7 +46,7 @@ export default function BibliotecaAtivos({ ativos }: { ativos: AtivoResumo[] }) 
       if (categoria && rotuloCategoria(a.categoria) !== categoria) return false;
       if (evidencia && a.evidencia !== evidencia) return false;
       if (!termo) return true;
-      const campos = [a.nome, ...a.apelidos, a.categoria, rotuloCategoria(a.categoria)];
+      const campos = [a.nome, ...a.apelidos, ...a.componentes, a.categoria, rotuloCategoria(a.categoria)];
       return campos.some((campo) => normalizar(campo).includes(termo));
     });
     // Nome/apelido exato aparece primeiro (ex.: NAC -> N-AcetilCisteína).
@@ -125,10 +125,16 @@ export default function BibliotecaAtivos({ ativos }: { ativos: AtivoResumo[] }) 
             <article className="ativo-card" key={ativo.id}>
               <div className="ativo-card-topo">
                 <span className="selo selo-categoria">{rotuloCategoria(ativo.categoria)}</span>
-                {ativo.completude !== "completa" && <span className="selo selo-incompleta">Ficha incompleta</span>}
+                <span className="selo">Apresentação {rotuloVia(ativo.via).toLowerCase()}</span>
+                {ativo.selos.map((selo) => (
+                  <span key={selo} className="selo selo-incompleta">{ROTULOS_SELO[selo] ?? selo}</span>
+                ))}
               </div>
               <h2>{ativo.nome}</h2>
               {ativo.descricao_curta && <p className="ativo-descricao">{ativo.descricao_curta}</p>}
+              {ativo.componentes.length > 0 && (
+                <p className="ativo-descricao"><strong>Componentes:</strong> {ativo.componentes.join(" + ")}</p>
+              )}
               <dl className="ativo-dados">
                 <div><dt>Dose típica</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
                 <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>

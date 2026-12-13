@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, BookOpenCheck, FlaskConical, Link2, ScrollText } from "lucide-react";
-import { rotuloCategoria } from "@/lib/texto";
-import type { Ativo } from "@/lib/ativos";
+import { rotuloCategoria, rotuloVia } from "@/lib/texto";
+import type { Ativo, MencaoProtocoloInjetavel } from "@/lib/ativos";
 import type { ProtocoloDoAtivo } from "@/lib/protocolos";
 
 const ABAS = [
@@ -49,6 +49,10 @@ export default function FichaAtivo({
 }) {
   const [aba, setAba] = useState<Aba>(abaInicial);
   const ficha = ativo.ficha;
+  const mencoesInjetaveis = ativo.protocolos_mencionados.filter(
+    (m): m is MencaoProtocoloInjetavel => typeof m !== "string",
+  );
+  const totalProtocolos = protocolos.length + mencoesInjetaveis.length;
 
   return (
     <div>
@@ -56,7 +60,7 @@ export default function FichaAtivo({
         {ABAS.map(({ id, rotulo, Icone }) => (
           <button key={id} type="button" role="tab" aria-selected={aba === id} className={`aba${aba === id ? " ativa" : ""}`} onClick={() => setAba(id)}>
             <Icone size={17} aria-hidden /> {rotulo}
-            {id === "protocolos" && <span className="aba-contador">{protocolos.length}</span>}
+            {id === "protocolos" && <span className="aba-contador">{totalProtocolos}</span>}
           </button>
         ))}
       </div>
@@ -72,7 +76,8 @@ export default function FichaAtivo({
                   <h4>{item.indicacao}</h4>
                   <span className="dose-pilula">{item.dose}</span>
                   {item.frequencia && <p>Frequência: {item.frequencia}</p>}
-                  {item.via && <p>Via: {item.via}</p>}
+                  {item.via && <p>Via: {item.via}{item.via_observacao ? ` (${item.via_observacao})` : ""}</p>}
+                  {item.observacao && <p>{item.observacao}</p>}
                 </article>
               ))}
             </div>
@@ -97,15 +102,26 @@ export default function FichaAtivo({
           <Bloco titulo="Mecanismo de ação"><Texto valor={ficha.mecanismo} /></Bloco>
           <Bloco titulo="Meia-vida"><Texto valor={ativo.meia_vida} /></Bloco>
           <Bloco titulo="Observações"><Texto valor={ficha.observacoes} /></Bloco>
-          <Bloco titulo="Contraindicações"><Texto valor={ficha.contraindicacoes} /></Bloco>
+          {ficha.contraindicacoes && (
+            <Bloco titulo="Contraindicações"><Texto valor={ficha.contraindicacoes} /></Bloco>
+          )}
+          {ativo.componentes.length > 0 && (
+            <Bloco titulo="Componentes (ativo composto)"><Lista itens={ativo.componentes} /></Bloco>
+          )}
           <Bloco titulo="Também conhecido como"><Lista itens={ativo.apelidos} /></Bloco>
           <Bloco titulo="Classificação">
             <dl className="ativo-dados">
               <div><dt>Categoria</dt><dd>{rotuloCategoria(ativo.categoria)}</dd></div>
               <div><dt>Dose típica</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
               <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>
+              <div><dt>Apresentação</dt><dd>{rotuloVia(ativo.via)}</dd></div>
+              {ficha.classificacao && <div><dt>Classificação</dt><dd>{ficha.classificacao}</dd></div>}
+              {ficha.reconstituicao && <div><dt>Reconstituição</dt><dd>{ficha.reconstituicao}</dd></div>}
             </dl>
           </Bloco>
+          {ficha.notas_importacao && ficha.notas_importacao.length > 0 && (
+            <Bloco titulo="Notas de importação e revisão"><Lista itens={ficha.notas_importacao} /></Bloco>
+          )}
         </div>
         </>
       )}
@@ -113,7 +129,7 @@ export default function FichaAtivo({
       {aba === "protocolos" && (
         <div>
           <div className="painel">
-            <h2>Protocolos que contêm este ativo ({protocolos.length})</h2>
+            <h2>Protocolos orais que contêm esta substância ({protocolos.length})</h2>
             <p>
               Clique em um protocolo para abrir a página completa dele. Lá, a seta
               de retorno traz você de volta para esta ficha, nesta aba, para
@@ -127,11 +143,12 @@ export default function FichaAtivo({
                   <div className="ativo-card-topo">
                     <span className="selo selo-categoria">{protocolo.categoria}</span>
                     <span className="selo">{protocolo.forma}</span>
+                    <span className="selo">Protocolo oral</span>
                   </div>
                   <h2>{protocolo.titulo}</h2>
                   <p className="ativo-descricao">{protocolo.objetivo}</p>
                   <dl className="ativo-dados">
-                    <div><dt>Neste protocolo</dt><dd>{ativo.nome} — {protocolo.dose}</dd></div>
+                    <div><dt>Neste protocolo</dt><dd>{ativo.substancia_nome} — {protocolo.dose}</dd></div>
                   </dl>
                   <Link
                     className="link-acao"
@@ -145,9 +162,45 @@ export default function FichaAtivo({
           ) : (
             <div className="estado-vazio">
               <ScrollText size={34} aria-hidden />
-              <h2>Nenhum protocolo com este ativo</h2>
-              <p>Este ativo ainda não aparece na composição de nenhum dos protocolos oficiais.</p>
+              <h2>Nenhum protocolo oral com esta substância</h2>
+              <p>Esta substância ainda não aparece na composição de nenhum dos protocolos orais oficiais.</p>
             </div>
+          )}
+
+          {ativo.via === "injetavel" && (
+            <>
+              <div className="painel painel-mencoes">
+                <h2>Protocolos injetáveis mencionados na ficha ({mencoesInjetaveis.length})</h2>
+                <p>
+                  São menções vindas da ficha do injetável (título, objetivo e frequência).
+                  O protocolo injetável completo ainda não foi importado para a Biblioteca
+                  de Protocolos, por isso estas menções ainda não têm página própria nem link.
+                </p>
+              </div>
+              {mencoesInjetaveis.length > 0 ? (
+                <div className="grade-ativos">
+                  {mencoesInjetaveis.map((mencao, i) => (
+                    <article className="ativo-card" key={`${mencao.titulo}-${i}`}>
+                      <div className="ativo-card-topo">
+                        <span className="selo">Protocolo injetável mencionado</span>
+                        <span className="selo selo-incompleta">Composição ainda não importada</span>
+                      </div>
+                      <h2>{mencao.titulo}</h2>
+                      <p className="ativo-descricao">{mencao.objetivo}</p>
+                      <dl className="ativo-dados">
+                        <div><dt>Frequência de uso</dt><dd>{mencao.frequencia_uso}</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="estado-vazio">
+                  <ScrollText size={34} aria-hidden />
+                  <h2>Nenhum protocolo injetável mencionado</h2>
+                  <p>A ficha deste injetável não menciona nenhum protocolo injetável.</p>
+                </div>
+              )}
+            </>
           )}
         </div>
       )}
@@ -155,14 +208,30 @@ export default function FichaAtivo({
       {aba === "pesquisa" && (
         <div className="painel">
           <h2>Pesquisas e referências</h2>
-          <Lista itens={ficha.pesquisas} />
+          {ficha.pesquisas && ficha.pesquisas.length > 0 ? (
+            <Lista itens={ficha.pesquisas} />
+          ) : (
+            <p className="nao-informado">{ficha.referencias_status ?? "Referências ainda não cadastradas nesta ficha."}</p>
+          )}
         </div>
       )}
 
       {aba === "sinergia" && (
         <div className="ficha-grade">
-          <Bloco titulo="Sinergias"><Lista itens={ficha.sinergias} /></Bloco>
-          <Bloco titulo="Interações"><Lista itens={ficha.interacoes} /></Bloco>
+          <Bloco titulo="Sinergias">
+            {ficha.sinergias && ficha.sinergias.length > 0 ? (
+              <Lista itens={ficha.sinergias} />
+            ) : (
+              <p className="nao-informado">Nenhuma sinergia documentada na ficha.</p>
+            )}
+          </Bloco>
+          <Bloco titulo="Interações">
+            {ficha.interacoes && ficha.interacoes.length > 0 ? (
+              <Lista itens={ficha.interacoes} />
+            ) : (
+              <p className="nao-informado">{ficha.interacoes_status ?? "Nenhuma interação documentada na ficha."}</p>
+            )}
+          </Bloco>
           <div className="aviso ficha-aviso">
             <AlertTriangle size={18} aria-hidden />
             <span>Esta aba trata só de combinações e interações. Protocolos ficam na Biblioteca de Protocolos, sem lista duplicada aqui.</span>

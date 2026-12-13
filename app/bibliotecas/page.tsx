@@ -8,7 +8,8 @@ export default function BibliotecasPage() {
     <PaginaInterna>
       <h1>Biblioteca de Ativos</h1>
       <p className="descricao">
-        {ATIVOS.length} ativos na base fundida e auditada do NutriExpert. Busque por nome ou apelido e abra a ficha completa.
+        {new Set(ATIVOS.map((a) => a.substancia_id)).size} substâncias e {ATIVOS.length} apresentações
+        (oral, injetável e tópica) na base auditada do NutriExpert. Busque por nome ou apelido e abra a ficha completa.
       </p>
       <AbasBibliotecas ativa="ativos" />
       <BibliotecaAtivos
@@ -17,6 +18,7 @@ export default function BibliotecasPage() {
           categoria: a.categoria, dose_tipica: a.dose_tipica,
           evidencia: a.evidencia, meia_vida: a.meia_vida,
           completude: a.completude, descricao_curta: a.ficha.descricao_curta,
+          selos: a.selos, componentes: a.componentes,
         }))}
       />
     </PaginaInterna>

@@ -7,7 +7,7 @@ Tudo nas contas da proprietária do sistema.
 
 > Seus exames, com o seu olhar funcional
 
-## O que existe hoje — Módulo 1 + Etapas 2 a 5 da migração
+## O que existe hoje — Módulo 1 + Etapas 2 a 6 da migração
 
 - **Identidade visual da Versão 1**: verde NutriExpert
   (`#1A7A4C`, `#0E3D28`, menta `#EAF6EF`, fundo `#F2F7F3`), fontes
@@ -20,16 +20,24 @@ Tudo nas contas da proprietária do sistema.
   em etapa posterior, nada é gerado ou salvo ainda — e atalhos para
   Pacientes e Biblioteca.
 - **Biblioteca de Ativos** (`/bibliotecas`): abas Suplementação Oral
-  (233), Injetáveis (0, aguardando cadastro), Peptídeos (0, aguardando
-  cadastro) e Uso Tópico (3); busca por nome e apelidos; filtros
+  (233), Injetáveis (56), Peptídeos (0, aguardando cadastro) e Uso
+  Tópico (3); busca por nome, apelidos e componentes; filtros
   rotulados por categoria e evidência; contador de resultados; cards
-  com categoria, dose típica, evidência, meia-vida e selo de ficha
-  incompleta. Dados versionados em `data/ativos.json` (236 ativos da
-  base fundida e auditada da Etapa 1; edição e migração para tabelas
-  do Supabase são etapas posteriores).
+  com categoria, apresentação, dose típica destacada, evidência,
+  meia-vida e selos honestos (ficha magra/incompleta, revisão
+  clínica, ampola sem concentração). Modelo substância +
+  apresentações por via: 292 apresentações de 262 substâncias em
+  `data/ativos.json` (Etapa 1 + Etapa 6, script reproduzível em
+  `scripts/importar-injetaveis.py`, registro em
+  `docs/etapa-6-injetaveis.md`; edição e migração para tabelas do
+  Supabase são etapas posteriores).
 - **Ficha completa** (`/bibliotecas/ativos/[id]`): cabeçalho com
-  categoria, dose e evidência; abas Visão Geral, Protocolos (lista real
-  dos protocolos que contêm o ativo, com a dose dele em cada um),
+  categoria, apresentação, dose destacada e evidência; navegação
+  entre apresentações da mesma substância e formas relacionadas;
+  abas Visão Geral (com Dose por Indicação em pílula verde e Linha
+  do Tempo de Resultados nos injetáveis), Protocolos (protocolos
+  orais ligados, com a dose da substância em cada um, e menções a
+  protocolos injetáveis ainda sem composição, sem link falso),
   Pesquisa e Sinergia (só combinações/interações). Campos vazios
   aparecem como "não informado", sem conteúdo inventado.
 - **Biblioteca de Protocolos** (`/bibliotecas/protocolos`): 205
@@ -93,12 +101,15 @@ components/
   AbasBibliotecas.tsx  alternância Ativos/Protocolos
   FichaAtivo.tsx      abas da ficha completa
 data/
-  ativos.json         base fundida auditada (236 ativos)
+  ativos.json         262 substâncias, 292 apresentações (oral/injetável/tópico)
+  fontes-injetaveis/  fontes versionadas da Etapa 6
   protocolos.json     205 protocolos oficiais ligados aos ativos
 scripts/
   extrair-protocolos.py  extrai Protocolos.docx para data/protocolos.json
+  importar-injetaveis.py importa os 56 injetáveis para data/ativos.json
 docs/
   etapa-5-protocolos.md  registro da Etapa 5 e do casamento de dados
+  etapa-6-injetaveis.md  registro da Etapa 6 e das decisões de ligação
 lib/
   ativos.ts           tipos e busca/normalização dos ativos
   protocolos.ts       tipos, busca e protocolos de cada ativo
