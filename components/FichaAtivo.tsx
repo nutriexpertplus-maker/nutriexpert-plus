@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, BookOpenCheck, FlaskConical, Link2, ScrollText } from "lucide-react";
 import { rotuloCategoria, rotuloVia } from "@/lib/texto";
-import type { Ativo, MencaoProtocoloInjetavel } from "@/lib/ativos";
+import type { Ativo, Interacao, MencaoProtocoloInjetavel } from "@/lib/ativos";
 import type { ProtocoloDoAtivo } from "@/lib/protocolos";
 
 const ABAS = [
@@ -29,11 +29,56 @@ function Texto({ valor }: { valor?: string }) {
   return valor ? <p>{valor}</p> : <p className="nao-informado">Não informado na ficha.</p>;
 }
 
-function Lista({ itens }: { itens?: string[] }) {
-  if (!itens || itens.length === 0) return <p className="nao-informado">Não informado na ficha.</p>;
+type ItemLista = string | { titulo?: string; ano?: string };
+
+/** A base fundida mistura texto solto e listas; normaliza sem alterar dados. */
+function Lista({ itens }: { itens?: string | ItemLista[] }) {
+  const lista: ItemLista[] = !itens ? [] : typeof itens === "string" ? [itens] : itens;
+  if (lista.length === 0) return <p className="nao-informado">Não informado na ficha.</p>;
   return (
     <ul className="ficha-lista">
-      {itens.map((item, i) => <li key={`${item}-${i}`}>{item}</li>)}
+      {lista.map((item, i) => {
+        const texto = typeof item === "string" ? item : `${item.titulo ?? ""}${item.ano ? ` — ${item.ano}` : ""}`;
+        return <li key={`${texto}-${i}`}>{texto}</li>;
+      })}
+    </ul>
+  );
+}
+
+function ListaInteracoes({ itens }: { itens?: string | Interacao[] }) {
+  const lista: Interacao[] = !itens ? [] : typeof itens === "string" ? [itens] : itens;
+  if (lista.length === 0) return null;
+  return (
+    <ul className="interacoes-lista">
+      {lista.map((item, i) => {
+        if (typeof item === "string") return <li key={i}><p>{item}</p></li>;
+        if ("parceiro" in item) {
+          const atencao = item.tipo === "competicao_cuidado";
+          return (
+            <li key={`${item.parceiro}-${i}`} className={atencao ? "interacao-atencao" : undefined}>
+              <p className="interacao-topo">
+                {item.parceiro_id ? (
+                  <Link className="interacao-parceiro" href={`/bibliotecas/ativos/${item.parceiro_id}`}>
+                    {item.parceiro}
+                  </Link>
+                ) : (
+                  <strong>{item.parceiro}</strong>
+                )}
+                <span className={`selo${atencao ? " selo-incompleta" : ""}`}>
+                  {atencao ? "Atenção — competição/cuidado" : "Sinergia"}
+                </span>
+              </p>
+              <p>{item.texto}</p>
+            </li>
+          );
+        }
+        return (
+          <li key={i}>
+            {item.ativo && <p className="interacao-topo"><strong>{item.ativo}</strong></p>}
+            {item.descricao && <p>{item.descricao}</p>}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -225,9 +270,9 @@ export default function FichaAtivo({
               <p className="nao-informado">Nenhuma sinergia documentada na ficha.</p>
             )}
           </Bloco>
-          <Bloco titulo="Interações">
+          <Bloco titulo={`Interações conhecidas${Array.isArray(ficha.interacoes) && ficha.interacoes.length > 0 ? ` (${ficha.interacoes.length})` : ""}`}>
             {ficha.interacoes && ficha.interacoes.length > 0 ? (
-              <Lista itens={ficha.interacoes} />
+              <ListaInteracoes itens={ficha.interacoes} />
             ) : (
               <p className="nao-informado">{ficha.interacoes_status ?? "Nenhuma interação documentada na ficha."}</p>
             )}

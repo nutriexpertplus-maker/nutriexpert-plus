@@ -16,19 +16,35 @@ export type LinhaTempoResultado = {
   descricao: string;
 };
 
+/**
+ * Interação conhecida de uma ficha. Formatos aceitos (base fundida de
+ * várias fontes): texto solto; objeto antigo { ativo, descricao }; ou
+ * objeto estruturado { parceiro, parceiro_id?, tipo, texto }, com
+ * parceiro_id ligando à ficha do parceiro quando ela existe.
+ */
+export type Interacao =
+  | string
+  | { ativo?: string; descricao?: string }
+  | {
+      parceiro: string;
+      parceiro_id?: string;
+      tipo?: "sinergia" | "competicao_cuidado";
+      texto: string;
+    };
+
 export type FichaAtivo = {
   dose_por_indicacao?: DosePorIndicacao[];
   linha_tempo_resultados?: LinhaTempoResultado[];
   descricao_curta?: string;
   o_que_e?: string;
-  beneficios?: string[];
+  beneficios?: string | string[];
   observacoes?: string;
   contraindicacoes?: string;
-  sinergias?: string[];
+  sinergias?: string | string[];
   mecanismo?: string;
-  pesquisas?: string[];
+  pesquisas?: string | (string | { titulo: string; ano?: string })[];
   referencias_status?: string;
-  interacoes?: string[];
+  interacoes?: string | Interacao[];
   interacoes_status?: string;
   reconstituicao?: string;
   classificacao?: string;

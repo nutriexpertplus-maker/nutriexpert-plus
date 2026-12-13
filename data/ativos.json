@@ -180,6 +180,15 @@
      "decisao": "Apelido 'Citicolina' removido por ser substância relacionada distinta, ligada por relação."
     }
    ]
+  },
+  "interacoes_zinco_quelado": {
+   "fonte": "Lista de 25 'Interações conhecidas' enviada pela proprietária em 13/12/2026; fonte versionada em data/fontes/zinco-quelado-interacoes.json",
+   "script": "scripts/importar-interacoes-zinco-quelado.py",
+   "total": 25,
+   "sinergias": 22,
+   "competicao_cuidado": 3,
+   "ligadas_a_ficha": 25,
+   "nota": "Substitui as 2 interações resumidas anteriores (Cobre e Vitamina C, agora na redação da proprietária, sem duplicar). Sinergias-resumo da ficha preservadas."
   }
  },
  "ativos": [
@@ -13199,8 +13208,156 @@
      "Zinc bisglycinate chelate absorption and bioavailability studies - 2014"
     ],
     "interacoes": [
-     "Cobre + Zinco Quelato — Sinergia: Zinco Quelato + Cobre. Cobre (equilíbrio do par Zn:Cu, prevenindo deficiência de cobre)",
-     "Vitamina C + Zinco Quelato — Sinergia: Zinco Quelato + Vitamina C. Vitamina C (suporte imune e antioxidante)"
+     {
+      "parceiro": "Magnésio dimalato",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Zinco quelado + Magnésio dimalato. Magnésio (cofatores complementares, comum em fórmulas femininas)",
+      "parceiro_id": "magnesio-dimalato"
+     },
+     {
+      "parceiro": "Vitamina C",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Vitamina C + Zinco quelado. Zinco (sinergia em suporte imunológico e cicatrização)",
+      "parceiro_id": "vitamina-c"
+     },
+     {
+      "parceiro": "Testofen",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Testofen + Zinco quelado. Zinco",
+      "parceiro_id": "testofen"
+     },
+     {
+      "parceiro": "Wellmune",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Wellmune + Zinco quelado. Zinco",
+      "parceiro_id": "wellmune"
+     },
+     {
+      "parceiro": "Tribulus terrestris",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Tribulus terrestris + Zinco quelado. Zinco",
+      "parceiro_id": "tribulus-terrestris"
+     },
+     {
+      "parceiro": "Betacaroteno",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Betacaroteno + Zinco quelado. Zinco",
+      "parceiro_id": "betacaroteno"
+     },
+     {
+      "parceiro": "Selênio Quelado",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Selênio Quelado + Zinco quelado. Zinco",
+      "parceiro_id": "selenio-quelado"
+     },
+     {
+      "parceiro": "Echinacea purpurea",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Echinacea purpurea + Zinco quelado. Zinco",
+      "parceiro_id": "echinacea-purpurea"
+     },
+     {
+      "parceiro": "Vitamina C revestida",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Vitamina C revestida + Zinco quelado. Zinco (sinergia em suporte imunológico e cicatrização)",
+      "parceiro_id": "vitamina-c-revestida"
+     },
+     {
+      "parceiro": "Própolis verde",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Própolis verde + Zinco quelado. Zinco",
+      "parceiro_id": "propolis-verde"
+     },
+     {
+      "parceiro": "Beta glucana",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Beta glucana + Zinco quelado. Zinco",
+      "parceiro_id": "beta-glucana"
+     },
+     {
+      "parceiro": "Vitamina A",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Zinco quelado + Vitamina A. Vitamina A (mobilização hepática depende de zinco)",
+      "parceiro_id": "vitamina-a"
+     },
+     {
+      "parceiro": "Selênio",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Selênio + Zinco quelado. Zinco",
+      "parceiro_id": "selenio"
+     },
+     {
+      "parceiro": "Cálcio quelado",
+      "tipo": "competicao_cuidado",
+      "texto": "Cálcio em altas doses compete com a absorção de zinco — espaçar a administração.",
+      "parceiro_id": "calcio-quelado"
+     },
+     {
+      "parceiro": "Bilberry",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Bilberry + Zinco quelado. Zinco (suporte retiniano)",
+      "parceiro_id": "bilberry"
+     },
+     {
+      "parceiro": "Piridoxal",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Piridoxal + Zinco quelado. Zinco (cofator da fosforilação da B6 e da síntese de neurotransmissores)",
+      "parceiro_id": "piridoxal-5-fosfato"
+     },
+     {
+      "parceiro": "Mucuna pruriens",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Mucuna pruriens + Zinco quelado. Zinco (síntese de testosterona)",
+      "parceiro_id": "mucuna-pruriens"
+     },
+     {
+      "parceiro": "Quercetina",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Quercetina + Zinco quelado. Zinco (quercetina como ionóforo) e probióticos para saúde intestinal",
+      "parceiro_id": "quercetina"
+     },
+     {
+      "parceiro": "Vitamina B6",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Zinco quelado + Vitamina B6. Vitamina B6 (sinergia em metabolismo hormonal e de neurotransmissores)",
+      "parceiro_id": "vitamina-b6"
+     },
+     {
+      "parceiro": "Silício orgânico",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Silício orgânico + Zinco quelado. Zinco",
+      "parceiro_id": "silicio-organico"
+     },
+     {
+      "parceiro": "Vitamina B5",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Vitamina B5 + Zinco quelado. Zinco",
+      "parceiro_id": "vitamina-b5"
+     },
+     {
+      "parceiro": "Cistina L",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Cistina L + Zinco quelado. Zinco (cofator da síntese proteica e da saúde capilar)",
+      "parceiro_id": "cistina"
+     },
+     {
+      "parceiro": "Ferro quelado",
+      "tipo": "competicao_cuidado",
+      "texto": "Zinco e ferro competem pelos mesmos transportadores em altas doses — espaçar a administração (idealmente em refeições diferentes).",
+      "parceiro_id": "ferro-quelado"
+     },
+     {
+      "parceiro": "Lisina",
+      "tipo": "sinergia",
+      "texto": "Sinergia: Lisina + Zinco quelado. Zinco (suporte imune e cicatrização)",
+      "parceiro_id": "lisina"
+     },
+     {
+      "parceiro": "Cobre",
+      "tipo": "competicao_cuidado",
+      "texto": "Suplementação prolongada/em altas doses de zinco reduz a absorção de cobre — em uso crônico, repor cobre e manter relação Zn:Cu.",
+      "parceiro_id": "cobre"
+     }
     ],
     "reconstituicao": "Fácil"
    },
