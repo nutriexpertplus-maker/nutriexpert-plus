@@ -555,3 +555,8 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .interacao-parceiro { color: var(--verde); font-weight: 750; }
 .interacao-parceiro:hover { text-decoration: underline; }
 .interacao-atencao { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: .75rem .9rem !important; margin: .35rem 0; }
+
+/* Legenda de Sinergia como lembrete (pedido de Lucimar, 13/12/2026) */
+.sinergia-cabecalho { margin: 0 0 1rem; }
+.sinergia-cabecalho h2 { margin: 0 0 .3rem; color: var(--verde-escuro); font-size: 1.25rem; }
+.sinergia-legenda { margin: 0; color: var(--verde); font-size: .85rem; line-height: 1.5; }

@@ -262,6 +262,13 @@ export default function FichaAtivo({
       )}
 
       {aba === "sinergia" && (
+        <>
+        <div className="sinergia-cabecalho">
+          <h2>Sinergia</h2>
+          <p className="sinergia-legenda">
+            A combinação tem efeito maior do que cada ativo sozinho, seja por melhor absorção, por um ser cofator do outro ou por atuarem em vias complementares.
+          </p>
+        </div>
         <div className="ficha-grade">
           <Bloco titulo="Sinergias">
             {ficha.sinergias && ficha.sinergias.length > 0 ? (
@@ -282,6 +289,7 @@ export default function FichaAtivo({
             <span>Esta aba trata só de combinações e interações. Protocolos ficam na Biblioteca de Protocolos, sem lista duplicada aqui.</span>
           </div>
         </div>
+        </>
       )}
     </div>
   );
