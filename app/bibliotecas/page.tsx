@@ -1,5 +1,22 @@
-import ModuloEmConstrucao from "@/components/ModuloEmConstrucao";
+import PaginaInterna from "@/components/PaginaInterna";
+import BibliotecaAtivos from "@/components/BibliotecaAtivos";
+import { ATIVOS } from "@/lib/ativos";
 
-export default function Page() {
-  return <ModuloEmConstrucao titulo="Bibliotecas" />;
+export default function BibliotecasPage() {
+  return (
+    <PaginaInterna>
+      <h1>Biblioteca de Ativos</h1>
+      <p className="descricao">
+        {ATIVOS.length} ativos na base fundida e auditada do NutriExpert. Busque por nome ou apelido e abra a ficha completa.
+      </p>
+      <BibliotecaAtivos
+        ativos={ATIVOS.map((a) => ({
+          id: a.id, nome: a.nome, apelidos: a.apelidos, via: a.via,
+          categoria: a.categoria, dose_tipica: a.dose_tipica,
+          evidencia: a.evidencia, meia_vida: a.meia_vida,
+          completude: a.completude, descricao_curta: a.ficha.descricao_curta,
+        }))}
+      />
+    </PaginaInterna>
+  );
 }

@@ -7,7 +7,31 @@ Tudo nas contas da proprietária do sistema.
 
 > Seus exames, com o seu olhar funcional
 
-## O que existe hoje — Módulo 1
+## O que existe hoje — Módulo 1 + Etapas 2 a 4 da migração
+
+- **Identidade visual da Versão 1**: verde NutriExpert
+  (`#1A7A4C`, `#0E3D28`, menta `#EAF6EF`, fundo `#F2F7F3`), fontes
+  Plus Jakarta Sans + Sora, menu lateral verde com ícones (Lucide) e
+  menu recolhível no celular. O CSS continua manual, sem Tailwind:
+  decisão para manter o build estável sem reescrever todas as telas.
+- **Dashboard** com busca, 4 cartões em zero (honestos), apresentação
+  do fluxo Nova Análise / Protocolo em 3 passos (Serviços, Paciente,
+  Exame) com os 4 serviços selecionáveis — a análise funcional entra
+  em etapa posterior, nada é gerado ou salvo ainda — e atalhos para
+  Pacientes e Biblioteca.
+- **Biblioteca de Ativos** (`/bibliotecas`): abas Suplementação Oral
+  (233), Injetáveis (0, aguardando cadastro), Peptídeos (0, aguardando
+  cadastro) e Uso Tópico (3); busca por nome e apelidos; filtros
+  rotulados por categoria e evidência; contador de resultados; cards
+  com categoria, dose típica, evidência, meia-vida e selo de ficha
+  incompleta. Dados versionados em `data/ativos.json` (236 ativos da
+  base fundida e auditada da Etapa 1; edição e migração para tabelas
+  do Supabase são etapas posteriores).
+- **Ficha completa** (`/bibliotecas/ativos/[id]`): cabeçalho com
+  categoria, dose e evidência; abas Visão Geral, Protocolos (só
+  menções resumidas, sem duplicar a futura Biblioteca de Protocolos),
+  Pesquisa e Sinergia (só combinações/interações). Campos vazios
+  aparecem como "não informado", sem conteúdo inventado.
 
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
@@ -17,7 +41,7 @@ Tudo nas contas da proprietária do sistema.
   devolvida para a tela de login. Com login, vê o menu lateral
   (Dashboard, Pacientes, Bibliotecas, Estoque, Configurações,
   Tutorial e Sair), a busca e os cartões de resumo começando em zero.
-- **Páginas dos próximos módulos** (Pacientes, Bibliotecas, Estoque,
+- **Páginas dos próximos módulos** (Pacientes, Estoque,
   Configurações e Tutorial) mostram um aviso honesto de
   "módulo em construção" — ainda sem funcionalidades nem dados falsos.
 - **Botão Sair** funcionando: encerra a sessão e volta ao login.
@@ -43,12 +67,20 @@ app/
   login/page.tsx      tela de login
   dashboard/page.tsx  Dashboard protegido
   pacientes/          página "em construção" (próxima etapa)
-  bibliotecas/        página "em construção" (próxima etapa)
+  bibliotecas/        Biblioteca de Ativos + ficha completa
+  bibliotecas/ativos/[id]/  ficha de cada ativo
   estoque/            página "em construção" (próxima etapa)
   configuracoes/      página "em construção" (próxima etapa)
   tutorial/           página "em construção" (próxima etapa)
 components/
-  MenuLateral.tsx     menu verde + botão Sair
+  MenuLateral.tsx     menu verde com ícones + botão Sair
+  NovaAnalise.tsx     apresentação do fluxo em 3 passos
+  BibliotecaAtivos.tsx  abas, busca, filtros e cards dos ativos
+  FichaAtivo.tsx      abas da ficha completa
+data/
+  ativos.json         base fundida auditada (236 ativos)
+lib/
+  ativos.ts           tipos e busca/normalização dos ativos
   PaginaInterna.tsx   moldura das páginas internas (confere a sessão)
   ModuloEmConstrucao.tsx  aviso dos módulos futuros
   Icones.tsx          ícones desenhados em código (folha, cápsula, frasco)
@@ -59,7 +91,7 @@ lib/supabase/
 middleware.ts         liga a proteção de rotas ao Next.js
 ```
 
-Tecnologia: Next.js (App Router) + TypeScript + Supabase Auth.
+Tecnologia: Next.js (App Router) + TypeScript + Supabase Auth + Lucide (ícones).
 
 ## Variáveis de ambiente
 

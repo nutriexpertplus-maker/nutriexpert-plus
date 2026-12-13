@@ -10,9 +10,9 @@ export default function ModuloEmConstrucao({ titulo }: { titulo: string }) {
       <h1>{titulo}</h1>
       <p className="descricao">Este módulo ainda está em construção.</p>
       <div className="aviso">
-        O Módulo 1 entregou a base do sistema: login e Dashboard. O módulo{" "}
-        {titulo} será construído em uma próxima etapa, com os dados reais do
-        NutriExpert.
+        Login, Dashboard e Biblioteca de Ativos já estão funcionando. O
+        módulo {titulo} será construído em uma próxima etapa, com os dados
+        reais do NutriExpert — sem dados de demonstração.
       </div>
     </PaginaInterna>
   );
