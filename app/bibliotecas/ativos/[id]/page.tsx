@@ -4,10 +4,18 @@ import { ArrowLeft } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
 import FichaAtivo from "@/components/FichaAtivo";
 import { buscarAtivo } from "@/lib/ativos";
+import { protocolosDoAtivo } from "@/lib/protocolos";
 import { rotuloCategoria } from "@/lib/texto";
 
-export default async function FichaAtivoPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function FichaAtivoPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ aba?: string }>;
+}) {
   const { id } = await params;
+  const { aba } = await searchParams;
   const ativo = buscarAtivo(id);
   if (!ativo) notFound();
 
@@ -30,7 +38,11 @@ export default async function FichaAtivoPage({ params }: { params: Promise<{ id:
         <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>
         <div><dt>Meia-vida</dt><dd>{ativo.meia_vida || "Não informado"}</dd></div>
       </dl>
-      <FichaAtivo ativo={ativo} />
+      <FichaAtivo
+        ativo={ativo}
+        protocolos={protocolosDoAtivo(ativo.id)}
+        abaInicial={aba === "protocolos" ? "protocolos" : "geral"}
+      />
     </PaginaInterna>
   );
 }

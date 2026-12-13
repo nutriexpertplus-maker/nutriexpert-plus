@@ -1,5 +1,6 @@
 import PaginaInterna from "@/components/PaginaInterna";
 import BibliotecaAtivos from "@/components/BibliotecaAtivos";
+import AbasBibliotecas from "@/components/AbasBibliotecas";
 import { ATIVOS } from "@/lib/ativos";
 
 export default function BibliotecasPage() {
@@ -9,6 +10,7 @@ export default function BibliotecasPage() {
       <p className="descricao">
         {ATIVOS.length} ativos na base fundida e auditada do NutriExpert. Busque por nome ou apelido e abra a ficha completa.
       </p>
+      <AbasBibliotecas ativa="ativos" />
       <BibliotecaAtivos
         ativos={ATIVOS.map((a) => ({
           id: a.id, nome: a.nome, apelidos: a.apelidos, via: a.via,

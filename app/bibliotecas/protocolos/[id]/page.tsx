@@ -1,0 +1,108 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Clock3, Pill, ScrollText } from "lucide-react";
+import PaginaInterna from "@/components/PaginaInterna";
+import { buscarAtivo } from "@/lib/ativos";
+import { buscarProtocolo } from "@/lib/protocolos";
+
+function Lista({ itens }: { itens: string[] }) {
+  if (itens.length === 0) return <p className="nao-informado">Não informado no protocolo.</p>;
+  return (
+    <ul className="ficha-lista">
+      {itens.map((item, i) => <li key={`${item}-${i}`}>{item}</li>)}
+    </ul>
+  );
+}
+
+export default async function ProtocoloPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ voltar?: string }>;
+}) {
+  const { id } = await params;
+  const { voltar } = await searchParams;
+  const protocolo = buscarProtocolo(id);
+  if (!protocolo) notFound();
+
+  // Origem da navegação: quando ela veio da ficha de um ativo, a seta
+  // retorna para aquele ativo, já na aba Protocolos, para continuar olhando.
+  const ativoOrigem = voltar ? buscarAtivo(voltar) : undefined;
+
+  return (
+    <PaginaInterna>
+      {ativoOrigem ? (
+        <Link className="voltar voltar-destaque" href={`/bibliotecas/ativos/${ativoOrigem.id}?aba=protocolos`}>
+          <ArrowLeft size={18} aria-hidden /> Voltar para {ativoOrigem.nome}
+        </Link>
+      ) : (
+        <Link className="voltar" href="/bibliotecas/protocolos">
+          <ArrowLeft size={17} aria-hidden /> Voltar para a Biblioteca de Protocolos
+        </Link>
+      )}
+
+      <div className="ficha-cabecalho">
+        <div>
+          <h1>{protocolo.titulo}</h1>
+          <p className="descricao">{protocolo.objetivo}</p>
+        </div>
+        <div className="ficha-selos">
+          <span className="selo selo-categoria">{protocolo.categoria}</span>
+          <span className="selo">{protocolo.forma}</span>
+        </div>
+      </div>
+
+      <dl className="ficha-resumo">
+        <div><dt>Objetivo</dt><dd>{protocolo.objetivo || "Não informado"}</dd></div>
+        <div><dt>Modo de uso</dt><dd>{protocolo.modo_de_uso || "Não informado"}</dd></div>
+        <div>
+          <dt><Clock3 size={14} aria-hidden /> Duração total</dt>
+          <dd>{protocolo.duracao ?? "Não informada no documento"}</dd>
+        </div>
+      </dl>
+
+      <section className="painel">
+        <h2><Pill size={19} aria-hidden /> Ativos e dosagens ({protocolo.composicao.length})</h2>
+        <p>Clique em um ativo para abrir a ficha completa dele.</p>
+        <ul className="composicao-lista">
+          {protocolo.composicao.map((item, i) => (
+            <li key={`${item.ativo_nome}-${i}`} className="composicao-item">
+              {item.ativo_id ? (
+                <Link className="link-acao" href={`/bibliotecas/ativos/${item.ativo_id}`}>{item.ativo_nome}</Link>
+              ) : (
+                <span>
+                  {item.ativo_nome}{" "}
+                  <span className="selo selo-incompleta">sem ficha na biblioteca</span>
+                </span>
+              )}
+              <span className="composicao-dose">{item.dose}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="ficha-grade">
+        <section className="ficha-bloco">
+          <h3>Benefícios esperados</h3>
+          <Lista itens={protocolo.beneficios} />
+        </section>
+        <section className="ficha-bloco">
+          <h3>Avisos e monitoramento</h3>
+          <Lista itens={protocolo.monitoramento} />
+        </section>
+        <section className="ficha-bloco">
+          <h3>Contraindicações</h3>
+          <Lista itens={protocolo.contraindicacoes} />
+        </section>
+      </div>
+
+      <div className="painel painel-prescrever">
+        <button type="button" className="botao-primario" disabled>
+          <ScrollText size={17} aria-hidden /> Prescrever
+        </button>
+        <span className="nota-honesta">A prescrição para pacientes entra em uma próxima etapa; por enquanto, este botão fica desativado.</span>
+      </div>
+    </PaginaInterna>
+  );
+}

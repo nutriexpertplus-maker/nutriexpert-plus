@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, BookOpenCheck, FlaskConical, Link2, ScrollText } from "lucide-react";
+import Link from "next/link";
+import { AlertTriangle, ArrowRight, BookOpenCheck, FlaskConical, Link2, ScrollText } from "lucide-react";
 import { rotuloCategoria } from "@/lib/texto";
 import type { Ativo } from "@/lib/ativos";
+import type { ProtocoloDoAtivo } from "@/lib/protocolos";
 
 const ABAS = [
   { id: "geral", rotulo: "Visão Geral", Icone: BookOpenCheck },
@@ -36,8 +38,16 @@ function Lista({ itens }: { itens?: string[] }) {
   );
 }
 
-export default function FichaAtivo({ ativo }: { ativo: Ativo }) {
-  const [aba, setAba] = useState<Aba>("geral");
+export default function FichaAtivo({
+  ativo,
+  protocolos,
+  abaInicial = "geral",
+}: {
+  ativo: Ativo;
+  protocolos: ProtocoloDoAtivo[];
+  abaInicial?: Aba;
+}) {
+  const [aba, setAba] = useState<Aba>(abaInicial);
   const ficha = ativo.ficha;
 
   return (
@@ -46,6 +56,7 @@ export default function FichaAtivo({ ativo }: { ativo: Ativo }) {
         {ABAS.map(({ id, rotulo, Icone }) => (
           <button key={id} type="button" role="tab" aria-selected={aba === id} className={`aba${aba === id ? " ativa" : ""}`} onClick={() => setAba(id)}>
             <Icone size={17} aria-hidden /> {rotulo}
+            {id === "protocolos" && <span className="aba-contador">{protocolos.length}</span>}
           </button>
         ))}
       </div>
@@ -70,17 +81,43 @@ export default function FichaAtivo({ ativo }: { ativo: Ativo }) {
       )}
 
       {aba === "protocolos" && (
-        <div className="painel">
-          <h2>Protocolos que mencionam este ativo</h2>
-          {ativo.protocolos_mencionados.length > 0 ? (
-            <>
-              <p>Resumo das menções encontradas nas fichas antigas. Os protocolos oficiais vivem em um só lugar — a Biblioteca de Protocolos, que entra em uma próxima etapa — e esta lista não duplica o conteúdo deles.</p>
-              <ul className="ficha-lista">
-                {ativo.protocolos_mencionados.map((nome) => <li key={nome}>{nome}</li>)}
-              </ul>
-            </>
+        <div>
+          <div className="painel">
+            <h2>Protocolos que contêm este ativo ({protocolos.length})</h2>
+            <p>
+              Clique em um protocolo para abrir a página completa dele. Lá, a seta
+              de retorno traz você de volta para esta ficha, nesta aba, para
+              continuar olhando este ativo e os protocolos dele.
+            </p>
+          </div>
+          {protocolos.length > 0 ? (
+            <div className="grade-ativos">
+              {protocolos.map((protocolo) => (
+                <article className="ativo-card" key={protocolo.id}>
+                  <div className="ativo-card-topo">
+                    <span className="selo selo-categoria">{protocolo.categoria}</span>
+                    <span className="selo">{protocolo.forma}</span>
+                  </div>
+                  <h2>{protocolo.titulo}</h2>
+                  <p className="ativo-descricao">{protocolo.objetivo}</p>
+                  <dl className="ativo-dados">
+                    <div><dt>Neste protocolo</dt><dd>{ativo.nome} — {protocolo.dose}</dd></div>
+                  </dl>
+                  <Link
+                    className="link-acao"
+                    href={`/bibliotecas/protocolos/${protocolo.id}?voltar=${ativo.id}`}
+                  >
+                    Ver protocolo completo <ArrowRight size={16} aria-hidden />
+                  </Link>
+                </article>
+              ))}
+            </div>
           ) : (
-            <p className="nao-informado">Nenhum protocolo mencionado para este ativo nas fichas atuais. A Biblioteca de Protocolos entra em uma próxima etapa.</p>
+            <div className="estado-vazio">
+              <ScrollText size={34} aria-hidden />
+              <h2>Nenhum protocolo com este ativo</h2>
+              <p>Este ativo ainda não aparece na composição de nenhum dos protocolos oficiais.</p>
+            </div>
           )}
         </div>
       )}

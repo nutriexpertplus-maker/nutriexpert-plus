@@ -513,3 +513,12 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .filtros { grid-template-columns: 1fr; }
   .conteudo { padding: 1.1rem; }
 }
+
+/* Protocolos e navegação ativo <-> protocolo */
+.voltar-destaque { background: var(--menta); border: 1px solid #bfe3cf; border-radius: 999px; padding: .55rem 1rem; }
+.voltar-destaque:hover { background: #d9f0e2; }
+.composicao-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.composicao-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem .2rem; border-bottom: 1px solid var(--borda); }
+.composicao-item:last-child { border-bottom: none; }
+.composicao-dose { font-weight: 700; color: var(--verde-escuro); white-space: nowrap; }
+.painel-prescrever { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.6rem; }

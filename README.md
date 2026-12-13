@@ -7,7 +7,7 @@ Tudo nas contas da proprietária do sistema.
 
 > Seus exames, com o seu olhar funcional
 
-## O que existe hoje — Módulo 1 + Etapas 2 a 4 da migração
+## O que existe hoje — Módulo 1 + Etapas 2 a 5 da migração
 
 - **Identidade visual da Versão 1**: verde NutriExpert
   (`#1A7A4C`, `#0E3D28`, menta `#EAF6EF`, fundo `#F2F7F3`), fontes
@@ -28,10 +28,21 @@ Tudo nas contas da proprietária do sistema.
   base fundida e auditada da Etapa 1; edição e migração para tabelas
   do Supabase são etapas posteriores).
 - **Ficha completa** (`/bibliotecas/ativos/[id]`): cabeçalho com
-  categoria, dose e evidência; abas Visão Geral, Protocolos (só
-  menções resumidas, sem duplicar a futura Biblioteca de Protocolos),
+  categoria, dose e evidência; abas Visão Geral, Protocolos (lista real
+  dos protocolos que contêm o ativo, com a dose dele em cada um),
   Pesquisa e Sinergia (só combinações/interações). Campos vazios
   aparecem como "não informado", sem conteúdo inventado.
+- **Biblioteca de Protocolos** (`/bibliotecas/protocolos`): 205
+  protocolos oficiais extraídos de `Protocolos.docx` para
+  `data/protocolos.json` (script reproduzível em
+  `scripts/extrair-protocolos.py`), com busca, filtros por categoria e
+  forma e cards com objetivo, ativos e modo de uso. A página de cada
+  protocolo (`/bibliotecas/protocolos/[id]`) mostra a composição
+  completa com link para a ficha de cada ativo, modo de uso, duração
+  quando informada, benefícios, monitoramento e contraindicações.
+  Navegação ativo ↔ protocolo: do ativo, clicar num protocolo abre a
+  página dele com seta "Voltar para [ativo]", retornando à ficha já na
+  aba Protocolos. Registro da etapa em `docs/etapa-5-protocolos.md`.
 
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
@@ -69,6 +80,8 @@ app/
   pacientes/          página "em construção" (próxima etapa)
   bibliotecas/        Biblioteca de Ativos + ficha completa
   bibliotecas/ativos/[id]/  ficha de cada ativo
+  bibliotecas/protocolos/    Biblioteca de Protocolos
+  bibliotecas/protocolos/[id]/  página de cada protocolo
   estoque/            página "em construção" (próxima etapa)
   configuracoes/      página "em construção" (próxima etapa)
   tutorial/           página "em construção" (próxima etapa)
@@ -76,11 +89,19 @@ components/
   MenuLateral.tsx     menu verde com ícones + botão Sair
   NovaAnalise.tsx     apresentação do fluxo em 3 passos
   BibliotecaAtivos.tsx  abas, busca, filtros e cards dos ativos
+  BibliotecaProtocolos.tsx  busca, filtros e cards dos protocolos
+  AbasBibliotecas.tsx  alternância Ativos/Protocolos
   FichaAtivo.tsx      abas da ficha completa
 data/
   ativos.json         base fundida auditada (236 ativos)
+  protocolos.json     205 protocolos oficiais ligados aos ativos
+scripts/
+  extrair-protocolos.py  extrai Protocolos.docx para data/protocolos.json
+docs/
+  etapa-5-protocolos.md  registro da Etapa 5 e do casamento de dados
 lib/
   ativos.ts           tipos e busca/normalização dos ativos
+  protocolos.ts       tipos, busca e protocolos de cada ativo
   PaginaInterna.tsx   moldura das páginas internas (confere a sessão)
   ModuloEmConstrucao.tsx  aviso dos módulos futuros
   Icones.tsx          ícones desenhados em código (folha, cápsula, frasco)
