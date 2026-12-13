@@ -522,3 +522,19 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .composicao-item:last-child { border-bottom: none; }
 .composicao-dose { font-weight: 700; color: var(--verde-escuro); white-space: nowrap; }
 .painel-prescrever { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.6rem; }
+
+/* Dose em destaque + Dose por Indicação + Linha do Tempo (pedido de Lucimar, 13/12/2026) */
+.dose-destaque { display: inline-block; background: var(--menta); color: var(--verde-escuro); font-weight: 700; border: 1px solid #bfe3cf; border-radius: 10px; padding: .18rem .55rem; line-height: 1.35; }
+.ficha-secao { background: #fff; border: 1px solid var(--borda); border-radius: 18px; padding: 1.3rem; margin-bottom: 1rem; box-shadow: 0 4px 18px rgba(14,61,40,.05); }
+.ficha-secao > h3 { margin: 0 0 1rem; color: var(--verde-escuro); font-size: 1.15rem; }
+.dose-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.dose-card { background: var(--verde-fundo); border: 1px solid #d9ecdf; border-radius: 16px; padding: 1.1rem; display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
+.dose-card h4 { margin: 0; color: var(--texto); font-size: 1rem; line-height: 1.4; }
+.dose-pilula { display: inline-block; background: var(--verde); color: #fff; font-weight: 800; border-radius: 999px; padding: .3rem .85rem; line-height: 1.3; }
+.dose-card p { margin: 0; color: var(--texto-suave); font-size: .94rem; line-height: 1.5; }
+.linha-tempo { list-style: none; margin: 0; padding: 0 0 0 1.6rem; position: relative; display: flex; flex-direction: column; gap: 1.2rem; }
+.linha-tempo::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: #bfe3cf; }
+.linha-tempo li { position: relative; }
+.linha-tempo li::before { content: ""; position: absolute; left: -1.6rem; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--verde); border: 3px solid var(--menta); box-sizing: border-box; }
+.linha-tempo-periodo { display: block; color: var(--verde); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: .88rem; margin-bottom: .25rem; }
+.linha-tempo p { margin: 0; line-height: 1.55; }

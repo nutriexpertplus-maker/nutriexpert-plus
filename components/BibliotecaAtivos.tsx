@@ -130,7 +130,7 @@ export default function BibliotecaAtivos({ ativos }: { ativos: AtivoResumo[] }) 
               <h2>{ativo.nome}</h2>
               {ativo.descricao_curta && <p className="ativo-descricao">{ativo.descricao_curta}</p>}
               <dl className="ativo-dados">
-                <div><dt>Dose típica</dt><dd>{ativo.dose_tipica || "Não informado"}</dd></div>
+                <div><dt>Dose típica</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
                 <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>
                 <div><dt><Clock3 size={14} aria-hidden /> Meia-vida</dt><dd>{resumoMeiaVida(ativo.meia_vida)}</dd></div>
               </dl>

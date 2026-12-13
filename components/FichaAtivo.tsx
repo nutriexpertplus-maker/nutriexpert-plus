@@ -62,6 +62,35 @@ export default function FichaAtivo({
       </div>
 
       {aba === "geral" && (
+        <>
+        {ficha.dose_por_indicacao && ficha.dose_por_indicacao.length > 0 && (
+          <section className="ficha-secao" aria-label="Dose por indicação">
+            <h3>Dose por Indicação</h3>
+            <div className="dose-grade">
+              {ficha.dose_por_indicacao.map((item, i) => (
+                <article className="dose-card" key={`${item.indicacao}-${i}`}>
+                  <h4>{item.indicacao}</h4>
+                  <span className="dose-pilula">{item.dose}</span>
+                  {item.frequencia && <p>Frequência: {item.frequencia}</p>}
+                  {item.via && <p>Via: {item.via}</p>}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        {ficha.linha_tempo_resultados && ficha.linha_tempo_resultados.length > 0 && (
+          <section className="ficha-secao" aria-label="Linha do tempo de resultados">
+            <h3>Linha do Tempo de Resultados</h3>
+            <ol className="linha-tempo">
+              {ficha.linha_tempo_resultados.map((item, i) => (
+                <li key={`${item.periodo}-${i}`}>
+                  <span className="linha-tempo-periodo">{item.periodo}</span>
+                  <p>{item.descricao}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
         <div className="ficha-grade">
           <Bloco titulo="O que é"><Texto valor={ficha.o_que_e} /></Bloco>
           <Bloco titulo="Benefícios"><Lista itens={ficha.beneficios} /></Bloco>
@@ -73,11 +102,12 @@ export default function FichaAtivo({
           <Bloco titulo="Classificação">
             <dl className="ativo-dados">
               <div><dt>Categoria</dt><dd>{rotuloCategoria(ativo.categoria)}</dd></div>
-              <div><dt>Dose típica</dt><dd>{ativo.dose_tipica || "Não informado"}</dd></div>
+              <div><dt>Dose típica</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
               <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>
             </dl>
           </Bloco>
         </div>
+        </>
       )}
 
       {aba === "protocolos" && (

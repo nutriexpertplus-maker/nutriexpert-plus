@@ -34,7 +34,7 @@ export default async function FichaAtivoPage({
         </div>
       </div>
       <dl className="ficha-resumo">
-        <div><dt>Dose típica</dt><dd>{ativo.dose_tipica || "Não informado"}</dd></div>
+        <div><dt>Dose típica</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
         <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>
         <div><dt>Meia-vida</dt><dd>{ativo.meia_vida || "Não informado"}</dd></div>
       </dl>
