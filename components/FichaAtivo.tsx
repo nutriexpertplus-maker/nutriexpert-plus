@@ -145,14 +145,22 @@ export default function FichaAtivo({
         {ficha.dose_por_indicacao && ficha.dose_por_indicacao.length > 0 && (
           <section className="ficha-secao" aria-label="Dose por indicação">
             <h3>Dose por Indicação</h3>
+            <p className="dose-legenda">
+              Mesma substância, dose conforme o uso — doses das fichas e dos
+              protocolos da proprietária, com a origem em cada card.
+            </p>
             <div className="dose-grade">
               {ficha.dose_por_indicacao.map((item, i) => (
                 <article className="dose-card" key={`${item.indicacao}-${i}`}>
                   <h4>{item.indicacao}</h4>
                   <span className="dose-pilula">{item.dose}</span>
+                  {item.revisao && (
+                    <span className="dose-revisao">Conferência pendente</span>
+                  )}
                   {item.frequencia && <p>Frequência: {item.frequencia}</p>}
                   {item.via && <p>Via: {item.via}{item.via_observacao ? ` (${item.via_observacao})` : ""}</p>}
                   {item.observacao && <p>{item.observacao}</p>}
+                  {item.origem && <p className="dose-origem">Origem: {item.origem}</p>}
                 </article>
               ))}
             </div>

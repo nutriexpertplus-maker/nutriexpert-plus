@@ -1727,7 +1727,31 @@
     "interacoes": [
      "Nenhuma interação documentada envolvendo este Probiótico."
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Fotoenvelhecimento, cicatrização e manutenção da saúde intestinal",
+      "dose": "1 bilhão UFC (1 BLH)",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "observacao": "A ficha esclarece que 1 BLH = 1 bilhão (10^9) de UFC.",
+      "origem": "Protocolos Prevenção do Fotoenvelhecimento, Probiótico Cicatricial, Reposição para Saúde Intestinal e Saúde Intestinal"
+     },
+     {
+      "indicacao": "Disbiose intestinal, cistite e probiótico gestacional",
+      "dose": "2 bilhões UFC",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "origem": "Protocolos Disbiose Intestinal, Probiótico Cistite Fase Ativa/Latente e Probiótico Gestacional"
+     },
+     {
+      "indicacao": "Anti-inflamação e cândida (fase ativa e latente)",
+      "dose": "4 bilhões UFC",
+      "via": "Oral",
+      "frequencia": "1 sachê antes de dormir",
+      "origem": "Protocolos Probiótico Anti-Inflamação e Probiótico Cândida Fase Ativa/Latente"
+     }
+    ]
    },
    "protocolos_mencionados": [
     "Prevenção do Fotoenvelhecimento",
@@ -2436,7 +2460,31 @@
      "Camelia Sinensis + L-Teanina — Sinergia: Camelia Sinensis + L-Teanina. L-teanina (foco e atenuação do efeito estimulante)",
      "Camelia Sinensis + Picolinato de cromo — Sinergia: Camelia Sinensis + Picolinato de cromo. Cromo (controle glicêmico)"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Modulação lipolítica (emagrecimento/sobrepeso)",
+      "dose": "200 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "origem": "Protocolo Modulação Lipolítica"
+     },
+     {
+      "indicacao": "Detox de metabólitos de estrogênio / edema e redução do processo inflamatório",
+      "dose": "300 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "origem": "Protocolos Detox Metabólitos de Estrogênio e Redução do Processo Inflamatório"
+     },
+     {
+      "indicacao": "Alopecia androgênica (fórmula combinada)",
+      "dose": "400 mg",
+      "via": "Oral",
+      "frequencia": "1 sachê por dia, antes de dormir",
+      "observacao": "Dose acima da faixa típica da ficha (200 mg/dia de extrato); vale o alerta de hepatotoxicidade de extratos concentrados registrado na ficha.",
+      "origem": "Protocolo Alopecia Androgênica"
+     }
+    ]
    },
    "protocolos_mencionados": [
     "Modulação Lipolítica",
@@ -3399,7 +3447,30 @@
      "Cistina L + Vitamina C - Sinergia: Cistina L + Vitamina C. Vitamina C (sinergia na síntese de colágeno/antioxidante)",
      "Cistina L + Zinco quelado - Sinergia: Cistina L + Zinco quelado. Zinco (cofator da síntese proteica e da saúde capilar)"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Fortalecimento e prevenção da queda capilar (inclusive gestação/lactação)",
+      "dose": "20 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "origem": "Protocolos Fortalecimento e Prevenção da Queda, Queda Capilar na Gestação e Queda Capilar Gestação/Lactação"
+     },
+     {
+      "indicacao": "Antiqueda, resistência e espessura dos fios e fortalecimento de unhas",
+      "dose": "25 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia (2x ao dia no Antiqueda Cápsulas)",
+      "origem": "Protocolos Antiqueda Cápsulas, Resistência e Espessura Capilar e Fortalecimento de Unhas"
+     },
+     {
+      "indicacao": "Antiqueda — dose de ataque",
+      "dose": "100 mg",
+      "via": "Oral",
+      "frequencia": "1x ao dia, longe das refeições",
+      "origem": "Protocolo Antiqueda Dose de Ataque"
+     }
+    ]
    },
    "protocolos_mencionados": [
     "Resistência e Espessura Capilar"
@@ -4199,7 +4270,24 @@
      "Cúrcuma + Ômega 3 — Sinergia: Cúrcuma + Ômega 3. Ômega-3, anti-inflamatório",
      "Cúrcuma + Piperina — Sinergia: Cúrcuma + Piperina. Piperina, Bioperine, aumenta biodisponibilidade"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Redução do processo inflamatório no sobrepeso",
+      "dose": "100 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "origem": "Protocolo Redução do Processo Inflamatório"
+     },
+     {
+      "indicacao": "Detoxificação e redução da inflamação na celulite (dose das fórmulas)",
+      "dose": "200 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "observacao": "A ficha registra: \"Dose nas fórmulas: 200mg\".",
+      "origem": "Protocolo Detox e Redução da Inflamação e ficha do ativo (Observações)"
+     }
+    ]
    },
    "protocolos_mencionados": [
     "Detox e Redução da Inflamação"
@@ -5369,7 +5457,30 @@
      "Evidência: Aprovado FDA/EMA."
     ],
     "interacoes": "",
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Modulação da ansiedade (esportista) e suporte cognitivo no pós-climatério",
+      "dose": "100 mg",
+      "via": "Oral",
+      "frequencia": "Manhã e final do dia (ansiedade esportista); 1 dose ao dia (pós-climatério)",
+      "origem": "Protocolos Modulação Ansiedade Esportista e Pós-Climatério Cognitivo"
+     },
+     {
+      "indicacao": "Modulação do cortisol (estresse) e suporte cognitivo e à memória",
+      "dose": "200 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "origem": "Protocolos Estresse e Cortisol Alto e Performance Cognitiva e Memória"
+     },
+     {
+      "indicacao": "Redução de cortisol / testosterona",
+      "dose": "300 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "origem": "Protocolo Redução de Cortisol / Testosterona"
+     }
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "fosfatidilserina",
@@ -6305,7 +6416,34 @@
       "descricao": "Sinergia: Imunel + Glutamina. Glutamina (saude da mucosa intestinal)"
      }
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Prevenção de gripes e resfriados em crianças (primeira infância)",
+      "dose": "72 mg",
+      "via": "Oral",
+      "frequencia": "Conforme protocolo (cápsula aberta na papinha ou leite materno)",
+      "observacao": "A ficha registra: crianças até 3 anos, até 72 mg/dia; acima de 3 anos, até 6,25 mg/kg/dia.",
+      "origem": "Protocolo Imunidade Primeira Infância e ficha do ativo (Observações)"
+     },
+     {
+      "indicacao": "Modulação/fortalecimento da imunidade em adultos (esportiva, fase adulta e intestinal)",
+      "dose": "200 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "observacao": "Divergência para conferir: os protocolos usam 200 mg, mas a ficha cita dose usual de adultos de 300 a 500 mg/dia.",
+      "origem": "Protocolos Imunidade Esportiva, Imunidade Fase Adulta e Imunidade Intestinal",
+      "revisao": true
+     },
+     {
+      "indicacao": "Dose usual de adultos conforme fornecedor (ficha)",
+      "dose": "300–500 mg/dia",
+      "via": "Oral",
+      "observacao": "Divergência para conferir: a ficha cita 300–500 mg/dia; os protocolos dela usam 200 mg.",
+      "origem": "Ficha do ativo (Observações)",
+      "revisao": true
+     }
+    ]
    },
    "protocolos_mencionados": [
     "Imunidade Esportiva",
@@ -6931,7 +7069,23 @@
       "descricao": "Sinergia: Id-alG + Berberina. Berberina (controle glicemico)"
      }
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Suporte à fertilidade e qualidade espermática (fórmula)",
+      "dose": "500 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia por 90 dias",
+      "origem": "Protocolo Fertilidade Masculina"
+     },
+     {
+      "indicacao": "Fertilidade masculina (faixa usual da ficha)",
+      "dose": "1–2 g/dia",
+      "via": "Oral",
+      "observacao": "A ficha registra doses orais usuais de 500 a 2000 mg/dia e, em fertilidade masculina, frequentemente 1–2 g. A dose de 300 mg que aparecia numa fonte antiga não tem uso associado e ficou fora, aguardando ficha dela.",
+      "origem": "Ficha do ativo (Observações)"
+     }
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "l-carnitina",
@@ -6985,7 +7139,30 @@
      "Evidência: Em estudos clínicos."
     ],
     "interacoes": "",
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Redução da ansiedade (shot) e suporte na síndrome do intestino irritável",
+      "dose": "100 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "origem": "Protocolos Redução da Ansiedade Shot e Síndrome do Intestino Irritável"
+     },
+     {
+      "indicacao": "Ansiedade leve e indução/manutenção do sono",
+      "dose": "200 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao final da tarde (ansiedade) ou 30 minutos antes de dormir (sono)",
+      "origem": "Protocolos Ansiedade Leve e Insônia e Sono Não Reparador"
+     },
+     {
+      "indicacao": "Controle da compulsão alimentar na TPM",
+      "dose": "300 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia pela manhã",
+      "origem": "Protocolos TPM / Compulsão Alimentar e TPM Vitex"
+     }
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "l-teanina",
@@ -9028,7 +9205,45 @@
      "N-AcetilCisteína + Taurina — Sinergia: Taurina + N-AcetilCisteína. N-acetilcisteína (NAC)",
      "N-AcetilCisteína + Silimarina — Sinergia: Silimarina + N-AcetilCisteína. N-acetilcisteína (NAC) e glutationa (suporte de detoxificação hepática)"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Suporte antioxidante combinado (fórmulas capilares)",
+      "dose": "100 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "observacao": "A ficha registra que a dose de 100 mg da fórmula é baixa, mais voltada a suporte antioxidante combinado.",
+      "origem": "Ficha do ativo (Observações) e protocolos Queda Capilar na Gestação e Resistência e Espessura Capilar"
+     },
+     {
+      "indicacao": "Suporte à barreira intestinal",
+      "dose": "200 mg",
+      "via": "Oral",
+      "frequencia": "1 sachê em jejum",
+      "origem": "Protocolo Permeabilidade Intestinal"
+     },
+     {
+      "indicacao": "Detox para pele e acne, esteatose hepática e controle da inflamação e energia",
+      "dose": "200 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia (pela manhã nos protocolos de detox/esteatose)",
+      "origem": "Protocolos Detox para Pele e Acne, Morosil - Esteatose Hepática e Controle Inflamação e Energia"
+     },
+     {
+      "indicacao": "Suporte à detoxificação hepática, esteatose e recuperação pós-viral",
+      "dose": "300 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia (pela manhã no Detox Hepático e no Pós-Viral)",
+      "origem": "Protocolos Detox Hepático, Esteatose Hepática e Pós-Viral"
+     },
+     {
+      "indicacao": "Ação mucolítica (doses orais usuais da ficha)",
+      "dose": "600–1200 mg/dia",
+      "via": "Oral",
+      "observacao": "Faixa usual registrada na ficha; nenhum protocolo dela usa esta faixa — ela aparece nas fórmulas em 100/200/300 mg.",
+      "origem": "Ficha do ativo (Observações e Benefícios)"
+     }
+    ]
    },
    "protocolos_mencionados": [
     "Resistência e Espessura Capilar"
@@ -9719,7 +9934,27 @@
      "Evidência: Aprovado ANVISA."
     ],
     "interacoes": "",
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "SOP — resistência insulínica",
+      "dose": "25 mcg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "observacao": "Conferência pendente: outra fonte dela traz 200 mcg para este ativo (divergência de 8×). As duas doses estão mostradas sem escolher — quem decide é a proprietária.",
+      "origem": "Protocolo SOP - Resistência Insulínica",
+      "revisao": true
+     },
+     {
+      "indicacao": "Compulsão alimentar/por doces, controle de apetite, resistência insulínica e SOP (metabolismo de glicose)",
+      "dose": "200 mcg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia (antes do almoço e jantar no protocolo de resistência insulínica)",
+      "observacao": "Conferência pendente: outra fonte dela traz 25 mcg para este ativo (divergência de 8×). As duas doses estão mostradas sem escolher — quem decide é a proprietária.",
+      "origem": "Protocolos de compulsão/apetite, Resistência Insulínica e SOP - Metabolismo de Glicose; ficha do ativo (posologia usual 200 mcg/dia)",
+      "revisao": true
+     }
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "picolinato-de-cromo",
@@ -10709,7 +10944,30 @@
      "Evidência: Em estudos clínicos."
     ],
     "interacoes": "",
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Ação anticelulítica com bioflavonoides",
+      "dose": "50 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "origem": "Protocolo Anticelulítico I"
+     },
+     {
+      "indicacao": "Anticelulítico, circulação e edema na TPM",
+      "dose": "100 mg",
+      "via": "Oral",
+      "frequencia": "1 dose pela manhã",
+      "origem": "Protocolos Anticelulítico Definição, Celulite/Circulação II e Circulação / Edema TPM"
+     },
+     {
+      "indicacao": "Suporte venotônico e capilar (faixa usual da ficha)",
+      "dose": "100–500 mg/dia",
+      "via": "Oral",
+      "observacao": "Faixa oral usual registrada na ficha; a dose típica exibida hoje é 200 mg, sem protocolo associado.",
+      "origem": "Ficha do ativo (Observações)"
+     }
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "rutina",
@@ -13359,7 +13617,31 @@
       "parceiro_id": "cobre"
      }
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Fortalecimento capilar, resistência dos fios e pré-treino (fórmulas combinadas)",
+      "dose": "10 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia (antes do treino no pré-treino)",
+      "origem": "Protocolos Fortalecimento e Prevenção da Queda, Resistência dos Fios e Pré-Treino Musculação"
+     },
+     {
+      "indicacao": "Reposição e suporte imune, capilar, ósseo e tireoidiano (dose típica da ficha)",
+      "dose": "15 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "origem": "Ficha do ativo (dose típica) e protocolos de reposição, imunidade, antiqueda (dose de ataque), climatério e hipotireoidismo"
+     },
+     {
+      "indicacao": "Dose da fórmula: queda capilar, acne, fertilidade masculina e testosterona",
+      "dose": "20 mg",
+      "via": "Oral",
+      "frequencia": "1 dose ao dia",
+      "observacao": "A ficha registra: \"Dose da fórmula: 20 mg de zinco elementar/dia\".",
+      "origem": "Ficha do ativo (Observações) e protocolos de alopecia, antiqueda, acne, fertilidade e testosterona"
+     }
+    ]
    },
    "protocolos_mencionados": [
     "Antiqueda Dose de Ataque",

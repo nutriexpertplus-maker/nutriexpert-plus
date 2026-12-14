@@ -10,6 +10,10 @@ export type DosePorIndicacao = {
   via?: string;
   via_observacao?: string;
   observacao?: string;
+  /** De onde veio o item (ficha do ativo ou protocolo da proprietária). */
+  origem?: string;
+  /** Divergência entre fontes aguardando conferência da proprietária. */
+  revisao?: boolean;
 };
 
 export type LinhaTempoResultado = {
