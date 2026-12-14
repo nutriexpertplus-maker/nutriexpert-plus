@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, BookOpenCheck, FlaskConical, Link2, ScrollText } from "lucide-react";
 import { rotuloCategoria, rotuloVia } from "@/lib/texto";
-import type { Ativo, Interacao, MencaoProtocoloInjetavel } from "@/lib/ativos";
+import type { Ativo, Interacao, InteracaoEspelhada, MencaoProtocoloInjetavel } from "@/lib/ativos";
 import type { ProtocoloDoAtivo } from "@/lib/protocolos";
 
 const ABAS = [
@@ -83,13 +83,43 @@ function ListaInteracoes({ itens }: { itens?: string | Interacao[] }) {
   );
 }
 
+function ListaEspelhadas({ itens }: { itens: InteracaoEspelhada[] }) {
+  return (
+    <ul className="interacoes-lista">
+      {itens.map((item, i) => {
+        const atencao = item.tipo === "competicao_cuidado";
+        return (
+          <li key={`${item.origem_id}-${i}`} className={atencao ? "interacao-atencao" : undefined}>
+            <p className="interacao-topo">
+              <Link
+                className="interacao-parceiro"
+                href={`/bibliotecas/ativos/${item.origem_id}?aba=sinergia`}
+              >
+                {item.origem_nome}
+              </Link>
+              {item.tipo && (
+                <span className={`selo${atencao ? " selo-incompleta" : ""}`}>
+                  {atencao ? "Atenção — competição/cuidado" : "Sinergia"}
+                </span>
+              )}
+            </p>
+            <p>{item.texto}</p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function FichaAtivo({
   ativo,
   protocolos,
+  espelhadas = [],
   abaInicial = "geral",
 }: {
   ativo: Ativo;
   protocolos: ProtocoloDoAtivo[];
+  espelhadas?: InteracaoEspelhada[];
   abaInicial?: Aba;
 }) {
   const [aba, setAba] = useState<Aba>(abaInicial);
@@ -284,6 +314,15 @@ export default function FichaAtivo({
               <p className="nao-informado">{ficha.interacoes_status ?? "Nenhuma interação documentada na ficha."}</p>
             )}
           </Bloco>
+          {espelhadas.length > 0 && (
+            <Bloco titulo={`Também listado em (${espelhadas.length})`}>
+              <p className="nao-informado">
+                Outras fichas registram interação com este ativo. O texto é o da
+                ficha de origem, sem duplicar o que já aparece acima.
+              </p>
+              <ListaEspelhadas itens={espelhadas} />
+            </Bloco>
+          )}
           <div className="aviso ficha-aviso">
             <AlertTriangle size={18} aria-hidden />
             <span>Esta aba trata só de combinações e interações. Protocolos ficam na Biblioteca de Protocolos, sem lista duplicada aqui.</span>

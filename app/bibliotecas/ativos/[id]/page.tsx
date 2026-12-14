@@ -6,6 +6,7 @@ import FichaAtivo from "@/components/FichaAtivo";
 import {
   apresentacoesDaSubstancia,
   buscarAtivo,
+  interacoesEspelhadas,
   ROTULOS_SELO,
   rotuloVia,
 } from "@/lib/ativos";
@@ -28,7 +29,7 @@ export default async function FichaAtivoPage({
   const relacionadas = ativo.relacoes
     .map((relacaoId) => buscarAtivo(relacaoId))
     .filter((a) => a !== undefined);
-  const abaQuery = aba === "protocolos" ? "?aba=protocolos" : "";
+  const abaQuery = aba === "protocolos" || aba === "sinergia" ? `?aba=${aba}` : "";
 
   return (
     <PaginaInterna>
@@ -89,7 +90,8 @@ export default async function FichaAtivoPage({
       <FichaAtivo
         ativo={ativo}
         protocolos={protocolosDoAtivo(ativo.substancia_id)}
-        abaInicial={aba === "protocolos" ? "protocolos" : "geral"}
+        espelhadas={interacoesEspelhadas(ativo)}
+        abaInicial={aba === "protocolos" || aba === "sinergia" ? aba : "geral"}
       />
     </PaginaInterna>
   );
