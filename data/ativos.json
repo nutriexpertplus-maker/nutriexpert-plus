@@ -275,7 +275,7 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Antioxidante mitocondrial anfifílico que melhora a sensibilidade à insulina e o metabolismo energético.",
-    "o_que_e": "O ácido alfa-lipóico (ALA) é um ácido graxo de cadeia curta contendo enxofre (ditiol), sintetizado endogenamente e presente em pequenas quantidades na dieta. Atua como cofator essencial de complexos enzimáticos mitocondriais e como antioxidante potente, solúvel tanto em água quanto em lipídios. Usado em fórmulas para saúde metabólica, neuropatia diabética e celulite. Dose típica nas fórmulas: 100 mg (faixa terapêutica estudada: 200 a 600 mg/dia, podendo chegar a 1800 mg em ensaios). Também descrito como: ácido graxo organossulfurado sintetizado endogenamente, cofator essencial de complexos enzimáticos mitocondriais (piruvato desidrogenase e alfa-cetoglutarato desidrogenase). É um antioxidante singular por ser solúvel tanto em água quanto em lipídios e por regenerar outros antioxidantes. Na Alemanha, formulações de ALA são aprovadas para neuropatia diabética.",
+    "o_que_e": "O ácido alfa-lipóico (ALA) é um ácido graxo de cadeia curta contendo enxofre (ditiol), sintetizado endogenamente e presente em pequenas quantidades na dieta. Atua como cofator essencial de complexos enzimáticos mitocondriais e como antioxidante potente, solúvel tanto em água quanto em lipídios. Usado em fórmulas para saúde metabólica, neuropatia diabética e celulite. Dose típica nas fórmulas: 100 mg (faixa terapêutica estudada: 200 a 600 mg/dia, podendo chegar a 1800 mg em ensaios). Também descrito como: ácido graxo organossulfurado sintetizado endogenamente, cofator essencial de complexos enzimáticos mitocondriais (piruvato desidrogenase e alfa-cetoglutarato desidrogenase). É um antioxidante singular por ser solúvel tanto em água quanto em lipídios e por regenerar outros antioxidantes. Na Alemanha, formulações de ALA são aprovadas para neuropatia diabética. Na forma de suplemento oral e usado em neuropatia diabetica, resistencia a insulina e como coadjuvante no controle de peso/sobrepeso.",
     "beneficios": [
      "Melhora da sensibilidade à insulina (~25% em ensaios com 600-1800 mg/dia)",
      "Atividade antioxidante potente e regeneração de outros antioxidantes",
@@ -284,7 +284,8 @@
      "Potencial benefício microvascular/antioxidante na celulite",
      "Redução modesta de peso corporal e IMC em indivíduos com sobrepeso/obesidade",
      "Ação antioxidante ampla e regeneração de glutationa, vitaminas C e E",
-     "Redução de marcadores inflamatórios e de estresse oxidativo"
+     "Redução de marcadores inflamatórios e de estresse oxidativo",
+     "Melhora da sensibilidade a insulina e do controle glicemico"
     ],
     "observacoes": "Dose oral usual: 200 a 600 mg/dia (na Alemanha, formulações de 600 mg são aprovadas para neuropatia diabética). Melhor absorção em jejum (30-60 min antes das refeições). A forma R-ALA é a biologicamente ativa. Pode causar redução da glicemia - monitorar em diabéticos sob hipoglicemiantes/insulina. Efeitos adversos leves: náusea, desconforto gástrico, prurido. Relatos raros de hipoglicemia e de síndrome autoimune de insulina. Pode reduzir absorção/níveis de tiamina em deficientes. Doses orais usuais variam de 100 mg a 600-1800 mg/dia; a forma R-ALA tem maior atividade biológica que a mistura racêmica. A dose de 100 mg é conservadora/coadjuvante. Melhor absorvido com estômago vazio. Reportada associação rara com síndrome de insulina autoimune (hipoglicemia), mais descrita em populações asiáticas. Geralmente bem tolerado; efeitos adversos mais comuns são gastrointestinais.",
     "contraindicacoes": "Diabéticos sob insulina/hipoglicemiantes (risco de hipoglicemia - monitorar); Deficiência de tiamina (alcoolismo) - pode agravar; Gestação e lactação (segurança não plenamente estabelecida); Cautela em disfunção tireoidiana sob levotiroxina (possível interferência); Hipersensibilidade ao ácido tióctico; Histórico de síndrome de insulina autoimune (hipoglicemia); Deficiência de tiamina não corrigida (cautela); Gestação e lactação (dados limitados); Cautela em uso concomitante com quimioterápicos sem orientação oncológica",
@@ -318,19 +319,27 @@
      "N-Acetil-Cisteína + Ácido Alfa-lipóico — Sinergia: N-Acetil-Cisteína + Ácido Alfa-lipóico. Ácido alfa-lipoico",
      "Creatina monohidratada + Ácido Alfa-lipóico — Sinergia: Creatina monohidratada + Ácido Alfa-lipóico. Ácido alfa-lipoico (estudado para aumentar captação)",
      "Pinus Pinaster + Ácido Alfa-lipóico — Sinergia: Pinus Pinaster + Ácido Alfa-lipóico. Ácido alfa-lipóico (sinergia antioxidante)",
-     "Biotina + Ácido alfa lipóico — Sinergia: Ácido alfa lipóico + Biotina. Biotina (cuidado: doses altas de ALA podem competir/depletar biotina)"
+     "Biotina + Ácido alfa lipóico — Sinergia: Ácido alfa lipóico + Biotina. Biotina (cuidado: doses altas de ALA podem competir/depletar biotina)",
+     "Cardo mariano + Ácido alfa lipoico — Sinergia: Cardo mariano + Ácido alfa lipoico. Acido alfa lipoico (antioxidante e protecao hepatica)",
+     "Canela + Ácido alfa lipoico — Sinergia: Canela + Ácido alfa lipoico. Acido alfa lipoico (suporte glicemico/antioxidante)"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Curta, de aproximadamente 30 minutos no plasma; biodisponibilidade oral em torno de 30% devido a degradacao hepatica de primeira passagem e instabilidade” (ATIVOS.docx (Ácido alfa lipoico), ATIVOS.docx (Ácido alfa lipóico), resumo 253 (Ácido alfa lipóico), resumo 253 (Ácido alfa lipoico)); “Curta - aproximadamente 30 minutos no plasma após dose oral (eliminação rápida).” (ATIVOS.docx (Ácido Alfa-lipóico), resumo 253 (Ácido Alfa-lipóico)); “Curta - aproximadamente 30 minutos no plasma após dose oral (eliminação rápida); biodisponibilidade oral em torno de 30% devido a degradação hepática de primeira passagem e instabilidade.” (Versão 1 (Ácido Alfa-lipóico), exibido hoje na ficha); “Curta, aprox. 30 minutos no plasma; biodisponibilidade oral em torno de 30% devido à degradação hepática de primeira passagem e instabilidade.” (Versão 1 (Ácido alfa lipoico)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Booster Mitocondrial",
     "Celulite/Circulação I",
     "Celulite/Circulação II",
-    "Resistência Insulínica"
+    "Resistência Insulínica",
+    "Pós Criolipólise"
    ],
    "substancia_id": "acido-alfa-lipoico",
    "substancia_nome": "Ácido alfa lipóico",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -911,7 +920,10 @@
     "interacoes": [
      "Arginina + Glutamina - Sinergia: Glutamina + Arginina. Arginina"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aproximadamente 1 a 2 horas (clearance plasmático rápido; aminoácido semi-essencial sujeito a metabolismo de primeira passagem hepática e intestinal pela arginase).” (resumo 253 (Arginina), exibido hoje na ficha); “Não informada na ficha enviada.” (Versão 1 (Arginina)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Alopecia Areata",
@@ -919,7 +931,9 @@
    ],
    "substancia_id": "arginina",
    "substancia_nome": "Arginina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -1617,13 +1631,19 @@
      "Investigado para parâmetros metabólicos e de peso corporal (suporte a canetas emagrecedoras).",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Evidência diverge nas fontes: “Em estudos clínicos” (resumo 253 (Bifidobacterium breve), exibido hoje na ficha); “Aprovado ANVISA” (Versão 1 (Bifidobacterium breve)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Nao estabelecida (microrganismo vivo; colonizacao transitoria, eliminacao tipicamente em 1-3 semanas apos suspensao)” (resumo 253 (Bifidobacterium breve), exibido hoje na ficha); “Não estabelecida (organismo vivo; colonização transitória).” (Versão 1 (Bifidobacterium breve)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "bifidobacterium-breve",
    "substancia_nome": "Bifidobacterium breve",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -1702,27 +1722,41 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Probiótico bifidobacteriano que modula o eixo intestino-pele para suporte estético e digestivo.",
-    "o_que_e": "Bactéria probiótica láctica, Gram-positiva, anaeróbia (aerotolerante), do gênero Bifidobacterium, amplamente usada em alimentos fermentados e suplementos. Diversas cepas (ex.: BB-12, Bl-04, MG741) são bem caracterizadas. No contexto estético/flacidez é empregada na modulação do eixo intestino-pele, com dose típica de 1 bilhão (1 BLH) de UFC.",
+    "o_que_e": "Bactéria probiótica láctica, Gram-positiva, anaeróbia (aerotolerante), do gênero Bifidobacterium, amplamente usada em alimentos fermentados e suplementos. Diversas cepas (ex.: BB-12, Bl-04, MG741) são bem caracterizadas. No contexto estético/flacidez é empregada na modulação do eixo intestino-pele, com dose típica de 1 bilhão (1 BLH) de UFC. Bifidobacterium animalis subsp. lactis e uma bacteria probiotica Gram-positiva, anaerobica facultativa e produtora de acido latico, naturalmente residente do trato gastrointestinal humano, especialmente do colon. A cepa comercial mais documentada e a BB-12, com mais de 300 publicacoes cientificas e mais de 130 estudos clinicos em humanos. E amplamente usada em alimentos e suplementos por sua robustez tecnologica e tolerancia ao acido gastrico e aos sais biliares.",
     "beneficios": [
      "Modulação da microbiota e da barreira intestinal",
      "Redução da inflamação sistêmica de baixo grau (eixo intestino-pele)",
      "Suporte potencial à hidratação e elasticidade cutânea (cepa-dependente)",
      "Apoio à saúde digestiva e à imunidade de mucosa",
-     "Atenuação de marcadores de fotoenvelhecimento em modelos/estudos (cepa MG741)"
+     "Atenuação de marcadores de fotoenvelhecimento em modelos/estudos (cepa MG741)",
+     "Reequilibrio da microbiota intestinal e do colon",
+     "Reforco da funcao de barreira intestinal",
+     "Modulacao imunologica (aumento de IgA secretora)",
+     "Reducao de incidencia/duracao de infeccoes respiratorias agudas em alguns estudos",
+     "Atenuacao de disbiose associada a antibioticos",
+     "Suporte ao equilibrio vaginal e urinario quando associado a outras cepas (cistite, candida)",
+     "Producao de acidos graxos de cadeia curta"
     ],
-    "observacoes": "Dose das fórmulas de 1 BLH (10^9) UFC é modesta frente a doses de vários estudos clínicos (frequentemente 10^9 a 10^10 UFC/dia); efeito estético costuma depender da cepa específica e de uso continuado. Estável e seguro em populações saudáveis; pode causar flatulência/desconforto abdominal transitório. Manter cadeia/condições de conservação para garantir viabilidade. Uso oral.",
-    "contraindicacoes": "Imunossupressão grave, neutropenia ou pacientes críticos (risco raro de bacteremia/fungemia com probióticos); Cautela em portadores de cateter venoso central e neonatos prematuros; Intolerância eventual com sintomas gastrointestinais transitórios",
+    "observacoes": "Dose das fórmulas de 1 BLH (10^9) UFC é modesta frente a doses de vários estudos clínicos (frequentemente 10^9 a 10^10 UFC/dia); efeito estético costuma depender da cepa específica e de uso continuado. Estável e seguro em populações saudáveis; pode causar flatulência/desconforto abdominal transitório. Manter cadeia/condições de conservação para garantir viabilidade. Uso oral. Dose tipica de 1-10 bilhoes UFC/dia; a dose informada de 2 bilhoes UFC esta dentro da faixa usual. Geralmente bem tolerada; efeitos adversos leves e transitorios (flatulencia, distensao) nos primeiros dias. Armazenar conforme orientacao do fabricante (muitas cepas exigem refrigeracao ou protecao da umidade) e respeitar a contagem de UFC ate o fim da validade. Pode ser administrada com ou sem alimentos.",
+    "contraindicacoes": "Imunossupressão grave, neutropenia ou pacientes críticos (risco raro de bacteremia/fungemia com probióticos); Cautela em portadores de cateter venoso central e neonatos prematuros; Intolerância eventual com sintomas gastrointestinais transitórios; Cateter venoso central, endocardite ou valvulopatia (cautela); Sindrome do intestino curto/translocacao bacteriana; Cautela em prematuros e neonatos gravemente enfermos; Hipersensibilidade a componentes da formula (ex.: derivados lacteos no veiculo)",
     "sinergias": [
      "Streptococcus thermophilus e outros probióticos (fórmulas multicepa)",
      "Prebióticos/fibras (FOS, inulina) - efeito simbiótico",
      "Colágeno e antioxidantes (abordagem beauty-from-within)",
-     "Vitamina D e zinco (imunomodulação)"
+     "Vitamina D e zinco (imunomodulação)",
+     "Lactobacillus rhamnosus / L. acidophilus (formulas multicepas)",
+     "Bifidobacterium breve e outras bifidobacterias",
+     "Prebioticos (FOS, inulina, GOS) - efeito simbiotico",
+     "Lactobacillus reuteri / L. crispatus (eixo urogenital)"
     ],
-    "mecanismo": "Modula a microbiota intestinal e a barreira/função imune da mucosa, reduzindo inflamação sistêmica de baixo grau e estresse oxidativo que repercutem na pele via eixo intestino-pele. Pode aumentar a produção de ácidos graxos de cadeia curta e modular marcadores de fotoenvelhecimento, contribuindo para hidratação, elasticidade e integridade cutânea.",
+    "mecanismo": "Modula a microbiota intestinal e a barreira/função imune da mucosa, reduzindo inflamação sistêmica de baixo grau e estresse oxidativo que repercutem na pele via eixo intestino-pele. Pode aumentar a produção de ácidos graxos de cadeia curta e modular marcadores de fotoenvelhecimento, contribuindo para hidratação, elasticidade e integridade cutânea. Adere a mucosa intestinal e compete com patogenos por sitios de adesao e nutrientes (exclusao competitiva), reforca a funcao de barreira epitelial e modula a imunidade da mucosa aumentando a secrecao de IgA e regulando citocinas. Possui hidrolase de sais biliares e fermenta carboidratos produzindo acidos graxos de cadeia curta (acetato, lactato) que reduzem o pH luminal e inibem patogenos.",
     "pesquisas": [
      "Effects of Bifidobacterium animalis subsp. lactis Bl-04 on Skin Wrinkles and Dryness: A Randomized, Triple-Blinded, Placebo-Controlled Study - 2022",
      "Protective Effect of Bifidobacterium animalis subsp. lactis MG741 as Skin Photoaging Marker Modulator - 2022",
-     "Impact of gut microbiome on skin health: gut-skin axis observed through the lenses of therapeutics and skin diseases - 2022"
+     "Impact of gut microbiome on skin health: gut-skin axis observed through the lenses of therapeutics and skin diseases - 2022",
+     "Understanding the probiotic health benefits of Bifidobacterium animalis subsp. lactis, BB-12 - 2025",
+     "The Science behind the Probiotic Strain Bifidobacterium animalis subsp. lactis BB-12 - 2016",
+     "Bifidobacterium animalis subsp. lactis BB-12 Protects against Antibiotic-Induced Functional and Compositional Changes in Human Fecal Microbiome - 2021"
     ],
     "interacoes": [
      "Nenhuma interação documentada envolvendo este Probiótico."
@@ -1751,15 +1785,23 @@
       "frequencia": "1 sachê antes de dormir",
       "origem": "Protocolos Probiótico Anti-Inflamação e Probiótico Cândida Fase Ativa/Latente"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “1 BLH UFC” (ATIVOS.docx (Bifidobacterium animalis lactis), ATIVOS.docx (Bifidobacterium animalis subsp. lactis), resumo 253 (Bifidobacterium animalis subsp. lactis), resumo 253 (Bifidobacterium animalis lactis), Versão 1 (Bifidobacterium animalis subsp. lactis), Versão 1 (Bifidobacterium animalis lactis 1 BLH UFC)); “2 bilhões UFC” (resumo 253 (Bifidobacterium lactis), Versão 1 (Bifidobacterium lactis), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Evidência diverge nas fontes: “Em estudos clínicos” (ATIVOS.docx (Bifidobacterium animalis lactis), ATIVOS.docx (Bifidobacterium animalis subsp. lactis), resumo 253 (Bifidobacterium lactis), resumo 253 (Bifidobacterium animalis subsp. lactis), resumo 253 (Bifidobacterium animalis lactis), Versão 1 (Bifidobacterium animalis subsp. lactis), Versão 1 (Bifidobacterium animalis lactis 1 BLH UFC), exibido hoje na ficha); “Aprovado ANVISA” (Versão 1 (Bifidobacterium lactis)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Nao estabelecida (microrganismo vivo; colonizacao transitoria, eliminacao tipicamente em 1-3 semanas apos suspensao)” (ATIVOS.docx (Bifidobacterium animalis lactis), resumo 253 (Bifidobacterium lactis), resumo 253 (Bifidobacterium animalis lactis)); “Nao aplicavel (microrganismo vivo; nao possui meia-vida farmacologica - colonizacao/transito intestinal transitorio)” (ATIVOS.docx (Bifidobacterium animalis subsp. lactis), resumo 253 (Bifidobacterium animalis subsp. lactis), Versão 1 (Bifidobacterium animalis subsp. lactis), exibido hoje na ficha); “Não estabelecida (organismo vivo; colonização transitória).” (Versão 1 (Bifidobacterium lactis)); “Não estabelecida (microrganismo vivo; colonização transitória, eliminação tipicamente em 1 a 3 semanas após suspensão).” (Versão 1 (Bifidobacterium animalis lactis 1 BLH UFC)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [
     "Prevenção do Fotoenvelhecimento",
-    "Probiótico Fotoenvelhecimento Completo"
+    "Probiótico Fotoenvelhecimento Completo",
+    "Probiótico Cicatricial"
    ],
    "substancia_id": "bifidobacterium-lactis",
    "substancia_nome": "Bifidobacterium lactis",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -2188,10 +2230,16 @@
      "Extrato patenteado e padronizado do fruto do figo-da-índia (Opuntia ficus-indica L.), rico em betalainas (indicaxantina e betanina), antioxidantes, minerais e polifenóis.",
      "Dose estudada em humanos cerca de 1 g/dia; em fórmula composta usa-se cerca de 500 mg.",
      "Evidência clínica em humanos ainda limitada (poucos ensaios, parte deles patrocinados/pré-clínicos).",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Diuretic and antioxidant effects of Cacti-Nea, a dehydrated water extract from prickly pear fruit, in rats - 2010",
+     "The effect of cactus pear (Opuntia ficus-indica) on body weight and cardiovascular risk factors: a systematic review and meta-analysis of randomized clinical trials - 2015",
+     "Usefulness of Opuntia spp. on the Management of Obesity and Its Comorbidities - 2024"
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Nao estabelecida (extrato vegetal complexo; efeitos diureticos/antioxidantes observados de forma cronica, sem meia-vida farmacologica unica definida)” (Versão 2 (Cactin), resumo 253 (Cactin), exibido hoje na ficha); “Não estabelecida no material enviado (extrato vegetal complexo; efeito é funcional/cumulativo).” (Versão 1 (Cactin)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Acelerador Metabólico II",
@@ -2208,7 +2256,9 @@
    ],
    "substancia_id": "cactin",
    "substancia_nome": "Cactin",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -2433,32 +2483,42 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Extrato de chá verde rico em EGCG com ação termogênica e antioxidante.",
-    "o_que_e": "Camellia sinensis é a planta de cujas folhas se obtém o chá verde. O extrato é padronizado em polifenóis, especialmente catequinas como a epigalocatequina-3-galato (EGCG), além de conter cafeína natural. É amplamente usado em fórmulas de emagrecimento e sobrepeso por suas ações termogênica, antioxidante e de modulação do metabolismo lipídico.",
+    "o_que_e": "Camellia sinensis é a planta de cujas folhas se obtém o chá verde. O extrato é padronizado em polifenóis, especialmente catequinas como a epigalocatequina-3-galato (EGCG), além de conter cafeína natural. É amplamente usado em fórmulas de emagrecimento e sobrepeso por suas ações termogênica, antioxidante e de modulação do metabolismo lipídico. O extrato é amplamente utilizado em formulações orais por suas propriedades antioxidantes, termogênicas e lipolíticas. A padronização habitual é em polifenóis totais e/ou EGCG (frequentemente 40-50% de polifenóis).",
     "beneficios": [
      "Aumento da termogênese e da oxidação de gordura",
      "Auxílio modesto na redução de peso e circunferência abdominal",
      "Ação antioxidante potente (polifenóis/catequinas)",
      "Melhora de perfil lipídico e glicêmico em alguns estudos",
-     "Leve aumento de energia e foco (cafeína natural)"
+     "Leve aumento de energia e foco (cafeína natural)",
+     "Estímulo à termogênese e à lipólise (coadjuvante em celulite)",
+     "Inibição da 5-alfa-redutase relevante para queda capilar androgenética",
+     "Efeito anti-inflamatório e vasoprotetor",
+     "Modulação do metabolismo lipídico"
     ],
-    "observacoes": "Dose típica 200 mg/dia de extrato (efeito metabólico relevante em geral na faixa de 100-300 mg de EGCG/dia, frequentemente com cafeína). Efeito sobre peso é modesto e mais consistente com dieta e exercício. ALERTA DE HEPATOTOXICIDADE: extratos concentrados em jejum e altas doses foram associados a lesão hepática idiossincrática; a EFSA sinaliza risco com >=800 mg EGCG/dia e recomenda ingestão preferencialmente com alimentos. Cafeína pode causar insônia, taquicardia, ansiedade e elevação de PA. ANVISA reconhece o chá verde como planta medicinal/fitoterápico.",
-    "contraindicacoes": "Hepatopatia ou alteração de enzimas hepáticas (risco de hepatotoxicidade); Sensibilidade a cafeína, arritmias, hipertensão não controlada, insônia, ansiedade; Gestação e lactação (cafeína e redução de absorção de folato); Uso de anticoagulantes/antiplaquetários e de estimulantes; Anemia ferropriva (catequinas reduzem absorção de ferro não-heme; tomar longe de refeições ricas em ferro)",
+    "observacoes": "Dose típica 200 mg/dia de extrato (efeito metabólico relevante em geral na faixa de 100-300 mg de EGCG/dia, frequentemente com cafeína). Efeito sobre peso é modesto e mais consistente com dieta e exercício. ALERTA DE HEPATOTOXICIDADE: extratos concentrados em jejum e altas doses foram associados a lesão hepática idiossincrática; a EFSA sinaliza risco com >=800 mg EGCG/dia e recomenda ingestão preferencialmente com alimentos. Cafeína pode causar insônia, taquicardia, ansiedade e elevação de PA. ANVISA reconhece o chá verde como planta medicinal/fitoterápico. Atenção ao teor de EGCG: a EFSA estabeleceu que doses de EGCG iguais ou superiores a 800 mg/dia, na forma de suplemento, associam-se a elevação de transaminases e risco de hepatotoxicidade; o teor por dose deve ser controlado e a fórmula mantida bem abaixo desse limite. Recomenda-se monitorar função hepática em uso prolongado e evitar ingestão em jejum prolongado em indivíduos sensíveis.",
+    "contraindicacoes": "Hepatopatia ou alteração de enzimas hepáticas (risco de hepatotoxicidade); Sensibilidade a cafeína, arritmias, hipertensão não controlada, insônia, ansiedade; Gestação e lactação (cafeína e redução de absorção de folato); Uso de anticoagulantes/antiplaquetários e de estimulantes; Anemia ferropriva (catequinas reduzem absorção de ferro não-heme; tomar longe de refeições ricas em ferro); pode reduzir absorção de folato e ferro); Uso concomitante de anticoagulantes e de varfarina (cautela)",
     "sinergias": [
      "Cafeína",
      "L-teanina (foco e atenuação do efeito estimulante)",
      "Cromo (controle glicêmico)",
      "Capsaicina/pimenta (termogênese)",
-     "Id-alG e outros inibidores de lipase"
+     "Id-alG e outros inibidores de lipase",
+     "Ácido alfa-lipóico e Centella asiatica (protocolos de celulite)",
+     "Zinco, biotina e saw palmetto (Serenoa repens) em queda capilar",
+     "Vitamina C (estabiliza catequinas e amplia ação antioxidante)"
     ],
-    "mecanismo": "A EGCG inibe a enzima catecol-O-metiltransferase (COMT), prolongando a ação da noradrenalina e aumentando a termogênese e a oxidação de gorduras, efeito potencializado pela cafeína. As catequinas também reduzem a absorção de lipídios e exercem ação antioxidante.",
+    "mecanismo": "A EGCG inibe a enzima catecol-O-metiltransferase (COMT), prolongando a ação da noradrenalina e aumentando a termogênese e a oxidação de gorduras, efeito potencializado pela cafeína. As catequinas também reduzem a absorção de lipídios e exercem ação antioxidante. Na queda capilar, a EGCG é estudada por inibir a 5-alfa-redutase e modular a proliferação de células da papila dérmica e o ciclo folicular.",
     "pesquisas": [
      "Therapeutic effect of high-dose green tea extract on weight reduction: A randomized, double-blind, placebo-controlled clinical trial - 2016",
      "The safety of green tea and green tea extract consumption in adults - Results of a systematic review - 2018",
-     "Scientific opinion on the safety of green tea catechins (EFSA Panel on Food Additives and Nutrient Sources) - 2018"
+     "Scientific opinion on the safety of green tea catechins (EFSA Panel on Food Additives and Nutrient Sources) - 2018",
+     "Due to Risk of Liver Damage, EU Limits Green Tea Extract with EGCG in Foods - 2022",
+     "The promising effect of topical and oral epigallocatechin-3-gallate (EGCG) in hair growth / 5-alpha-reductase modulation studies - 2007"
     ],
     "interacoes": [
      "Camelia Sinensis + L-Teanina — Sinergia: Camelia Sinensis + L-Teanina. L-teanina (foco e atenuação do efeito estimulante)",
-     "Camelia Sinensis + Picolinato de cromo — Sinergia: Camelia Sinensis + Picolinato de cromo. Cromo (controle glicêmico)"
+     "Camelia Sinensis + Picolinato de cromo — Sinergia: Camelia Sinensis + Picolinato de cromo. Cromo (controle glicêmico)",
+     "Camellia sinensis + Vitamina C — Sinergia: Camellia sinensis + Vitamina C. Vitamina C (estabiliza catequinas e amplia ação antioxidante)"
     ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
@@ -2484,6 +2544,11 @@
       "observacao": "Dose acima da faixa típica da ficha (200 mg/dia de extrato); vale o alerta de hepatotoxicidade de extratos concentrados registrado na ficha.",
       "origem": "Protocolo Alopecia Androgênica"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “300mg” (ATIVOS.docx (Camellia sinensis), resumo 253 (Camellia sinensis), Versão 1 (Camellia sinensis)); “200mg” (ATIVOS.docx (Camelia Sinensis), resumo 253 (Camelia Sinensis), Versão 1 (Camelia Sinensis), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Evidência diverge nas fontes: “Em estudos clínicos” (ATIVOS.docx (Camellia sinensis), resumo 253 (Camellia sinensis), Versão 1 (Camellia sinensis)); “Aprovado ANVISA” (ATIVOS.docx (Camelia Sinensis), resumo 253 (Camelia Sinensis), Versão 1 (Camelia Sinensis), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “EGCG (principal catequina): aproximadamente 3-5 horas no plasma” (ATIVOS.docx (Camellia sinensis), resumo 253 (Camellia sinensis), Versão 1 (Camellia sinensis)); “Catequinas (EGCG) com meia-vida de aproximadamente 3 a 5 horas; cafeina associada com meia-vida de cerca de 3 a 7 horas.” (ATIVOS.docx (Camelia Sinensis), resumo 253 (Camelia Sinensis), Versão 1 (Camelia Sinensis), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [
@@ -2492,7 +2557,9 @@
    ],
    "substancia_id": "camellia-sinensis",
    "substancia_nome": "Camellia sinensis",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -2645,7 +2712,7 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Especiaria polifenólica usada como coadjuvante no controle glicêmico e metabólico.",
-    "o_que_e": "Casca seca de Cinnamomum, cassia e verum/zeylanicum; polifenóis e óleos essenciais, controle glicêmico e composição corporal; 200mg coadjuvante em gordura localizada.",
+    "o_que_e": "Casca seca de Cinnamomum, cassia e verum/zeylanicum; polifenóis e óleos essenciais, controle glicêmico e composição corporal; 200mg coadjuvante em gordura localizada. A canela e a casca seca de arvores do genero Cinnamomum, sendo as especies mais usadas a Cinnamomum cassia (canela-da-china) e a Cinnamomum verum/zeylanicum (canela-do-ceilao). Em formulacoes orais e empregada por seus polifenois e oleos essenciais, sobretudo em contextos de controle glicemico e composicao corporal. Na dose de 200 mg comparece como coadjuvante em formulas para gordura localizada e suporte metabolico.",
     "beneficios": [
      "Redução modesta da glicemia de jejum e pós-prandial",
      "Melhora discreta da sensibilidade à insulina (HOMA-IR)",
@@ -2653,7 +2720,7 @@
      "Ação antioxidante e anti-inflamatória",
      "Coadjuvante em gordura localizada e sobrepeso"
     ],
-    "observacoes": "Doses 200mg a 1-6g/dia pó; efeito glicêmico significativo mas modesto e heterogêneo; atenção cumarina elevada na C. cassia, TDI EFSA 0,1 mg/kg/dia, pode ser ultrapassado com doses altas crônicas; preferir extratos padronizados ou C. verum para uso prolongado; pode potencializar hipoglicemiantes.",
+    "observacoes": "Doses 200mg a 1-6g/dia pó; efeito glicêmico significativo mas modesto e heterogêneo; atenção cumarina elevada na C. cassia, TDI EFSA 0,1 mg/kg/dia, pode ser ultrapassado com doses altas crônicas; preferir extratos padronizados ou C. verum para uso prolongado; pode potencializar hipoglicemiantes. Doses fitoterapicas usuais variam de 200 mg a 1-6 g/dia de po de casca; o efeito glicemico em meta-analises e estatisticamente significativo mas clinicamente modesto e heterogeneo. Atencao critica ao teor de cumarina, elevado na C. cassia: o limite de ingestao diaria tolerável (TDI) da EFSA e 0,1 mg/kg/dia, podendo ser ultrapassado com doses altas de cassia em uso cronico.",
     "contraindicacoes": "Uso crônico altas doses C. cassia (hepatotoxicidade potencial); Hepatopatia prévia; Uso com hipoglicemiantes/insulina sem monitorização; Gestação e lactação; Alergia à canela ou bálsamo-do-peru",
     "sinergias": [
      "Ácido alfa lipóico",
@@ -2661,7 +2728,7 @@
      "Berberina",
      "Cardo mariano"
     ],
-    "mecanismo": "Procianidinas tipo-A e cinamaldeído potencializam sinalização da insulina, aumentam autofosforilação do receptor e GLUT4, podem inibir alfa-glicosidase, reduzindo pico glicêmico; efeitos termogênese e metabolismo lipídico modestos.",
+    "mecanismo": "Procianidinas tipo-A e cinamaldeído potencializam sinalização da insulina, aumentam autofosforilação do receptor e GLUT4, podem inibir alfa-glicosidase, reduzindo pico glicêmico; efeitos termogênese e metabolismo lipídico modestos. Efeitos sobre termogenese e metabolismo lipidico tambem sao descritos, porem de magnitude modesta.",
     "pesquisas": [
      "Safety of Cinnamon: An Umbrella Review... - 2022",
      "Cinnamon use in type 2 diabetes... - 2013",
@@ -2673,14 +2740,19 @@
      "Canela + Cardo mariano — Sinergia: Canela + Cardo mariano. Cardo mariano, eixo metabólico-hepático",
      "Canela + Ácido alfa lipóico — Sinergia: Canela + Ácido alfa lipóico. Ácido alfa lipóico, suporte glicêmico/antioxidante"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Nao estabelecida (cinamaldeido e acido cinamico apresentam meia-vida curta, de poucas horas; metabolitos polifenolicos tipo procianidinas tem cinetica nao bem definida)” (ATIVOS.docx (Canela), resumo 253 (Canela), exibido hoje na ficha); “Não estabelecida (cinamaldeído e ácido cinâmico meia-vida curta, poucas horas; procianidinas cinética não bem definida).” (Versão 1 (Canela)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Termogênico Completo"
    ],
    "substancia_id": "canela",
    "substancia_nome": "Canela",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -2758,7 +2830,7 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Extrato hepatoprotetor (silimarina) com efeito coadjuvante metabólico e na resistência à insulina.",
-    "o_que_e": "Extrato dos frutos/sementes com silimarina, flavonolignanas (silibinina A e B, silicristina, silidianina, isosilibinina); hepatoprotetor, coadjuvante em sobrepeso, esteatose hepática e resistência à insulina; 100mg coadjuvante, doses terapêuticas hepáticas maiores.",
+    "o_que_e": "Extrato dos frutos/sementes com silimarina, flavonolignanas (silibinina A e B, silicristina, silidianina, isosilibinina); hepatoprotetor, coadjuvante em sobrepeso, esteatose hepática e resistência à insulina; 100mg coadjuvante, doses terapêuticas hepáticas maiores. O cardo mariano (Silybum marianum) e uma planta cujo extrato dos frutos/sementes contem a silimarina, um complexo de flavonolignanas (silibinina A e B, silicristina, silidianina, isosilibinina). A dose de 100 mg corresponde a um aporte coadjuvante; doses terapeuticas hepaticas costumam ser maiores.",
     "beneficios": [
      "Hepatoproteção e redução ALT/AST na esteatose",
      "Melhora resistência à insulina e glicemia em diabéticos",
@@ -2766,7 +2838,7 @@
      "Redução MDA e hs-CRP em síndrome metabólica",
      "Coadjuvante em sobrepeso com componente hepático/metabólico"
     ],
-    "observacoes": "Biodisponibilidade baixa; fitossoma com fosfatidilcolina aumenta absorção; posologias 140 a 600mg/dia silimarina padronizada; 100mg coadjuvante; bem tolerada, GI leves e laxativo; pode inibir CYP/UGT in vitro, relevância clínica geralmente baixa.",
+    "observacoes": "Biodisponibilidade baixa; fitossoma com fosfatidilcolina aumenta absorção; posologias 140 a 600mg/dia silimarina padronizada; 100mg coadjuvante; bem tolerada, GI leves e laxativo; pode inibir CYP/UGT in vitro, relevância clínica geralmente baixa. Posologias clinicas variam tipicamente de 140 mg a 600 mg/dia de silimarina padronizada; a dose de 100 mg e coadjuvante. Bem tolerada; efeitos adversos mais comuns sao gastrointestinais leves e efeito laxativo. Pode inibir enzimas CYP/UGT in vitro, com potencial de interacao farmacologica (relevancia clinica geralmente baixa nas doses usuais).",
     "contraindicacoes": "Alergia Asteraceae/Compositae; Gestação e lactação; Cautela com medicamentos de janela terapêutica estreita metabolizados por CYP; Possível laxativo/GI em doses elevadas",
     "sinergias": [
      "Ácido alfa lipóico",
@@ -2774,7 +2846,7 @@
      "Vitamina E",
      "Canela e cromo"
     ],
-    "mecanismo": "Silimarina antioxidante, sequestro radicais livres, estabilização membranas hepatócitos, modula NF-kB, estimula síntese proteica/regeneração hepática; melhora resistência à insulina, esteatose e enzimas em NAFLD e DM2.",
+    "mecanismo": "Silimarina antioxidante, sequestro radicais livres, estabilização membranas hepatócitos, modula NF-kB, estimula síntese proteica/regeneração hepática; melhora resistência à insulina, esteatose e enzimas em NAFLD e DM2. No eixo metabolico, melhora a resistencia a insulina e reduz parametros de esteatose e enzimas hepaticas em pacientes com NAFLD e DM2.",
     "pesquisas": [
      "Silymarin is an ally against insulin resistance: A review - 2021",
      "Effects of silymarin on metabolic syndrome: a review - 2018",
@@ -2785,14 +2857,19 @@
      "Cardo mariano + Ácido alfa lipóico — Sinergia: Cardo mariano + Ácido alfa lipóico. Ácido alfa lipóico, antioxidante e proteção hepática",
      "Canela + Cardo mariano — Sinergia: Canela + Cardo mariano. Cardo mariano, eixo metabólico-hepático"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aprox. 6 horas para a silibinina (silybin), com eliminacao predominantemente biliar; baixa biodisponibilidade oral do extrato padrao” (ATIVOS.docx (Cardo mariano), resumo 253 (Cardo mariano), exibido hoje na ficha); “Aprox. 6 horas para silibinina, eliminação predominantemente biliar; baixa biodisponibilidade oral do extrato padrão.” (Versão 1 (Cardo mariano)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Pós Criolipólise"
    ],
    "substancia_id": "cardo-mariano",
    "substancia_nome": "Cardo mariano",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -3228,7 +3305,10 @@
      "Pó concentrado obtido por liofilização das cascas ricas em fitonutrientes, sem veículos ou excipientes (100% cereja, proporção 50:1).",
      "Ingrediente de marca registrada produzido pela Anderson Advanced Ingredients / Anderson Global Group em parceria com a Shoreline Fruit, com rastreabilidade até os pomares de Traverse City, Michigan (EUA).",
      "Padronizado em antocianinas para recuperação muscular, controle do ácido úrico e bem-estar.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Effects of powdered Montmorency tart cherry supplementation on an acute bout of intense lower body strength exercise in resistance trained males - 2015",
+     "Effects of Powdered Montmorency Tart Cherry Supplementation on Acute Endurance Exercise Performance in Aerobically Trained Individuals - 2014",
+     "Effects of Acute and One-Week Supplementation with Montmorency Tart Cherry Powder on Serum Uric Acid, hs-CRP and Oxidative Capacity - 2021"
     ],
     "interacoes": [
      {
@@ -3236,7 +3316,10 @@
       "descricao": "Sinergia: CherryPURE + Ômega 3. Ômega-3 (EPA/DHA) na modulação inflamatória pós-exercício"
      }
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Não estabelecida (antocianinas plasmáticas têm meia-vida curta, ~1,5 a 2 horas; efeitos clínicos persistem além da depuração plasmática)” (Versão 2 (CherryPURE), resumo 253 (CherryPURE), exibido hoje na ficha); “Não estabelecida no material enviado (extrato vegetal complexo; efeito funcional/cumulativo).” (Versão 1 (CherryPURE)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Climatério - Melhora do Sono",
@@ -3252,7 +3335,9 @@
    ],
    "substancia_id": "cherrypure",
    "substancia_nome": "CherryPURE",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -3412,7 +3497,9 @@
     "L cistina 20mg",
     "L-Cistina",
     "L-Cystine",
-    "dímero de L-cisteína"
+    "dímero de L-cisteína",
+    "Cys-Cys (dimero dissulfeto de cisteina)",
+    "Componente principal do Pantogar/Pantovigar"
    ],
    "via": "oral",
    "categoria": "Aminoácido",
@@ -3422,30 +3509,41 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Aminoácido sulfurado, bloco estrutural da queratina, usado como suporte para cabelos e unhas.",
-    "o_que_e": "L-Cistina é um aminoácido formado pela dimerização de duas moléculas de L-cisteína unidas por uma ponte dissulfeto. É um componente estrutural fundamental da queratina (cabelo e unhas) e da glutationa. É classicamente empregada em suplementos para saúde capilar, frequentemente associada a outros nutrientes. Na fórmula aparece na dose de 25mg, voltada a Queda Capilar.",
+    "o_que_e": "L-Cistina é um aminoácido formado pela dimerização de duas moléculas de L-cisteína unidas por uma ponte dissulfeto. É um componente estrutural fundamental da queratina (cabelo e unhas) e da glutationa. É classicamente empregada em suplementos para saúde capilar, frequentemente associada a outros nutrientes. Na fórmula aparece na dose de 25mg, voltada a Queda Capilar. E um aminoacido sulfurado e o principal componente estrutural da queratina, a proteina majoritaria do cabelo e das unhas. E o ativo aminoacidico classico das formulas de eflúvio telogeno (componente central do Pantogar/Pantovigar).",
     "beneficios": [
      "Suporte a síntese de queratina (força da fibra capilar e unhas)",
      "Coadjuvante em quadros de queda/fragilidade capilar (em fórmulas combinadas)",
      "Fonte de enxofre e precursor de cisteína",
-     "Contribuição para a síntese de glutationa (antioxidante)"
+     "Contribuição para a síntese de glutationa (antioxidante)",
+     "Substrato direto para sintese de queratina",
+     "Aumenta a taxa de cabelos em anageno no eflúvio telogeno (evidencia em estudo controlado com Pantogar)",
+     "Suporte estrutural a unhas e cabelo",
+     "Fonte de enxofre para pontes dissulfeto"
     ],
-    "observacoes": "Dose de 25mg é baixa em relação aos protocolos clínicos de queda capilar, que costumam usar L-cistina em centenas de mg combinada a vitaminas do complexo B, zinco e/ou extratos (ex.: associações com gelatina/queratina, pantotenato, biotina, medroxiprogesterona tópica não se aplica aqui). A evidência robusta vem de fórmulas combinadas (ex.: com Serenoa repens, óleo de semente de abóbora), não da L-cistina isolada. Geralmente bem tolerada; doses altas podem causar desconforto gastrintestinal. Cautela teórica em cistinúria/cálculos de cistina.",
-    "contraindicacoes": "Cistinúria / história de cálculos renais de cistina (cautela); Hipersensibilidade ao aminoácido ou excipientes; Dados limitados de segurança em doses altas na gestação/lactação",
+    "observacoes": "Dose de 25mg é baixa em relação aos protocolos clínicos de queda capilar, que costumam usar L-cistina em centenas de mg combinada a vitaminas do complexo B, zinco e/ou extratos (ex.: associações com gelatina/queratina, pantotenato, biotina, medroxiprogesterona tópica não se aplica aqui). A evidência robusta vem de fórmulas combinadas (ex.: com Serenoa repens, óleo de semente de abóbora), não da L-cistina isolada. Geralmente bem tolerada; doses altas podem causar desconforto gastrintestinal. Cautela teórica em cistinúria/cálculos de cistina. Dose tipica oral de 20 mg em formulas capilares; em ensaios classicos com Pantogar a cistina e usada em doses bem maiores (ex.: ~20 mg por capsula, multiplas capsulas/dia, somando dezenas a centenas de mg/dia) associada a pantotenato de calcio e levedura medicinal. Bem tolerada como nutriente. Manter ingestao hidrica adequada.",
+    "contraindicacoes": "Cistinúria / história de cálculos renais de cistina (cautela); Hipersensibilidade ao aminoácido ou excipientes; Dados limitados de segurança em doses altas na gestação/lactação; Cistinuria (risco de nefrolitiase por cistina); Hipersensibilidade ao produto; Cautela em insuficiencia renal com historico de calculos",
     "sinergias": [
      "Vitaminas do complexo B, especialmente B5 (pantotenato) e B7 (biotina)",
      "Zinco (cofator da síntese proteica e da saúde capilar)",
      "Metionina e taurina (aminoácidos sulfurados)",
      "Serenoa repens e óleo de semente de abóbora (protocolos de queda capilar)",
-     "Vitamina C (sinergia na síntese de colágeno/antioxidante)"
+     "Vitamina C (sinergia na síntese de colágeno/antioxidante)",
+     "Pantotenato de calcio (vitamina B5) - combinacao classica em formulas capilares",
+     "Metionina - aminoacido sulfurado precursor",
+     "Biotina e zinco - queratinizacao",
+     "Levedura medicinal/complexo B - cofatores do metabolismo do foliculo"
     ],
-    "mecanismo": "Fornece enxofre e cisteína para a síntese de queratina, cujas pontes dissulfeto dão resistência e estrutura à fibra capilar. Também é precursora da glutationa, principal antioxidante intracelular, contribuindo para a proteção do folículo piloso contra estresse oxidativo.",
+    "mecanismo": "Fornece enxofre e cisteína para a síntese de queratina, cujas pontes dissulfeto dão resistência e estrutura à fibra capilar. Também é precursora da glutationa, principal antioxidante intracelular, contribuindo para a proteção do folículo piloso contra estresse oxidativo. A oferta adequada de cistina/cisteina sustenta a sintese proteica das celulas da matriz do foliculo durante a fase anagena, ajudando a normalizar a razao anageno/telogeno no eflúvio telogeno.",
     "pesquisas": [
      "Efficacy and tolerability of an oral supplement containing amino acids, zinc and B vitamins in hair loss - 2023",
-     "Oral Supplementation with l-Cystine, Serenoa repens, Cucurbita pepo, and vitamins on hair density - 2025"
+     "Oral Supplementation with l-Cystine, Serenoa repens, Cucurbita pepo, and vitamins on hair density - 2025",
+     "Dietary supplement increases anagen hair rate in women with telogen effluvium: results of a double-blind, placebo-controlled trial (Pantogar - L-cistina + acido pantotenico + levedura medicinal) - 2006",
+     "The Role of Vitamins and Minerals in Hair Loss: A Review - 2019"
     ],
     "interacoes": [
      "Cistina L + Vitamina C - Sinergia: Cistina L + Vitamina C. Vitamina C (sinergia na síntese de colágeno/antioxidante)",
-     "Cistina L + Zinco quelado - Sinergia: Cistina L + Zinco quelado. Zinco (cofator da síntese proteica e da saúde capilar)"
+     "Cistina L + Zinco quelado - Sinergia: Cistina L + Zinco quelado. Zinco (cofator da síntese proteica e da saúde capilar)",
+     "L cistina + Pantotenato de cálcio — Sinergia: L cistina + Pantotenato de cálcio. Pantotenato de calcio (vitamina B5) - combinacao classica em formulas capilares Peptídeo"
     ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
@@ -3470,14 +3568,22 @@
       "frequencia": "1x ao dia, longe das refeições",
       "origem": "Protocolo Antiqueda Dose de Ataque"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “20mg” (ATIVOS.docx (L cistina), resumo 253 (L cistina), Versão 1 (L cistina 20mg)); “25mg” (ATIVOS.docx (Cistina L), resumo 253 (Cistina), resumo 253 (Cistina L), Versão 1 (Cistina), Versão 1 (Cistina L), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Evidência diverge nas fontes: “Aprovado ANVISA” (ATIVOS.docx (L cistina), resumo 253 (Cistina), resumo 253 (L cistina), Versão 1 (Cistina), Versão 1 (L cistina 20mg), exibido hoje na ficha); “Em estudos clínicos” (ATIVOS.docx (Cistina L), resumo 253 (Cistina L), Versão 1 (Cistina L)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Curta; rapido equilibrio com a cisteina no plasma (par redox cistina/cisteina), com meia-vida da ordem de poucas horas e turnover metabolico rapido.” (ATIVOS.docx (L cistina), resumo 253 (L cistina), Versão 1 (L cistina 20mg)); “Nao estabelecida (aminoacido endogeno; reduzida intracelularmente a cisteina e incorporada a proteinas/glutationa)” (ATIVOS.docx (Cistina L), resumo 253 (Cistina L), Versão 1 (Cistina L), exibido hoje na ficha); “Não estabelecida (aminoácido endógeno; rapidamente reduzido a cisteína e incorporado em proteínas/glutationa)” (resumo 253 (Cistina), Versão 1 (Cistina)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [
-    "Resistência e Espessura Capilar"
+    "Resistência e Espessura Capilar",
+    "Fortalecimento e Prevenção da Queda"
    ],
    "substancia_id": "cistina",
    "substancia_nome": "Cistina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -4252,7 +4358,7 @@
      "Suporte ao controle de peso em síndrome metabólica",
      "Suporte hepático e articular"
     ],
-    "observacoes": "Dose nas fórmulas: 200mg. A curcumina tem biodisponibilidade oral baixa; formulações otimizadas (com piperina/Bioperine, fitossomas, nanopartículas) aumentam a absorção. Geralmente bem tolerada; doses altas podem causar desconforto gastrointestinal. Cautela com anticoagulantes/antiplaquetários e em obstrução biliar/cálculos. Uso oral, reconstituição fácil.",
+    "observacoes": "Dose nas fórmulas: 200mg. A curcumina tem biodisponibilidade oral baixa; formulações otimizadas (com piperina/Bioperine, fitossomas, nanopartículas) aumentam a absorção. Geralmente bem tolerada; doses altas podem causar desconforto gastrointestinal. Cautela com anticoagulantes/antiplaquetários e em obstrução biliar/cálculos. Uso oral, reconstituição fácil. Dose nas fórmulas: 100 mg.",
     "contraindicacoes": "Uso de anticoagulantes/antiplaquetários (risco de sangramento); Obstrução das vias biliares e cálculos biliares; Cautela no perioperatório (suspender antes de cirurgia); Gestação em doses terapêuticas elevadas; Hipersensibilidade",
     "sinergias": [
      "Piperina (Bioperine) - aumenta biodisponibilidade",
@@ -4287,14 +4393,20 @@
       "observacao": "A ficha registra: \"Dose nas fórmulas: 200mg\".",
       "origem": "Protocolo Detox e Redução da Inflamação e ficha do ativo (Observações)"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “200mg” (ATIVOS.docx (Cúrcuma), resumo 253 (Cúrcuma), Versão 1 (Cúrcuma 200mg)); “100mg” (ATIVOS.docx (Curcuma), resumo 253 (Curcuma), Versão 1 (Curcuma), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [
-    "Detox e Redução da Inflamação"
+    "Detox e Redução da Inflamação",
+    "Redução do Processo Inflamatório"
    ],
    "substancia_id": "curcuma",
    "substancia_nome": "Cúrcuma",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": [
     "curcumina-lipossomica"
@@ -4581,16 +4693,28 @@
     ],
     "observacoes": "Dose de 250 mg/dia esta alinhada com a recomendacao da EFSA de 250 mg/dia de DHA+EPA para adultos saudaveis; para gestantes/lactantes recomenda-se +200 mg de DHA/dia adicionais. Tomar junto a refeicao com gordura melhora a absorcao. Doses muito altas de omega-3 (>3 g/dia) podem aumentar tempo de sangramento e causar desconforto gastrointestinal/eructacao. Conferir teor real de DHA por capsula (rotulo costuma trazer oleo total vs DHA). Estabilidade: oxida facilmente, preferir formulacoes com antioxidante (ex.: tocoferois) e proteger de luz/calor.",
     "contraindicacoes": "Hipersensibilidade ao produto ou a microalga de origem; Cautela em uso concomitante com anticoagulantes/antiagregantes (varfarina, AAS, DOACs) por potencial efeito sobre o sangramento em doses altas; Suspender antes de cirurgias de grande porte conforme orientacao medica (doses altas); Desconforto gastrointestinal em individuos sensiveis",
-    "sinergias": "EPA (acido eicosapentaenoico) - perfil omega-3 complementar; Vitamina E / tocoferois - protecao antioxidante contra oxidacao do acido graxo; Vitamina D - suporte conjunto a saude geral e neuroimune; Fosfatidilserina e colina - suporte cognitivo/estrutura de membrana neuronal",
+    "sinergias": [
+     "EPA (acido eicosapentaenoico) - perfil omega-3 complementar",
+     "Vitamina E / tocoferois - protecao antioxidante contra oxidacao do acido graxo",
+     "Vitamina D - suporte conjunto a saude geral e neuroimune",
+     "Fosfatidilserina e colina - suporte cognitivo/estrutura de membrana neuronal"
+    ],
     "mecanismo": "",
-    "pesquisas": "",
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "pesquisas": [],
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge nas fontes: “250 mg/dia esta alinhada com a” (Versão 2 (DHA vegetal)); “250mg” (resumo 253 (DHA vegetal), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Reposição para Veganos"
+   ],
    "substancia_id": "dha-vegetal",
    "substancia_nome": "DHA vegetal",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -4795,23 +4919,28 @@
    "ficha": {
     "descricao_curta": "Ativo de manipulação, monografia a revisar manualmente.",
     "o_que_e": "Dreonow C: ativo de manipulação — monografia a revisar manualmente.",
-    "beneficios": "",
+    "beneficios": [],
     "observacoes": "Sem dados de pesquisa automatizada; revisar manualmente.",
     "contraindicacoes": "—",
-    "sinergias": "",
+    "sinergias": [],
     "mecanismo": "",
     "pesquisas": [
      "Referências serão adicionadas em breve."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Categoria diverge nas fontes: “Nutracêutico” (Versão 2 (Dreonow C), Versão 1 (Dreonow C)); “Ativo patenteado” (resumo 253 (Dreonow C), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Detox e Redução da Inflamação"
    ],
    "substancia_id": "dreonow-c",
    "substancia_nome": "Dreonow C",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -5194,7 +5323,10 @@
      "Cobre + Ferro bisglicinato — Sinergia: Ferro bisglicinato + Cobre. Cobre (cofator do metabolismo do ferro).",
      "Ferro bisglicinato + Vitamina C — Sinergia: Ferro bisglicinato + Vitamina C. Vitamina C (ácido ascórbico) - aumenta a absorção."
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Existe uma ficha “Ferro Quelato” no ATIVOS.docx que não foi juntada aqui: o nome serve de apelido tanto para Ferro quelado quanto para Ferro bisglicinato. Decidir a qual substância ela pertence."
+    ]
    },
    "protocolos_mencionados": [
     "Fadiga e Baixa Energia",
@@ -5202,7 +5334,9 @@
    ],
    "substancia_id": "ferro-bisglicinato",
    "substancia_nome": "Ferro bisglicinato",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": [
     "ferro-injetavel-ev"
@@ -5253,14 +5387,21 @@
     "interacoes": [
      "Ferro Quelato + Vitamina C - Sinergia: Ferro Quelato + Vitamina C. Vitamina C (ácido ascórbico) - aumenta absorção"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge nas fontes: “10mg” (resumo 253 (Ferro quelado), Versão 1 (Ferro quelado), exibido hoje na ficha); “15mg” (resumo 253 (Ferro Quelato), Versão 1 (Ferro Quelato)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Nao estabelecida de forma classica (o ferro nao tem meia-vida convencional; e armazenado e reciclado pelo organismo, com perdas diarias minimas; absorcao regulada pelas reservas corporais)” (resumo 253 (Ferro quelado)); “Nao se aplica meia-vida plasmatica classica (o ferro nao e eliminado ativamente; turnover corporal lento, com perdas diarias de ~1-2 mg). A absorcao e regulada pela hepcidina/ferritina.” (resumo 253 (Ferro Quelato)); “Não estabelecida (mineral essencial com homeostase regulada; sem meia-vida clássica).” (Versão 1 (Ferro quelado)); “Não se aplica meia-vida plasmática clássica (o ferro não é eliminado ativamente; turnover corporal lento, com perdas diárias de cerca de 1 a 2 mg). A absorção é regulada pela hepcidina/ferritina.” (Versão 1 (Ferro Quelato), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Existe uma ficha “Ferro Quelato” no ATIVOS.docx que não foi juntada aqui: o nome serve de apelido tanto para Ferro quelado quanto para Ferro bisglicinato. Decidir a qual substância ela pertence."
+    ]
    },
    "protocolos_mencionados": [
     "Resistência e Espessura Capilar"
    ],
    "substancia_id": "ferro-quelado",
    "substancia_nome": "Ferro quelado",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": [
     "ferro-injetavel-ev"
@@ -5368,7 +5509,10 @@
     "interacoes": [
      "Nenhuma interação documentada envolvendo este peptídeo."
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge nas fontes: “Calame W et al. Gum arabic establishes prebiotic functionality in healthy human volunteers in a dose-dependent manner” (ATIVOS.docx (Fibregum B)); “5g” (resumo 253 (Fibregum B), Versão 1 (Fibregum B), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Integridade Intestinal Esportiva",
@@ -5376,7 +5520,9 @@
    ],
    "substancia_id": "fibregum-b",
    "substancia_nome": "Fibregum B",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -5430,7 +5576,7 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Fosfolipídio de membrana neuronal com suporte à cognição e à modulação do cortisol.",
-    "o_que_e": "A fosfatidilserina (PS) é um fosfolipídio aminado naturalmente presente nas membranas celulares, especialmente abundante no tecido cerebral, onde compõe a face interna da bicamada lipídica dos neurônios. Comercialmente é obtida principalmente a partir de lecitina de soja (ou de girassol), substituindo as antigas fontes de origem bovina. É um dos suplementos mais estudados para saúde cognitiva. O FDA concedeu qualified health claims para PS e declínio cognitivo/demência em idosos.",
+    "o_que_e": "A fosfatidilserina (PS) é um fosfolipídio aminado naturalmente presente nas membranas celulares, especialmente abundante no tecido cerebral, onde compõe a face interna da bicamada lipídica dos neurônios. Comercialmente é obtida principalmente a partir de lecitina de soja (ou de girassol), substituindo as antigas fontes de origem bovina. É um dos suplementos mais estudados para saúde cognitiva. O FDA concedeu qualified health claims para PS e declínio cognitivo/demência em idosos. Fosfolipídio de membrana neuronal com suporte à cognição e à modulação do cortisol.",
     "beneficios": [
      "Suporte à memória e à função cognitiva, especialmente em idosos",
      "Atenuação da elevação do cortisol induzida por estresse e exercício",
@@ -5446,7 +5592,7 @@
      "Magnésio e L-teanina (estresse/sono)",
      "Ginkgo biloba (memória)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Como componente estrutural das membranas neuronais, a PS favorece a fluidez de membrana, a sinalização celular, a liberação de neurotransmissores (acetilcolina, dopamina) e o metabolismo energético neuronal. Demonstra ainda capacidade de atenuar a resposta do eixo HPA, reduzindo a elevação do cortisol induzida pelo estresse físico e mental.",
     "pesquisas": [
      "Fosfolipídio aminado naturalmente presente nas membranas celulares, especialmente abundante no tecido cerebral, onde compõe a face interna da bicamada lipídica dos neurônios.",
      "Comercialmente é obtida principalmente a partir de lecitina de soja (ou de girassol), substituindo as antigas fontes de origem bovina.",
@@ -5454,9 +5600,13 @@
      "O FDA concedeu qualified health claims para PS e declínio cognitivo/demência em idosos.",
      "Segurança bem estabelecida em estudos de até 6-12 semanas com doses de até 600 mg/dia.",
      "Possível benefício em sintomas de TDAH (evidência preliminar).",
-     "Evidência: Aprovado FDA/EMA."
+     "Evidência: Aprovado FDA/EMA.",
+     "Phosphatidylserine and the human brain - 2015",
+     "The effects of phosphatidylserine on endocrine response to moderate intensity exercise - 2008",
+     "Phosphatidylserine, inflammation, and central nervous system diseases - 2022",
+     "FDA Qualified Health Claim for Phosphatidylserine and cognitive dysfunction/dementia - 2003"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
      {
@@ -5480,12 +5630,19 @@
       "frequencia": "1 dose pela manhã",
       "origem": "Protocolo Redução de Cortisol / Testosterona"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “300mg” (ATIVOS.docx (Fosfatilserina), Versão 2 (Fosfatilserina), resumo 253 (Fosfatilserina)); “200mg” (resumo 253 (Fosfatidilserina), Versão 1 (Fosfatidilserina), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Redução de Cortisol / Testosterona"
+   ],
    "substancia_id": "fosfatidilserina",
    "substancia_nome": "Fosfatidilserina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -5647,13 +5804,18 @@
      "Meia-vida: Não estabelecida de forma clássica no material enviado; compostos ativos têm meia-vida plasmática de poucas horas.",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aproximadamente 2 horas para 6-gingerol e seus metabolitos glucuronidados (eliminacao relativamente rapida)” (resumo 253 (Gengibre)); “Não estabelecida de forma clássica no material enviado; compostos ativos têm meia-vida plasmática de poucas horas.” (Versão 1 (Gengibre), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "gengibre",
    "substancia_nome": "Gengibre",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -5677,7 +5839,7 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Fibra viscosa do konjac que promove saciedade e auxilia no controle de peso, glicemia e colesterol.",
-    "o_que_e": "Fibra dietética solúvel altamente viscosa, polissacarídeo (glucose e manose) do tubérculo do konjac; uma das fibras mais hidrofílicas, absorve grande volume de água e forma gel viscoso; auxiliar em emagrecimento, controle glicêmico e lipídico e regulação intestinal; EFSA reconhece alegação para perda de peso e redução do colesterol; 500mg parte de aporte dividido ao longo do dia.",
+    "o_que_e": "Fibra dietética solúvel altamente viscosa, polissacarídeo (glucose e manose) do tubérculo do konjac; uma das fibras mais hidrofílicas, absorve grande volume de água e forma gel viscoso; auxiliar em emagrecimento, controle glicêmico e lipídico e regulação intestinal; EFSA reconhece alegação para perda de peso e redução do colesterol; 500mg parte de aporte dividido ao longo do dia. E uma das fibras mais hidrofilicas conhecidas, capaz de absorver grande volume de agua e formar um gel viscoso no trato gastrointestinal. A EFSA reconhece alegacao de saude para perda de peso (no contexto de dieta hipocalorica) e a reducao do colesterol; a dose de 500 mg e parte de um aporte que costuma ser dividido ao longo do dia.",
     "beneficios": [
      "Aumento da saciedade e redução da ingestão calórica",
      "Auxílio na perda de peso com dieta hipocalórica (alegação EFSA a partir de 3g/dia)",
@@ -5690,9 +5852,10 @@
     "sinergias": [
      "Psyllium e inulina",
      "Cromo picolinato",
-     "Dieta hipocalórica e proteína"
+     "Dieta hipocalórica e proteína",
+     "efeito aditivo sobre saciedade e perfil lipidico)"
     ],
-    "mecanismo": "Forma gel viscoso no estômago e intestino, aumenta saciedade e distensão gástrica, retarda esvaziamento gástrico e absorção de glicose e lipídios, sequestra ácidos biliares; fermentação colônica gera AGCC.",
+    "mecanismo": "Forma gel viscoso no estômago e intestino, aumenta saciedade e distensão gástrica, retarda esvaziamento gástrico e absorção de glicose e lipídios, sequestra ácidos biliares; fermentação colônica gera AGCC. A fermentacao colonica gera acidos graxos de cadeia curta com efeitos metabolicos adicionais.",
     "pesquisas": [
      "Scientific Opinion on konjac mannan and reduction of body weight - 2010",
      "Safety and Efficacy of Glucomannan for Weight Loss... - 2013",
@@ -5701,14 +5864,19 @@
     "interacoes": [
      "Cromo picolinato + Glucomannan — Sinergia: Cromo picolinato + Glucomannan. Cromo picolinato, controle glicêmico e apetite"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Nao estabelecida (fibra nao absorvida; nao sofre metabolismo sistemico, e fermentada parcialmente no colon e excretada)” (ATIVOS.docx (Glucomannan), resumo 253 (Glucomannan), exibido hoje na ficha); “Não estabelecida (fibra não absorvida; não sofre metabolismo sistêmico, fermentada parcialmente no cólon e excretada).” (Versão 1 (Glucomannan)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Inibição da Absorção de Gordura"
    ],
    "substancia_id": "glucomannan",
    "substancia_nome": "Glucomannan",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -5812,13 +5980,18 @@
      "Precursora de glutationa (antioxidante endógeno).",
      "Evidência: Em estudos clínicos."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aproximadamente 1 hora no plasma após administração oral; aminoácido com turnover rápido e amplo metabolismo de primeira passagem (intestino e fígado).” (resumo 253 (Glutamina), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; aminoácido com turnover plasmático rápido, em horas.” (Versão 1 (Glutamina)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "glutamina",
    "substancia_nome": "Glutamina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -5979,7 +6152,10 @@
     ],
     "mecanismo": "Os MCT C8 e C10 são absorvidos diretamente pela circulação portal e transportados até a mitocôndria hepática independentemente da carnitina, sofrendo rápida beta-oxidação e gerando corpos cetônicos (fonte energética alternativa ao cérebro e músculo). A goma acácia adicionada fornece fibra prebiótica, atuando de forma complementar no eixo intestino-cérebro.",
     "pesquisas": [
-     "Go MCT - ficha técnica do fornecedor (Compound Solutions / Galena) - sem ano especificado na fonte enviada"
+     "Go MCT - ficha técnica do fornecedor (Compound Solutions / Galena) - sem ano especificado na fonte enviada",
+     "Ashton JS et al. Supplementation of Regular Diet With Medium-Chain Triglycerides for Procognitive Effects: A Narrative Review - 2022",
+     "St-Onge MP, Bosarge A. Weight-loss diet that includes consumption of medium-chain triacylglycerol oil leads to a greater rate of weight and fat mass loss - 2008",
+     "Compound Solutions - goMCT product technical documentation (C8/C10 MCT + acacia fiber) - 2024"
     ],
     "interacoes": [
      "Nenhuma interação documentada envolvendo este peptídeo."
@@ -6159,13 +6335,18 @@
      "Historicamente associada a controvérsia da síndrome eosinofilia-mialgia (atribuída a contaminantes, não ao 5-HTP em si).",
      "Evidência: Em estudos clínicos."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aproximadamente 2-4 horas (referente ao 5-HTP, seu principio ativo)” (resumo 253 (Griffonia simplicifolia)); “Não estabelecida de forma clássica no material enviado; 5-HTP com ação curta e necessidade de uso contínuo.” (Versão 1 (Griffonia simplicifolia), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "griffonia-simplicifolia",
    "substancia_nome": "Griffonia simplicifolia",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -6288,7 +6469,8 @@
      "Cromo (controle glicêmico)",
      "Fibras solúveis (psyllium, glucomanano)",
      "Cafeína/termogênicos",
-     "Berberina (controle glicêmico)"
+     "Berberina (controle glicêmico)",
+     "Fibras soluveis (psyllium, glucomanana)"
     ],
     "mecanismo": "Os florotaninos do extrato inibem as enzimas digestivas lipase pancreática e alfa-amilase, reduzindo a digestão e absorção de gorduras e carboidratos da dieta. Isso diminui a carga calórica absorvida e atenua picos glicêmicos pós-prandiais, favorecendo a redução da massa gorda.",
     "pesquisas": [
@@ -6408,7 +6590,9 @@
      "Padronizado em 60% de nucleotídeos e estabilizado em goma acácia (goma arábica), uma fibra prebiótica.",
      "Combina nucleotídeos dietéticos (nutrientes semi-essenciais) com fibra prebiótica para suporte imunológico e intestinal.",
      "Possui certificações internacionais (gluten free, não-OGM, livre de alérgenos, BSE free).",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Ativo IMUNEL (Nexira Health) - Monografia tecnica do fornecedor - 2025",
+     "Dietary nucleotides and immune function (revisao do papel imunomodulador dos nucleotideos dieteticos) - 2004"
     ],
     "interacoes": [
      {
@@ -6443,6 +6627,10 @@
       "origem": "Ficha do ativo (Observações)",
       "revisao": true
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “200mg” (Versão 2 (Imunel), resumo 253 (Imunel)); “300mg” (Versão 1 (Imunel), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Nao estabelecida (mistura de nucleotideos exogenos e fibra prebiotica; nucleotideos sao incorporados/metabolizados via pools celulares).” (Versão 2 (Imunel), resumo 253 (Imunel), exibido hoje na ficha); “Não estabelecida no material enviado (nucleotídeos dietéticos incorporados ao metabolismo; efeito funcional).” (Versão 1 (Imunel)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [
@@ -6453,7 +6641,9 @@
    ],
    "substancia_id": "imunel",
    "substancia_nome": "Imunel",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -6553,14 +6743,19 @@
     "interacoes": [
      "DIM + Indol-3-carbinol — Sinergia: Indol-3-carbinol + DIM. DIM (metabólito ativo; uso complementar)."
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge nas fontes: “3-carbinol200mg” (ATIVOS.docx (Indol-)); “200mg” (resumo 253 (Indol-3-carbinol), Versão 1 (Indol-3-carbinol), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Excesso Estrogênico"
    ],
    "substancia_id": "indol-3-carbinol",
    "substancia_nome": "Indol-3-carbinol",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -6843,8 +7038,13 @@
     ],
     "observacoes": "Doses orais usuais de 500 a 2000 mg/dia (em fertilidade masculina, frequentemente 1-2 g de L-carnitina, isolada ou com L-acetilcarnitina); a dose de 500 mg/dose e bem tolerada e pode ser fracionada. Efeitos adversos leves: nausea, dor abdominal, odor corporal de peixe em doses altas. A biodisponibilidade oral e relativamente baixa (~15%). Cautela em nefropatas e em uso de anticoagulantes (varfarina).",
     "contraindicacoes": "Insuficiencia renal grave (acumulo e risco aumentado); Hipotireoidismo (pode interferir na acao do hormonio tireoidiano); Historico de convulsoes (relatos de reducao do limiar); Uso concomitante com anticoagulantes orais: monitorar INR; Gestacao e lactacao: usar apenas sob orientacao",
-    "sinergias": "L-Acetilcarnitina; Coenzima Q10 (energia mitocondrial e fertilidade); Zinco e Selenio (qualidade espermatica); Acido folico e vitaminas do complexo B",
-    "mecanismo": "",
+    "sinergias": [
+     "L-Acetilcarnitina",
+     "Coenzima Q10 (energia mitocondrial e fertilidade)",
+     "Zinco e Selenio (qualidade espermatica)",
+     "Acido folico e vitaminas do complexo B"
+    ],
+    "mecanismo": "Atua como transportador obrigatorio de acidos graxos de cadeia longa atraves da membrana mitocondrial interna (sistema carnitina-palmitoiltransferase / shuttle de carnitina), viabilizando a beta-oxidacao e a producao de ATP. Nos espermatozoides, fornece energia para a motilidade e exerce efeito antioxidante, reduzindo dano oxidativo aos gametas.",
     "pesquisas": [
      {
       "titulo": "Efficacy and Safety of Berberine Alone for Several Metabolic Diseases Besides Diabetes Mellitus: A Systematic Review and Meta-Analysis",
@@ -6857,7 +7057,10 @@
      {
       "titulo": "Efficacy of Berberine in Patients with Type 2 Diabetes Mellitus",
       "ano": "2008"
-     }
+     },
+     "Use of carnitine therapy in selected cases of male factor infertility: a double-blind crossover trial - 2003",
+     "L-carnitine and acetyl-L-carnitine in the treatment of male infertility: a systematic review - 2014",
+     "Role of L-carnitine in male infertility: a systematic review and meta-analysis - 2020"
     ],
     "interacoes": [
      {
@@ -7085,12 +7288,19 @@
       "observacao": "A ficha registra doses orais usuais de 500 a 2000 mg/dia e, em fertilidade masculina, frequentemente 1–2 g. A dose de 300 mg que aparecia numa fonte antiga não tem uso associado e ficou fora, aguardando ficha dela.",
       "origem": "Ficha do ativo (Observações)"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “500mg” (ATIVOS.docx (L-Carnitina), resumo 253 (L-Carnitina), exibido hoje na ficha); “300mg” (Versão 2 (L-Carnitina)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Fertilidade Masculina"
+   ],
    "substancia_id": "l-carnitina",
    "substancia_nome": "L-Carnitina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -7130,15 +7340,22 @@
      "Melatonina (qualidade do sono)",
      "Triptofano/5-HTP (humor e sono)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Modula neurotransmissores promovendo aumento de GABA, serotonina e dopamina, e atua como antagonista parcial dos receptores de glutamato (NMDA/AMPA), reduzindo excitotoxicidade. Aumenta a atividade das ondas cerebrais alfa, associada a um estado de relaxamento alerta sem sonolencia.",
     "pesquisas": [
      "Aminoácido não proteico (análogo da glutamina/glutamato) encontrado predominantemente nas folhas do chá verde (Camellia sinensis) e em alguns cogumelos.",
      "É hidrossolúvel, atravessa a barreira hematoencefálica e é amplamente utilizada como ativo nutracêutico para relaxamento sem sedação.",
      "Promove estado de relaxamento alerta (aumento das ondas alfa).",
      "Excelente perfil de segurança, mesmo em doses de até 900-1200mg/dia em estudos de curto prazo.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "L-theanine, a natural constituent in tea, and its effect on mental state - 2008",
+     "Effects of L-Theanine Administration on Stress-Related Symptoms and Cognitive Functions in Healthy Adults: A Randomized Controlled Trial - 2019",
+     "The effects of L-theanine (Suntheanine) on objective sleep quality in boys with ADHD - 2011",
+     "The combined effects of L-theanine and caffeine on cognitive performance and mood - 2008"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "L-theanina + Melatonina — Sinergia: L-theanina + Melatonina. Melatonina (qualidade do sono)",
+     "L-theanina + Magnésio dimalato — Sinergia: L-theanina + Magnésio dimalato. Magnesio (relaxamento e sono)"
+    ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
      {
@@ -7162,12 +7379,19 @@
       "frequencia": "1 dose ao dia pela manhã",
       "origem": "Protocolos TPM / Compulsão Alimentar e TPM Vitex"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “100mg” (ATIVOS.docx (L-theanina), Versão 2 (L-theanina), resumo 253 (L-theanina)); “300mg” (resumo 253 (L-Teanina), Versão 1 (L-Teanina), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Redução da Ansiedade Shot"
+   ],
    "substancia_id": "l-teanina",
    "substancia_nome": "L-Teanina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -7215,13 +7439,19 @@
      "Boa segurança em imunocompetentes, inclusive na gestação (dados tranquilizadores, mas individualizar).",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Evidência diverge nas fontes: “Em estudos clínicos” (resumo 253 (Lactobacillus Acidophilus), exibido hoje na ficha); “Aprovado ANVISA” (Versão 1 (Lactobacillus acidophilus)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Não estabelecida (colonização transitória; detectável nas fezes por dias a semanas após o uso, sem persistência permanente na maioria dos indivíduos).” (resumo 253 (Lactobacillus Acidophilus), exibido hoje na ficha); “Não estabelecida (organismo vivo; colonização transitória).” (Versão 1 (Lactobacillus acidophilus)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "lactobacillus-acidophilus",
    "substancia_nome": "Lactobacillus acidophilus",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -7316,8 +7546,11 @@
      "Antifungal Effect of Probiotic Lactobacillus casei on Drug-Resistant Candida albicans — 2023",
      "Probiotics as Antifungals in Mucosal Candidiasis — 2016"
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Categoria diverge nas fontes: “Alergia a componentes da formulação” (ATIVOS.docx (Lactobacillus casei)); “Probiotico” (resumo 253 (Lactobacillus casei), Versão 1 (Lactobacillus casei), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Probiótico Canetas Emagrecedoras",
@@ -7327,7 +7560,9 @@
    ],
    "substancia_id": "lactobacillus-casei",
    "substancia_nome": "Lactobacillus casei",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -7575,8 +7810,12 @@
      "Lactiplantibacillus plantarum: a comprehensive review on its mechanisms and probiotic potential — 2023",
      "Probiotics and the gut-skin axis: emerging evidence — 2021"
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Categoria diverge nas fontes: “Alergia a componentes da formulação” (ATIVOS.docx (Lactobacillus plantarum)); “Probiotico” (resumo 253 (Lactobacillus plantarum), Versão 1 (Lactobacillus plantarum), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Dose típica diverge nas fontes: “1 BLH UFC” (resumo 253 (Lactobacillus plantarum)); “1 bilhão UFC” (Versão 1 (Lactobacillus plantarum), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Elasticidade e Hidratação",
@@ -7586,7 +7825,9 @@
    ],
    "substancia_id": "lactobacillus-plantarum",
    "substancia_nome": "Lactobacillus plantarum",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -7633,13 +7874,20 @@
      "Produtor de reuterina com atividade antimicrobiana sobre patógenos.",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge nas fontes: “1 BLH UFC” (resumo 253 (Lactobacillus Reuteri)); “1 bilhão UFC” (Versão 1 (Lactobacillus reuteri), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Evidência diverge nas fontes: “Em estudos clínicos” (resumo 253 (Lactobacillus Reuteri), exibido hoje na ficha); “Aprovado ANVISA” (Versão 1 (Lactobacillus reuteri)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Não estabelecida (conceito de meia-vida não se aplica a probióticos; colonização transitória, normalmente detectável nas fezes por dias a algumas semanas após interrupção).” (resumo 253 (Lactobacillus Reuteri), exibido hoje na ficha); “Não estabelecida (organismo vivo; colonização transitória).” (Versão 1 (Lactobacillus reuteri)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "lactobacillus-reuteri",
    "substancia_nome": "Lactobacillus reuteri",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -7786,8 +8034,11 @@
      "New lactic acid bacteria for skin health via oral intake of heat-killed or live cells of Lactococcus lactis H61 - 2018",
      "Effects of ingesting milk fermented by Lactococcus lactis H61 on skin health (ensaio randomizado duplo-cego em mulheres japonesas) - 2014"
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Nao estabelecida” (resumo 253 (Lactococcus lactis)); “Não informada na ficha enviada.” (Versão 1 (Lactococcus lactis), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Elasticidade e Hidratação",
@@ -7796,7 +8047,9 @@
    ],
    "substancia_id": "lactococcus-lactis",
    "substancia_nome": "Lactococcus lactis",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -8383,8 +8636,12 @@
      "Effect of magnesium supplementation on women's health and well-being — 2021",
      "Effectiveness of Magnesium on Menstrual Symptoms Among Dysmenorrheic Patients (RCT 150/300 mg) — 2019"
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Categoria diverge nas fontes: “Anemias não ferroprivas (ex.: talassemia sem deficiência, anemia sideroblástica)” (ATIVOS.docx (Magnésio Quelato)); “Mineral” (resumo 253 (Magnésio quelado), resumo 253 (Magnésio Quelato), Versão 1 (Magnésio Quelato), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Nao estabelecida (homeostase regulada por excreção renal; magnésio sérico ~42h de turnover, sem meia-vida clássica)” (ATIVOS.docx (Magnésio Quelato), resumo 253 (Magnésio Quelato), Versão 1 (Magnésio Quelato)); “Nao estabelecida (homeostase regulada por excrecao renal; magnesio nao tem 'meia-vida' classica, com turnover corporal de semanas)” (resumo 253 (Magnésio quelado), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "SOP - Metabolismo de Glicose",
@@ -8394,7 +8651,9 @@
    ],
    "substancia_id": "magnesio-quelado",
    "substancia_nome": "Magnésio quelado",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -8844,15 +9103,20 @@
     "pesquisas": [
      "Catálogo Sovita / Micellage ECO - água micelar (literatura do fornecedor) - 2025"
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Categoria diverge nas fontes: “Nutracêutico” (ATIVOS.docx (Micellage), Versão 2 (Micellage)); “Outro” (resumo 253 (Micellage), Versão 1 (Micellage), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Espuma de Limpeza"
    ],
    "substancia_id": "micellage",
    "substancia_nome": "Micellage",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -9169,7 +9433,9 @@
     "N-Acetil-Cisteína 200mg",
     "N-acetil-L-cisteína",
     "N-acetyl-L-cysteine",
-    "NAC"
+    "NAC",
+    "N-acetylcysteine",
+    "Fluimucil (nome comercial de referência)"
    ],
    "via": "oral",
    "categoria": "Aminoacido",
@@ -9179,31 +9445,42 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Precursor da glutationa, mucolítico e antioxidante intracelular de uso oral consagrado.",
-    "o_que_e": "A N-acetilcisteína (NAC) é o derivado N-acetilado do aminoácido L-cisteína. É um composto antioxidante e mucolítico amplamente utilizado, com aprovação regulatória como medicamento (mucolítico e antídoto da intoxicação por paracetamol). Em doses nutracêuticas/manipuladas é empregada como precursor de glutationa, com aplicações em saúde intestinal, hepática, respiratória e capilar.",
+    "o_que_e": "A N-acetilcisteína (NAC) é o derivado N-acetilado do aminoácido L-cisteína. É um composto antioxidante e mucolítico amplamente utilizado, com aprovação regulatória como medicamento (mucolítico e antídoto da intoxicação por paracetamol). Em doses nutracêuticas/manipuladas é empregada como precursor de glutationa, com aplicações em saúde intestinal, hepática, respiratória e capilar. É reconhecida em farmacopeias e possui registro como medicamento, além de uso em suplementação manipulada. Em formulações da categoria Gestação costuma ser empregada em baixas doses (ex.: 100 mg) como antioxidante e doador de cisteína para síntese de glutationa.",
     "beneficios": [
      "Aumento da síntese de glutationa e capacidade antioxidante",
      "Ação mucolítica (fluidifica secreções respiratórias)",
      "Suporte hepático e detoxificação (antídoto do paracetamol)",
      "Suporte à saúde intestinal e à integridade de mucosa",
-     "Uso em saúde capilar pela redução do estresse oxidativo folicular"
+     "Uso em saúde capilar pela redução do estresse oxidativo folicular",
+     "Precursor de glutationa — suporte antioxidante e detox hepática",
+     "Antídoto na intoxicação por paracetamol (uso médico)",
+     "Adjuvante em condições com estresse oxidativo elevado"
     ],
-    "observacoes": "Biodisponibilidade oral baixa (~4-10%) devido a desacetilação na mucosa intestinal; pico plasmático em ~1 h. Doses orais usuais variam de 600 a 1200 mg/dia (a dose de 100 mg da fórmula é baixa, mais voltada a suporte antioxidante combinado). Geralmente bem tolerada; efeitos adversos mais comuns são gastrointestinais (náusea, dispepsia). Odor sulfuroso característico. Pode interferir em ensaios laboratoriais e na coagulação em doses altas.",
-    "contraindicacoes": "Hipersensibilidade a acetilcisteína; Asma/broncoespasmo (cautela, especialmente em formas inalatórias); Úlcera péptica ativa (cautela pela ação sobre o muco gástrico); Uso concomitante com nitroglicerina (potencialização de hipotensão/cefaleia)",
+    "observacoes": "Biodisponibilidade oral baixa (~4-10%) devido a desacetilação na mucosa intestinal; pico plasmático em ~1 h. Doses orais usuais variam de 600 a 1200 mg/dia (a dose de 100 mg da fórmula é baixa, mais voltada a suporte antioxidante combinado). Geralmente bem tolerada; efeitos adversos mais comuns são gastrointestinais (náusea, dispepsia). Odor sulfuroso característico. Pode interferir em ensaios laboratoriais e na coagulação em doses altas. Doses mucolíticas habituais 600-1200 mg/dia; como antioxidante/adjuvante doses menores (100-600 mg). Uso oral, reconstituição fácil. Em obstetrícia foi estudada como adjuvante (ex.: prevenção de parto prematuro associado a infecção, pré-eclâmpsia) sem sinal de teratogenicidade, porém o uso na gestação deve ser orientado por profissional. Pode reduzir levemente a agregação plaquetária em doses altas.",
+    "contraindicacoes": "Hipersensibilidade a acetilcisteína; Asma/broncoespasmo (cautela, especialmente em formas inalatórias); Úlcera péptica ativa (cautela pela ação sobre o muco gástrico); Uso concomitante com nitroglicerina (potencialização de hipotensão/cefaleia); Cautela em asma/broncoespasmo (raro broncoespasmo, sobretudo inalatório); Uso na gestação/lactação somente sob orientação profissional",
     "sinergias": [
      "Glicina e ácido glutâmico (cofatores da síntese de glutationa)",
      "Vitamina C e selênio (sistema antioxidante)",
-     "Zinco e biotina em fórmulas de saúde capilar"
+     "Zinco e biotina em fórmulas de saúde capilar",
+     "Ácido ascórbico (vitamina C) — regeneração de antioxidantes",
+     "Selênio e vitamina E (sistema glutationa)",
+     "Ácido alfa-lipoico"
     ],
-    "mecanismo": "Fornece cisteína, o aminoácido limitante na síntese de glutationa (GSH), elevando as defesas antioxidantes intracelulares. Seu grupo tiol livre neutraliza diretamente espécies reativas de oxigênio e rompe pontes dissulfeto (ação mucolítica, reduzindo a viscosidade do muco) e modula vias inflamatórias e a biodisponibilidade de óxido nítrico.",
+    "mecanismo": "Fornece cisteína, o aminoácido limitante na síntese de glutationa (GSH), elevando as defesas antioxidantes intracelulares. Seu grupo tiol livre neutraliza diretamente espécies reativas de oxigênio e rompe pontes dissulfeto (ação mucolítica, reduzindo a viscosidade do muco) e modula vias inflamatórias e a biodisponibilidade de óxido nítrico. Fornece grupos tiol (-SH) que rompem pontes dissulfeto do muco, reduzindo sua viscosidade (efeito mucolítico). Como precursora da cisteína, repõe os estoques de glutationa intracelular, atuando como antioxidante e na destoxificação hepática; também sequestra radicais livres diretamente e modula a inflamação.",
     "pesquisas": [
      "Pharmacokinetics of N-acetylcysteine in man - 1986",
      "Pharmacokinetics and bioavailability of reduced and oxidized N-acetylcysteine - 1992",
      "N-Acetylcysteine (NAC): Impacts on Human Health - 2021",
-     "Pharmacokinetics and Safety of Single and Multiple Doses of Oral N-Acetylcysteine in Healthy Chinese and Caucasian Volunteers - 2021"
+     "Pharmacokinetics and Safety of Single and Multiple Doses of Oral N-Acetylcysteine in Healthy Chinese and Caucasian Volunteers - 2021",
+     "N-acetylcysteine: a review of clinical usefulness (an old drug with new tricks) - 2021",
+     "The role of glutathione in human disease and the therapeutic use of N-acetylcysteine - 2019",
+     "Acetylcysteine for acetaminophen poisoning - 2008"
     ],
     "interacoes": [
      "N-AcetilCisteína + Taurina — Sinergia: Taurina + N-AcetilCisteína. N-acetilcisteína (NAC)",
-     "N-AcetilCisteína + Silimarina — Sinergia: Silimarina + N-AcetilCisteína. N-acetilcisteína (NAC) e glutationa (suporte de detoxificação hepática)"
+     "N-AcetilCisteína + Silimarina — Sinergia: Silimarina + N-AcetilCisteína. N-acetilcisteína (NAC) e glutationa (suporte de detoxificação hepática)",
+     "N-Acetil Cisteína + Ácido ascórbico — Sinergia: N-Acetil Cisteína + Ácido ascórbico. Ácido ascórbico (vitamina C) — regeneração de antioxidantes",
+     "N-Acetil Cisteína + Ácido Alfa-lipóico — Sinergia: N-Acetil Cisteína + Ácido Alfa-lipóico. Ácido alfa-lipoico"
     ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
@@ -9243,14 +9520,22 @@
       "observacao": "Faixa usual registrada na ficha; nenhum protocolo dela usa esta faixa — ela aparece nas fórmulas em 100/200/300 mg.",
       "origem": "Ficha do ativo (Observações e Benefícios)"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “100mg” (ATIVOS.docx (N-Acetil Cisteína), ATIVOS.docx (N-AcetilCisteína), Versão 2 (N-Acetil Cisteína), resumo 253 (N-AcetilCisteína), resumo 253 (N-Acetil Cisteína), Versão 1 (N-AcetilCisteína)); “300mg” (resumo 253 (NAC), Versão 1 (NAC), exibido hoje na ficha); “200mg” (resumo 253 (N-Acetil-Cisteína), Versão 1 (N-Acetil-Cisteína 200mg)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Evidência diverge nas fontes: “Aprovado ANVISA” (ATIVOS.docx (N-Acetil Cisteína), ATIVOS.docx (N-AcetilCisteína), Versão 2 (N-Acetil Cisteína), resumo 253 (N-AcetilCisteína), resumo 253 (N-Acetil Cisteína), Versão 1 (N-AcetilCisteína)); “Aprovado FDA/EMA” (resumo 253 (NAC), resumo 253 (N-Acetil-Cisteína), Versão 1 (NAC), Versão 1 (N-Acetil-Cisteína 200mg), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “~5,5 a 6,3 h (NAC total, via oral); fase de eliminacao tardia em torno de 2 h para a fracao reduzida; valores maiores (15-19 h) descritos para NAC total em alguns estudos” (ATIVOS.docx (N-AcetilCisteína), resumo 253 (N-AcetilCisteína), Versão 1 (N-AcetilCisteína), exibido hoje na ficha); “Aproximadamente 5,5-6 horas (NAC reduzido); cerca de 6 horas para a forma total” (resumo 253 (NAC), Versão 1 (NAC)); “Aproximadamente 5,6 horas (NAC total); cerca de 2 a 2,5 horas para NAC reduzida” (resumo 253 (N-Acetil-Cisteína), Versão 1 (N-Acetil-Cisteína 200mg)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [
-    "Resistência e Espessura Capilar"
+    "Resistência e Espessura Capilar",
+    "Queda Capilar na Gestação"
    ],
    "substancia_id": "n-acetilcisteina",
    "substancia_nome": "N-AcetilCisteína",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -9546,7 +9831,7 @@
      "Okralin - patented natural fat binder (okra and inulin), supported by a 12-week clinical study - 2024",
      "The effect of Abelmoschus esculentus L. (Okra) extract on glycemic and metabolic profile: a systematic review - 2022"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
    "protocolos_mencionados": [
@@ -9900,7 +10185,9 @@
     "Cr(pic)3",
     "Cromo picolinato",
     "Cromo trivalente quelado",
-    "Tripicolinato de cromo"
+    "Tripicolinato de cromo",
+    "Cr(III) picolinato",
+    "Chromax (marca patenteada, Nutrition 21)"
    ],
    "via": "oral",
    "categoria": "Oligoelemento",
@@ -9910,30 +10197,54 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Forma biodisponível do oligoelemento cromo, voltada ao suporte da sensibilidade à insulina e ao controle de desejos por doces.",
-    "o_que_e": "O picolinato de cromo é um complexo do cromo trivalente (Cr3+) com o ácido picolínico, usado como suplemento do oligoelemento essencial cromo. É uma das formas mais biodisponíveis de cromo para uso oral. Na dose de 200 mcg fornece o conteúdo típico de um suplemento diário do oligoelemento.",
+    "o_que_e": "O picolinato de cromo é um complexo do cromo trivalente (Cr3+) com o ácido picolínico, usado como suplemento do oligoelemento essencial cromo. É uma das formas mais biodisponíveis de cromo para uso oral. Na dose de 200 mcg fornece o conteúdo típico de um suplemento diário do oligoelemento. O cromo trivalente (Cr3+) participa do metabolismo de carboidratos, lipidios e da acao da insulina. Forma quelada de cromo que potencializa a acao da insulina e o controle glicemico.",
     "beneficios": [
      "Suporte à sensibilidade à insulina e ao controle glicêmico",
      "Possível redução do desejo por carboidratos/compulsão alimentar",
      "Coadjuvante em estratégias de manejo de peso e metabólico",
-     "Reposição do oligoelemento essencial cromo"
+     "Reposição do oligoelemento essencial cromo",
+     "Melhora a sensibilidade a insulina e o controle da glicemia",
+     "Reduz a compulsao por carboidratos e doces (craving)",
+     "Auxilia no metabolismo de carboidratos e lipidios",
+     "Suporte em resistencia insulinica e SOP",
+     "Possivel auxilio no manejo de peso associado a apetite"
     ],
-    "observacoes": "Posologia oral usual: 200 mcg/dia (faixa de estudos: 200 a 1000 mcg/dia). Geralmente seguro nessa dose; doses muito altas e prolongadas geraram raros relatos de eventos renais/hepáticos. A magnitude do efeito sobre glicemia e peso é modesta e inconsistente entre os ensaios. Pode interagir com hipoglicemiantes/insulina (monitorar glicemia) e com levotiroxina/antiácidos (espaçar a administração).",
-    "contraindicacoes": "Diabéticos em uso de insulina/hipoglicemiantes (risco de hipoglicemia, monitorar); Insuficiência renal ou hepática preexistente (cautela, evitar doses altas); Gravidez e lactação acima da ingestão adequada sem orientação; Possível interação com levotiroxina e antiácidos (espaçar)",
+    "observacoes": "Posologia oral usual: 200 mcg/dia (faixa de estudos: 200 a 1000 mcg/dia). Geralmente seguro nessa dose; doses muito altas e prolongadas geraram raros relatos de eventos renais/hepáticos. A magnitude do efeito sobre glicemia e peso é modesta e inconsistente entre os ensaios. Pode interagir com hipoglicemiantes/insulina (monitorar glicemia) e com levotiroxina/antiácidos (espaçar a administração). Dose tipica de suplementacao 25-200 mcg/dia; a IDR de cromo no Brasil/ANVISA e de 35 mcg (homens) e 25 mcg (mulheres). A dose de 25 mcg em formulas de Ciclos da Mulher cobre a necessidade diaria e auxilia controle glicemico e reducao de compulsao por doces, relevante na TPM e SOP. Bem tolerado nas doses fisiologicas; doses muito altas e cronicas devem ser evitadas. Acido picolinico melhora a absorcao do mineral.",
+    "contraindicacoes": "Diabéticos em uso de insulina/hipoglicemiantes (risco de hipoglicemia, monitorar); Insuficiência renal ou hepática preexistente (cautela, evitar doses altas); Gravidez e lactação acima da ingestão adequada sem orientação; Possível interação com levotiroxina e antiácidos (espaçar); Insuficiencia renal (eliminacao renal; evitar acumulo em doses altas); Cautela em doenca hepatica (raros relatos de hepatotoxicidade com doses elevadas); Interacao teorica com levotiroxina e antiacidos (separar horarios); Gestacao/lactacao: usar apenas dentro das necessidades nutricionais",
     "sinergias": [
      "Biotina (melhora de marcadores glicêmicos em estudos combinados)",
      "Magnésio (suporte metabólico/glicêmico)",
      "Gengibre e canela (modulação glicêmica)",
-     "Fibras como Cactin/Opuntia (controle pós-prandial)"
+     "Fibras como Cactin/Opuntia (controle pós-prandial)",
+     "Acido alfa-lipoico (melhora aditiva da sensibilidade insulinica)",
+     "Vanadio (acao insulino-mimetica complementar)",
+     "Biotina (sinergia no metabolismo da glicose - cromo+biotina)",
+     "Mio-inositol e magnesio (controle glicemico em SOP)",
+     "Vitamina C (favorece absorcao do cromo)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Potencializa a acao da insulina ao compor a cromodulina (substancia de baixo peso molecular que liga cromo), que amplifica a atividade tirosina-quinase do receptor de insulina, favorecendo a sinalizacao e a captacao de glicose. Resultado: melhora da sensibilidade insulinica e do controle glicemico.",
     "pesquisas": [
      "Complexo do cromo trivalente (Cr3+) com o ácido picolínico; uma das formas mais biodisponíveis de cromo para uso oral.",
      "Faixa de estudos: 200 a 1000 mcg/dia.",
      "A magnitude do efeito sobre glicemia e peso é modesta e inconsistente entre os ensaios.",
      "Biotina em combinação melhora marcadores glicêmicos em estudos combinados.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Chromium picolinate improves insulin sensitivity in obese subjects with polycystic ovary syndrome - 2006",
+     "The effect of chromium supplementation on insulin resistance: a systematic review and meta-analysis of RCTs - 2021",
+     "Effectiveness of mineral supplements (magnesium, chromium, zinc) on insulin resistance in PCOS - 2024"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Cromo picolinato + Fucus Vesiculosus — Sinergia: Fucus Vesiculosus + Cromo picolinato. Cromo picolinato (suporte ao metabolismo de carboidratos)",
+     "Cromo picolinato + Glucomannan — Sinergia: Glucomannan + Cromo picolinato. Cromo picolinato (controle glicemico e apetite)",
+     "Canela + Cromo picolinato — Sinergia: Canela + Cromo picolinato. Cromo picolinato (sinalizacao da insulina)",
+     "Cromo picolinato + Fittino — Sinergia: Fittino + Cromo picolinato. Cromo picolinato",
+     "Cromo picolinato + Irvingia Gabonensis — Sinergia: Irvingia Gabonensis + Cromo picolinato. Cromo picolinato (controle glicemico/apetite)",
+     "Cromo picolinato + Saffrim — Sinergia: Saffrim + Cromo picolinato. Cromo picolinato (controle da fissura por carboidratos)",
+     "Cromo picolinato + Vanádio quelado — Sinergia: Cromo picolinato + Vanádio quelado. Vanadio (acao insulino-mimetica complementar)",
+     "Cromo picolinato + Ácido Alfa-lipóico — Sinergia: Cromo picolinato + Ácido Alfa-lipóico. Acido alfa-lipoico (melhora aditiva da sensibilidade insulinica)",
+     "Cromo picolinato + Vitamina C — Sinergia: Cromo picolinato + Vitamina C. Vitamina C (favorece absorcao do cromo)",
+     "Biotina + Cromo picolinato — Sinergia: Cromo picolinato + Biotina. Biotina (sinergia no metabolismo da glicose - cromo+biotina)"
+    ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
      {
@@ -9954,12 +10265,21 @@
       "origem": "Protocolos de compulsão/apetite, Resistência Insulínica e SOP - Metabolismo de Glicose; ficha do ativo (posologia usual 200 mcg/dia)",
       "revisao": true
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “25mcg” (ATIVOS.docx (Cromo picolinato), Versão 2 (Cromo picolinato), resumo 253 (Cromo picolinato)); “200mcg” (resumo 253 (Picolinato de cromo), Versão 1 (Picolinato de cromo), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Categoria diverge nas fontes: “Mineral” (ATIVOS.docx (Cromo picolinato), Versão 2 (Cromo picolinato), resumo 253 (Cromo picolinato)); “Oligoelemento” (resumo 253 (Picolinato de cromo), Versão 1 (Picolinato de cromo), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Variavel; excrecao urinaria com cinetica multicompartimental (componentes de horas a dias); excrecao principalmente renal” (ATIVOS.docx (Cromo picolinato), resumo 253 (Cromo picolinato)); “Nao estabelecida com precisao; o cromo absorvido e excretado predominantemente por via urinaria em horas a dias” (resumo 253 (Picolinato de cromo), Versão 1 (Picolinato de cromo), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "SOP - Resistência Insulínica"
+   ],
    "substancia_id": "picolinato-de-cromo",
    "substancia_nome": "Picolinato de cromo",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": [
     "cromo-injetavel"
@@ -10125,7 +10445,10 @@
      "Piridoxal + Riboflavina - Sinergia: Piridoxal + Riboflavina. Riboflavina (B2), necessária à formação do PLP",
      "Magnésio dimalato + Piridoxal - Sinergia: Piridoxal + Magnésio dimalato. Magnésio (sinergia clássica para TPM e função neuromuscular)"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge nas fontes: “5-fosfato25mg” (ATIVOS.docx (Piridoxal)); “25mg” (resumo 253 (Piridoxal 5-fosfato), exibido hoje na ficha); “5-fosfato 25mg” (Versão 1 (Piridoxal)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Pós Criolipólise",
@@ -10134,7 +10457,9 @@
    ],
    "substancia_id": "piridoxal-5-fosfato",
    "substancia_nome": "Piridoxal 5-fosfato",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -10255,7 +10580,10 @@
     "interacoes": [
      "Coenzima Q10 + PQQ - Sinergia: Coenzima Q10 + PQQ. PQQ (sinergia na biogenese e funcao mitocondrial)"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Nao estabelecida” (Versão 2 (PQQ), resumo 253 (PQQ)); “Não informada na ficha enviada.” (Versão 1 (PQQ), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Biogênese Mitocondrial",
@@ -10265,7 +10593,9 @@
    ],
    "substancia_id": "pqq",
    "substancia_nome": "PQQ",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -10508,7 +10838,10 @@
      "Quercetina + Vitamina C - Sinergia: Quercetina + Vitamina C. Vitamina C (regenera a quercetina oxidada e melhora absorcao)",
      "Quercetina + Zinco quelado - Sinergia: Quercetina + Zinco quelado. Zinco (quercetina como ionoforo) e probioticos para saude intestinal"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aproximadamente 11-28 horas para a quercetina aglicona e seus conjugados plasmaticos (variavel conforme forma e individuo)” (resumo 253 (Quercetina), exibido hoje na ficha); “Não informada na ficha enviada.” (Versão 1 (Quercetina)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Anticelulítico I",
@@ -10517,7 +10850,9 @@
    ],
    "substancia_id": "quercetina",
    "substancia_nome": "Quercetina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -10539,13 +10874,13 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Composto aromático da framboesa com efeito termogênico/lipolítico demonstrado apenas em modelos pré-clínicos.",
-    "o_que_e": "A cetona de framboesa é composto fenólico aromático da framboesa vermelha, comercializada como termogênico, em geral sintética; evidências de adiposidade vêm de in vitro e roedores, escassa comprovação em humanos.",
+    "o_que_e": "A cetona de framboesa é composto fenólico aromático da framboesa vermelha, comercializada como termogênico, em geral sintética; evidências de adiposidade vêm de in vitro e roedores, escassa comprovação em humanos. A cetona de framboesa (raspberry ketone) e um composto fenolico aromatico responsavel pelo aroma caracteristico da framboesa vermelha (Rubus idaeus). A maior parte das evidencias de efeito sobre adiposidade provem de estudos in vitro e em roedores, com escassa comprovacao em humanos.",
     "beneficios": [
      "Possível estímulo à lipólise (pré-clínica)",
      "Possível aumento da secreção de adiponectina (modelos animais/celulares)",
      "Possível suporte à oxidação de gordura (não confirmado em humanos)"
     ],
-    "observacoes": "Dose típica 100mg; sem evidência clínica robusta em humanos; dados positivos majoritariamente pré-clínicos ou multi-ingredientes; geralmente bem tolerada, pode haver estímulo adrenérgico; coadjuvante de evidência fraca.",
+    "observacoes": "Dose típica 100mg; sem evidência clínica robusta em humanos; dados positivos majoritariamente pré-clínicos ou multi-ingredientes; geralmente bem tolerada, pode haver estímulo adrenérgico; coadjuvante de evidência fraca. Dose tipica em formulas: 100 mg. Importante: nao ha evidencia clinica robusta de eficacia em humanos para perda de gordura/peso; os dados positivos sao majoritariamente pre-clinicos (roedores, com doses muito altas) ou em formulas multi-ingredientes (impossivel isolar o efeito). Posicione como ativo coadjuvante de evidencia fraca.",
     "contraindicacoes": "Gestação e lactação; Cautela em doença cardiovascular, hipertensão e arritmias; Cautela com outros estimulantes simpaticomiméticos; Eficácia não comprovada, não usar isolado",
     "sinergias": [
      "Cafeína",
@@ -10559,7 +10894,7 @@
      "Eight weeks of supplementation with a multi-ingredient weight loss product... - 2013",
      "Raspberry ketone fails to reduce adiposity... - 2017"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
    "protocolos_mencionados": [
@@ -10943,7 +11278,7 @@
      "A rutina propriamente dita tem baixa biodisponibilidade oral e é amplamente metabolizada pela microbiota a quercetina e metabólitos fenólicos.",
      "Evidência: Em estudos clínicos."
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
      {
@@ -10967,12 +11302,17 @@
       "observacao": "Faixa oral usual registrada na ficha; a dose típica exibida hoje é 200 mg, sem protocolo associado.",
       "origem": "Ficha do ativo (Observações)"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “100mg” (resumo 253 (Rutina)); “200mg” (Versão 1 (Rutina), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "rutina",
    "substancia_nome": "Rutina",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -11019,13 +11359,18 @@
      "Risco raro mas relevante de fungemia em pacientes criticamente doentes, imunossuprimidos ou portadores de cateter venoso central.",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Nao aplicavel (microrganismo vivo); nao coloniza permanentemente o intestino e e eliminado nas fezes em 2-5 dias apos a interrupcao do uso.” (resumo 253 (Saccharomyces boulardii), exibido hoje na ficha); “Não estabelecida (levedura probiótica viva; colonização transitória, eliminada em dias após cessação).” (Versão 1 (Saccharomyces boulardii)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "saccharomyces-boulardii",
    "substancia_nome": "Saccharomyces boulardii",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -11280,13 +11625,18 @@
      "Auxílio na redução de anticorpos em tireoidite autoimune (estudos).",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Variável conforme a forma; meia-vida biológica de aproximadamente 100 dias (selênio corporal total); selenometionina incorpora-se a proteínas com retenção prolongada” (resumo 253 (Selênio), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; mineral-traço com retenção corporal e homeostase regulada.” (Versão 1 (Selênio)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "selenio",
    "substancia_nome": "Selênio",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -11779,7 +12129,7 @@
      "Increase of Skin-Ceramide Levels in Aged Subjects following a Short-Term Topical Application of Bacterial Sphingomyelinase from Streptococcus thermophilus - 2008",
      "The Role of Probiotics in Skin Health and Related Gut-Skin Axis: A Review - 2023"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
    "protocolos_mencionados": [
@@ -12002,7 +12352,10 @@
      "Extrato patenteado e padronizado das sementes de feno-grego (Trigonella foenum-graecum), comercializado pela Gencor, padronizado em saponinas furostanólicas (glicosídeos do tipo Fenuside).",
      "Ensaios clínicos demonstraram melhora de libido, função sexual e força muscular com 300 a 600 mg/dia por 8 a 12 semanas.",
      "Dose típica em fórmula de 300 mg, com estudos clínicos em 300 e 600 mg/dia.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Testofen, a specialised Trigonella foenum-graecum seed extract reduces age-related symptoms of androgen decrease, increases testosterone levels and improves sexual function in healthy aging males (RCT, 600 mg/dia, 12 semanas) - 2016",
+     "Physiological aspects of male libido enhanced by standardized Trigonella foenum-graecum extract and mineral formulation - 2011",
+     "Study backs Gencor's fenugreek extract (Testofen 300 mg e 600 mg/dia) as sports nutrition - 2017"
     ],
     "interacoes": [
      {
@@ -12030,7 +12383,10 @@
       "descricao": "Sinergia: Testofen + Tribulus terrestris. Tribulus terrestris"
      }
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Não estabelecida (extrato multicomponente; saponinas furostanólicas)” (Versão 2 (Testofen), resumo 253 (Testofen), exibido hoje na ficha); “Não estabelecida no material enviado.” (Versão 1 (Testofen)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Libido Masculina",
@@ -12043,7 +12399,9 @@
    ],
    "substancia_id": "testofen",
    "substancia_nome": "Testofen",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -12517,7 +12875,10 @@
     "interacoes": [
      "Magnésio dimalato + Vitamina B1 — Sinergia: Vitamina B1 + Magnésio dimalato. Magnésio (cofator para conversão em TPP)."
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aprox. 9-18 dias (meia-vida biologica corporal); plasmatica curta, de poucas horas. Vitamina hidrossolavel com pouco estoque corporal.” (ATIVOS.docx (Vitamina B1), resumo 253 (Vitamina B1)); “Aprox. 9-18 dias (meia-vida biológica corporal); plasmática curta, de poucas horas. Vitamina hidrossolúvel com pouco estoque corporal.” (Versão 1 (Vitamina B1), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Pós-Treino Ciclismo",
@@ -12525,7 +12886,9 @@
    ],
    "substancia_id": "vitamina-b1",
    "substancia_nome": "Vitamina B1",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -12685,13 +13048,18 @@
      "Limite superior tolerável (UL) do ácido nicotínico em adultos é de cerca de 35 mg/dia (forma livre) para evitar flushing.",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Curta; meia-vida plasmatica de aproximadamente 20-45 minutos para a niacina/nicotinamida (vitamina hidrossoluvel, excrecao renal rapida dos metabolitos)” (resumo 253 (Vitamina B3), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; vitamina hidrossolúvel com excreção renal rápida.” (Versão 1 (Vitamina B3)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "vitamina-b3",
    "substancia_nome": "Vitamina B3",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -12739,13 +13107,18 @@
      "Uso comum em fórmulas de queda capilar, pelo apoio à saúde capilar e à síntese de queratina.",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Curta; depuração renal rápida da forma livre (algumas horas). O coenzima A intracelular tem turnover mais lento. Não há acúmulo tóxico relevante por ser hidrossolúvel.” (resumo 253 (Vitamina B5), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; vitamina hidrossolúvel com excreção renal rápida, sem acúmulo significativo.” (Versão 1 (Vitamina B5)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "vitamina-b5",
    "substancia_nome": "Vitamina B5",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -12963,13 +13336,18 @@
      "Limite superior tolerado para adultos: 4000 UI/dia sem monitoramento.",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Vitamina D3 circulante: alguns dias; metabolito 25- hidroxivitamina D (25-OH-D): aproximadamente 2 a 3 semanas; calcitriol (1,25-OH2-D): cerca de 4 a 6 horas” (resumo 253 (Vitamina D3), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; a forma de estoque 25-hidroxivitamina D tem meia-vida de cerca de 15 a 25 dias.” (Versão 1 (Vitamina D3)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "vitamina-d3",
    "substancia_nome": "Vitamina D3",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -13015,13 +13393,18 @@
      "Doses elevadas e prolongadas (>400 UI/dia) foram associadas em metanálises a possível aumento de mortalidade por todas as causas e a risco hemorrágico, especialmente com anticoagulantes.",
      "Evidência: Aprovado ANVISA."
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Meia-vida diverge nas fontes: “Aproximadamente 48 a 60 horas (alfa-tocoferol plasmático)” (resumo 253 (Vitamina E)); “Não estabelecida de forma clássica no material enviado; vitamina lipossolúvel com retenção tecidual prolongada.” (Versão 1 (Vitamina E), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [],
    "substancia_id": "vitamina-e",
    "substancia_nome": "Vitamina E",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -13077,7 +13460,10 @@
      "Magnésio dimalato + Vitamina K2 - Sinergia: Vitamina K2 + Magnésio dimalato. Magnesio",
      "Boro + Vitamina K2 - Sinergia: Vitamina K2 + Boro. Boro"
     ],
-    "reconstituicao": "Fácil"
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge nas fontes: “MK-780mcg” (ATIVOS.docx (Vitamina K2), Versão 1 (Vitamina K2)); “80mcg” (resumo 253 (Vitamina K2 MK-7), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
+    ]
    },
    "protocolos_mencionados": [
     "Climatério - Saúde Óssea",
@@ -13086,7 +13472,9 @@
    ],
    "substancia_id": "vitamina-k2-mk-7",
    "substancia_nome": "Vitamina K2 MK-7",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -13641,6 +14029,10 @@
       "observacao": "A ficha registra: \"Dose da fórmula: 20 mg de zinco elementar/dia\".",
       "origem": "Ficha do ativo (Observações) e protocolos de alopecia, antiqueda, acne, fertilidade e testosterona"
      }
+    ],
+    "pendencias": [
+     "Dose típica diverge nas fontes: “20mg” (ATIVOS.docx (Zinco Quelato), resumo 253 (Zinco Quelato), Versão 1 (Zinco Quelato)); “15mg” (resumo 253 (Zinco quelado), Versão 1 (Zinco quelado), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
+     "Meia-vida diverge nas fontes: “Nao estabelecida (homeostase regulada por metalotioneina; nao segue cinetica de meia-vida classica)” (ATIVOS.docx (Zinco Quelato), resumo 253 (Zinco Quelato), Versão 1 (Zinco Quelato)); “Nao estabelecida de forma classica (mineral essencial com homeostase regulada); a meia-vida biologica do pool corporal e longa, estimada em torno de 280 dias para o zinco corporal total.” (resumo 253 (Zinco quelado), Versão 1 (Zinco quelado), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
    "protocolos_mencionados": [
@@ -13649,7 +14041,9 @@
    ],
    "substancia_id": "zinco-quelado",
    "substancia_nome": "Zinco quelado",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": [
     "zinco-injetavel"

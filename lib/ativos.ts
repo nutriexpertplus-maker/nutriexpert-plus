@@ -54,6 +54,8 @@ export type FichaAtivo = {
   reconstituicao?: string;
   classificacao?: string;
   notas_importacao?: string[];
+  /** Divergências entre as fontes da proprietária, aguardando decisão dela. */
+  pendencias?: string[];
 };
 
 export type MencaoProtocoloInjetavel = {

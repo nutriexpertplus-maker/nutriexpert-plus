@@ -202,6 +202,16 @@ export default function FichaAtivo({
               {ficha.reconstituicao && <div><dt>Reconstituição</dt><dd>{ficha.reconstituicao}</dd></div>}
             </dl>
           </Bloco>
+          {ficha.pendencias && ficha.pendencias.length > 0 && (
+            <Bloco titulo="Conferência pendente — decidir depois">
+              <p className="dose-legenda">
+                As fichas desta substância divergem nestes pontos. Nenhuma
+                versão foi escolhida na mesclagem; a ficha exibe o valor de
+                hoje até a proprietária decidir.
+              </p>
+              <Lista itens={ficha.pendencias} />
+            </Bloco>
+          )}
           {ficha.notas_importacao && ficha.notas_importacao.length > 0 && (
             <Bloco titulo="Notas de importação e revisão"><Lista itens={ficha.notas_importacao} /></Bloco>
           )}
