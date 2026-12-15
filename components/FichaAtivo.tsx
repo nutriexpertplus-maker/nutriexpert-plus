@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, BookOpenCheck, FlaskConical, Link2, ScrollText } from "lucide-react";
 import { rotuloCategoria, rotuloVia } from "@/lib/texto";
-import type { Ativo, Interacao, InteracaoEspelhada, MencaoProtocoloInjetavel } from "@/lib/ativos";
+import type { Ativo, Interacao, InteracaoEspelhada, MencaoProtocolo } from "@/lib/ativos";
 import type { ProtocoloDoAtivo } from "@/lib/protocolos";
 
 const ABAS = [
@@ -124,10 +124,11 @@ export default function FichaAtivo({
 }) {
   const [aba, setAba] = useState<Aba>(abaInicial);
   const ficha = ativo.ficha;
-  const mencoesInjetaveis = ativo.protocolos_mencionados.filter(
-    (m): m is MencaoProtocoloInjetavel => typeof m !== "string",
+  const mencoes = ativo.protocolos_mencionados.filter(
+    (m): m is MencaoProtocolo => typeof m !== "string",
   );
-  const totalProtocolos = protocolos.length + mencoesInjetaveis.length;
+  const totalProtocolos = protocolos.length + mencoes.length;
+  const rotuloMencao = ativo.via === "peptideo" ? "peptídeo" : "injetável";
 
   return (
     <div>
@@ -166,6 +167,23 @@ export default function FichaAtivo({
             </div>
           </section>
         )}
+        {ficha.tabela_titulacao && ficha.tabela_titulacao.length > 0 && (
+          <section className="ficha-secao" aria-label="Tabela de titulação">
+            <h3>Tabela de Titulação</h3>
+            <p className="dose-legenda">
+              Escalada de dose conforme a ficha da proprietária, etapa a etapa.
+            </p>
+            <div className="dose-grade">
+              {ficha.tabela_titulacao.map((etapa, i) => (
+                <article className="dose-card" key={`${etapa.dose}-${i}`}>
+                  <h4>Etapa {i + 1}</h4>
+                  <span className="dose-pilula">{etapa.dose}</span>
+                  {etapa.periodo && <p>{etapa.periodo}</p>}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         {ficha.linha_tempo_resultados && ficha.linha_tempo_resultados.length > 0 && (
           <section className="ficha-secao" aria-label="Linha do tempo de resultados">
             <h3>Linha do Tempo de Resultados</h3>
@@ -194,7 +212,7 @@ export default function FichaAtivo({
           <Bloco titulo="Também conhecido como"><Lista itens={ativo.apelidos} /></Bloco>
           <Bloco titulo="Classificação">
             <dl className="ativo-dados">
-              <div><dt>Categoria</dt><dd>{rotuloCategoria(ativo.categoria)}</dd></div>
+              <div><dt>{ativo.via === "peptideo" ? "Área / objetivo" : "Categoria"}</dt><dd>{rotuloCategoria(ativo.categoria)}</dd></div>
               <div><dt>Dose típica</dt><dd>{ativo.dose_tipica ? <span className="dose-destaque">{ativo.dose_tipica}</span> : "Não informado"}</dd></div>
               <div><dt>Evidência</dt><dd>{ativo.evidencia || "Não informado"}</dd></div>
               <div><dt>Apresentação</dt><dd>{rotuloVia(ativo.via)}</dd></div>
@@ -260,28 +278,29 @@ export default function FichaAtivo({
             </div>
           )}
 
-          {ativo.via === "injetavel" && (
+          {(ativo.via === "injetavel" || ativo.via === "peptideo") && (
             <>
               <div className="painel painel-mencoes">
-                <h2>Protocolos injetáveis mencionados na ficha ({mencoesInjetaveis.length})</h2>
+                <h2>Protocolos de {rotuloMencao} mencionados na ficha ({mencoes.length})</h2>
                 <p>
-                  São menções vindas da ficha do injetável (título, objetivo e frequência).
-                  O protocolo injetável completo ainda não foi importado para a Biblioteca
+                  São menções vindas da ficha do {rotuloMencao} (título, objetivo e
+                  {ativo.via === "peptideo" ? " duração" : " frequência"}).
+                  O protocolo completo ainda não foi importado para a Biblioteca
                   de Protocolos, por isso estas menções ainda não têm página própria nem link.
                 </p>
               </div>
-              {mencoesInjetaveis.length > 0 ? (
+              {mencoes.length > 0 ? (
                 <div className="grade-ativos">
-                  {mencoesInjetaveis.map((mencao, i) => (
+                  {mencoes.map((mencao, i) => (
                     <article className="ativo-card" key={`${mencao.titulo}-${i}`}>
                       <div className="ativo-card-topo">
-                        <span className="selo">Protocolo injetável mencionado</span>
+                        <span className="selo">Protocolo de {rotuloMencao} mencionado</span>
                         <span className="selo selo-incompleta">Composição ainda não importada</span>
                       </div>
                       <h2>{mencao.titulo}</h2>
                       <p className="ativo-descricao">{mencao.objetivo}</p>
                       <dl className="ativo-dados">
-                        <div><dt>Frequência de uso</dt><dd>{mencao.frequencia_uso}</dd></div>
+                        <div><dt>{ativo.via === "peptideo" ? "Duração" : "Frequência de uso"}</dt><dd>{mencao.frequencia_uso}</dd></div>
                       </dl>
                     </article>
                   ))}
@@ -289,8 +308,8 @@ export default function FichaAtivo({
               ) : (
                 <div className="estado-vazio">
                   <ScrollText size={34} aria-hidden />
-                  <h2>Nenhum protocolo injetável mencionado</h2>
-                  <p>A ficha deste injetável não menciona nenhum protocolo injetável.</p>
+                  <h2>Nenhum protocolo de {rotuloMencao} mencionado</h2>
+                  <p>A ficha deste {rotuloMencao} não menciona nenhum protocolo.</p>
                 </div>
               )}
             </>

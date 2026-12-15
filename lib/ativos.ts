@@ -40,6 +40,8 @@ export type Interacao =
 export type FichaAtivo = {
   dose_por_indicacao?: DosePorIndicacao[];
   linha_tempo_resultados?: LinhaTempoResultado[];
+  /** Etapas de titulação (ex.: Tirzepatida, Semaglutida). */
+  tabela_titulacao?: { dose: string; periodo?: string }[];
   descricao_curta?: string;
   o_que_e?: string;
   beneficios?: string | string[];
@@ -58,12 +60,14 @@ export type FichaAtivo = {
   pendencias?: string[];
 };
 
-export type MencaoProtocoloInjetavel = {
+/** Menção a protocolo ainda sem composição importada (injetável/peptídeo). */
+export type MencaoProtocolo = {
   titulo: string;
   objetivo: string;
   frequencia_uso: string;
-  via: "injetavel";
+  via: string;
 };
+export type MencaoProtocoloInjetavel = MencaoProtocolo;
 
 /**
  * Cada registro é uma APRESENTAÇÃO de uma substância (oral, injetável
@@ -87,7 +91,7 @@ export type Ativo = {
   componentes: string[];
   relacoes: string[];
   ficha: FichaAtivo;
-  protocolos_mencionados: (string | MencaoProtocoloInjetavel)[];
+  protocolos_mencionados: (string | MencaoProtocolo)[];
 };
 
 export const ATIVOS = (dados as { ativos: Ativo[] }).ativos;
@@ -179,10 +183,19 @@ function extrairInteracoes(ativo: Ativo): InteracaoExtraida[] {
         ? [interacoes]
         : []
       : interacoes;
+  // Sinergias listadas como "A + B — texto" também espelham.
+  const sinergias = ativo.ficha.sinergias;
+  const itensSinergia: Interacao[] = !sinergias
+    ? []
+    : typeof sinergias === "string"
+      ? sinergias.trim()
+        ? [sinergias]
+        : []
+      : sinergias;
   const proprios = nomesProprios(ativo);
   const extraidas: InteracaoExtraida[] = [];
 
-  for (const item of itens) {
+  for (const item of [...itens, ...itensSinergia]) {
     if (typeof item === "object" && "parceiro" in item) {
       extraidas.push({
         parceiroRotulo: item.parceiro,

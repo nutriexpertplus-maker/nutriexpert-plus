@@ -1,6 +1,6 @@
 {
  "meta": {
-  "descricao": "Base NutriExpert: Etapa 1 (236 substâncias orais/tópicas fundidas) + Etapa 6 (56 apresentações injetáveis do Word da proprietária). Cada registro é uma apresentação ligada por substancia_id.",
+  "descricao": "Base NutriExpert: Etapa 1 (236 substâncias orais/tópicas fundidas) + Etapa 6 (56 apresentações injetáveis) + Etapa 7 (65 apresentações de peptídeos), dos Words da proprietária. Cada registro é uma apresentação ligada por substancia_id.",
   "contagens": {
    "v1_orais": 181,
    "v1_topicos": 3,
@@ -189,6 +189,101 @@
    "competicao_cuidado": 3,
    "ligadas_a_ficha": 25,
    "nota": "Substitui as 2 interações resumidas anteriores (Cobre e Vitamina C, agora na redação da proprietária, sem duplicar). Sinergias-resumo da ficha preservadas."
+  },
+  "etapa7_peptideos": {
+   "fonte": "Pept_deos.docx (65 fichas; Cerebrolysin duplicada, cópia truncada descartada) + resumo Peptideos.pdf (selo 1ª linha do BPC-157); fontes versionadas em data/fontes-peptideos/",
+   "script": "scripts/importar-peptideos.py",
+   "apresentacoes_por_via": {
+    "oral": 233,
+    "topico": 3,
+    "injetavel": 56,
+    "peptideo": 65
+   },
+   "substancias": 324,
+   "peptideos_mesma_substancia_existente": [
+    "Glutationa reduzida",
+    "L-Carnitina",
+    "NAD+"
+   ],
+   "peptideos_substancia_propria": 62,
+   "doses_por_indicacao": 13,
+   "periodos_linha_tempo": 230,
+   "mencoes_protocolos_peptideos": 38,
+   "titulos_protocolos_peptideos": 18,
+   "interacoes": 72,
+   "fichas_magras_incompletas": [
+    "5-Amino-1MQ",
+    "AICAR",
+    "L-Carnitina",
+    "Melanotan-II",
+    "MOTS-c",
+    "SLU-PP-332"
+   ],
+   "doses_vagas": [
+    "Retatrutida",
+    "Adamax",
+    "Gonadorrelina",
+    "HCG",
+    "HMG",
+    "KLOW",
+    "Mazdutida",
+    "Survodutida",
+    "Tesamorrelina + Ipamorelina (blend)"
+   ],
+   "primeira_linha": [
+    "BPC-157"
+   ],
+   "pendencias_entre_vias": [
+    "Glutationa reduzida",
+    "L-Carnitina",
+    "NAD+"
+   ],
+   "decisoes_ambiguos": [
+    {
+     "ficha": "KLOW",
+     "decisao": "Blend (ativo composto) de composição variável por fornecedor, conforme a ficha; componentes têm ficha própria e ficam ligados por relação, sem fusão."
+    },
+    {
+     "ficha": "Tesamorelin + Ipamorelin (Blend 10mg)",
+     "decisao": "Blend (ativo composto); Tesamorrelina e Ipamorelina têm ficha própria e ficam ligados por relação, sem fusão."
+    },
+    {
+     "ficha": "CJC-1295 DAC",
+     "decisao": "Forma com DAC, distinta do CJC-1295 sem DAC: fichas separadas ligadas por relação, sem fusão."
+    },
+    {
+     "ficha": "CJC-1295 (sem DAC)",
+     "decisao": "Forma sem DAC, distinta do CJC-1295 DAC: fichas separadas ligadas por relação, sem fusão."
+    },
+    {
+     "ficha": "AOD-9604",
+     "decisao": "Fragmento do GH relacionado ao HGH Fragment 176-191; não fundir sem decisão da proprietária."
+    },
+    {
+     "ficha": "HGH Fragment 176-191",
+     "decisao": "Fragmento do GH relacionado ao AOD-9604; não fundir sem decisão da proprietária."
+    },
+    {
+     "ficha": "P21 (Cerebrolysin Mimético)",
+     "decisao": "Mimético relacionado à Cerebrolisina (mistura original); substâncias próprias ligadas por relação."
+    },
+    {
+     "ficha": "Cerebrolysin",
+     "decisao": "O Word trazia esta ficha duplicada: a primeira cópia truncada foi descartada e vale a cópia completa, que contém tudo da primeira. Relacionada ao P21 (mimético), sem fusão."
+    },
+    {
+     "ficha": "HGH 191AA",
+     "decisao": "Hormônio (GH), distinto dos secretagogos Sermorrelina/Tesamorrelina/CJC-1295: substância própria ligada por relação."
+    },
+    {
+     "ficha": "NAD+",
+     "decisao": "A própria ficha registra que é dinucleotídeo não-peptídico; entra na aba Peptídeos como apresentação da substância NAD+ já existente, como veio no material da proprietária."
+    },
+    {
+     "ficha": "L-Carnitine",
+     "decisao": "Não é peptídeo; entra na aba Peptídeos como apresentação da L-Carnitina já existente, como veio no material da proprietária. Ficha magra, sem evidência/meia-vida nesta fonte."
+    }
+   ]
   }
  },
  "ativos": [
@@ -18714,6 +18809,5138 @@
      "via": "injetavel"
     }
    ]
+  },
+  {
+   "id": "bpc-157",
+   "nome": "BPC-157",
+   "apelidos": [
+    "Body Protection Compound",
+    "PL-10",
+    "Pentadecapeptídeo"
+   ],
+   "via": "peptideo",
+   "categoria": "Recuperação",
+   "dose_tipica": "Reparo tecidual: 200-600 mcg/dia SC (escalonamento gradual). Pós-cirurgia/ruptura: 500-750 mcg/dia. GI/SIBO: 250-500 mcg 1-2x/dia VO (preferencial em jejum). Nervo/neuropatia: 200-500 mcg/dia SC. Cardiovascular: 250-500 mcg/dia SC em ciclos 12 sem.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~30 min (plasma) / efeito sistêmico prolongado",
+   "completude": "completa",
+   "substancia_id": "bpc-157",
+   "substancia_nome": "BPC-157",
+   "selos": [
+    "primeira_linha"
+   ],
+   "componentes": [],
+   "relacoes": [
+    "klow"
+   ],
+   "ficha": {
+    "descricao_curta": "Peptídeo de proteção corporal com poderosas propriedades regenerativas.",
+    "o_que_e": "Pentadecapeptídeo (15 aa) derivado de proteína gástrica humana. Modula VEGF/FGF-2 promovendo angiogênese; ativa via FAK-paxilina para migração celular; modula sistemas dopaminérgico/GABAérgico no SNC; hepatoproteção; protege endotélio via óxido nítrico; regula positivamente síntese de colágeno. APLICAÇÕES EXPANDIDAS: também cardioprotetor (proteção vascular abrangente, função endotelial, microcirculação) e neuroprotetor (lesões nervosas periféricas/centrais).",
+    "beneficios": [
+     "Cicatrização acelerada de tecidos moles",
+     "Proteção e regeneração gástrica/intestinal",
+     "Recuperação muscular e tendínea",
+     "Suporte neuroprotetor e angiogênico"
+    ],
+    "observacoes": "CONTRAINDICADO: neoplasia ativa ou remissão <5 anos, drogas antiangiogênicas (bevacizumab, sunitinib, sorafenib, pazopanib), gestação. PRECAUÇÃO: anticoagulantes (monitorar coagulação), AINEs altas doses crônico. CICLO MAX: 12 sem ON / 8 sem OFF. Início de resultados: 2-4 semanas; pico: 6-8 semanas. SINERGIA NUTRACÊUTICA: zinco, vitamina C 1-2g, proteína 1.2-1.6 g/kg, ômega-3 2-3g.",
+    "contraindicacoes": "neoplasia ativa ou remissão <5 anos, drogas antiangiogênicas (bevacizumab, sunitinib, sorafenib, pazopanib), gestação",
+    "sinergias": [
+     "BPC-157 + Semaglutida — Sem interação descrita; BPC-157 pode auxiliar tolerância gástrica ao GLP-1.",
+     "BPC-157 + Ipamorelin — Sinergia: GH endógeno apoia cura tecidual e síntese de colágeno.",
+     "MGF + BPC-157 — Sinergia em reparo muscular: MGF ativa células satélites + BPC-157 promove angiogênese local.",
+     "BPC-157 + TB-500 (Timosina β4) — Sinergia comprovada em reparo tecidual; sem interações relevantes.",
+     "BPC-157 + KPV — Sinergia clássica para saúde intestinal (Gut Restore). Anti-inflamação local + reparo da mucosa.",
+     "BPC-157 + CJC-1295 (sem DAC) — Sinergia: pulso de GH amplifica a regeneração tecidual iniciada pelo BPC-157.",
+     "BPC-157 + GHK-Cu — Sinergia: BPC-157 promove angiogênese; GHK-Cu complementa remodelação de matriz extracelular.",
+     "MOTS-c + BPC-157 — Sinergia em recuperação atlética: suporte mitocondrial + reparo tecidual."
+    ],
+    "mecanismo": "Modula VEGF/FGF-2 (angiogênese), ativa FAK-paxilina (migração celular), efeito ergoeruptivo no GI, neuroprotetor via dopamina/serotonina.",
+    "pesquisas": [
+     "Stable gastric pentadecapeptide BPC 157 in wound healing — Curr Pharm Des • 2018",
+     "BPC 157 and tendon-to-bone healing — J Appl Physiol • 2011",
+     "BPC 157 anti-inflammatory and cytoprotective effects — Inflammopharmacology • 2008"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "sinergia",
+      "texto": "Sem interação descrita; BPC-157 pode auxiliar tolerância gástrica ao GLP-1."
+     },
+     {
+      "parceiro": "Ipamorelin",
+      "parceiro_id": "ipamorelina",
+      "tipo": "sinergia",
+      "texto": "Sinergia: GH endógeno apoia cura tecidual e síntese de colágeno."
+     },
+     {
+      "parceiro": "MGF",
+      "parceiro_id": "mgf",
+      "tipo": "sinergia",
+      "texto": "Sinergia em reparo muscular: MGF ativa células satélites + BPC-157 promove angiogênese local."
+     },
+     {
+      "parceiro": "TB-500 (Timosina β4)",
+      "parceiro_id": "tb-500",
+      "tipo": "sinergia",
+      "texto": "Sinergia comprovada em reparo tecidual; sem interações relevantes."
+     },
+     {
+      "parceiro": "KPV",
+      "parceiro_id": "kpv",
+      "tipo": "sinergia",
+      "texto": "Sinergia clássica para saúde intestinal (Gut Restore). Anti-inflamação local + reparo da mucosa."
+     },
+     {
+      "parceiro": "CJC-1295 (sem DAC)",
+      "parceiro_id": "cjc-1295-sem-dac",
+      "tipo": "sinergia",
+      "texto": "Sinergia: pulso de GH amplifica a regeneração tecidual iniciada pelo BPC-157."
+     },
+     {
+      "parceiro": "GHK-Cu",
+      "parceiro_id": "ghk-cu",
+      "tipo": "sinergia",
+      "texto": "Sinergia: BPC-157 promove angiogênese; GHK-Cu complementa remodelação de matriz extracelular."
+     },
+     {
+      "parceiro": "MOTS-c",
+      "parceiro_id": "mots-c",
+      "tipo": "sinergia",
+      "texto": "Sinergia em recuperação atlética: suporte mitocondrial + reparo tecidual."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Pentadecapeptídeo regenerativo (15 aa)",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Lesão muscular / tendão / articulação",
+      "dose": "0.25–0.5 mg",
+      "frequencia": "1-2x ao dia (intervalo de 12h)",
+      "via": "SC perilesional ou sistêmico",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Pós-cirurgia ou ruptura grande",
+      "dose": "0.5–0.75 mg",
+      "frequencia": "1x ao dia (ou dividido 2x)",
+      "via": "SC",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Intestino / SII / permeabilidade",
+      "dose": "0.25–0.5 mg",
+      "frequencia": "1-2x ao dia em jejum",
+      "via": "VO (preferencial)",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Neuropatia / nervo periférico",
+      "dose": "0.2–0.5 mg",
+      "frequencia": "1x ao dia",
+      "via": "SC",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Cardiovascular / vasculatura",
+      "dose": "0.25–0.5 mg",
+      "frequencia": "1x ao dia em ciclos de 12 sem",
+      "via": "SC",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     }
+    ],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1",
+      "descricao": "Início de redução de dor; efeito anti-inflamatório local"
+     },
+     {
+      "periodo": "Semana 2-3",
+      "descricao": "Melhora funcional perceptível; regeneração tecidual ativa"
+     },
+     {
+      "periodo": "Semana 4-6",
+      "descricao": "Cicatrização avançada; restauração de mobilidade"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Consolidação dos ganhos; ciclo terapêutico completo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Selo \"1ª linha\" vindo do resumo Peptideos.pdf (categoria \"Recuperação 1ª linha\"); não consta no Word."
+    ]
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cicatrização Avançada de Feridas",
+     "objetivo": "Úlceras crônicas, pé diabético, úlceras venosas, prevenção pós-cirúrgica",
+     "frequencia_uso": "4 a 12 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Gut Restore",
+     "objetivo": "Saúde intestinal, SII, permeabilidade aumentada, DII",
+     "frequencia_uso": "4 a 8 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "SIBO e Disbiose Intestinal",
+     "objetivo": "SIBO, disbiose, permeabilidade intestinal, doença inflamatória intestinal",
+     "frequencia_uso": "8 semanas (2 fases)",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Recuperação tecidual avançada",
+     "objetivo": "Reparo de tendão / lesão crônica",
+     "frequencia_uso": "4 a 8 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Doença Arterial Periférica e Claudicação",
+     "objetivo": "Claudicação intermitente, complicações vasculares diabéticas, disfunção endotelial",
+     "frequencia_uso": "12 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Recuperação Amplificada por GH",
+     "objetivo": "Reparo tecidual com aceleração via eixo GH/IGF",
+     "frequencia_uso": "8 a 12 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Prevenção Cardiovascular em Alto Risco",
+     "objetivo": "Prevenção primária/secundária em paciente com múltiplos fatores de risco e disfunção endotelial documentada",
+     "frequencia_uso": "Ciclos 12 sem ON / 4-8 sem OFF",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Stack Recuperação Total",
+     "objetivo": "Reparo tecidual completo (lesão muscular, tendínea, articular)",
+     "frequencia_uso": "6 a 8 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Cardioproteção Pós-IAM ou Pós-Cirúrgico",
+     "objetivo": "Recuperação pós-infarto, pós-cirurgia cardíaca, pós-angioplastia",
+     "frequencia_uso": "12 semanas (ciclos)",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "tirzepatida",
+   "nome": "Tirzepatida",
+   "apelidos": [
+    "Mounjaro",
+    "Zepbound",
+    "LY3298176",
+    "Agonista dual GIP/GLP-1"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "Titulação: 2.5mg → 5 → 7.5 → 10 → 12.5 → 15mg semanal. Manutenção 5-15mg conforme objetivo.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~5 dias",
+   "completude": "completa",
+   "substancia_id": "tirzepatida",
+   "substancia_nome": "Tirzepatida",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Agonista duplo GIP/GLP-1 de última geração para emagrecimento.",
+    "o_que_e": "Agonista DUAL GLP-1 + GIP. Maior perda de peso vs GLP-1 isolado, sensibiliza insulina, supressão de apetite. Aprovado FDA/EMA.",
+    "beneficios": [
+     "Redução de até 20.9% do peso em 72 semanas (SURMOUNT-1)",
+     "Controle glicêmico superior em DM2",
+     "Redução de HbA1c (~2.4 pontos)",
+     "Benefícios cardiovasculares e em SLP",
+     "Melhora de pressão arterial e perfil lipídico"
+    ],
+    "observacoes": "CONTRAINDICADO: CMT/MEN-2, pancreatite recorrente, DM1, gestação, retinopatia proliferativa, colelitíase pré-existente. NUNCA combinar com Semaglutide ou outros GLP-1.",
+    "contraindicacoes": "CMT/MEN-2, pancreatite recorrente, DM1, gestação, retinopatia proliferativa, colelitíase pré-existente",
+    "sinergias": [
+     "MOTS-c + Tirzepatida — Sinergia em emagrecimento avançado: GLP-1/GIP + suporte mitocondrial preserva massa magra em déficit calórico."
+    ],
+    "mecanismo": "GIPR no hipotálamo + GLP-1R: supressão sinérgica supraditiva do apetite. GIPR adipocitário aumenta sensibilidade à insulina.",
+    "pesquisas": [
+     "Tirzepatide once weekly for the treatment of obesity (SURMOUNT-1) — NEJM • 2022",
+     "Tirzepatide vs semaglutide in type 2 diabetes (SURPASS-2) — NEJM • 2021",
+     "Tirzepatide on cardiovascular outcomes (SURPASS-CVOT) — The Lancet • 2024"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Survodutide",
+      "parceiro_id": "survodutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1. Risco grave. NUNCA combinar."
+     },
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos atuam em GLP-1; uso concomitante potencializa efeitos adversos GI e risco de hipoglicemia."
+     },
+     {
+      "parceiro": "Mazdutide",
+      "parceiro_id": "mazdutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1. Risco grave de hipoglicemia, pancreatite e eventos GI. NUNCA combinar."
+     },
+     {
+      "parceiro": "Cagrilintide",
+      "parceiro_id": "cagrilintida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição com amilina — risco de eventos GI extremos. NUNCA combinar fora de protocolo de pesquisa."
+     },
+     {
+      "parceiro": "MOTS-c",
+      "parceiro_id": "mots-c",
+      "tipo": "sinergia",
+      "texto": "Sinergia em emagrecimento avançado: GLP-1/GIP + suporte mitocondrial preserva massa magra em déficit calórico."
+     },
+     {
+      "parceiro": "Retatrutide",
+      "parceiro_id": "retatrutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1/GIP. Risco grave de hipoglicemia, pancreatite e eventos GI. NUNCA combinar."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Agonista dual de receptores GIP/GLP-1",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Composto acumulando; efeitos GI leves possíveis"
+     },
+     {
+      "periodo": "Semana 3-4",
+      "descricao": "Supressão de apetite começa; melhora glicêmica inicial"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Perda de peso significativa; HbA1c em queda"
+     },
+     {
+      "periodo": "Mês 3-6",
+      "descricao": "Estabilização; otimização metabólica completa"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Manutenção. Avaliar continuidade ou ajuste de dose"
+     }
+    ],
+    "tabela_titulacao": [
+     {
+      "dose": "2.5mg",
+      "periodo": ""
+     },
+     {
+      "dose": "5mg",
+      "periodo": ""
+     },
+     {
+      "dose": "7.5mg",
+      "periodo": ""
+     },
+     {
+      "dose": "10mg",
+      "periodo": ""
+     },
+     {
+      "dose": "12.5mg",
+      "periodo": ""
+     },
+     {
+      "dose": "15mg",
+      "periodo": "semanal. Manutenção 5-15mg conforme objetivo"
+     }
+    ],
+    "pendencias": [],
+    "notas_importacao": [
+     "Linha resíduo 'Voltar para Biblioteca de Ativos' do Word descartada na importação."
+    ]
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Emagrecimento Avançado",
+     "objetivo": "Perda de peso significativa + preservação massa magra",
+     "frequencia_uso": "Titulação mensal + 12 semanas MOTS-c",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "semaglutida",
+   "nome": "Semaglutida",
+   "apelidos": [
+    "Ozempic",
+    "Wegovy",
+    "Rybelsus"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "Titulação: 0.25mg (sem 1-4) → 0.5mg (sem 5-8) → 1mg (sem 9-12) → 1.7mg (sem 13-16) → 2.4mg manutenção. SC semanal.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~7 dias",
+   "completude": "completa",
+   "substancia_id": "semaglutida",
+   "substancia_nome": "Semaglutida",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo GLP-1 de referência — segunda linha quando Tirzepatida não é indicada.",
+    "o_que_e": "Análogo de GLP-1 aprovado pelo FDA/ANVISA. Aumenta insulina glicose-dependente, suprime glucagon, retarda esvaziamento gástrico, promove saciedade central.",
+    "beneficios": [
+     "Perda de peso 12-15% em 68 semanas (STEP-1)",
+     "Redução de risco CV em pacientes DM2 (SUSTAIN-6)",
+     "Melhora de HbA1c (~1.5-1.8 pontos)",
+     "Disponível em formulação oral (Rybelsus)"
+    ],
+    "observacoes": "CONTRAINDICADO: CMT/MEN-2 pessoal ou familiar, pancreatite recorrente, DM1, gestação, retinopatia proliferativa. Separar 4h da levotiroxina. Anticoncepcional + método adicional 4 sem.",
+    "contraindicacoes": "CMT/MEN-2 pessoal ou familiar, pancreatite recorrente, DM1, gestação, retinopatia proliferativa. Separar 4h da levotiroxina. Anticoncepcional + método adicional 4 sem",
+    "sinergias": [
+     "BPC-157 + Semaglutida — Sem interação descrita; BPC-157 pode auxiliar tolerância gástrica ao GLP-1.",
+     "MOTS-c + Semaglutida — Sinergia em emagrecimento: GLP-1 + suporte mitocondrial mitiga perda de massa magra."
+    ],
+    "mecanismo": "Agonismo seletivo de GLP-1R: aumenta insulina glicose-dependente, suprime glucagon, retarda esvaziamento gástrico, saciedade central.",
+    "pesquisas": [
+     "Once-weekly semaglutide in adults with overweight or obesity (STEP-1) — NEJM • 2021",
+     "Semaglutide and cardiovascular outcomes in T2DM (SUSTAIN-6) — NEJM • 2016",
+     "Semaglutide in patients with heart failure and obesity (STEP-HFpEF) — NEJM • 2023"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "BPC-157",
+      "parceiro_id": "bpc-157",
+      "tipo": "sinergia",
+      "texto": "Sem interação descrita; BPC-157 pode auxiliar tolerância gástrica ao GLP-1."
+     },
+     {
+      "parceiro": "Tirzepatida",
+      "parceiro_id": "tirzepatida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos atuam em GLP-1; uso concomitante potencializa efeitos adversos GI e risco de hipoglicemia."
+     },
+     {
+      "parceiro": "Survodutide",
+      "parceiro_id": "survodutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos agonistas GLP-1. Combinar potencializa eventos GI graves e risco de pancreatite. NUNCA usar concomitante."
+     },
+     {
+      "parceiro": "AOD-9604",
+      "parceiro_id": "aod-9604",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição metabólica; monitorar perda de massa magra e ingesta calórica."
+     },
+     {
+      "parceiro": "MOTS-c",
+      "parceiro_id": "mots-c",
+      "tipo": "sinergia",
+      "texto": "Sinergia em emagrecimento: GLP-1 + suporte mitocondrial mitiga perda de massa magra."
+     },
+     {
+      "parceiro": "Mazdutide",
+      "parceiro_id": "mazdutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos agonistas GLP-1. Combinar potencializa eventos GI graves, risco de hipoglicemia e pancreatite. NUNCA usar concomitante."
+     },
+     {
+      "parceiro": "Cagrilintide",
+      "parceiro_id": "cagrilintida",
+      "tipo": "competicao_cuidado",
+      "texto": "CagriSema — combinação em estudos clínicos. Fora de protocolo de pesquisa, evitar — sobreposição de efeitos GI e risco de náusea/vômito intensos."
+     },
+     {
+      "parceiro": "Melanotan-II",
+      "parceiro_id": "melanotan-ii",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição de náusea (efeito GI comum). Iniciar Melanotan apenas após boa tolerância ao GLP-1."
+     },
+     {
+      "parceiro": "Retatrutide",
+      "parceiro_id": "retatrutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos agonistas GLP-1. Combinar potencializa eventos GI graves e risco de pancreatite. NUNCA usar concomitante."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Agonista de receptor GLP-1",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-4",
+      "descricao": "Indução; efeitos GI leves; pouca mudança de peso"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Supressão de apetite estabelecida; perda inicial"
+     },
+     {
+      "periodo": "Mês 4-6",
+      "descricao": "Perda contínua; controle glicêmico otimizado"
+     },
+     {
+      "periodo": "Mês 6-12",
+      "descricao": "Estabilização em 12-15% do peso inicial"
+     },
+     {
+      "periodo": "Mês 12+",
+      "descricao": "Manutenção indefinida ou desmame gradual"
+     }
+    ],
+    "tabela_titulacao": [
+     {
+      "dose": "0.25mg",
+      "periodo": "sem 1-4"
+     },
+     {
+      "dose": "0.5mg",
+      "periodo": "sem 5-8"
+     },
+     {
+      "dose": "1mg",
+      "periodo": "sem 9-12"
+     },
+     {
+      "dose": "1.7mg",
+      "periodo": "sem 13-16"
+     },
+     {
+      "dose": "2.4mg",
+      "periodo": "manutenção. SC semanal"
+     }
+    ],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Emagrecimento metabólico",
+     "objetivo": "Perda de peso e controle glicêmico",
+     "frequencia_uso": "Titulação mensal",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "retatrutida",
+   "nome": "Retatrutida",
+   "apelidos": [
+    "Retatrutide",
+    "LY3437943",
+    "Triagonista GLP-1/GIP/Glucagon"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "Conforme protocolos fase III.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6 dias",
+   "completude": "completa",
+   "substancia_id": "retatrutida",
+   "substancia_nome": "Retatrutida",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Triagonista de próxima geração — reserva para IMC ≥ 40 ou refratários a Tirzepatida.",
+    "o_que_e": "Agonista TRIPLO GLP-1/GIP/Glucagon. Fase III com resultados promissores em obesidade. Off-label.",
+    "beneficios": [
+     "Perda de peso até 24.2% em 48 semanas (TRIUMPH)",
+     "Maior magnitude de perda já registrada em ensaios",
+     "Gasto energético aumentado (componente glucagon)",
+     "Melhora glicêmica e lipídica"
+    ],
+    "observacoes": "Mesmas contraindicações de GLP-1. NUNCA combinar com Semaglutide, Tirzepatide ou outros agonistas GLP-1/GIP.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Ação tripla: GLP-1R (saciedade) + GIPR (sensibilidade insulínica) + GCGR (termogênese hepática e gasto energético).",
+    "pesquisas": [
+     "Triple-hormone-receptor agonist retatrutide for obesity (TRIUMPH-1) — NEJM • 2023",
+     "Retatrutide for obesity and T2DM — The Lancet • 2023"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Mazdutide",
+      "parceiro_id": "mazdutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1/Glucagon. Risco grave. NUNCA combinar."
+     },
+     {
+      "parceiro": "Tirzepatida",
+      "parceiro_id": "tirzepatida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1/GIP. Risco grave de hipoglicemia, pancreatite e eventos GI. NUNCA combinar."
+     },
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos agonistas GLP-1. Combinar potencializa eventos GI graves e risco de pancreatite. NUNCA usar concomitante."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Agonista triplo GLP-1 / GIP / Glucagon",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-4",
+      "descricao": "Indução; saciedade discreta; efeitos GI leves"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Perda 5-10%; melhora glicêmica"
+     },
+     {
+      "periodo": "Mês 4-6",
+      "descricao": "Perda 15-20%; gasto energético aumentado"
+     },
+     {
+      "periodo": "Mês 6-12",
+      "descricao": "Perda 20-24%; estabilização gradual"
+     },
+     {
+      "periodo": "Mês 12+",
+      "descricao": "Manutenção; monitorar HbA1c e função tireoidiana"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "5-amino-1mq",
+   "nome": "5-Amino-1MQ",
+   "apelidos": [],
+   "via": "peptideo",
+   "categoria": "Metabolismo",
+   "dose_tipica": "50-150 mg VO/dia.",
+   "evidencia": "",
+   "meia_vida": "",
+   "completude": "incompleta",
+   "substancia_id": "5-amino-1mq",
+   "substancia_nome": "5-Amino-1MQ",
+   "selos": [
+    "ficha_incompleta"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "",
+    "o_que_e": "Inibidor de NNMT — restaura NAD+ e estimula lipólise. Oral (peptidomimético).",
+    "beneficios": [],
+    "observacoes": "Evidência pré-clínica. Sem efeitos sistêmicos descritos significativos.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Referências ainda não cadastradas nesta ficha.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "",
+    "classificacao": "",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "adamax",
+   "nome": "Adamax",
+   "apelidos": [
+    "Long-acting Selank",
+    "Selank analog"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "Conforme protocolos do fabricante.",
+   "evidencia": "Experimental",
+   "meia_vida": "~24-48 h",
+   "completude": "completa",
+   "substancia_id": "adamax",
+   "substancia_nome": "Adamax",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo da Selank de longa ação — ansiólise e cognição com efeito prolongado.",
+    "o_que_e": "Peptídeo nootrópico russo. Suporte cognitivo. Evidência clínica limitada fora da Rússia.",
+    "beneficios": [
+     "Ansiólise prolongada (dose única dia alternado)",
+     "Foco e clareza mental sustentados",
+     "Sem efeitos sedativos ou tolerância",
+     "Comodidade posológica vs Selank diário"
+    ],
+    "observacoes": "Evidência humana limitada.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Modulação GABA/serotoninérgica similar ao Selank com t½ prolongada. Efeito ansiolítico e cognitivo sustentado com posologia simplificada.",
+    "pesquisas": [
+     "Long-acting Selank derivatives in anxiety models — Neurosci Behav Physiol • 2003"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Análogo modificado de Selank com cadeia lipídica para meia-vida estendida",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dia 1-3",
+      "descricao": "Ansiólise estabelecida"
+     },
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Cognição e humor melhorados"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Resposta consolidada"
+     },
+     {
+      "periodo": "Semana 4+",
+      "descricao": "Pausa de 1-2 sem entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "aicar",
+   "nome": "AICAR",
+   "apelidos": [],
+   "via": "peptideo",
+   "categoria": "Performance",
+   "dose_tipica": "50 mg SC pré-treino.",
+   "evidencia": "",
+   "meia_vida": "",
+   "completude": "incompleta",
+   "substancia_id": "aicar",
+   "substancia_nome": "AICAR",
+   "selos": [
+    "ficha_incompleta"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "",
+    "o_que_e": "Análogo de AMP, ativa AMPK (\"exercício em frasco\"). PROIBIDO em competição (WADA).",
+    "beneficios": [],
+    "observacoes": "CONTRAINDICADO: atletas em competição regulada (WADA). Risco renal e hepático em uso crônico.",
+    "contraindicacoes": "atletas em competição regulada (WADA). Risco renal e hepático em uso crônico",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Referências ainda não cadastradas nesta ficha.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "",
+    "classificacao": "",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "aod-9604",
+   "nome": "AOD-9604",
+   "apelidos": [
+    "Lipotropin fragment",
+    "AOD9604",
+    "Tyr-hGH fragment 177-191"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "250-500 mcg SC ao acordar em jejum, diariamente × 8-12 semanas.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~30 min (efeito biológico prolongado)",
+   "completude": "completa",
+   "substancia_id": "aod-9604",
+   "substancia_nome": "AOD-9604",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "hgh-fragment-176-191"
+   ],
+   "ficha": {
+    "descricao_curta": "Fragmento C-terminal do GH (177-191) — lipólise sem efeitos diabetogênicos.",
+    "o_que_e": "Fragmento do GH (177-191) — estimula lipólise SEM efeitos sobre IGF-1, glicemia ou crescimento celular. Sem ação anabólica.",
+    "beneficios": [
+     "Lipólise direta no tecido adiposo sem efeitos sobre glicemia",
+     "Não afeta IGF-1 nem causa hipertrofia",
+     "Útil em estética localizada (gordura subcutânea)",
+     "Boa tolerância e segurança em estudos clínicos"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo, gestação, hipersensibilidade. Mecanismo similar ao HGH Fragment 176-191.",
+    "contraindicacoes": "câncer ativo, gestação, hipersensibilidade. Mecanismo similar ao HGH Fragment 176-191",
+    "sinergias": [],
+    "mecanismo": "Mimetiza a ação lipolítica do GH (porção carboxiterminal) sem ativar IGF-1 ou induzir resistência insulínica. Estimula β3-adrenoceptores adipocitários.",
+    "pesquisas": [
+     "Effects of AOD9604 in obese subjects — J Endocrinology • 2001",
+     "Lipolytic action of hGH C-terminal fragment — Horm Metab Res • 2000"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição metabólica; monitorar perda de massa magra e ingesta calórica."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Fragmento sintético do GH humano (hGH 177-191) modificado",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Adaptação; sem mudança visível"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Início da redução de gordura subcutânea localizada"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Resultado estético perceptível; mensuração antropométrica"
+     },
+     {
+      "periodo": "Semana 12+",
+      "descricao": "Manutenção ou ciclos com pausas de 4 semanas"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Fragmento do GH relacionado ao HGH Fragment 176-191; não fundir sem decisão da proprietária.",
+     "Linha resíduo 'Voltar para Biblioteca de Ativos' do Word descartada na importação."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ara-290",
+   "nome": "Ara-290",
+   "apelidos": [
+    "Cibinetide",
+    "ARA290",
+    "Helix B Surface Peptide"
+   ],
+   "via": "peptideo",
+   "categoria": "Neuroproteção",
+   "dose_tipica": "4 mg SC/dia × 28 dias (em ensaios fase II).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2 min plasma; efeito tecidual prolongado",
+   "completude": "completa",
+   "substancia_id": "ara-290",
+   "substancia_nome": "Ara-290",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo não-hematopoiético da EPO — neuroproteção e cicatrização sem eritrocitose.",
+    "o_que_e": "Cibinetide, derivado da eritropoietina. Agonista do receptor inato de reparo tecidual. Anti-inflamatório, neuroprotetor SEM efeito hematopoiético.",
+    "beneficios": [
+     "Neuropatia diabética dolorosa",
+     "Cicatrização de feridas crônicas",
+     "Sarcoidose e doenças inflamatórias",
+     "Síndrome de fibromialgia (estudos)",
+     "Sem efeito sobre hematócrito (vs EPO clássica)"
+    ],
+    "observacoes": "CONTRAINDICADO: gestação, lactação. Indicado em neuropatia diabética, sarcoidose, pós-trauma neural.",
+    "contraindicacoes": "gestação, lactação. Indicado em neuropatia diabética, sarcoidose, pós-trauma neural",
+    "sinergias": [],
+    "mecanismo": "Ativa receptor tecidual de EPO (heterocomplexo EPOR/βcR) sem ativar receptor hematopoiético. Anti-inflamatório, neuroprotetor, cicatrizante — sem eritrocitose.",
+    "pesquisas": [
+     "Cibinetide in diabetic neuropathy — Mol Med • 2014",
+     "ARA-290 in sarcoidosis — Mol Med • 2012"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Peptídeo de 11 aa derivado de hélice B da eritropoetina (EPO)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Início de redução de dor neuropática"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Cicatrização e dor estáveis"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Resposta clínica consolidada"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção ou pausa conforme indicação"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "cagrilintida",
+   "nome": "Cagrilintida",
+   "apelidos": [
+    "Cagrilintide",
+    "AM833",
+    "Cagri"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "Titulação: 0.16mg → 0.30 → 0.60 → 1.2 → 2.4mg semanal SC.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~7 dias",
+   "completude": "completa",
+   "substancia_id": "cagrilintida",
+   "substancia_nome": "Cagrilintida",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo da amilina de ação prolongada — adjuvante sinérgico de GLP-1 para emagrecimento avançado.",
+    "o_que_e": "Análogo de amilina de longa ação. Agonismo receptor amilina/calcitonina, reduz apetite, retarda esvaziamento gástrico. Complementar ao GLP-1.",
+    "beneficios": [
+     "Perda de peso adicional de 8-10% quando combinada com Semaglutida (CagriSema)",
+     "Saciedade prolongada e redução de fome entre refeições",
+     "Redução de glucagon pós-prandial (controle glicêmico)",
+     "Boa tolerância GI quando titulada lentamente"
+    ],
+    "observacoes": "CONTRAINDICADO: pancreatite, gastroparesia, gestação. Stack com Semaglutide (CagriSema) apenas em protocolo de pesquisa.",
+    "contraindicacoes": "pancreatite, gastroparesia, gestação. Stack com Semaglutide (CagriSema) apenas em protocolo de pesquisa",
+    "sinergias": [],
+    "mecanismo": "Mimetiza a amilina pancreática endógena: retarda esvaziamento gástrico, suprime glucagon pós-prandial, induz saciedade central via área postrema. Sinergia supraditiva com GLP-1.",
+    "pesquisas": [
+     "Cagrilintide and semaglutide for the treatment of obesity (Phase 2) — The Lancet • 2021",
+     "Effect of cagrilintide alone in obesity — The Lancet • 2021"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Tirzepatida",
+      "parceiro_id": "tirzepatida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição com amilina — risco de eventos GI extremos. NUNCA combinar fora de protocolo de pesquisa."
+     },
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "competicao_cuidado",
+      "texto": "CagriSema — combinação em estudos clínicos. Fora de protocolo de pesquisa, evitar — sobreposição de efeitos GI e risco de náusea/vômito intensos."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Análogo da amilina (agonista do receptor de amilina/calcitonina)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-4",
+      "descricao": "Indução; saciedade discreta; efeitos GI leves"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Saciedade marcada; perda de peso progressiva"
+     },
+     {
+      "periodo": "Mês 4-6",
+      "descricao": "Sinergia com GLP-1 estabelecida; perda otimizada"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Manutenção; reavaliar continuidade trimestralmente"
+     }
+    ],
+    "tabela_titulacao": [
+     {
+      "dose": "0.16mg",
+      "periodo": ""
+     },
+     {
+      "dose": "0.30mg",
+      "periodo": ""
+     },
+     {
+      "dose": "0.60mg",
+      "periodo": ""
+     },
+     {
+      "dose": "1.2mg",
+      "periodo": ""
+     },
+     {
+      "dose": "2.4mg",
+      "periodo": "semanal SC"
+     }
+    ],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "cardiogen",
+   "nome": "Cardiogen",
+   "apelidos": [
+    "AED-Cardio",
+    "Myocardial peptide"
+   ],
+   "via": "peptideo",
+   "categoria": "Cardiovascular",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "cardiogen",
+   "substancia_nome": "Cardiogen",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo miocárdico — suporte em insuficiência cardíaca e pós-IAM.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo miocárdio. Cardioproteção.",
+    "beneficios": [
+     "Suporte em insuficiência cardíaca crônica",
+     "Recuperação pós-IAM ou pós-cirurgia cardíaca",
+     "Anti-aging miocárdico",
+     "Sinergia com BPC-157/TB-500 (protocolo cardioproteção)"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer cardíaco (raro), gestação. Cautela em IC descompensada.",
+    "contraindicacoes": "câncer cardíaco (raro), gestação. Cautela em IC descompensada",
+    "sinergias": [],
+    "mecanismo": "Modula expressão gênica em cardiomiócitos. Estimula reparo miocárdico, reduz apoptose pós-isquemia e melhora função contrátil.",
+    "pesquisas": [
+     "Cardiogen and myocardial recovery — Bull Exp Biol Med • 2013"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo biorregulador derivado de miocárdio (Ala-Glu-Asp)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Estabilização funcional subclínica"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Melhora de ecocardio (FE, strain)"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Resposta clínica mensurável"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "cartalax",
+   "nome": "Cartalax",
+   "apelidos": [
+    "AED",
+    "Cartilage bioregulator"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado",
+   "completude": "completa",
+   "substancia_id": "cartalax",
+   "substancia_nome": "Cartalax",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo cartilaginoso — suporte articular e regeneração condral.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo cartilagem. Anti-aging articular.",
+    "beneficios": [
+     "Suporte em osteoartrose leve a moderada",
+     "Redução de inflamação articular",
+     "Estímulo à regeneração condral",
+     "Sinergia com glucosamina/condroitina"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer de cartilagem/articulação, gestação. Evidência fora da Rússia: limitada.",
+    "contraindicacoes": "câncer de cartilagem/articulação, gestação. Evidência fora da Rússia: limitada",
+    "sinergias": [],
+    "mecanismo": "Modula expressão gênica em condrócitos: estimula síntese de proteoglicanos e colágeno tipo II, reduz metaloproteinases (MMPs) que degradam matriz cartilaginosa.",
+    "pesquisas": [
+     "Cartalax in osteoarthritis — Bull Exp Biol Med • 2014"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo biorregulador derivado de cartilagem (Ala-Glu-Asp)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Redução discreta de dor articular"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Melhora funcional perceptível"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Estabilização clínica"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "cerebrolisina",
+   "nome": "Cerebrolisina",
+   "apelidos": [
+    "Cerebrolysin",
+    "EVER Pharma",
+    "FPF-1070"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "5-30 mL IV ou IM, ciclos de 10-20 dias, 2-3x/ano.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "Variável (mistura complexa)",
+   "completude": "completa",
+   "substancia_id": "cerebrolisina",
+   "substancia_nome": "Cerebrolisina",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "p21-cerebrolysin-mimetico"
+   ],
+   "ficha": {
+    "descricao_curta": "Hidrolisado peptídico cerebral suíno — neurotrofismo amplo em demências e AVC.",
+    "o_que_e": "Coquetel de neuropeptídeos derivados de cérebro suíno. Registrado em vários países para AVC e demência.",
+    "beneficios": [
+     "Melhora cognitiva em Alzheimer leve a moderado",
+     "Recuperação funcional pós-AVC isquêmico",
+     "Útil em demência vascular e TCE",
+     "Boa tolerância em uso prolongado"
+    ],
+    "observacoes": "CONTRAINDICADO: epilepsia descompensada, IRA, gestação.",
+    "contraindicacoes": "epilepsia descompensada, IRA, gestação",
+    "sinergias": [],
+    "mecanismo": "Mistura padronizada de peptídeos < 10 kDa com atividade neurotrófica semelhante a NGF/BDNF/CNTF. Modula amilóide, estabiliza membranas, promove sinaptogênese.",
+    "pesquisas": [
+     "Cerebrolysin in Alzheimer disease — J Neural Transm • 2011",
+     "Cerebrolysin in acute ischemic stroke (CARS) — Stroke • 2012"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Mistura de peptídeos de baixo peso molecular derivados de cérebro suíno",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Estabilização de sintomas; melhora de atenção"
+     },
+     {
+      "periodo": "Mês 1-3",
+      "descricao": "Ganho cognitivo perceptível; ADAS-cog melhora"
+     },
+     {
+      "periodo": "Mês 3-6",
+      "descricao": "Resultado clínico mensurável"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Ciclos repetidos com pausa de 2-3 meses"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "O Word trazia esta ficha duplicada: a primeira cópia truncada foi descartada e vale a cópia completa, que contém tudo da primeira. Relacionada ao P21 (mimético), sem fusão.",
+     "Linha resíduo 'Voltar para Biblioteca de Ativos' do Word descartada na importação."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "chonluten",
+   "nome": "Chonluten",
+   "apelidos": [
+    "EDG",
+    "Bronchial peptide"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "chonluten",
+   "substancia_nome": "Chonluten",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo brônquico — suporte respiratório e modulação de mucosa pulmonar.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo pulmonar. Saúde pulmonar.",
+    "beneficios": [
+     "Suporte em DPOC e bronquite crônica",
+     "Melhora de função pulmonar",
+     "Modulação imune respiratória",
+     "Útil em fumantes em processo de cessação"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer pulmonar, gestação. Evidência fora da Rússia: limitada.",
+    "contraindicacoes": "câncer pulmonar, gestação. Evidência fora da Rússia: limitada",
+    "sinergias": [],
+    "mecanismo": "Modula proliferação e diferenciação de células epiteliais brônquicas. Reduz inflamação crônica e suporta regeneração da mucosa em DPOC/bronquite.",
+    "pesquisas": [
+     "Chonluten and bronchial epithelium — Bull Exp Biol Med • 2010"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo biorregulador derivado de mucosa brônquica (Glu-Asp-Gly)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Redução de tosse e secreção"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Melhora de espirometria"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Estabilização funcional"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "cjc-1295-dac",
+   "nome": "CJC-1295 DAC",
+   "apelidos": [
+    "CJC-1295 with DAC",
+    "DAC:GRF",
+    "Modified GRF 1-29 with DAC"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "1-2 mg SC 1x/semana ou dividido em 2x.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6-8 dias",
+   "completude": "completa",
+   "substancia_id": "cjc-1295-dac",
+   "substancia_nome": "CJC-1295 DAC",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "cjc-1295-sem-dac",
+    "hgh-191aa"
+   ],
+   "ficha": {
+    "descricao_curta": "Análogo de GHRH com Drug Affinity Complex — meia-vida prolongada e GH bioativa sustentada.",
+    "o_que_e": "Análogo GHRH COM DAC. Meia-vida ~6-8 dias, eleva GH sustentadamente (não pulsátil → menos fisiológico que NO DAC).",
+    "beneficios": [
+     "Elevação sustentada de GH e IGF-1 por 6-8 dias",
+     "Posologia conveniente (1-2x por semana)",
+     "Melhora de composição corporal e recuperação",
+     "Maior simplicidade que protocolos com GHRP diários"
+    ],
+    "observacoes": "Preferir CJC-1295 NO DAC em protocolos modernos. Maior risco de edema, hipoglicemia e taquifilaxia que NO DAC. NÃO combinar com Sermorelin, Tesamorelin ou CJC-1295 NO DAC.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "GHRH análogo de longa duração: liga-se à albumina via DAC, prolongando t½. Eleva GH/IGF-1 de forma sustentada (níveis tônicos), perdendo o padrão pulsátil fisiológico.",
+    "pesquisas": [
+     "Sustained increase in growth hormone with CJC-1295 — J Clin Endocrinol Metab • 2006",
+     "Pharmacokinetics of CJC-1295 in healthy adults — J Clin Endocrinol Metab • 2006"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Sermorelin",
+      "parceiro_id": "sermorrelina",
+      "tipo": "competicao_cuidado",
+      "texto": "Mesma classe (GHRH análogos) com meia-vidas diferentes. Redundância clínica e risco de elevação sustentada de GH/IGF-1."
+     },
+     {
+      "parceiro": "Tesamorelin",
+      "parceiro_id": "tesamorrelina",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos análogos de GHRH com meia-vida prolongada — risco de elevação sustentada de GH/IGF-1."
+     },
+     {
+      "parceiro": "CJC-1295 (sem DAC)",
+      "parceiro_id": "cjc-1295-sem-dac",
+      "tipo": "competicao_cuidado",
+      "texto": "Mesma molécula com farmacocinéticas diferentes — redundância clínica. Escolher um."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Análogo sintético do GHRH (1-29) com modificações + DAC (Lys-MPA)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Elevação inicial de IGF-1; melhora subjetiva de sono"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Composição corporal começa a mudar; pele e cabelo"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Ganhos consolidados; recuperação otimizada"
+     },
+     {
+      "periodo": "Semana 12+",
+      "descricao": "Pausa de 4-8 semanas antes de novo ciclo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Forma com DAC, distinta do CJC-1295 sem DAC: fichas separadas ligadas por relação, sem fusão."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "cjc-1295-sem-dac",
+   "nome": "CJC-1295 (sem DAC)",
+   "apelidos": [
+    "Mod GRF 1-29",
+    "CJC-1295 no DAC",
+    "Sermorelin modificado"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "100 mcg SC 2-3x/dia (manhã, pré-treino, pré-sono). 12 sem ON / 4 sem OFF. Combinar com Ipamorelin.",
+   "evidencia": "Experimental",
+   "meia_vida": "~30 min",
+   "completude": "completa",
+   "substancia_id": "cjc-1295-sem-dac",
+   "substancia_nome": "CJC-1295 (sem DAC)",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "cjc-1295-dac",
+    "hgh-191aa"
+   ],
+   "ficha": {
+    "descricao_curta": "GHRH modificado de curta duração — pulsos fisiológicos de GH preservados.",
+    "o_que_e": "Análogo de GHRH (29 aa) sem DAC. Estimula secreção PULSÁTIL fisiológica de GH na hipófise. Meia-vida ~30min. Padrão-ouro em stacks com Ipamorelin.",
+    "beneficios": [
+     "Pulso fisiológico de GH preservando padrão noturno",
+     "Baixo impacto em cortisol e prolactina (vs GHRP isolado)",
+     "Sinergia potente com Ipamorelin/GHRP",
+     "Boa relação custo-benefício"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo, retinopatia diabética, hipertensão intracraniana, hipopituitarismo. NÃO combinar com Sermorelin, Tesamorelin ou CJC-1295 DAC (mesma classe).",
+    "contraindicacoes": "câncer ativo, retinopatia diabética, hipertensão intracraniana, hipopituitarismo. NÃO combinar com Sermorelin, Tesamorelin ou CJC-1295 DAC (mesma classe)",
+    "sinergias": [],
+    "mecanismo": "Estimula liberação pulsátil de GH endógeno preservando ritmo circadiano. Sinergia clássica com GHRP-2/6 ou Ipamorelin (combo +200-400% GH).",
+    "pesquisas": [
+     "Modified GRF (1-29) pharmacology — Clin Interv Aging • 2006",
+     "GHRH analogs and pulsatile GH secretion — Sex Med Rev • 2018"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Análogo sintético do GHRH (1-29) modificado, sem DAC",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Melhora de sono profundo; adaptação"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Recuperação acelerada; composição corporal"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Ganhos consolidados; pele/cabelo"
+     },
+     {
+      "periodo": "Semana 12+",
+      "descricao": "Pausa 4 semanas; reciclar"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Forma sem DAC, distinta do CJC-1295 DAC: fichas separadas ligadas por relação, sem fusão."
+    ]
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Estímulo de GH endógeno",
+     "objetivo": "Composição corporal e qualidade do sono",
+     "frequencia_uso": "8 a 12 semanas com pausas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Otimização de GH (GH Optimizer)",
+     "objetivo": "Composição corporal, qualidade do sono e recuperação em adultos saudáveis",
+     "frequencia_uso": "12 sem ON / 4 sem OFF",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Recuperação Amplificada por GH",
+     "objetivo": "Reparo tecidual com aceleração via eixo GH/IGF",
+     "frequencia_uso": "8 a 12 semanas",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "cortagen",
+   "nome": "Cortagen",
+   "apelidos": [
+    "AEDP",
+    "Cortagen Khavinson"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado",
+   "completude": "completa",
+   "substancia_id": "cortagen",
+   "substancia_nome": "Cortagen",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tetrapeptídeo cerebral — neuroregeneração cortical e periférica.",
+    "o_que_e": "Biorregulador Khavinson cerebral. Suporte cognitivo e neural.",
+    "beneficios": [
+     "Neuroregeneração em lesões corticais e periféricas",
+     "Melhora cognitiva em neuropatia diabética",
+     "Suporte em pós-AVC e demência leve",
+     "Boa tolerância em uso prolongado"
+    ],
+    "observacoes": "Evidência fora da Rússia: limitada.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Regula expressão de genes ligados a reparo neural e neuroplasticidade. Aumenta neurogênese cortical e remielinização em lesão de nervo.",
+    "pesquisas": [
+     "Cortagen and brain peptide bioregulators — Bull Exp Biol Med • 2014",
+     "Peptide regulation of gene expression in neurons — Adv Gerontol • 2010"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tetrapeptídeo biorregulador derivado de córtex cerebral (Ala-Glu-Asp-Pro)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Início de melhora sensitiva/motora em neuropatias"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Cognição e função neural mais estáveis"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Resultado clínico mensurável"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses antes de novo ciclo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "crystagen",
+   "nome": "Crystagen",
+   "apelidos": [
+    "EDP",
+    "Thymus peptide bioregulator"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "crystagen",
+   "substancia_nome": "Crystagen",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo do timo — modulação imune e regeneração de linfócitos T.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo timo. Suporte imune.",
+    "beneficios": [
+     "Imunomodulação em imunossenescência",
+     "Suporte pós-quimioterapia/radioterapia",
+     "Redução de infecções recorrentes",
+     "Restauração de subpopulações de linfócitos T"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer imune ativo, gestação.",
+    "contraindicacoes": "câncer imune ativo, gestação",
+    "sinergias": [],
+    "mecanismo": "Estimula proliferação e diferenciação de timócitos em linfócitos T maduros. Restaura imunossenescência em idosos e em pós-quimioterapia.",
+    "pesquisas": [
+     "Crystagen and thymic regeneration — Bull Exp Biol Med • 2009"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo biorregulador derivado do timo (Glu-Asp-Pro)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Início de imunomodulação subclínica"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Redução de quadros infecciosos"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Normalização de hemograma/linfócitos"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "dihexa",
+   "nome": "Dihexa",
+   "apelidos": [
+    "N-hexanoic-Tyr-Ile-AHPP",
+    "PNB-0408"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "8-45 mg VO/dia (oral é viável — peptidomimético).",
+   "evidencia": "Pré-clínico",
+   "meia_vida": "Atravessa BHE; t½ não totalmente caracterizada",
+   "completude": "completa",
+   "substancia_id": "dihexa",
+   "substancia_nome": "Dihexa",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Hexapeptídeo derivado da Angiotensina IV — potente facilitador de HGF/c-Met na sinaptogênese.",
+    "o_que_e": "Mimético HGF/c-Met. Induz sinaptogênese — milhares de vezes mais potente que BDNF em modelo animal.",
+    "beneficios": [
+     "Sinaptogênese pronunciada (modelos animais)",
+     "Potencial em Alzheimer e declínio cognitivo",
+     "Penetração na BHE permite uso oral",
+     "Anti-amnésico em modelos pré-clínicos"
+    ],
+    "observacoes": "Evidência pré-clínica forte; humanos limitada.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Potencializa o sistema HGF/c-Met, induzindo formação de espinhas dendríticas e sinaptogênese. ~10^7 mais potente que BDNF em sinapses corticais (modelo animal).",
+    "pesquisas": [
+     "Dihexa, an oral analog of AngIV with cognition-enhancing properties — J Pharmacol Exp Ther • 2013",
+     "HGF/c-Met system in synaptic function — Behav Brain Res • 2015"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Médio",
+    "classificacao": "Hexapeptídeo derivado da Angiotensina IV (N-hexanoic-Tyr-Ile-(6) AHPP)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dados clínicos",
+      "descricao": "Limitados a estudos pré-clínicos; humanidade ainda em fase exploratória"
+     },
+     {
+      "periodo": "Observacional",
+      "descricao": "Relatos anedóticos de melhora cognitiva em 1-2 semanas"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "dsip",
+   "nome": "DSIP",
+   "apelidos": [
+    "Delta Sleep-Inducing Peptide"
+   ],
+   "via": "peptideo",
+   "categoria": "Sono / Recuperação",
+   "dose_tipica": "100-500 mcg SC ou intranasal antes de dormir × 5-14 dias.",
+   "evidencia": "Experimental",
+   "meia_vida": "~7-20 min",
+   "completude": "completa",
+   "substancia_id": "dsip",
+   "substancia_nome": "DSIP",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Peptídeo indutor de sono delta — modulação de sono profundo e estresse.",
+    "o_que_e": "Delta Sleep-Inducing Peptide. Modula ritmo circadiano e sono delta (NREM-3).",
+    "beneficios": [
+     "Aumento de sono delta/profundo",
+     "Redução de cortisol noturno",
+     "Útil em insônia crônica refratária",
+     "Efeito ansiolítico leve",
+     "Sem dependência ou tolerância documentada"
+    ],
+    "observacoes": "CONTRAINDICADO: apneia do sono não tratada (preferir CPAP antes), gestação.",
+    "contraindicacoes": "apneia do sono não tratada (preferir CPAP antes), gestação",
+    "sinergias": [],
+    "mecanismo": "Modula liberação de neurotransmissores no tronco cerebral favorecendo aumento de sono delta (estágios 3-4 NREM). Reduz cortisol e tem efeito ansiolítico discreto.",
+    "pesquisas": [
+     "DSIP and sleep architecture — Eur Neurol • 1984",
+     "DSIP effects on stress and sleep — Int J Neurosci • 1985"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Nonapeptídeo indutor de sono delta (DSIP)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Noite 1-3",
+      "descricao": "Adaptação; sono mais profundo já notável"
+     },
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Padrão de sono estabilizado"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Recuperação subjetiva consolidada"
+     },
+     {
+      "periodo": "Semana 4+",
+      "descricao": "Pausa de 1-2 sem entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "epitalon",
+   "nome": "Epitalon",
+   "apelidos": [
+    "AEDG",
+    "Epithalamin"
+   ],
+   "via": "peptideo",
+   "categoria": "Anti-aging",
+   "dose_tipica": "5-10 mg SC/dia × 10 dias consecutivos, ciclo a cada 6 meses.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado",
+   "completude": "completa",
+   "substancia_id": "epitalon",
+   "substancia_nome": "Epitalon",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tetrapeptídeo da pineal — telomerase, ritmo circadiano e longevidade.",
+    "o_que_e": "Tetrapeptídeo (Ala-Glu-Asp-Gly). Ativa telomerase, alonga telômeros e modula glândula pineal (melatonina). Anti-aging celular.",
+    "beneficios": [
+     "Aumento de comprimento telomérico em modelos animais",
+     "Normalização de ritmo circadiano e sono",
+     "Anti-aging celular",
+     "Sinergia com GHK-Cu/NAD+ (protocolo Fountain of Youth)",
+     "Prolongamento de vida em modelos murinos"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo (telomerase pode favorecer proliferação). Combinação clássica com GHK-Cu para anti-aging integral.",
+    "contraindicacoes": "câncer ativo (telomerase pode favorecer proliferação). Combinação clássica com GHK-Cu para anti-aging integral",
+    "sinergias": [
+     "Epitalon + GHK-Cu — Sem interação relevante; perfis terapêuticos distintos."
+    ],
+    "mecanismo": "Modula expressão da telomerase em células somáticas (modelos), restaura ritmo circadiano via pineal, reduz cortisol noturno e estimula melatonina.",
+    "pesquisas": [
+     "Epitalon and telomerase activation — Neuro Endocrinol Lett • 2003",
+     "Epithalamin and longevity in mice — Exp Gerontol • 2003"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "GHK-Cu",
+      "parceiro_id": "ghk-cu",
+      "tipo": "sinergia",
+      "texto": "Sem interação relevante; perfis terapêuticos distintos."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tetrapeptídeo biorregulador da pineal (Ala-Glu-Asp-Gly)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Melhora de sono e ritmo circadiano"
+     },
+     {
+      "periodo": "Semana 2-3",
+      "descricao": "Energia e cognição estabilizadas"
+     },
+     {
+      "periodo": "Mês 1-3",
+      "descricao": "Resposta epigenética consolidada"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Anti-aging Integral",
+     "objetivo": "Longevidade celular + qualidade da pele + mitocôndria",
+     "frequencia_uso": "8 a 12 semanas (ciclos)",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "foxo4-dri",
+   "nome": "FOXO4-DRI",
+   "apelidos": [
+    "FOXO4-D-Retro-Inverso"
+   ],
+   "via": "peptideo",
+   "categoria": "Anti-aging",
+   "dose_tipica": "5 mg SC × 3 dias consecutivos, 1x/mês (protocolos experimentais).",
+   "evidencia": "Pré-clínico",
+   "meia_vida": "Não totalmente caracterizada (resistente a proteases)",
+   "completude": "completa",
+   "substancia_id": "foxo4-dri",
+   "substancia_nome": "FOXO4-DRI",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Peptídeo senolítico — eliminação seletiva de células senescentes (zumbis).",
+    "o_que_e": "Senolítico — disrompe interação FOXO4-p53 induzindo apoptose seletiva em células senescentes.",
+    "beneficios": [
+     "Eliminação seletiva de células senescentes (zumbis)",
+     "Reversão de fenótipo SASP em modelos animais",
+     "Reverte alopecia e fragilidade em camundongos idosos",
+     "Conceito senolítico em desenvolvimento clínico"
+    ],
+    "observacoes": "CONTRAINDICADO: imunossupressão grave, transplante, gestação. Evidência humana limitada.",
+    "contraindicacoes": "imunossupressão grave, transplante, gestação. Evidência humana limitada",
+    "sinergias": [],
+    "mecanismo": "Bloqueia interação FOXO4-p53 em células senescentes, liberando p53 para induzir apoptose seletiva. Células saudáveis não são afetadas (resistência a apoptose mantida).",
+    "pesquisas": [
+     "FOXO4-DRI selectively kills senescent cells — Cell • 2017"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Médio",
+    "classificacao": "Peptídeo D-retro-inverso derivado do FOXO4 (D-isomers)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Pré-clínico",
+      "descricao": "Resultados em modelos animais; uso humano experimental"
+     },
+     {
+      "periodo": "Anedótico",
+      "descricao": "Relatos de melhora cutânea/energia em 2-4 sem (não validado)"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ghk-cu",
+   "nome": "GHK-Cu",
+   "apelidos": [
+    "Copper Peptide",
+    "Cu-GHK",
+    "Prezatide copper"
+   ],
+   "via": "peptideo",
+   "categoria": "Anti-aging",
+   "dose_tipica": "Tópico: creme/serum 0.05-0.5%, 2x/dia. SC: 1-2 mg/dia × 4-8 sem.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~5 min plasma / efeito tecidual sustentado",
+   "completude": "completa",
+   "substancia_id": "ghk-cu",
+   "substancia_nome": "GHK-Cu",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "klow"
+   ],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo-cobre regenerativo — pele, cabelo, cicatrização e anti-aging.",
+    "o_que_e": "Tripeptídeo Gly-His-Lys com íon Cu²⁺. Estimula colágeno e elastina, angiogênese cutânea, antioxidante. Influencia ~4000 genes (transcriptômica). Uso tópico ou SC.",
+    "beneficios": [
+     "Aumento de colágeno e elastina cutânea",
+     "Redução de rugas finas e melhora de firmeza",
+     "Estímulo ao crescimento capilar (folículos)",
+     "Cicatrização acelerada e atenuação de cicatrizes",
+     "Atividade antioxidante e anti-inflamatória"
+    ],
+    "observacoes": "CONTRAINDICADO: Doença de Wilson, hipersensibilidade ao cobre, antiangiogênicos. Sinergia clássica com BPC-157/TB-500 (Stack Recuperação Total).",
+    "contraindicacoes": "Doença de Wilson, hipersensibilidade ao cobre, antiangiogênicos. Sinergia clássica com BPC-157/TB-500 (Stack Recuperação Total)",
+    "sinergias": [
+     "Epitalon + GHK-Cu — Sem interação relevante; perfis terapêuticos distintos.",
+     "BPC-157 + GHK-Cu — Sinergia: BPC-157 promove angiogênese; GHK-Cu complementa remodelação de matriz extracelular.",
+     "TB-500 (Timosina β4) + GHK-Cu — Sinergia: TB-500 (migração celular) + GHK-Cu (remodelação MEC) na cicatrização cutânea e tecidual."
+    ],
+    "mecanismo": "Estimula síntese de colágeno, elastina e GAGs (decorina, sindecano). Ativa enzimas antioxidantes (SOD, GPx). Modula expressão gênica para fenótipo jovem.",
+    "pesquisas": [
+     "GHK-Cu in skin regeneration and anti-aging — Int J Mol Sci • 2018",
+     "Tripeptide GHK and tissue remodeling — BioMed Res Int • 2015",
+     "Copper peptide effects on hair follicle — Skin Pharmacol Physiol • 2018"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Epitalon",
+      "parceiro_id": "epitalon",
+      "tipo": "sinergia",
+      "texto": "Sem interação relevante; perfis terapêuticos distintos."
+     },
+     {
+      "parceiro": "BPC-157",
+      "parceiro_id": "bpc-157",
+      "tipo": "sinergia",
+      "texto": "Sinergia: BPC-157 promove angiogênese; GHK-Cu complementa remodelação de matriz extracelular."
+     },
+     {
+      "parceiro": "TB-500 (Timosina β4)",
+      "parceiro_id": "tb-500",
+      "tipo": "sinergia",
+      "texto": "Sinergia: TB-500 (migração celular) + GHK-Cu (remodelação MEC) na cicatrização cutânea e tecidual."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo-Cu (Gly-His-Lys complexado com cobre divalente)",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Cosmético / anti-aging cutâneo",
+      "dose": "1-2 mg",
+      "frequencia": "3-5x por semana",
+      "via": "SC ou ID",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Tópico (cremes/séruns)",
+      "dose": "0.05-0.1%",
+      "frequencia": "1-2x ao dia",
+      "via": "Tópico",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Cicatrização de feridas",
+      "dose": "2 mg",
+      "frequencia": "diário em ciclo de 4-8 semanas",
+      "via": "SC ou tópico",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Crescimento capilar",
+      "dose": "1-2 mg/mL",
+      "frequencia": "3x/sem",
+      "via": "Aplicação tópica/microagulhamento",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     }
+    ],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Melhora discreta de textura; hidratação"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Pele mais firme; redução visível de rugas finas"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Remodelação dérmica perceptível; ganho de viço"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção; pausas de 2-4 sem entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Anti-aging cutâneo",
+     "objetivo": "Qualidade da pele e cicatrização",
+     "frequencia_uso": "8 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Cicatrização Avançada de Feridas",
+     "objetivo": "Úlceras crônicas, pé diabético, úlceras venosas, prevenção pós-cirúrgica",
+     "frequencia_uso": "4 a 12 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Stack Recuperação Total",
+     "objetivo": "Reparo tecidual completo (lesão muscular, tendínea, articular)",
+     "frequencia_uso": "6 a 8 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Anti-aging Integral",
+     "objetivo": "Longevidade celular + qualidade da pele + mitocôndria",
+     "frequencia_uso": "8 a 12 semanas (ciclos)",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "ghrp-2",
+   "nome": "GHRP-2",
+   "apelidos": [
+    "Pralmorelin",
+    "GHRP2",
+    "KP-102",
+    "GH-secretagogue-2"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "100-300 mcg SC 2-3x/dia.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~15-60 min",
+   "completude": "completa",
+   "substancia_id": "ghrp-2",
+   "substancia_nome": "GHRP-2",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "GH releaser potente — pulso forte de GH, aumenta fome moderadamente.",
+    "o_que_e": "Hexapeptídeo agonista grelina. Forte estímulo de GH MAS aumenta prolactina e cortisol.",
+    "beneficios": [
+     "Liberação robusta de GH (maior que Ipamorelin)",
+     "Aumento moderado de apetite (útil em sarcopenia/anorexia)",
+     "Sinergia com GHRH (Mod GRF/CJC) — efeito multiplicativo",
+     "Custo-benefício favorável"
+    ],
+    "observacoes": "Preferir Ipamorelin (perfil mais seletivo). Atenção a hiperprolactinemia.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Agonista de GHSR-1a (receptor da ghrelina), libera GH com efeito sinérgico ao GHRH. Aumenta moderadamente prolactina/cortisol/ACTH (vs Ipamorelin).",
+    "pesquisas": [
+     "GHRP-2 stimulates GH release in healthy adults — J Clin Endocrinol Metab • 1990",
+     "Ghrelin receptor agonism and GH — Endocr Rev • 2005"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "GHRP-6",
+      "parceiro_id": "ghrp-6",
+      "tipo": "competicao_cuidado",
+      "texto": "Mesma classe (hexapeptídeos agonistas grelina). Redundância e somatório de efeitos colaterais (cortisol, prolactina, fome)."
+     },
+     {
+      "parceiro": "Ipamorelin",
+      "parceiro_id": "ipamorelina",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição de receptor GHS-R. Preferir Ipamorelin isolado (perfil mais seletivo, sem aumento de prolactina/cortisol)."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Hexapeptídeo agonista do receptor de ghrelina (GHSR-1a)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1",
+      "descricao": "Aumento de fome; melhora de sono"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Recuperação acelerada; ganho de massa magra"
+     },
+     {
+      "periodo": "Semana 4-8",
+      "descricao": "Mudança de composição corporal visível"
+     },
+     {
+      "periodo": "Semana 8-12",
+      "descricao": "Pausa de 4 sem antes de novo ciclo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ghrp-6",
+   "nome": "GHRP-6",
+   "apelidos": [
+    "GH Releasing Peptide-6",
+    "SK&F 110679"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "100-200 mcg SC 2-3x/dia.",
+   "evidencia": "Experimental",
+   "meia_vida": "~15-60 min",
+   "completude": "completa",
+   "substancia_id": "ghrp-6",
+   "substancia_nome": "GHRP-6",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "GH releaser com efeito orexígeno marcado — útil em sarcopenia e perda de apetite.",
+    "o_que_e": "Hexapeptídeo agonista grelina. Estímulo MODERADO de GH, com forte estímulo de apetite.",
+    "beneficios": [
+     "Forte estímulo de apetite — útil em sarcopenia e quimioterapia",
+     "Liberação de GH com sinergia GHRH",
+     "Baixo custo e ampla disponibilidade",
+     "Pode ser usado pre-treino para reposição de glicogênio"
+    ],
+    "observacoes": "Preferir Ipamorelin. Atenção: ESTIMULA FOME — desfavorável em protocolos de emagrecimento.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Agonista do receptor de ghrelina com perfil similar ao GHRP-2, mas com efeito orexígeno mais marcado (His-D-Trp-Ala-Trp-D-Phe-Lys-NH2).",
+    "pesquisas": [
+     "GHRP-6 and growth hormone secretion — Cell Mol Life Sci • 1998",
+     "Orexigenic effects of GH secretagogues — Trends Endocrinol Metab • 2005"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "GHRP-2",
+      "parceiro_id": "ghrp-2",
+      "tipo": "competicao_cuidado",
+      "texto": "Mesma classe (hexapeptídeos agonistas grelina). Redundância e somatório de efeitos colaterais (cortisol, prolactina, fome)."
+     },
+     {
+      "parceiro": "Ipamorelin",
+      "parceiro_id": "ipamorelina",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição de receptor GHS-R. Preferir Ipamorelin isolado."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Hexapeptídeo agonista do receptor de ghrelina (GHSR-1a)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dia 1-3",
+      "descricao": "Aumento de fome marcado; sono profundo"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Ganho de peso e massa em pacientes catabólicos"
+     },
+     {
+      "periodo": "Semana 4-8",
+      "descricao": "Composição corporal melhorada"
+     },
+     {
+      "periodo": "Semana 8+",
+      "descricao": "Pausa antes de novo ciclo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "glutationa-reduzida--peptideo",
+   "nome": "Glutationa reduzida",
+   "apelidos": [
+    "Glutathione",
+    "GSH",
+    "Glutationa",
+    "γ-L-glutamil-L-cisteinil-glicina"
+   ],
+   "via": "peptideo",
+   "categoria": "Antioxidante",
+   "dose_tipica": "IV (ambiente clínico): 600-2400 mg, 1-2x/sem. SC: 200-600 mg.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~10 min (IV) / efeito celular sustentado",
+   "completude": "completa",
+   "substancia_id": "glutationa-reduzida",
+   "substancia_nome": "Glutationa reduzida",
+   "selos": [
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo mestre antioxidante — detox hepático e clareamento cutâneo.",
+    "o_que_e": "Antioxidante endógeno mestre. Conjuga toxinas, regenera vitaminas C/E.",
+    "beneficios": [
+     "Detox hepático fase II",
+     "Antioxidação celular (mitocôndrias)",
+     "Clareamento cutâneo (inibição de tirosinase) — off-label",
+     "Suporte em hepatopatia crônica e intoxicações",
+     "Modulação imune"
+    ],
+    "observacoes": "CONTRAINDICADO: hipersensibilidade ao sulfito (asma).",
+    "contraindicacoes": "hipersensibilidade ao sulfito (asma)",
+    "sinergias": [],
+    "mecanismo": "Antioxidante mestre intracelular: doa elétrons a ROS, regenera vit C/E, conjuga xenobióticos para excreção biliar (fase II detox). Forma reduzida (GSH) vs oxidada (GSSG).",
+    "pesquisas": [
+     "Glutathione in detoxification — J Nutr • 2004",
+     "Intravenous glutathione for skin lightening — Indian J Dermatol • 2017"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo endógeno (Glu-Cys-Gly) — antioxidante mestre celular",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Adaptação; energia subjetiva"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Marcadores oxidativos reduzidos"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Clareamento cutâneo visível (se for objetivo)"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção em ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Evidência diverge entre vias: “Aprovado FDA/EMA” (ficha de peptídeos, exibido nesta apresentação); “Manipulação” (apresentação injetavel já na base). Decidir qual versão vale — nenhuma foi escolhida na importação.",
+     "Dose típica diverge entre vias: “IV (ambiente clínico): 600-2400 mg, 1-2x/sem. SC: 200-600 mg.” (ficha de peptídeos, exibido nesta apresentação); “600–2400 mg IV lento (diluído), 1–2x/semana em protocolos funcionais; 600 mg IM em alguns protocolos.” (apresentação injetavel já na base). Decidir qual versão vale — nenhuma foi escolhida na importação."
+    ],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "gonadorrelina",
+   "nome": "Gonadorrelina",
+   "apelidos": [
+    "Gonadorelin",
+    "GnRH",
+    "LHRH",
+    "Factrel",
+    "Lutrelef"
+   ],
+   "via": "peptideo",
+   "categoria": "Hormonal",
+   "dose_tipica": "Conforme protocolo endocrinológico.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~10-40 min",
+   "completude": "completa",
+   "substancia_id": "gonadorrelina",
+   "substancia_nome": "Gonadorrelina",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo do GnRH — restauração do eixo HPG em homens (alternativa ao HCG).",
+    "o_que_e": "GnRH sintético. Pulsa LH/FSH. Hipogonadismo central ou supressão (em uso contínuo).",
+    "beneficios": [
+     "Manutenção de função testicular durante TRT",
+     "Preservação de fertilidade em homens",
+     "Alternativa ao HCG (menor custo, menos aromatização)",
+     "Útil em PCT pós-ciclo"
+    ],
+    "observacoes": "Uso EXCLUSIVO sob endocrinologista. Contraindicado em câncer hormônio-dependente.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Análogo direto do GnRH hipotalâmico. Em pulsos curtos (q2h) estimula LH/FSH preservando eixo HPG; em ação contínua dessensibiliza receptor (efeito oposto).",
+    "pesquisas": [
+     "Pulsatile GnRH therapy for hypogonadism — J Clin Endocrinol Metab • 1986",
+     "GnRH and reproductive function — NEJM • 1991"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Decapeptídeo análogo do GnRH/LHRH endógeno",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Recuperação subclínica de LH/FSH"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Volume testicular preservado/recuperado"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Espermatogênese restaurada"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção contínua se em TRT"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever.",
+     "Linha resíduo 'Voltar para Biblioteca de Ativos' do Word descartada na importação."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "hcg",
+   "nome": "HCG",
+   "apelidos": [
+    "Pregnyl",
+    "Novarel",
+    "Ovidrel",
+    "Choriomon",
+    "βhCG"
+   ],
+   "via": "peptideo",
+   "categoria": "Hormonal",
+   "dose_tipica": "Conforme protocolo (varia por indicação).",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~36 h",
+   "completude": "completa",
+   "substancia_id": "hcg",
+   "substancia_nome": "HCG",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Gonadotrofina coriônica humana — manutenção testicular e função reprodutiva.",
+    "o_que_e": "Mimético LH (5000IU vial). Hipogonadismo, manutenção trofismo testicular em uso de testosterona, reprodução assistida.",
+    "beneficios": [
+     "Mantém função testicular durante TRT",
+     "Útil em PCT pós-ciclo (estímulo direto)",
+     "Indução de ovulação (1500-10.000 UI)",
+     "Tratamento de hipogonadismo hipogonadotrófico",
+     "Preserva fertilidade masculina"
+    ],
+    "observacoes": "Uso EXCLUSIVO sob endocrinologista/reprodução. Contraindicado em câncer hormônio-dependente.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Análogo direto do LH: liga-se ao receptor de LH em células de Leydig estimulando produção de testosterona intratesticular e em células granulosas/luteínicas em mulheres.",
+    "pesquisas": [
+     "hCG in male hypogonadism — J Clin Endocrinol Metab • 2005",
+     "hCG and ovulation induction — Hum Reprod • 2019"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Glicoproteína gonadotrófica (subunidades α e β) — análogo de LH",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1",
+      "descricao": "Aumento de testosterona intratesticular"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Volume testicular preservado/recuperado"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Espermatogênese restaurada (FSH ainda necessário)"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção contínua durante TRT"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "hgh-191aa",
+   "nome": "HGH 191AA",
+   "apelidos": [
+    "Somatropina",
+    "rhGH",
+    "Genotropin",
+    "Norditropin",
+    "Humatrope"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "Off-label: 1-4 UI/dia SC. Terapêutico: conforme endocrinologia.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~2-3 h (efeito biológico ~24 h)",
+   "completude": "completa",
+   "substancia_id": "hgh-191aa",
+   "substancia_nome": "HGH 191AA",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "sermorrelina",
+    "tesamorrelina",
+    "cjc-1295-dac",
+    "cjc-1295-sem-dac"
+   ],
+   "ficha": {
+    "descricao_curta": "Hormônio de crescimento recombinante humano — reposição direta da molécula nativa.",
+    "o_que_e": "GH recombinante humano (somatropina). Aprovado para deficiência de GH em adulto/criança.",
+    "beneficios": [
+     "Reposição direta em deficiência de GH (GHD)",
+     "Anabolismo proteico marcado e lipólise",
+     "Melhora de força, recuperação e densidade óssea",
+     "Restauração do eixo somatotrópico no envelhecimento",
+     "Aprovado para múltiplas indicações pediátricas e adultas"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo, retinopatia, SAOS grave, hipertensão intracraniana, gestação. Doses altas: edema, SAOS, síndrome túnel do carpo, DM.",
+    "contraindicacoes": "câncer ativo, retinopatia, SAOS grave, hipertensão intracraniana, gestação. Doses altas: edema, SAOS, síndrome túnel do carpo, DM",
+    "sinergias": [],
+    "mecanismo": "GH humano recombinante via DNA: liga-se a receptor hepático/periférico, induz IGF-1, lipólise direta no adipócito, anabolismo proteico, retenção de N.",
+    "pesquisas": [
+     "Recombinant human GH in adult GHD — J Clin Endocrinol Metab • 2011",
+     "GH replacement and body composition — J Clin Endocrinol Metab • 1991"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "IGF-1 LR3",
+      "parceiro_id": "igf-1-lr3",
+      "tipo": "competicao_cuidado",
+      "texto": "Amplificação extrema do eixo GH/IGF. Risco oncológico, cardíaco e metabólico. Especialista obrigatório."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Médio",
+    "classificacao": "Somatropina (hGH recombinante 191 aa idêntico ao nativo)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Retenção hídrica inicial; melhora de sono"
+     },
+     {
+      "periodo": "Semana 3-8",
+      "descricao": "Redução de adiposidade abdominal; ganho de massa magra"
+     },
+     {
+      "periodo": "Mês 3-6",
+      "descricao": "Mudança marcada de composição corporal; pele"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Avaliar IGF-1, glicemia e função tireoidiana"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Hormônio (GH), distinto dos secretagogos Sermorrelina/Tesamorrelina/CJC-1295: substância própria ligada por relação."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "hgh-fragment-176-191",
+   "nome": "HGH Fragment 176-191",
+   "apelidos": [
+    "HGH Frag",
+    "Lipotropin 176-191"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "250-500 mcg SC ao acordar em jejum, diariamente.",
+   "evidencia": "Experimental",
+   "meia_vida": "~30 min",
+   "completude": "completa",
+   "substancia_id": "hgh-fragment-176-191",
+   "substancia_nome": "HGH Fragment 176-191",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "aod-9604"
+   ],
+   "ficha": {
+    "descricao_curta": "Fragmento lipolítico do GH (176-191) — perda de gordura sem efeitos somatotrópicos.",
+    "o_que_e": "Fragmento do GH com ação lipolítica seletiva. Mecanismo similar ao AOD-9604. Evidência humana limitada.",
+    "beneficios": [
+     "Redução de gordura subcutânea localizada",
+     "Não eleva IGF-1 nem glicemia",
+     "Sem efeitos colaterais somatotrópicos (artralgia, retenção hídrica)",
+     "Útil para fases de definição/recomp"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo, gestação. Sem efeito anabólico ou hiperglicemiante.",
+    "contraindicacoes": "câncer ativo, gestação. Sem efeito anabólico ou hiperglicemiante",
+    "sinergias": [],
+    "mecanismo": "Ativa lipólise via β3-adrenoceptor do adipócito; bloqueia lipogênese. Distingue-se do AOD por não ter o resíduo Tyr-N-terminal modificado.",
+    "pesquisas": [
+     "Lipolytic effect of synthetic hGH fragment 176-191 — Endocrinology • 1999"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Fragmento C-terminal do hGH (resíduos 176-191)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Adaptação; sem alterações visíveis"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Redução de adiposidade abdominal/flancos"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Recomposição corporal perceptível"
+     },
+     {
+      "periodo": "Semana 12+",
+      "descricao": "Pausa de 4 semanas antes de novo ciclo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Fragmento do GH relacionado ao AOD-9604; não fundir sem decisão da proprietária."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "hmg",
+   "nome": "HMG",
+   "apelidos": [
+    "Menotropin",
+    "Menopur",
+    "Repronex",
+    "Pergonal"
+   ],
+   "via": "peptideo",
+   "categoria": "Hormonal",
+   "dose_tipica": "Conforme protocolo de reprodução assistida.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "FSH ~36 h / LH ~20 h",
+   "completude": "completa",
+   "substancia_id": "hmg",
+   "substancia_nome": "HMG",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Gonadotrofinas menopáusicas — FSH+LH para fertilidade masculina e feminina.",
+    "o_que_e": "LH+FSH derivada urinária (75IU vial). Infertilidade, indução de ovulação.",
+    "beneficios": [
+     "Indução de espermatogênese em homens hipogonadotróficos",
+     "Estimulação ovariana controlada em FIV",
+     "Sinergia com HCG para fertilidade masculina",
+     "Útil em hipogonadismo central"
+    ],
+    "observacoes": "Uso EXCLUSIVO sob especialista em reprodução.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Mistura purificada de FSH+LH de urina menopáusica. Estimula foliculogênese em mulheres e espermatogênese completa em homens com hipogonadismo hipogonadotrófico.",
+    "pesquisas": [
+     "hMG for male infertility — J Clin Endocrinol Metab • 2009",
+     "Gonadotropins in IVF — Hum Reprod Update • 2004"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Médio",
+    "classificacao": "Gonadotrofinas menopáusicas humanas (75 UI FSH + 75 UI LH)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-4",
+      "descricao": "Início do recrutamento folicular/germinativo"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Espermatogênese ativa em homens"
+     },
+     {
+      "periodo": "Mês 4-6",
+      "descricao": "Espermatozoides maduros no ejaculado"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Continuar conforme objetivo reprodutivo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "igf-1-lr3",
+   "nome": "IGF-1 LR3",
+   "apelidos": [
+    "Long R3 IGF-1",
+    "LR3",
+    "IGF-1 Long Arg3"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "20-50 mcg SC localmente pós-treino (uso atlético, não terapêutico regulamentado).",
+   "evidencia": "Experimental",
+   "meia_vida": "~20-30 h",
+   "completude": "completa",
+   "substancia_id": "igf-1-lr3",
+   "substancia_nome": "IGF-1 LR3",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "IGF-1 análogo Long R3 — meia-vida prolongada e anabolismo periférico potente.",
+    "o_que_e": "ATENÇÃO: ALTO RISCO. Long R3 IGF-1 — análogo com baixa afinidade IGFBP, meia-vida ~20-30h. Uso só sob endocrinologista.",
+    "beneficios": [
+     "Anabolismo proteico potente (síntese muscular)",
+     "Hiperplasia muscular (aumento de número de células)",
+     "Sensibilização à insulina periférica",
+     "Recuperação acelerada pós-treino"
+    ],
+    "observacoes": "CONTRAINDICADO ABSOLUTO: qualquer neoplasia (atual ou pregressa), retinopatia, hipoglicemia recorrente, gestação, hepatopatia. Risco de hipertrofia cardíaca e oncológico.",
+    "contraindicacoes": "ABSOLUTO: qualquer neoplasia (atual ou pregressa), retinopatia, hipoglicemia recorrente, gestação, hepatopatia. Risco de hipertrofia cardíaca e oncológico",
+    "sinergias": [],
+    "mecanismo": "Análogo com afinidade reduzida pelas IGFBPs, prolongando t½ e potência (~3x IGF-1 nativo). Ativa receptor IGF-1R promovendo proliferação celular e anabolismo.",
+    "pesquisas": [
+     "IGF-1 LR3 stability and bioactivity — Biochem J • 1993",
+     "Long-R3-IGF-I biological actions — J Mol Endocrinol • 1992"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Ipamorelin",
+      "parceiro_id": "ipamorelina",
+      "tipo": "competicao_cuidado",
+      "texto": "Mesma justificativa: amplificação do eixo GH/IGF. Monitorização rigorosa."
+     },
+     {
+      "parceiro": "HGH 191AA",
+      "parceiro_id": "hgh-191aa",
+      "tipo": "competicao_cuidado",
+      "texto": "Amplificação extrema do eixo GH/IGF. Risco oncológico, cardíaco e metabólico. Especialista obrigatório."
+     },
+     {
+      "parceiro": "CJC-1295 (sem DAC)",
+      "parceiro_id": "cjc-1295-sem-dac",
+      "tipo": "competicao_cuidado",
+      "texto": "Amplificação significativa do eixo GH/IGF — risco de hipoglicemia, retinopatia, hipertrofia cardíaca, oncológico teórico. Só sob endocrinologista."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Médio",
+    "classificacao": "Análogo recombinante do IGF-1 com Arg³ e extensão de 13 aa N-terminal",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1",
+      "descricao": "Volumização muscular inicial; pump prolongado"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Ganhos de massa e força"
+     },
+     {
+      "periodo": "Semana 4-6",
+      "descricao": "Resultado consolidado; alta exigência energética"
+     },
+     {
+      "periodo": "Semana 6+",
+      "descricao": "Pausa OBRIGATÓRIA de 8 sem; monitorar glicemia"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ipamorelina",
+   "nome": "Ipamorelina",
+   "apelidos": [
+    "Ipamorelin",
+    "IPAM",
+    "NNC 26-0161"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "200-300 mcg SC 2-3x/dia (manhã, pré-treino, pré-sono). 12 sem ON / 4 sem OFF.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2 horas",
+   "completude": "completa",
+   "substancia_id": "ipamorelina",
+   "substancia_nome": "Ipamorelina",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "tesamorrelina-ipamorelina-blend"
+   ],
+   "ficha": {
+    "descricao_curta": "GHRP seletivo — libera GH sem ativar cortisol ou prolactina.",
+    "o_que_e": "Pentapeptídeo mimético da grelina (GHS-R). Estimula secreção pulsátil de GH SEM aumentar prolactina ou cortisol (vantagem vs GHRP-2/6). Padrão-ouro com CJC-1295 NO DAC.",
+    "beneficios": [
+     "Liberação de GH sem efeitos sobre cortisol/prolactina",
+     "Sem aumento de fome (vs GHRP-6)",
+     "Sinergia potente com CJC-1295 sem DAC",
+     "Bom perfil de segurança em uso prolongado",
+     "Melhora de qualidade do sono (estágios 3-4)"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo, retinopatia, hipopituitarismo. Combinação fisiológica com CJC-1295 NO DAC = \"GH Optimizer\".",
+    "contraindicacoes": "câncer ativo, retinopatia, hipopituitarismo. Combinação fisiológica com CJC-1295 NO DAC = \"GH Optimizer\"",
+    "sinergias": [
+     "BPC-157 + Ipamorelin — Sinergia: GH endógeno apoia cura tecidual e síntese de colágeno.",
+     "TB-500 (Timosina β4) + Ipamorelin — Sinergia: eixo GH/IGF apoia recuperação tecidual.",
+     "MGF + Ipamorelin — Sinergia: eixo GH/IGF amplificado para hipertrofia e recuperação muscular.",
+     "CJC-1295 (sem DAC) + Ipamorelin — Combinação fisiológica para liberação pulsátil de GH."
+    ],
+    "mecanismo": "Mimetiza ghrelina seletivamente em GHSR-1a hipofisário, liberando GH sem afetar ACTH/cortisol/prolactina (vs GHRP-2/6). Sinergia clássica com Mod GRF (CJC-1295 sem DAC).",
+    "pesquisas": [
+     "Ipamorelin, novel pentapeptide GH releaser — Eur J Endocrinol • 1998",
+     "Selective GH secretagogues — Ipamorelin — Growth Horm IGF Res • 1999"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "BPC-157",
+      "parceiro_id": "bpc-157",
+      "tipo": "sinergia",
+      "texto": "Sinergia: GH endógeno apoia cura tecidual e síntese de colágeno."
+     },
+     {
+      "parceiro": "IGF-1 LR3",
+      "parceiro_id": "igf-1-lr3",
+      "tipo": "competicao_cuidado",
+      "texto": "Mesma justificativa: amplificação do eixo GH/IGF. Monitorização rigorosa."
+     },
+     {
+      "parceiro": "TB-500 (Timosina β4)",
+      "parceiro_id": "tb-500",
+      "tipo": "sinergia",
+      "texto": "Sinergia: eixo GH/IGF apoia recuperação tecidual."
+     },
+     {
+      "parceiro": "MGF",
+      "parceiro_id": "mgf",
+      "tipo": "sinergia",
+      "texto": "Sinergia: eixo GH/IGF amplificado para hipertrofia e recuperação muscular."
+     },
+     {
+      "parceiro": "GHRP-2",
+      "parceiro_id": "ghrp-2",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição de receptor GHS-R. Preferir Ipamorelin isolado (perfil mais seletivo, sem aumento de prolactina/cortisol)."
+     },
+     {
+      "parceiro": "GHRP-6",
+      "parceiro_id": "ghrp-6",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição de receptor GHS-R. Preferir Ipamorelin isolado."
+     },
+     {
+      "parceiro": "CJC-1295 (sem DAC)",
+      "parceiro_id": "cjc-1295-sem-dac",
+      "tipo": "sinergia",
+      "texto": "Combinação fisiológica para liberação pulsátil de GH."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Pentapeptídeo agonista seletivo do receptor de ghrelina (GHSR-1a)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1",
+      "descricao": "Melhora de sono profundo; sensação de descanso"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Recuperação pós-treino acelerada"
+     },
+     {
+      "periodo": "Semana 4-8",
+      "descricao": "Mudança visível de composição corporal"
+     },
+     {
+      "periodo": "Semana 8-12",
+      "descricao": "Ganhos consolidados; pausa de 4 sem"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Estímulo de GH endógeno",
+     "objetivo": "Composição corporal e qualidade do sono",
+     "frequencia_uso": "8 a 12 semanas com pausas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Otimização de GH (GH Optimizer)",
+     "objetivo": "Composição corporal, qualidade do sono e recuperação em adultos saudáveis",
+     "frequencia_uso": "12 sem ON / 4 sem OFF",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Recuperação Amplificada por GH",
+     "objetivo": "Reparo tecidual com aceleração via eixo GH/IGF",
+     "frequencia_uso": "8 a 12 semanas",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "kisspeptina",
+   "nome": "Kisspeptina",
+   "apelidos": [
+    "Kisspeptin",
+    "Metastin",
+    "Kiss-54",
+    "KP-10",
+    "Kisspeptin-54"
+   ],
+   "via": "peptideo",
+   "categoria": "Hormonal",
+   "dose_tipica": "1-10 nmol/kg IV bolus em ambiente clínico.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~28 min",
+   "completude": "completa",
+   "substancia_id": "kisspeptina",
+   "substancia_nome": "Kisspeptina",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Decapeptídeo upstream do eixo HPG — desencadeia onda de LH fisiológica.",
+    "o_que_e": "Estimula liberação de GnRH → LH/FSH → gonadotrofinas. Uso somente sob endocrinologista.",
+    "beneficios": [
+     "Estímulo fisiológico de LH e testosterona endógena",
+     "Útil em hipogonadismo hipotalâmico/funcional",
+     "Pode auxiliar em FIV (substitui hCG em alguns protocolos)",
+     "Restauração do eixo após uso de AAS"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer hormônio-dependente, gestação. Uso restrito a especialista em reprodução.",
+    "contraindicacoes": "câncer hormônio-dependente, gestação. Uso restrito a especialista em reprodução",
+    "sinergias": [],
+    "mecanismo": "Ativa receptor KISS1R (GPR54) em neurônios GnRH hipotalâmicos, desencadeando liberação fisiológica de GnRH → LH/FSH. Master regulator do eixo HPG na puberdade.",
+    "pesquisas": [
+     "Kisspeptin and GnRH neurons — PNAS • 2003",
+     "Kisspeptin trigger for IVF — J Clin Invest • 2014"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Peptídeo hipotalâmico produto do gene KISS1, ativador upstream do GnRH",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dia 1-2",
+      "descricao": "Pico de LH após injeção"
+     },
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Aumento de testosterona endógena"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Estabilização hormonal"
+     },
+     {
+      "periodo": "Semana 6+",
+      "descricao": "Pausa entre ciclos conforme protocolo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Linha resíduo 'Voltar para Biblioteca de Ativos' do Word descartada na importação."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "klow",
+   "nome": "KLOW",
+   "apelidos": [
+    "KLOW blend",
+    "GHK-KPV-LL37-Wolverine"
+   ],
+   "via": "peptideo",
+   "categoria": "Recuperação",
+   "dose_tipica": "Conforme composição do fabricante.",
+   "evidencia": "Experimental",
+   "meia_vida": "Variável (cada componente)",
+   "completude": "completa",
+   "substancia_id": "klow",
+   "substancia_nome": "KLOW",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [
+    "GHK-Cu",
+    "KPV",
+    "LL-37",
+    "BPC-157 ou TB-500 (Wolverine)"
+   ],
+   "relacoes": [
+    "ghk-cu",
+    "kpv",
+    "ll-37",
+    "bpc-157",
+    "tb-500"
+   ],
+   "ficha": {
+    "descricao_curta": "Blend regenerativo: GHK-Cu + KPV + LL-37 + BPC-157/TB-500 (Wolverine).",
+    "o_que_e": "Stack pré-formulado de peptídeos para recuperação sistêmica. Composição variável por fabricante. Sempre consultar antes de prescrever.",
+    "beneficios": [
+     "Cicatrização sistêmica e local potente",
+     "Modulação imune e antimicrobiana",
+     "Remodelação de MEC e angiogênese",
+     "Útil em feridas complexas e pós-cirúrgicos"
+    ],
+    "observacoes": "Verificar composição exata antes de prescrever. Mesmas contraindicações dos peptídeos individuais incluídos.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Combinação sinérgica: GHK-Cu (remodelação MEC), KPV (anti-inflamatório intestinal/cutâneo), LL-37 (antimicrobiano/cicatrizante), BPC-157+TB-500 (regeneração sistêmica).",
+    "pesquisas": [
+     "Synergistic peptide therapy in tissue regeneration — Bull Exp Biol Med • 2014"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Médio",
+    "classificacao": "Blend de peptídeos regenerativos (composição variável por fornecedor)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Redução de inflamação e dor"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Cicatrização avançada e remodelação"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Consolidação; reavaliar continuidade"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Blend (ativo composto) de composição variável por fornecedor, conforme a ficha; componentes têm ficha própria e ficam ligados por relação, sem fusão.",
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "kpv",
+   "nome": "KPV",
+   "apelidos": [
+    "Lys-Pro-Val",
+    "α-MSH C-terminal"
+   ],
+   "via": "peptideo",
+   "categoria": "Imunidade",
+   "dose_tipica": "200-500 mcg SC/dia ou oral; tópico em pomada para pele.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "Curta no plasma; efeito local prolongado",
+   "completude": "completa",
+   "substancia_id": "kpv",
+   "substancia_nome": "KPV",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "klow"
+   ],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo da α-MSH — anti-inflamatório intestinal e cutâneo.",
+    "o_que_e": "Tripeptídeo (Lys-Pro-Val), fragmento do α-MSH. Anti-inflamatório intestinal e cutâneo.",
+    "beneficios": [
+     "Doença inflamatória intestinal (DII, retocolite, Crohn)",
+     "Síndrome do intestino irritável (SII)",
+     "Inflamação cutânea (dermatite, psoríase)",
+     "Sinergia com BPC-157 (Gut Restore)",
+     "Sem ação melanogênica (vs MT-II)"
+    ],
+    "observacoes": "CONTRAINDICADO: gestação. Sinergia com BPC-157 para saúde GI (Gut Restore).",
+    "contraindicacoes": "gestação. Sinergia com BPC-157 para saúde GI (Gut Restore)",
+    "sinergias": [
+     "BPC-157 + KPV — Sinergia clássica para saúde intestinal (Gut Restore). Anti-inflamação local + reparo da mucosa."
+    ],
+    "mecanismo": "Reduz NF-κB e citocinas pró-inflamatórias (IL-1β, TNF-α, IL-6) sem ativar receptores MC1R-MC5R clássicos. Anti-inflamatório direto da mucosa.",
+    "pesquisas": [
+     "KPV in colitis models — Gastroenterology • 2008",
+     "α-MSH C-terminal anti-inflammatory — Endocr Rev • 2008"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "BPC-157",
+      "parceiro_id": "bpc-157",
+      "tipo": "sinergia",
+      "texto": "Sinergia clássica para saúde intestinal (Gut Restore). Anti-inflamação local + reparo da mucosa."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo derivado do C-terminal da α-MSH (Lys-Pro-Val)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Redução de sintomas GI agudos"
+     },
+     {
+      "periodo": "Semana 3-4",
+      "descricao": "Melhora de mucosa e barreira intestinal"
+     },
+     {
+      "periodo": "Semana 4-8",
+      "descricao": "Remissão clínica em casos leves/moderados"
+     },
+     {
+      "periodo": "Semana 8+",
+      "descricao": "Pausa de 4 sem entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Gut Restore",
+     "objetivo": "Saúde intestinal, SII, permeabilidade aumentada, DII",
+     "frequencia_uso": "4 a 8 semanas",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "l-carnitina--peptideo",
+   "nome": "L-Carnitina",
+   "apelidos": [
+    "L-Carnitine"
+   ],
+   "via": "peptideo",
+   "categoria": "Metabolismo",
+   "dose_tipica": "200-500 mg SC pré-treino. 1-3 g VO/dia.",
+   "evidencia": "",
+   "meia_vida": "",
+   "completude": "incompleta",
+   "substancia_id": "l-carnitina",
+   "substancia_nome": "L-Carnitina",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "",
+    "o_que_e": "Transporte de ácidos graxos para mitocôndria. Suporte metabólico.",
+    "beneficios": [],
+    "observacoes": "Cautela em convulsão e hipotireoidismo grave.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Referências ainda não cadastradas nesta ficha.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "",
+    "classificacao": "",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Evidência diverge entre vias: “—” (ficha de peptídeos, exibido nesta apresentação); “Aprovado ANVISA” (apresentação oral já na base). Decidir qual versão vale — nenhuma foi escolhida na importação.",
+     "Dose típica diverge entre vias: “200-500 mg SC pré-treino. 1-3 g VO/dia.” (ficha de peptídeos, exibido nesta apresentação); “500mg” (apresentação oral já na base). Decidir qual versão vale — nenhuma foi escolhida na importação."
+    ],
+    "notas_importacao": [
+     "Não é peptídeo; entra na aba Peptídeos como apresentação da L-Carnitina já existente, como veio no material da proprietária. Ficha magra, sem evidência/meia-vida nesta fonte."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "livagen",
+   "nome": "Livagen",
+   "apelidos": [
+    "KEDA",
+    "Hepatic peptide"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "livagen",
+   "substancia_nome": "Livagen",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tetrapeptídeo hepático — regeneração de hepatócitos e detox.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo hepático. Hepatoproteção e regeneração.",
+    "beneficios": [
+     "Suporte em esteatose hepática (NAFLD/MASLD)",
+     "Detox hepático e melhora de transaminases",
+     "Recuperação pós-hepatite ou álcool",
+     "Sinergia com silimarina e NAC"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer hepático, gestação. Evidência fora da Rússia: limitada.",
+    "contraindicacoes": "câncer hepático, gestação. Evidência fora da Rússia: limitada",
+    "sinergias": [],
+    "mecanismo": "Ativa expressão gênica relacionada a regeneração hepática. Estimula proliferação de hepatócitos, reduz apoptose e modula CYP450.",
+    "pesquisas": [
+     "Livagen and liver regeneration — Bull Exp Biol Med • 2011"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tetrapeptídeo biorregulador derivado de fígado (Lys-Glu-Asp-Ala)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Melhora subjetiva de digestão"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Queda de ALT/AST"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Redução de fração hepática de gordura"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ll-37",
+   "nome": "LL-37",
+   "apelidos": [
+    "Cathelicidin",
+    "hCAP18",
+    "CAMP"
+   ],
+   "via": "peptideo",
+   "categoria": "Imunidade",
+   "dose_tipica": "Sistêmico SC: 200-500 mcg/dia ou dias alternados. Irrigação nasal: 200 mcg em 10 mL salina, 2x/dia. Tópico (feridas): 200-300 mcg em solução, 2x/dia. Oral GI (SIBO/disbiose): 500-1000 mcg/dia em jejum 30-60 min antes refeição.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~30 min no plasma; efeito tecidual prolongado",
+   "completude": "completa",
+   "substancia_id": "ll-37",
+   "substancia_nome": "LL-37",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "klow"
+   ],
+   "ficha": {
+    "descricao_curta": "Catelicidina humana — antimicrobiano de amplo espectro e cicatrização.",
+    "o_que_e": "Catelicidina antimicrobiana humana de 37 aminoácidos. Único peptídeo antimicrobiano endógeno produzido por neutrófilos, macrófagos e células epiteliais. Eficaz contra bactérias resistentes (MRSA, VRE, CRE), vírus envelopados/não-envelopados, fungos e parasitas via ruptura direta de membrana + recrutamento imunológico. Vantagem terapêutica única: contorna padrões clássicos de resistência a antibióticos. Sinergia com vitamina D (que estimula produção endógena).",
+    "beneficios": [
+     "Antimicrobiano de amplo espectro (incluindo MRSA)",
+     "Cicatrização de feridas crônicas e diabéticas",
+     "Modulação imune em SARS-CoV-2 e gripe",
+     "Sinergia em úlceras cutâneas (com GHK-Cu)",
+     "Efeitos em deficiência de vitamina D (LL-37 é induzido por VitD)"
+    ],
+    "observacoes": "CONTRAINDICADO: infecções agudas graves que precisam terapia imediata adicional, sepse grave, condições inflamatórias ativas graves, crises autoimunes agudas, gestação. SINERGIA NUTRACÊUTICA: vitamina D3 (alvo 50-80 ng/mL), zinco 15-30 mg/dia, NAC 600 mg 2x/dia para biofilme, lactoferrina 200-400 mg/dia. APLICAÇÕES: sinusite crônica (irrigação nasal 4-8 sem), SIBO/disbiose (oral 500 mcg 2x/dia 4-8 sem + probióticos após sem 2-3), úlceras pé diabético (tópico + sistêmico), MRSA/VRE/CRE colonização, imunocomprometidos.",
+    "contraindicacoes": "infecções agudas graves que precisam terapia imediata adicional, sepse grave, condições inflamatórias ativas graves, crises autoimunes agudas, gestação",
+    "sinergias": [],
+    "mecanismo": "Disrupção direta de membranas microbianas (Gram+/-/fungos/vírus envelopados). Imunomodulação: quimiotaxia de neutrófilos, angiogênese, modulação de citocinas, cicatrização.",
+    "pesquisas": [
+     "LL-37 mechanisms of action — Cell Immunol • 2012",
+     "LL-37 and wound healing — J Invest Dermatol • 2003"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Médio",
+    "classificacao": "Peptídeo antimicrobiano catelicidina (37 aa, derivado de hCAP18)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dia 1-3",
+      "descricao": "Redução de carga microbiana local"
+     },
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Cicatrização visível em feridas"
+     },
+     {
+      "periodo": "Semana 3-4",
+      "descricao": "Resolução de infecção"
+     },
+     {
+      "periodo": "Semana 4+",
+      "descricao": "Avaliar continuidade; monitorar resistência"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cicatrização Avançada de Feridas",
+     "objetivo": "Úlceras crônicas, pé diabético, úlceras venosas, prevenção pós-cirúrgica",
+     "frequencia_uso": "4 a 12 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "SIBO e Disbiose Intestinal",
+     "objetivo": "SIBO, disbiose, permeabilidade intestinal, doença inflamatória intestinal",
+     "frequencia_uso": "8 semanas (2 fases)",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Sinusite Crônica e Biofilme",
+     "objetivo": "Sinusite crônica refratária a antibióticos e biofilme bacteriano",
+     "frequencia_uso": "4 a 8 semanas",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "mazdutida",
+   "nome": "Mazdutida",
+   "apelidos": [
+    "Mazdutide",
+    "IBI362",
+    "LY3305677"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "Conforme protocolos fase III (em definição).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6-8 dias",
+   "completude": "completa",
+   "substancia_id": "mazdutida",
+   "substancia_nome": "Mazdutida",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Agonista dual GLP-1/glucagon — perda de peso + esteatose hepática.",
+    "o_que_e": "Agonista DUAL GLP-1/Glucagon. Aprovado China (jun/2025) para obesidade. Eficácia metabólica e perda de peso.",
+    "beneficios": [
+     "Perda de peso 11-15% em 48 semanas (DREAMS-1)",
+     "Redução significativa de gordura hepática (NAFLD/MASLD)",
+     "Melhora do perfil lipídico (LDL, triglicerídeos)",
+     "Aumento de gasto energético basal pelo componente glucagon"
+    ],
+    "observacoes": "Mesmas contraindicações de GLP-1. NUNCA combinar com Semaglutide, Tirzepatide ou outros agonistas GLP-1/GIP.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Ativação dupla: GLP-1R (saciedade, insulinotrópico) + GCGR (lipólise hepática, gasto energético basal). Reduz gordura hepática em paralelo à perda ponderal.",
+    "pesquisas": [
+     "Mazdutide in Chinese adults with obesity (DREAMS-1) — NEJM • 2024",
+     "Dual GLP-1/glucagon agonism for obesity and NAFLD — Cell Metabolism • 2022"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Tirzepatida",
+      "parceiro_id": "tirzepatida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1. Risco grave de hipoglicemia, pancreatite e eventos GI. NUNCA combinar."
+     },
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos agonistas GLP-1. Combinar potencializa eventos GI graves, risco de hipoglicemia e pancreatite. NUNCA usar concomitante."
+     },
+     {
+      "parceiro": "Retatrutide",
+      "parceiro_id": "retatrutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1/Glucagon. Risco grave. NUNCA combinar."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Agonista dual de receptores GLP-1 e glucagon (GCGR)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-4",
+      "descricao": "Indução; efeitos GI leves; saciedade inicial"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Perda de peso 4-7%; queda de fração hepática de gordura"
+     },
+     {
+      "periodo": "Mês 4-6",
+      "descricao": "Perda 10-15%; melhora marcada de enzimas hepáticas"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Estabilização; monitorar glicemia (efeito glucagon)"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "melanotan-ii",
+   "nome": "Melanotan-II",
+   "apelidos": [],
+   "via": "peptideo",
+   "categoria": "Estética",
+   "dose_tipica": "Loading: 250-500 mcg SC/dia × 5-10 dias. Manutenção: 250 mcg 2x/semana.",
+   "evidencia": "",
+   "meia_vida": "",
+   "completude": "incompleta",
+   "substancia_id": "melanotan-ii",
+   "substancia_nome": "Melanotan-II",
+   "selos": [
+    "ficha_incompleta"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "",
+    "o_que_e": "Agonista MC1R/MC3R/MC4R. Estimula melanogênese e libido. Risco de hiperpigmentação irreversível e novos nevos.",
+    "beneficios": [],
+    "observacoes": "CONTRAINDICADO: melanoma, nevo atípico, doença CV instável, fototipos baixos sem dermatologista. NÃO combinar com PT-141 (sobreposição melanocortina).",
+    "contraindicacoes": "melanoma, nevo atípico, doença CV instável, fototipos baixos sem dermatologista. NÃO combinar com PT-141 (sobreposição melanocortina)",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Referências ainda não cadastradas nesta ficha.",
+    "interacoes": [
+     {
+      "parceiro": "PT-141 (Bremelanotide)",
+      "parceiro_id": "pt-141-bremelanotide",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos atuam em receptores melanocortina; risco aumentado de náusea, hipertensão e flushing."
+     },
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição de náusea (efeito GI comum). Iniciar Melanotan apenas após boa tolerância ao GLP-1."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "",
+    "classificacao": "",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "mgf",
+   "nome": "MGF",
+   "apelidos": [
+    "Mechano Growth Factor",
+    "IGF-1Ec",
+    "PEG-MGF"
+   ],
+   "via": "peptideo",
+   "categoria": "Recuperação",
+   "dose_tipica": "200 mcg SC localmente pós-treino, 3-5x/semana. Ciclo 4-6 semanas.",
+   "evidencia": "Experimental",
+   "meia_vida": "~5-7 min (PEG-MGF: ~3-4 dias)",
+   "completude": "completa",
+   "substancia_id": "mgf",
+   "substancia_nome": "MGF",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Isoforma local do IGF-1 induzida por estresse mecânico — hipertrofia e reparo muscular.",
+    "o_que_e": "Mechano Growth Factor (IGF-1Ec). Variante de splicing do IGF-1. Ativa células satélites musculares, induz proliferação e diferenciação em miócitos. Meia-vida ~5-7 min (formulações peguiladas estendem para horas).",
+    "beneficios": [
+     "Aumento de células-satélite ativas pós-treino",
+     "Reparo muscular acelerado após lesão",
+     "Hipertrofia muscular localizada",
+     "Sinergia com IGF-1 LR3 e GH"
+    ],
+    "observacoes": "CONTRAINDICADO: neoplasia ativa, retinopatia, hipoglicemia, gestação. Não usar com IGF-1 LR3 simultâneo.",
+    "contraindicacoes": "neoplasia ativa, retinopatia, hipoglicemia, gestação. Não usar com IGF-1 LR3 simultâneo",
+    "sinergias": [
+     "MGF + BPC-157 — Sinergia em reparo muscular: MGF ativa células satélites + BPC-157 promove angiogênese local.",
+     "MGF + Ipamorelin — Sinergia: eixo GH/IGF amplificado para hipertrofia e recuperação muscular."
+    ],
+    "mecanismo": "Ativa células-satélite musculares (via receptor próprio do E-domain) levando à fusão com fibras musculares lesionadas. Independente do IGF-1R clássico.",
+    "pesquisas": [
+     "MGF and muscle satellite cell activation — J Physiol • 2003",
+     "Mechano growth factor expression after exercise — Front Biosci • 2005"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "BPC-157",
+      "parceiro_id": "bpc-157",
+      "tipo": "sinergia",
+      "texto": "Sinergia em reparo muscular: MGF ativa células satélites + BPC-157 promove angiogênese local."
+     },
+     {
+      "parceiro": "Ipamorelin",
+      "parceiro_id": "ipamorelina",
+      "tipo": "sinergia",
+      "texto": "Sinergia: eixo GH/IGF amplificado para hipertrofia e recuperação muscular."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Médio",
+    "classificacao": "Isoforma IGF-1Ec (splice variant induzido por exercício)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1",
+      "descricao": "Acumulação inicial; sem mudança visível"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Recuperação acelerada pós-treino; menos DOMS"
+     },
+     {
+      "periodo": "Semana 4-8",
+      "descricao": "Ganhos hipertróficos locais perceptíveis"
+     },
+     {
+      "periodo": "Semana 8+",
+      "descricao": "Pausa de 4 sem antes de novo ciclo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "mots-c",
+   "nome": "MOTS-c",
+   "apelidos": [],
+   "via": "peptideo",
+   "categoria": "Metabolismo",
+   "dose_tipica": "5-10 mg SC, 2-3x/semana × 6-12 semanas.",
+   "evidencia": "",
+   "meia_vida": "",
+   "completude": "incompleta",
+   "substancia_id": "mots-c",
+   "substancia_nome": "MOTS-c",
+   "selos": [
+    "ficha_incompleta"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "",
+    "o_que_e": "Peptídeo mitocondrial de 16 aa (mitonuclear). Ativa AMPK, melhora homeostase glicêmica, reduz resistência insulínica, suporta função mitocondrial.",
+    "beneficios": [],
+    "observacoes": "CONTRAINDICADO: doença mitocondrial primária sem investigação, gestação. Sinergia com Tirzepatide em déficit calórico.",
+    "contraindicacoes": "doença mitocondrial primária sem investigação, gestação. Sinergia com Tirzepatide em déficit calórico",
+    "sinergias": [
+     "MOTS-c + Semaglutida — Sinergia em emagrecimento: GLP-1 + suporte mitocondrial mitiga perda de massa magra.",
+     "MOTS-c + Tirzepatida — Sinergia em emagrecimento avançado: GLP-1/GIP + suporte mitocondrial preserva massa magra em déficit calórico.",
+     "MOTS-c + BPC-157 — Sinergia em recuperação atlética: suporte mitocondrial + reparo tecidual."
+    ],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Referências ainda não cadastradas nesta ficha.",
+    "interacoes": [
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "sinergia",
+      "texto": "Sinergia em emagrecimento: GLP-1 + suporte mitocondrial mitiga perda de massa magra."
+     },
+     {
+      "parceiro": "Tirzepatida",
+      "parceiro_id": "tirzepatida",
+      "tipo": "sinergia",
+      "texto": "Sinergia em emagrecimento avançado: GLP-1/GIP + suporte mitocondrial preserva massa magra em déficit calórico."
+     },
+     {
+      "parceiro": "BPC-157",
+      "parceiro_id": "bpc-157",
+      "tipo": "sinergia",
+      "texto": "Sinergia em recuperação atlética: suporte mitocondrial + reparo tecidual."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "",
+    "classificacao": "",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Emagrecimento Avançado",
+     "objetivo": "Perda de peso significativa + preservação massa magra",
+     "frequencia_uso": "Titulação mensal + 12 semanas MOTS-c",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Cardioproteção Pós-IAM ou Pós-Cirúrgico",
+     "objetivo": "Recuperação pós-infarto, pós-cirurgia cardíaca, pós-angioplastia",
+     "frequencia_uso": "12 semanas (ciclos)",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "nad-mais--peptideo",
+   "nome": "NAD+",
+   "apelidos": [
+    "Nicotinamida adenina dinucleotídeo",
+    "NAD",
+    "NMN (precursor)",
+    "NR (precursor)"
+   ],
+   "via": "peptideo",
+   "categoria": "Anti-aging",
+   "dose_tipica": "IV alta dose: 500-1000 mg em 2-4h (ambiente clínico). SC: 100-500 mg/dia × 5-10 dias loading; manutenção 100 mg 2x/sem.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2-8 min (IV); efeito metabólico sustentado",
+   "completude": "completa",
+   "substancia_id": "nad-mais",
+   "substancia_nome": "NAD+",
+   "selos": [
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Coenzima mitocondrial mestre — energia, reparo de DNA e sirtuínas.",
+    "o_que_e": "Nicotinamida adenina dinucleotídeo. Substrato de sirtuínas e PARPs. Restaura função mitocondrial, repara DNA, modula inflamação.",
+    "beneficios": [
+     "Restauração de função mitocondrial (idosos)",
+     "Ativação de sirtuínas (longevidade)",
+     "Reparo de DNA via PARPs",
+     "Suporte em fadiga crônica, neuroproteção",
+     "Sinergia com Resveratrol e MOTS-c"
+    ],
+    "observacoes": "CONTRAINDICADO: esquizofrenia (relatos exacerbação), gestação, IH/IR avançada (cautela IV).",
+    "contraindicacoes": "esquizofrenia (relatos exacerbação), gestação, IH/IR avançada (cautela IV)",
+    "sinergias": [],
+    "mecanismo": "Coenzima essencial para ~500 reações enzimáticas: glicólise, ciclo de Krebs, β-oxidação, sirtuínas (SIRT1-7), PARPs (reparo de DNA), CD38. Níveis caem com envelhecimento.",
+    "pesquisas": [
+     "NAD+ in aging and disease — Science • 2015",
+     "NAD+ precursors and human metabolism — Nat Commun • 2016"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Médio",
+    "classificacao": "Dinucleotídeo (não-peptídico) — coenzima essencial NAD⁺",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Sessão IV única",
+      "descricao": "Energia subjetiva imediata; redução de fadiga"
+     },
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Múltiplas sessões: cognição e sono"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Composição corporal e energia estabilizadas"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção em ciclos ou via oral (NMN/NR)"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Evidência diverge entre vias: “Em estudos clínicos” (ficha de peptídeos, exibido nesta apresentação); “Manipulação” (apresentação injetavel já na base). Decidir qual versão vale — nenhuma foi escolhida na importação.",
+     "Dose típica diverge entre vias: “IV alta dose: 500-1000 mg em 2-4h (ambiente clínico). SC: 100-500 mg/dia × 5-10 dias loading; manutenção 100 mg 2x/sem.” (ficha de peptídeos, exibido nesta apresentação); “250–750 mg IV por infusão, em 2–6 horas (taxa lenta ~2 mg/min). Início conservador e escalonamento conforme tolerância. Doses SC menores fracionadas também usadas.” (apresentação injetavel já na base). Decidir qual versão vale — nenhuma foi escolhida na importação."
+    ],
+    "notas_importacao": [
+     "A própria ficha registra que é dinucleotídeo não-peptídico; entra na aba Peptídeos como apresentação da substância NAD+ já existente, como veio no material da proprietária."
+    ]
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Anti-aging Integral",
+     "objetivo": "Longevidade celular + qualidade da pele + mitocôndria",
+     "frequencia_uso": "8 a 12 semanas (ciclos)",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "ovagen",
+   "nome": "Ovagen",
+   "apelidos": [
+    "HD",
+    "Ovarian peptide bioregulator"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "ovagen",
+   "substancia_nome": "Ovagen",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Dipeptídeo ovariano — suporte ginecológico e regeneração de epitélio reprodutivo.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo hepático/digestivo. Hepatoproteção.",
+    "beneficios": [
+     "Suporte em insuficiência ovariana prematura",
+     "Endométrio fino e disfunção uterina",
+     "Anti-aging ginecológico",
+     "Sinergia com terapia hormonal bioidêntica"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer GI ativo, gestação.",
+    "contraindicacoes": "câncer GI ativo, gestação",
+    "sinergias": [],
+    "mecanismo": "Modula expressão de genes ligados a foliculogênese e função ovariana. Suporte em insuficiência ovariana e endométrio fino.",
+    "pesquisas": [
+     "Ovarian peptides and reproductive aging — Bull Exp Biol Med • 2013"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Dipeptídeo biorregulador derivado de ovário (His-Asp)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Mês 1",
+      "descricao": "Ajuste hormonal subjetivo"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Normalização de ciclos"
+     },
+     {
+      "periodo": "Mês 3-6",
+      "descricao": "Suporte ovariano consolidado"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ocitocina",
+   "nome": "Ocitocina",
+   "apelidos": [
+    "Oxytocin",
+    "Pitocin",
+    "Syntocinon",
+    "OT"
+   ],
+   "via": "peptideo",
+   "categoria": "Hormonal",
+   "dose_tipica": "10-40 UI spray nasal, 1-2x/dia (off-label). IV/IM em obstetrícia.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~3-5 min (sistêmica) / 30 min (intranasal)",
+   "completude": "completa",
+   "substancia_id": "ocitocina",
+   "substancia_nome": "Ocitocina",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Hormônio do vínculo e da confiança — efeitos sociais, sexuais e em parto/lactação.",
+    "o_que_e": "Hormônio neurohipofisário. Modula vínculo, relaxamento, vasodilatação, contração uterina. Estudos em TEA e ansiedade social.",
+    "beneficios": [
+     "Indução/aumento de trabalho de parto",
+     "Estímulo de ejeção láctea",
+     "Modulação de vínculo afetivo (intranasal)",
+     "Função sexual e orgasmo (intranasal off-label)",
+     "Ansiólise em transtornos sociais"
+    ],
+    "observacoes": "CONTRAINDICADO: hiponatremia, asma grave, gestação fora de contexto obstétrico.",
+    "contraindicacoes": "hiponatremia, asma grave, gestação fora de contexto obstétrico",
+    "sinergias": [],
+    "mecanismo": "Liga-se a receptor OXTR em SNC e tecidos periféricos. Centralmente: vínculo social, confiança, ansiólise. Periferia: contração uterina, ejeção láctea, função sexual.",
+    "pesquisas": [
+     "Oxytocin and social behavior — Nature • 2005",
+     "Oxytocin in autism trials — Mol Autism • 2012"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Nonapeptídeo hipotalâmico (hormônio neuropeptídeo)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dose única",
+      "descricao": "Efeito agudo em 5-30 min (sociabilidade, parto)"
+     },
+     {
+      "periodo": "Uso crônico (IN)",
+      "descricao": "Modulação comportamental sustentada em ~2-4 semanas"
+     },
+     {
+      "periodo": "Pausas",
+      "descricao": "Evitar uso contínuo intranasal prolongado"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "p21-cerebrolysin-mimetico",
+   "nome": "P21 (Cerebrolysin Mimético)",
+   "apelidos": [
+    "CNTF mimetic"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "1 mg SC/dia × 10-14 dias.",
+   "evidencia": "Experimental",
+   "meia_vida": "Não totalmente caracterizada",
+   "completude": "completa",
+   "substancia_id": "p21-cerebrolysin-mimetico",
+   "substancia_nome": "P21 (Cerebrolysin Mimético)",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "cerebrolisina"
+   ],
+   "ficha": {
+    "descricao_curta": "Mimético do CNTF — neurogênese hipocampal monomolecular (alternativa ao Cerebrolysin).",
+    "o_que_e": "Peptídeo sintético derivado do CNTF (fator neurotrófico ciliar) que mimetiza efeitos neurogênicos do Cerebrolysin em formato monomolecular. Atua em hipocampo promovendo neurogênese adulta.",
+    "beneficios": [
+     "Neurogênese hipocampal adulta (modelos animais)",
+     "Potencial em depressão refratária e declínio cognitivo",
+     "Alternativa monomolecular ao Cerebrolysin"
+    ],
+    "observacoes": "Evidência limitada em humanos.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Ativa receptor de CNTF no hipocampo adulto, promovendo proliferação de células-tronco neurais e neurogênese. Versão monomolecular pretende reproduzir efeitos do Cerebrolysin.",
+    "pesquisas": [
+     "Peptide P21 and adult neurogenesis — Mol Neurodegener • 2017"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Médio",
+    "classificacao": "Peptídeo neurogênico derivado de CNTF (fragmento ativo)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Pré-clínico",
+      "descricao": "Resultados em modelos animais; uso humano experimental"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Mimético relacionado à Cerebrolisina (mistura original); substâncias próprias ligadas por relação."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "pe-22-28",
+   "nome": "PE-22-28",
+   "apelidos": [
+    "Spadin derivative",
+    "PE 22-28"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "100-500 mcg SC/dia (dose pré-clínica).",
+   "evidencia": "Experimental",
+   "meia_vida": "~7 dias (biodisponibilidade prolongada)",
+   "completude": "completa",
+   "substancia_id": "pe-22-28",
+   "substancia_nome": "PE-22-28",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Heptapeptídeo derivado de spadin — antidepressivo de ação rápida via bloqueio TREK-1.",
+    "o_que_e": "Análogo de Spadin, antagonista TREK-1. Antidepressivo de ação rápida em modelos animais.",
+    "beneficios": [
+     "Início antidepressivo rápido (4-7 dias)",
+     "Sem efeitos serotoninérgicos sistêmicos",
+     "Potencial em depressão refratária a SSRIs",
+     "Sem síndrome de descontinuação típica"
+    ],
+    "observacoes": "Evidência humana ausente. Uso experimental.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Bloqueia canal de potássio TREK-1 (alvo antidepressivo). Eleva atividade serotoninérgica cortical e potencia neuroplasticidade, similar a SSRIs mas com início mais rápido (~4 dias vs ~4 sem).",
+    "pesquisas": [
+     "Spadin-derived peptides and TREK-1 — PLOS Biol • 2010",
+     "TREK-1 antagonism for depression — Neuropsychopharmacology • 2015"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Heptapeptídeo derivado da spadin (bloqueador seletivo de TREK-1)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dia 4-7",
+      "descricao": "Início de melhora de humor"
+     },
+     {
+      "periodo": "Semana 2-3",
+      "descricao": "Resposta clínica perceptível"
+     },
+     {
+      "periodo": "Semana 4-6",
+      "descricao": "Estabilização; reavaliar"
+     },
+     {
+      "periodo": "Semana 6+",
+      "descricao": "Manutenção ou desmame"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "pinealon",
+   "nome": "Pinealon",
+   "apelidos": [
+    "EDR",
+    "Glu-Asp-Arg"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "10 mg SC/dia × 10 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta no plasma; efeito epigenético prolongado",
+   "completude": "completa",
+   "substancia_id": "pinealon",
+   "substancia_nome": "Pinealon",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo da pineal — neuroproteção, regulação circadiana e antioxidação.",
+    "o_que_e": "Tripeptídeo biorregulador Khavinson. Regulação do envelhecimento neural pineal/cerebral.",
+    "beneficios": [
+     "Neuroproteção em isquemia e estresse oxidativo",
+     "Melhora cognitiva em idosos",
+     "Regulação do ritmo circadiano",
+     "Efeito antioxidante cerebral"
+    ],
+    "observacoes": "Evidência humana fora da Rússia: limitada.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Penetra núcleo neuronal e modula expressão gênica relacionada à neuroplasticidade e ritmo circadiano. Reduz estresse oxidativo cerebral.",
+    "pesquisas": [
+     "Pinealon and pineal-derived peptides — Bull Exp Biol Med • 2012",
+     "Peptide bioregulators and aging — Neuro Endocrinol Lett • 2002"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo biorregulador derivado de extrato de glândula pineal (Glu-Asp-Arg)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Melhora de sono e clareza mental"
+     },
+     {
+      "periodo": "Semana 3-4",
+      "descricao": "Cognição e humor estabilizados"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Ganho consolidado"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 2-3 meses antes de novo ciclo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "prostamax",
+   "nome": "Prostamax",
+   "apelidos": [
+    "Prostatic peptide bioregulator"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "prostamax",
+   "substancia_nome": "Prostamax",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Pentapeptídeo prostático — suporte em HPB e inflamação crônica.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo próstata. HPB e saúde prostática.",
+    "beneficios": [
+     "Hiperplasia prostática benigna (HPB)",
+     "Prostatite crônica não-bacteriana",
+     "Redução de sintomas urinários (LUTS)",
+     "Sinergia com inibidores de 5-α-redutase"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer de próstata, gestação. Avaliação urológica recomendada.",
+    "contraindicacoes": "câncer de próstata, gestação. Avaliação urológica recomendada",
+    "sinergias": [],
+    "mecanismo": "Modula proliferação de células prostáticas e reduz inflamação crônica. Estudos mostram melhora em IPSS e fluxometria em HPB.",
+    "pesquisas": [
+     "Prostatic peptides in BPH — Adv Gerontol • 2011"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Pentapeptídeo biorregulador derivado de próstata",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Redução de noctúria e urgência"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Melhora de fluxo urinário"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Estabilização sintomática"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "pt-141-bremelanotide",
+   "nome": "PT-141 (Bremelanotide)",
+   "apelidos": [
+    "Bremelanotide",
+    "Vyleesi",
+    "PT141"
+   ],
+   "via": "peptideo",
+   "categoria": "Sexual",
+   "dose_tipica": "1.25-1.75 mg SC, 30-60 min antes da atividade sexual. Máximo 8 doses/mês.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~2-3 h",
+   "completude": "completa",
+   "substancia_id": "pt-141-bremelanotide",
+   "substancia_nome": "PT-141 (Bremelanotide)",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Agonista melanocortínico — disfunção sexual e libido em ambos os sexos.",
+    "o_que_e": "Agonista MC4R/MC1R aprovado pelo FDA para HSDD feminino. Atua no SNC induzindo desejo sexual. Vasodilatação periférica indireta.",
+    "beneficios": [
+     "Tratamento de transtorno de desejo sexual hipoativo (HSDD) em mulheres",
+     "Disfunção erétil em homens (off-label)",
+     "Início rápido (45 min) e ação curta",
+     "Mecanismo central (vs sildenafil que é vascular)"
+    ],
+    "observacoes": "CONTRAINDICADO: HAS não controlada (>140/90), doença CV instável, priapismo prévio, melanoma. Efeitos: náusea, rubor, hipertensão transitória.",
+    "contraindicacoes": "HAS não controlada (>140/90), doença CV instável, priapismo prévio, melanoma. Efeitos: náusea, rubor, hipertensão transitória",
+    "sinergias": [],
+    "mecanismo": "Ativa receptores melanocortínicos (MC4R) no SNC, particularmente no núcleo paraventricular hipotalâmico, induzindo cascata de excitação sexual independente de via vascular.",
+    "pesquisas": [
+     "Bremelanotide for HSDD (RECONNECT trials) — Obstet Gynecol • 2019",
+     "Melanocortin agonism in sexual function — Pharmacol Biochem Behav • 2004"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Heptapeptídeo análogo da α-MSH, agonista de MC3R/MC4R",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "45 min",
+      "descricao": "Início do efeito após injeção"
+     },
+     {
+      "periodo": "2-6 h",
+      "descricao": "Janela de eficácia"
+     },
+     {
+      "periodo": "24 h",
+      "descricao": "Efeito residual mínimo"
+     },
+     {
+      "periodo": "Uso",
+      "descricao": "Sob demanda; máx 1 dose/24 h, 8/mês"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "selank",
+   "nome": "Selank",
+   "apelidos": [
+    "TP-7",
+    "Selanc"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "Spray nasal: 250-500 mcg/narina, 2-3x/dia × 14-21 dias. SC: 100-250 mcg/dia.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "~15-30 min (intranasal); efeito 18-24 h",
+   "completude": "completa",
+   "substancia_id": "selank",
+   "substancia_nome": "Selank",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo da tuftsina — ansiólise, foco e modulação imune sem sedação.",
+    "o_que_e": "Heptapeptídeo análogo de tuftsina. Modula GABA, serotonina, dopamina, BDNF. Ansiolítico sem sedação ou dependência. Registrado na Rússia para TAG.",
+    "beneficios": [
+     "Ansiólise sem sedação ou tolerância",
+     "Melhora de foco e clareza mental",
+     "Efeito antidepressivo leve",
+     "Modulação imune (efeito tuftsina-like)",
+     "Sem síndrome de abstinência"
+    ],
+    "observacoes": "CONTRAINDICADO: epilepsia descompensada, gestação. EVITAR com IMAO.",
+    "contraindicacoes": "epilepsia descompensada, gestação. EVITAR com IMAO",
+    "sinergias": [
+     "Selank + Semax — Sinergia clássica russa — ansiólise (Selank) + atenção/cognição (Semax). Spray nasal preferencial."
+    ],
+    "mecanismo": "Modula sistema GABAérgico/serotoninérgico, eleva BDNF e expressão de NPY hipocampal. Anti-ansiolítico sem sedação ou risco de dependência.",
+    "pesquisas": [
+     "Selank and anxiety disorders — Zh Nevrol Psikhiatr Im S S Korsakova • 2008",
+     "Selank pharmacology and clinical trials — Neurosci Behav Physiol • 2003"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Semax",
+      "parceiro_id": "semax",
+      "tipo": "sinergia",
+      "texto": "Sinergia clássica russa — ansiólise (Selank) + atenção/cognição (Semax). Spray nasal preferencial."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Heptapeptídeo análogo da tuftsina (Thr-Lys-Pro-Arg-Pro-Gly-Pro)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dia 1-3",
+      "descricao": "Redução de ansiedade aguda"
+     },
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Estabilização de humor; melhor sono"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Cognição otimizada; resiliência a estresse"
+     },
+     {
+      "periodo": "Semana 4+",
+      "descricao": "Pausa de 1-2 sem entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cognição Russa",
+     "objetivo": "Atenção, foco, ansiólise leve, fadiga mental",
+     "frequencia_uso": "14 a 21 dias",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "semax",
+   "nome": "Semax",
+   "apelidos": [
+    "Mep-Glu-His-Phe-Pro-Gly-Pro",
+    "Semax IN"
+   ],
+   "via": "peptideo",
+   "categoria": "Nootrópicos",
+   "dose_tipica": "Spray nasal: 250-500 mcg/narina, 2x/dia × 10-14 dias.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "~15-30 min (intranasal); efeito 20-24 h",
+   "completude": "completa",
+   "substancia_id": "semax",
+   "substancia_nome": "Semax",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo do ACTH (4-10) — neuroprotetor cognitivo e potencializador de BDNF.",
+    "o_que_e": "Heptapeptídeo análogo ACTH (4-10). Aumenta BDNF/NGF, modula dopamina/serotonina, neuroprotetor isquêmico. Registrado Rússia para AVC e TDAH.",
+    "beneficios": [
+     "Aumento de BDNF/NGF (neuroplasticidade)",
+     "Foco, atenção e memória de trabalho",
+     "Neuroproteção em AVC isquêmico (aprovado)",
+     "Efeito ansiolítico leve",
+     "Aprovado no formulário russo"
+    ],
+    "observacoes": "CONTRAINDICADO: epilepsia, psicose ativa, gestação. EVITAR com IMAO. Sinergia clássica com Selank.",
+    "contraindicacoes": "epilepsia, psicose ativa, gestação. EVITAR com IMAO. Sinergia clássica com Selank",
+    "sinergias": [
+     "Selank + Semax — Sinergia clássica russa — ansiólise (Selank) + atenção/cognição (Semax). Spray nasal preferencial."
+    ],
+    "mecanismo": "Análogo ACTH(4-10) sem ação esteroidogênica. Eleva BDNF/NGF, modula sistema dopaminérgico/serotoninérgico hipocampal, neuroprotetor em isquemia.",
+    "pesquisas": [
+     "Semax in acute ischemic stroke — Cerebrovasc Dis • 2005",
+     "Semax and BDNF expression — J Neurochem • 2006"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Selank",
+      "parceiro_id": "selank",
+      "tipo": "sinergia",
+      "texto": "Sinergia clássica russa — ansiólise (Selank) + atenção/cognição (Semax). Spray nasal preferencial."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Heptapeptídeo análogo do fragmento ACTH (4-10) (Met-Glu-His-Phe-Pro-Gly-Pro)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Dia 1-2",
+      "descricao": "Foco e clareza mental aumentados"
+     },
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Memória de trabalho otimizada"
+     },
+     {
+      "periodo": "Semana 2-4",
+      "descricao": "Resistência ao estresse cognitivo"
+     },
+     {
+      "periodo": "Semana 4+",
+      "descricao": "Pausa de 1-2 sem para evitar tolerância"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cognição Russa",
+     "objetivo": "Atenção, foco, ansiólise leve, fadiga mental",
+     "frequencia_uso": "14 a 21 dias",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "sermorrelina",
+   "nome": "Sermorrelina",
+   "apelidos": [
+    "Sermorelin",
+    "GHRH 1-29",
+    "Geref",
+    "GRF 1-29"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "200-500 mcg SC ao deitar. 12 sem ON / 4 sem OFF.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~10-20 min",
+   "completude": "completa",
+   "substancia_id": "sermorrelina",
+   "substancia_nome": "Sermorrelina",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "hgh-191aa"
+   ],
+   "ficha": {
+    "descricao_curta": "GHRH análogo natural (1-29) — restauração do eixo somatotrópico no envelhecimento.",
+    "o_que_e": "Análogo GHRH (1-29). Meia-vida ~10-20 min. Mimetiza pulso noturno fisiológico de GH.",
+    "beneficios": [
+     "Estímulo fisiológico de GH endógeno (preserva feedback)",
+     "Aprovado para deficiência de GH na infância",
+     "Melhora de composição corporal em adultos com decline somatotrópico",
+     "Risco baixo de overproduction de GH",
+     "Histórico de segurança documentado"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo, retinopatia, hipopituitarismo. NÃO combinar com CJC-1295 ou Tesamorelin (GHRH duplo).",
+    "contraindicacoes": "câncer ativo, retinopatia, hipopituitarismo. NÃO combinar com CJC-1295 ou Tesamorelin (GHRH duplo)",
+    "sinergias": [],
+    "mecanismo": "Liga-se ao receptor de GHRH na hipófise anterior, estimulando síntese e liberação pulsátil de GH endógeno com feedback fisiológico preservado.",
+    "pesquisas": [
+     "Sermorelin for adult GH deficiency — Clin Interv Aging • 2006",
+     "GHRH(1-29) effects on aging — J Clin Endocrinol Metab • 1997"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "CJC-1295 DAC",
+      "parceiro_id": "cjc-1295-dac",
+      "tipo": "competicao_cuidado",
+      "texto": "Mesma classe (GHRH análogos) com meia-vidas diferentes. Redundância clínica e risco de elevação sustentada de GH/IGF-1."
+     },
+     {
+      "parceiro": "Tesamorelin",
+      "parceiro_id": "tesamorrelina",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos análogos de GHRH. Sobreposição de mecanismo, risco de IGF-1 elevado e edema."
+     },
+     {
+      "parceiro": "CJC-1295 (sem DAC)",
+      "parceiro_id": "cjc-1295-sem-dac",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos análogos de GHRH. Sobreposição de via reduz benefício adicional e pode elevar IGF-1 em excesso. Preferir um ou outro."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Análogo do GHRH humano (fragmento 1-29) — aprovado FDA",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-3",
+      "descricao": "Melhora de sono e energia"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Composição corporal melhorada; pele/cabelo"
+     },
+     {
+      "periodo": "Mês 4-6",
+      "descricao": "IGF-1 normalizado em adultos com GHD"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Manutenção; avaliar continuidade"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "slu-pp-332",
+   "nome": "SLU-PP-332",
+   "apelidos": [],
+   "via": "peptideo",
+   "categoria": "Performance",
+   "dose_tipica": "5-15 mg SC, 3x/semana.",
+   "evidencia": "",
+   "meia_vida": "",
+   "completude": "incompleta",
+   "substancia_id": "slu-pp-332",
+   "substancia_nome": "SLU-PP-332",
+   "selos": [
+    "ficha_incompleta"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "",
+    "o_que_e": "Agonista de receptor estrogênio-relacionado (ERR). Aumenta endurance em modelo animal.",
+    "beneficios": [],
+    "observacoes": "Evidência apenas em modelo animal. Uso experimental.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Referências ainda não cadastradas nesta ficha.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "",
+    "classificacao": "",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "snap-8",
+   "nome": "SNAP-8",
+   "apelidos": [
+    "Acetil Octapeptídeo-3",
+    "Argireline expansion"
+   ],
+   "via": "peptideo",
+   "categoria": "Estética",
+   "dose_tipica": "Tópico em creme/serum 5-10%, 2x/dia.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "Tópico; sem absorção sistêmica relevante",
+   "completude": "completa",
+   "substancia_id": "snap-8",
+   "substancia_nome": "SNAP-8",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Octapeptídeo cosmético — atenuação de rugas de expressão (mecanismo botox-like).",
+    "o_que_e": "Octapeptídeo botox-like. Inibe SNARE, reduz contração muscular cutânea. USO TÓPICO apenas.",
+    "beneficios": [
+     "Atenuação de rugas de expressão (testa, periorbitárias)",
+     "Mecanismo botox-like sem injeção",
+     "Boa tolerância em uso cosmético",
+     "Sinergia com GHK-Cu em formulações anti-aging"
+    ],
+    "observacoes": "CONTRAINDICADO: hipersensibilidade. SEM uso injetável.",
+    "contraindicacoes": "hipersensibilidade. SEM uso injetável",
+    "sinergias": [],
+    "mecanismo": "Mimetiza N-terminal da SNAP-25, competindo com sua função no complexo SNARE. Reduz liberação de acetilcolina pré-sináptica, atenuando contração muscular cutânea.",
+    "pesquisas": [
+     "SNAP-8 in cosmetic anti-wrinkle formulations — Int J Cosmet Sci • 2013"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Octapeptídeo cosmético derivado da SNAP-25",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Sem mudança visível"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Atenuação de rugas finas"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Resultado consolidado em uso contínuo"
+     },
+     {
+      "periodo": "Semana 12+",
+      "descricao": "Manutenção tópica indefinida"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ss-31-elamipretide",
+   "nome": "SS-31 (Elamipretide)",
+   "apelidos": [
+    "Elamipretide",
+    "Bendavia",
+    "MTP-131"
+   ],
+   "via": "peptideo",
+   "categoria": "Anti-aging",
+   "dose_tipica": "5-40 mg SC/dia (em ensaios).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~6 h",
+   "completude": "completa",
+   "substancia_id": "ss-31-elamipretide",
+   "substancia_nome": "SS-31 (Elamipretide)",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tetrapeptídeo cardiolipina-alvo — proteção mitocondrial em IC e miopatias.",
+    "o_que_e": "Liga-se à cardiolipina mitocondrial, estabiliza cadeia respiratória. Indicado para cardiopatias e Síndrome de Barth.",
+    "beneficios": [
+     "Insuficiência cardíaca com FE preservada (HFpEF)",
+     "Miopatia mitocondrial (síndrome de Barth)",
+     "Síndromes mitocondriais raras",
+     "Anti-aging mitocondrial",
+     "Atrofia macular relacionada à idade (em estudos)"
+    ],
+    "observacoes": "Fase III concluída em algumas indicações. Uso off-label sob especialista.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Penetra mitocôndria, liga-se à cardiolipina e estabiliza supercomplexos da cadeia respiratória. Reduz ROS, preserva ATP em estresse oxidativo, evita apoptose mitocondrial.",
+    "pesquisas": [
+     "Elamipretide for HFpEF (MMPOWER-3) — J Card Fail • 2018",
+     "SS-31 mechanism in cardiolipin — Br J Pharmacol • 2014"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tetrapeptídeo cationic-cell-penetrating com afinidade por cardiolipina mitocondrial",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Adaptação; energia subjetiva"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Função mitocondrial melhorada (testes)"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Resposta clínica em IC/miopatia"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção contínua conforme protocolo"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "survodutida",
+   "nome": "Survodutida",
+   "apelidos": [
+    "Survodutide",
+    "BI 456906"
+   ],
+   "via": "peptideo",
+   "categoria": "Emagrecimento",
+   "dose_tipica": "Conforme protocolos fase III.",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~7 dias",
+   "completude": "completa",
+   "substancia_id": "survodutida",
+   "substancia_nome": "Survodutida",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Coagonista GLP-1/glucagon de longa ação — perda de peso e MASH.",
+    "o_que_e": "Agonista DUAL GLP-1/Glucagon. Fase III em esteatose e obesidade.",
+    "beneficios": [
+     "Perda de peso até 18-19% em 46 semanas (fase 2)",
+     "Resolução de MASH em 83% dos pacientes em ensaio fase 2",
+     "Aumento de gasto energético basal",
+     "Melhora de marcadores hepáticos (ALT/AST)"
+    ],
+    "observacoes": "Mesmas contraindicações de GLP-1. NUNCA combinar com Semaglutide, Tirzepatide ou outros agonistas GLP-1/GIP.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Coagonismo balanceado GLP-1/glucagon. Componente glucagon aumenta termogênese hepática e oxidação lipídica; GLP-1 sustenta saciedade central.",
+    "pesquisas": [
+     "Survodutide for adults with obesity (phase 2) — The Lancet Diabetes Endocrinol • 2024",
+     "Survodutide for the treatment of MASH — NEJM • 2024"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "Tirzepatida",
+      "parceiro_id": "tirzepatida",
+      "tipo": "competicao_cuidado",
+      "texto": "Sobreposição GLP-1. Risco grave. NUNCA combinar."
+     },
+     {
+      "parceiro": "Semaglutida",
+      "parceiro_id": "semaglutida",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos agonistas GLP-1. Combinar potencializa eventos GI graves e risco de pancreatite. NUNCA usar concomitante."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Agonista dual GLP-1R/GCGR (Boehringer Ingelheim)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-4",
+      "descricao": "Titulação; efeitos GI leves; saciedade inicial"
+     },
+     {
+      "periodo": "Mês 2-4",
+      "descricao": "Perda 5-9%; melhora hepática perceptível"
+     },
+     {
+      "periodo": "Mês 4-9",
+      "descricao": "Perda 12-18%; resolução de esteatose"
+     },
+     {
+      "periodo": "Mês 9+",
+      "descricao": "Manutenção; monitorar glicemia e função hepática"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "tb-500",
+   "nome": "TB-500 (Timosina β4)",
+   "apelidos": [
+    "Timosina β4",
+    "Tβ4",
+    "TB500",
+    "Thymosin beta-4"
+   ],
+   "via": "peptideo",
+   "categoria": "Recuperação",
+   "dose_tipica": "Loading: 2.5-5 mg SC 1-2x/semana × 4-6 sem. Manutenção: 2.5 mg/semana × 4-6 sem. Recuperação cardíaca: 2-4 mg/semana 6-12 sem (4 mg 2x/sem nas primeiras 4-6 sem pós-evento agudo).",
+   "evidencia": "Em estudos clínicos",
+   "meia_vida": "~2-3 h (efeito tecidual prolongado)",
+   "completude": "completa",
+   "substancia_id": "tb-500",
+   "substancia_nome": "TB-500 (Timosina β4)",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "klow"
+   ],
+   "ficha": {
+    "descricao_curta": "Análogo sintético da timosina β4 — regeneração tecidual sistêmica e angiogênese.",
+    "o_que_e": "Peptídeo de 43 aa derivado da Timosina β4. Liga-se à actina G regulando polimerização do citoesqueleto e migração celular. Promove angiogênese, anti-inflamação, proteção mitocondrial. Acelera diferenciação de células-tronco. APLICAÇÕES EXPANDIDAS: também regeneração de tecido cardíaco (estudos animais mostram redução do tamanho de infarto, melhora da fração de ejeção pós-IAM, menos fibrose), oftalmologia (ensaios fase II em córnea), recuperação cardíaca pós-cirurgia.",
+    "beneficios": [
+     "Cicatrização acelerada de tecidos moles e cardíaco",
+     "Aumento de angiogênese e neovascularização",
+     "Redução de inflamação e fibrose",
+     "Recuperação de tendões, ligamentos e cartilagem",
+     "Sinergia com BPC-157 (combinação Wolverine)"
+    ],
+    "observacoes": "CONTRAINDICADO: neoplasia ativa, antiangiogênicos. PRECAUÇÃO: anticoagulantes, autoimunidade ativa não estabilizada. Combinação cardioprotetora: BPC-157 250 mcg + TB-500 2 mg semanalmente. Monitoramento cardiovascular: ECG, fração de ejeção, BNP, troponina hs em pacientes pós-IAM.",
+    "contraindicacoes": "neoplasia ativa, antiangiogênicos",
+    "sinergias": [],
+    "mecanismo": "Sequestra G-actina (regula citoesqueleto, migração celular), promove angiogênese via VEGF, modula inflamação (reduz NF-κB), recruta células-tronco para sítio de lesão.",
+    "pesquisas": [
+     "Thymosin β4 in cardiac repair — Nature • 2004",
+     "Thymosin β4 promotes cardiomyocyte survival — Nature • 2011",
+     "Tβ4 and wound healing — Ann NY Acad Sci • 2012"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Análogo sintético da Timosina β4 (Tβ4) — peptídeo de 43 aa",
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Recuperação muscular/tendínea",
+      "dose": "2-2.5 mg",
+      "frequencia": "2x por semana",
+      "via": "SC ou IM",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Pós-cirurgia ortopédica",
+      "dose": "2.5 mg",
+      "frequencia": "2x semana por 6 sem, depois 1x/sem",
+      "via": "SC",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Cardiovascular (pós-IAM)",
+      "dose": "2 mg",
+      "frequencia": "2x semana por 4 sem",
+      "via": "SC",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     },
+     {
+      "indicacao": "Cicatrização de feridas crônicas",
+      "dose": "2 mg",
+      "frequencia": "2x semana",
+      "via": "SC + tópico se possível",
+      "origem": "Ficha do peptídeo (Word da proprietária)"
+     }
+    ],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Redução de dor e inflamação local"
+     },
+     {
+      "periodo": "Semana 3-4",
+      "descricao": "Melhora funcional perceptível; ganho de mobilidade"
+     },
+     {
+      "periodo": "Semana 4-8",
+      "descricao": "Cicatrização tecidual avançada; recuperação substancial"
+     },
+     {
+      "periodo": "Semana 8-12",
+      "descricao": "Consolidação completa; alta clínica ou manutenção"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Cicatrização Avançada de Feridas",
+     "objetivo": "Úlceras crônicas, pé diabético, úlceras venosas, prevenção pós-cirúrgica",
+     "frequencia_uso": "4 a 12 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Recuperação tecidual avançada",
+     "objetivo": "Reparo de tendão / lesão crônica",
+     "frequencia_uso": "4 a 8 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Doença Arterial Periférica e Claudicação",
+     "objetivo": "Claudicação intermitente, complicações vasculares diabéticas, disfunção endotelial",
+     "frequencia_uso": "12 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Prevenção Cardiovascular em Alto Risco",
+     "objetivo": "Prevenção primária/secundária em paciente com múltiplos fatores de risco e disfunção endotelial documentada",
+     "frequencia_uso": "Ciclos 12 sem ON / 4-8 sem OFF",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Stack Recuperação Total",
+     "objetivo": "Reparo tecidual completo (lesão muscular, tendínea, articular)",
+     "frequencia_uso": "6 a 8 semanas",
+     "via": "peptideo"
+    },
+    {
+     "titulo": "Cardioproteção Pós-IAM ou Pós-Cirúrgico",
+     "objetivo": "Recuperação pós-infarto, pós-cirurgia cardíaca, pós-angioplastia",
+     "frequencia_uso": "12 semanas (ciclos)",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "tesamorrelina",
+   "nome": "Tesamorrelina",
+   "apelidos": [
+    "Tesamorelin",
+    "Egrifta",
+    "TH9507",
+    "Tesamorelina"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "1-2 mg SC ao deitar × 12-26 semanas.",
+   "evidencia": "Aprovado FDA/EMA",
+   "meia_vida": "~26-38 min (efeito biológico ~12 h)",
+   "completude": "completa",
+   "substancia_id": "tesamorrelina",
+   "substancia_nome": "Tesamorrelina",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [
+    "hgh-191aa",
+    "tesamorrelina-ipamorelina-blend"
+   ],
+   "ficha": {
+    "descricao_curta": "GHRH análogo aprovado FDA — redução de gordura visceral em HIV-lipodistrofia.",
+    "o_que_e": "Análogo GHRH com afinidade aumentada — reduz ESPECIFICAMENTE gordura visceral. Aprovado FDA para lipodistrofia HIV. Estudos em esteatose hepática.",
+    "beneficios": [
+     "Redução comprovada de gordura visceral (15-18% em 26 sem)",
+     "Aprovado FDA para lipodistrofia em pacientes HIV+",
+     "Melhora de perfil lipídico (triglicerídeos)",
+     "Pode beneficiar NAFLD/MASLD com adiposidade visceral",
+     "Preserva pulsatilidade fisiológica de GH"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer ativo, retinopatia, hipopituitarismo, IH grave. NÃO combinar com CJC-1295/Sermorelin (GHRH duplo). Monitorar IGF-1 e glicemia.",
+    "contraindicacoes": "câncer ativo, retinopatia, hipopituitarismo, IH grave. NÃO combinar com CJC-1295/Sermorelin (GHRH duplo). Monitorar IGF-1 e glicemia",
+    "sinergias": [],
+    "mecanismo": "Análogo estabilizado de GHRH: liga-se ao GHRH-R hipofisário, induz pulsos de GH endógeno e elevação de IGF-1. Reduz gordura visceral abdominal (VAT) seletivamente.",
+    "pesquisas": [
+     "Tesamorelin and visceral adipose tissue (study 1) — NEJM • 2007",
+     "Tesamorelin effects on NAFLD in HIV — The Lancet HIV • 2019"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [
+     {
+      "parceiro": "CJC-1295 (sem DAC)",
+      "parceiro_id": "cjc-1295-sem-dac",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos análogos de GHRH; sobreposição de via pode reduzir benefício e elevar IGF-1 em excesso."
+     },
+     {
+      "parceiro": "Sermorelin",
+      "parceiro_id": "sermorrelina",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos análogos de GHRH. Sobreposição de mecanismo, risco de IGF-1 elevado e edema."
+     },
+     {
+      "parceiro": "CJC-1295 DAC",
+      "parceiro_id": "cjc-1295-dac",
+      "tipo": "competicao_cuidado",
+      "texto": "Ambos análogos de GHRH com meia-vida prolongada — risco de elevação sustentada de GH/IGF-1."
+     }
+    ],
+    "interacoes_status": "",
+    "reconstituicao": "Fácil",
+    "classificacao": "Análogo do GHRH (44 aa, modificado N-terminal trans-3-hexenoyl)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-4",
+      "descricao": "Início da elevação de IGF-1; sono melhorado"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Redução perceptível de circunferência abdominal"
+     },
+     {
+      "periodo": "Mês 6",
+      "descricao": "Redução de gordura visceral em ~15%; melhora lipídica"
+     },
+     {
+      "periodo": "Mês 6+",
+      "descricao": "Manutenção; avaliar IGF-1 e glicemia"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "tesamorrelina-ipamorelina-blend",
+   "nome": "Tesamorrelina + Ipamorelina (blend)",
+   "apelidos": [
+    "Tesamorelin + Ipamorelin (Blend 10mg)",
+    "Tesa+Ipa Blend",
+    "TI Blend"
+   ],
+   "via": "peptideo",
+   "categoria": "GH / Secretagogos",
+   "dose_tipica": "Conforme dose individual de cada componente.",
+   "evidencia": "Experimental",
+   "meia_vida": "Tesamorelin ~26-38 min / Ipamorelin ~2 h",
+   "completude": "completa",
+   "substancia_id": "tesamorrelina-ipamorelina-blend",
+   "substancia_nome": "Tesamorrelina + Ipamorelina (blend)",
+   "selos": [
+    "dose_vaga"
+   ],
+   "componentes": [
+    "Tesamorrelina",
+    "Ipamorelina"
+   ],
+   "relacoes": [
+    "tesamorrelina",
+    "ipamorelina"
+   ],
+   "ficha": {
+    "descricao_curta": "Blend GHRH análogo + GHRP seletivo — eixo somatotrópico completo em uma única aplicação.",
+    "o_que_e": "Blend pré-misturado de Tesamorelin + Ipamorelin. Vantagem: 1 aplicação SC vs 2 separadas.",
+    "beneficios": [
+     "Pulso de GH amplificado vs monoterapia",
+     "Aplicação única simplifica protocolo",
+     "Sem efeitos sobre cortisol/prolactina",
+     "Redução de gordura visceral + recuperação otimizada",
+     "Boa relação custo-benefício"
+    ],
+    "observacoes": "Mesmas contraindicações de Tesamorelin e Ipamorelin. NÃO combinar com outros GHRH análogos.",
+    "contraindicacoes": "",
+    "sinergias": [],
+    "mecanismo": "Combinação clássica: Tesamorelin (GHRH análogo) eleva GH endógeno + Ipamorelin (GHRP seletivo) potencializa pulso, sem ativar cortisol/prolactina/fome. Sinergia multiplicativa.",
+    "pesquisas": [
+     "Synergistic effects of GHRH + GHRP on GH release — J Clin Endocrinol Metab • 2004"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Blend de Tesamorelin (5mg) + Ipamorelin (5mg) — coadministração via única",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Sono profundo; energia matinal"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Redução de adiposidade visceral; pele"
+     },
+     {
+      "periodo": "Semana 6-12",
+      "descricao": "Composição corporal consolidada"
+     },
+     {
+      "periodo": "Semana 12+",
+      "descricao": "Pausa de 4 sem; reciclar"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": [
+     "Blend (ativo composto); Tesamorrelina e Ipamorelina têm ficha própria e ficam ligados por relação, sem fusão.",
+     "Dose vaga na ficha (\"conforme protocolos/fabricante\"): conferir a dose antes de prescrever."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "testagen",
+   "nome": "Testagen",
+   "apelidos": [
+    "KED-Testagen"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "testagen",
+   "substancia_nome": "Testagen",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo testicular — suporte em hipogonadismo funcional.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo testicular. Suporte hormonal masculino.",
+    "beneficios": [
+     "Suporte em hipogonadismo funcional/idade-relacionado",
+     "Melhora de libido e função erétil",
+     "Suporte à fertilidade em oligospermia",
+     "Sinergia com HCG/Clomid em PCT"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer testicular, gestação.",
+    "contraindicacoes": "câncer testicular, gestação",
+    "sinergias": [],
+    "mecanismo": "Modula expressão gênica em células de Leydig e Sertoli. Suporta esteroidogênese endógena e espermatogênese em hipogonadismo subclínico.",
+    "pesquisas": [
+     "Testagen and Leydig cell function — Bull Exp Biol Med • 2014"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo biorregulador derivado de testículo (Lys-Glu-Asp)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Melhora subjetiva de libido/energia"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Aumento de testosterona total/livre"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Estabilização hormonal"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa 3-6 meses; reavaliar"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "timosina-alfa-1",
+   "nome": "Timosina alfa-1",
+   "apelidos": [
+    "Thymosin Alpha-1",
+    "Tα1",
+    "Thymalfasin",
+    "Zadaxin"
+   ],
+   "via": "peptideo",
+   "categoria": "Imunidade",
+   "dose_tipica": "1.5-3.2 mg SC 2x/semana × 8-12 semanas.",
+   "evidencia": "Aprovado (outros países)",
+   "meia_vida": "~2 h",
+   "completude": "completa",
+   "substancia_id": "timosina-alfa-1",
+   "substancia_nome": "Timosina alfa-1",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Análogo da timosina α — imunomodulador aprovado em mais de 30 países.",
+    "o_que_e": "Tα1 (Zadaxin). Modula imunidade celular — aumenta maturação células T, IFN-γ, atividade NK. Aprovado em vários países para hepatite B e sepse.",
+    "beneficios": [
+     "Hepatite B e C crônica (adjuvante)",
+     "Imunomodulação em sepse e pós-cirúrgico",
+     "Adjuvante em vacinas (idosos)",
+     "Suporte em quimioterapia/radioterapia",
+     "Modulação em doenças autoimunes selecionadas"
+    ],
+    "observacoes": "CONTRAINDICADO: imunossupressão induzida (transplante, biológicos), doença autoimune ativa não estabilizada, gestação. Monoterapia — evitar empilhar imunomoduladores.",
+    "contraindicacoes": "imunossupressão induzida (transplante, biológicos), doença autoimune ativa não estabilizada, gestação. Monoterapia — evitar empilhar imunomoduladores",
+    "sinergias": [],
+    "mecanismo": "Estimula maturação de linfócitos T (Th1), aumenta atividade NK, modula TLR9, restaura imunidade em imunodeprimidos. Aprovado para hepatite B/C e adjuvante em sepse/câncer.",
+    "pesquisas": [
+     "Thymosin α1 in chronic hepatitis — Hepatology • 1998",
+     "Thymosin α1 in sepsis (ETASS trial) — Crit Care • 2013"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Polipeptídeo de 28 aa derivado da pro-timosina α",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Início de imunomodulação celular"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Aumento de subpopulações T efetoras"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Resposta clínica em hepatite/sepse"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Manutenção conforme protocolo (até 12 meses em hep)"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": [
+    {
+     "titulo": "Imunidade Reforçada",
+     "objetivo": "Imunidade comprometida pós-infecção ou crônica",
+     "frequencia_uso": "8 a 12 semanas",
+     "via": "peptideo"
+    }
+   ]
+  },
+  {
+   "id": "vesugen",
+   "nome": "Vesugen",
+   "apelidos": [
+    "KED-Vesugen",
+    "Vascular peptide"
+   ],
+   "via": "peptideo",
+   "categoria": "Cardiovascular",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "vesugen",
+   "substancia_nome": "Vesugen",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Tripeptídeo vascular — proteção endotelial e modulação de aterosclerose.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo endotélio. Saúde vascular.",
+    "beneficios": [
+     "Suporte em aterosclerose e disfunção endotelial",
+     "Anti-aging vascular",
+     "Sinergia com estatinas e antiagregantes",
+     "Útil em pós-AVC isquêmico"
+    ],
+    "observacoes": "CONTRAINDICADO: gestação. Cautela em pacientes com diátese hemorrágica.",
+    "contraindicacoes": "gestação. Cautela em pacientes com diátese hemorrágica",
+    "sinergias": [],
+    "mecanismo": "Modula expressão gênica em endotélio vascular. Estabiliza função endotelial, reduz proliferação de células musculares lisas (anti-aterogênico).",
+    "pesquisas": [
+     "Vesugen and vascular bioregulation — Bull Exp Biol Med • 2012"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Tripeptídeo biorregulador vascular (Lys-Glu-Asp)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Adaptação subclínica"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Melhora de marcadores endoteliais (FMD)"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Estabilização vascular"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "vilon",
+   "nome": "Vilon",
+   "apelidos": [
+    "KE",
+    "Lys-Glu"
+   ],
+   "via": "peptideo",
+   "categoria": "Biorregulador",
+   "dose_tipica": "10-20 mg SC/dia × 10-20 dias, repetir 2x/ano.",
+   "evidencia": "Aprovado Rússia",
+   "meia_vida": "Curta; efeito epigenético sustentado",
+   "completude": "completa",
+   "substancia_id": "vilon",
+   "substancia_nome": "Vilon",
+   "selos": [],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Dipeptídeo timo-imune — modulação imune ampla e anti-aging.",
+    "o_que_e": "Biorregulador Khavinson — tecido alvo timo/imune. Suporte imune e anti-aging timo.",
+    "beneficios": [
+     "Imunomodulação em imunossenescência",
+     "Anti-aging celular (telomerase, expressão gênica)",
+     "Redução de infecções recorrentes",
+     "Sinergia com outros biorreguladores"
+    ],
+    "observacoes": "CONTRAINDICADO: câncer imune ativo, gestação. Evidência fora da Rússia: limitada.",
+    "contraindicacoes": "câncer imune ativo, gestação. Evidência fora da Rússia: limitada",
+    "sinergias": [],
+    "mecanismo": "Penetra núcleo celular e modula expressão gênica em linfócitos T. Restaura imunidade em idosos, prolonga sobrevida em modelos animais.",
+    "pesquisas": [
+     "Vilon and longevity in mice — Mech Ageing Dev • 2003"
+    ],
+    "referencias_status": "reais",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada na ficha.",
+    "reconstituicao": "Fácil",
+    "classificacao": "Dipeptídeo biorregulador (Lys-Glu) — Vilon",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [
+     {
+      "periodo": "Semana 1-2",
+      "descricao": "Início de imunomodulação"
+     },
+     {
+      "periodo": "Semana 3-6",
+      "descricao": "Redução de quadros infecciosos"
+     },
+     {
+      "periodo": "Mês 2-3",
+      "descricao": "Normalização de subpopulações linfocitárias"
+     },
+     {
+      "periodo": "Mês 3+",
+      "descricao": "Pausa de 3-6 meses entre ciclos"
+     }
+    ],
+    "tabela_titulacao": [],
+    "pendencias": [],
+    "notas_importacao": []
+   },
+   "protocolos_mencionados": []
   }
  ]
 }

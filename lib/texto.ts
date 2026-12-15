@@ -30,4 +30,6 @@ export const ROTULOS_SELO: Record<string, string> = {
   revisao_clinica: "Revisão clínica pendente",
   ampola_sem_concentracao: "Dose em ampola sem concentração — revisar",
   conferencia_pendente: "Conferência pendente — decidir depois",
+  dose_vaga: "Dose vaga na ficha — conferir",
+  primeira_linha: "1ª linha (resumo)",
 };

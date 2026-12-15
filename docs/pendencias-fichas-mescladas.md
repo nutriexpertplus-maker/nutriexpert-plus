@@ -320,3 +320,27 @@ Fichas juntadas: ATIVOS.docx: Zinco Quelato (20mg); ATIVOS.docx: Zinco Quelato (
 ## Ficha não mesclada por ambiguidade
 
 - [ ] **Ferro Quelato** (ATIVOS.docx): o nome serve de apelido tanto para Ferro quelado quanto para Ferro bisglicinato na base atual, então a ficha não foi juntada a nenhuma das duas. Decidir a qual substância ela pertence.
+
+## Etapa 7 — divergências entre vias dos peptídeos (15/12/2026)
+
+Importação dos 65 peptídeos aprovada por Lucimar. L-Carnitina, NAD+
+e Glutationa reduzida ganharam apresentação peptídeo da substância
+já existente, sem duplicar. As divergências abaixo ficaram em
+aberto, registradas também na ficha da apresentação peptídeo
+(bloco "Conferência pendente — decidir depois" + selo). Nenhuma
+versão foi escolhida.
+
+### NAD+ (`nad-mais--peptideo`)
+
+- [ ] Evidência diverge entre vias: "Em estudos clínicos" (ficha de peptídeos, exibido na apresentação peptídeo); "Manipulação" (apresentação injetável já na base). Decidir qual versão vale.
+- [ ] Dose típica diverge entre vias: "IV alta dose: 500-1000 mg em 2-4h (ambiente clínico). SC: 100-500 mg/dia × 5-10 dias loading; manutenção 100 mg 2x/sem." (ficha de peptídeos); "250–750 mg IV por infusão, em 2–6 horas (taxa lenta ~2 mg/min)..." (apresentação injetável). Decidir qual versão vale.
+
+### Glutationa reduzida (`glutationa-reduzida--peptideo`)
+
+- [ ] Evidência diverge entre vias: "Aprovado FDA/EMA" (ficha de peptídeos, exibido na apresentação peptídeo); "Manipulação" (apresentação injetável já na base). Decidir qual versão vale.
+- [ ] Dose típica diverge entre vias: "IV (ambiente clínico): 600-2400 mg, 1-2x/sem. SC: 200-600 mg." (ficha de peptídeos); "600–2400 mg IV lento (diluído), 1–2x/semana em protocolos funcionais; 600 mg IM em alguns protocolos." (apresentação injetável). Decidir qual versão vale.
+
+### L-Carnitina (`l-carnitina--peptideo`)
+
+- [ ] Evidência diverge entre vias: sem evidência na ficha de peptídeos (ficha magra); "Aprovado ANVISA" (apresentações oral e injetável já na base). Decidir qual versão vale.
+- [ ] Dose típica diverge entre vias: "200-500 mg SC pré-treino. 1-3 g VO/dia." (ficha de peptídeos); "500mg" (apresentação oral). Decidir qual versão vale.

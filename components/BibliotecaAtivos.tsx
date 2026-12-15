@@ -87,9 +87,9 @@ export default function BibliotecaAtivos({ ativos }: { ativos: AtivoResumo[] }) 
           </span>
         </label>
         <label className="filtro">
-          <span>Categoria</span>
+          <span>{aba === "peptideo" ? "Área / objetivo" : "Categoria"}</span>
           <select value={categoria} onChange={(e) => setCategoria(e.target.value)}>
-            <option value="">Todas as categorias</option>
+            <option value="">{aba === "peptideo" ? "Todas as áreas / objetivos" : "Todas as categorias"}</option>
             {categorias.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </label>
