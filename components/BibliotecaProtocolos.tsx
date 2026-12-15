@@ -60,9 +60,13 @@ function EstadoAguardando({ categoria }: { categoria: CategoriaProtocolo }) {
       <Clock3 size={34} aria-hidden />
       <h2>Aguardando as fichas completas</h2>
       <p>
-        As fichas dos peptídeos mencionam <strong>{conhecidos} títulos</strong> de
-        protocolos, mas o documento com as fichas completas ainda não chegou. Assim que
-        ele vier, os protocolos de peptídeos são conferidos e importados para esta aba.
+        {conhecidos ? (
+          <>
+            Há <strong>{conhecidos} títulos</strong> conhecidos, mas o documento com as
+            fichas completas ainda não chegou.{" "}
+          </>
+        ) : null}
+        Assim que ele vier, os protocolos são conferidos e importados para esta aba.
         Por enquanto, nenhum protocolo é mostrado nem inventado aqui.
       </p>
     </div>
@@ -173,6 +177,21 @@ export default function BibliotecaProtocolos({
               </select>
             </label>
           </div>
+
+          {categoriaAtiva === "peptideo" && (
+            <div className="painel painel-pendencias">
+              <h2>Conferência pendente — decidir depois</h2>
+              <p>
+                As fichas recebidas listam os ativos de cada protocolo, mas sem dose,
+                via nem frequência por item — e o resumo também não traz a composição.
+                Nada foi inventado: cada item aparece como “Não informada na ficha” até
+                você enviar/completar essas informações.{" "}
+                {daCategoria.filter((p) => p.categoria === "Outros").length} de{" "}
+                {daCategoria.length} protocolos estão na categoria temática “Outros” da
+                fonte, para você manter ou reorganizar depois.
+              </p>
+            </div>
+          )}
 
           {categoriaAtiva === "injetavel" && (
             <div className="painel painel-pendencias">

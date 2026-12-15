@@ -3,7 +3,6 @@ import AbasBibliotecas from "@/components/AbasBibliotecas";
 import BibliotecaProtocolos from "@/components/BibliotecaProtocolos";
 import {
   PROTOCOLOS,
-  PROTOCOLOS_AGUARDANDO_FICHAS,
   categoriaProtocoloDoParam,
   protocolosDaCategoria,
 } from "@/lib/protocolos";
@@ -29,14 +28,15 @@ export default async function ProtocolosPage({
   const { categoria } = await searchParams;
   const orais = protocolosDaCategoria("oral").length;
   const injetaveis = protocolosDaCategoria("injetavel").length;
+  const peptideos = protocolosDaCategoria("peptideo").length;
   return (
     <PaginaInterna>
       <h1>Biblioteca de Protocolos</h1>
       <p className="descricao">
         Protocolos oficiais do NutriExpert, em um só lugar e separados por categoria:
-        {" "}{orais} de Suplementação Oral e {injetaveis} Injetáveis já importados e
-        conferidos; os de Peptídeos ({PROTOCOLOS_AGUARDANDO_FICHAS.peptideo} títulos
-        mencionados) e os Meus Protocolos ficam nas abas abaixo. Abra um protocolo para
+        {" "}{orais} de Suplementação Oral, {injetaveis} Injetáveis e {peptideos} de
+        Peptídeos já importados e conferidos; os Meus Protocolos ficam na aba abaixo.
+        Abra um protocolo para
         ver a composição completa, com link para a ficha de cada ativo.
       </p>
       <AbasBibliotecas ativa="protocolos" />

@@ -98,3 +98,21 @@ menções que viraram protocolo completo sem duplicar e as restantes como
 "Outros", 38 doses em ampola sem concentração, 13 casamentos, 3 títulos
 mencionados sem protocolo). Peptídeos seguem aguardando o documento
 completo (18 títulos mencionados); Meus Protocolos segue vazio honesto.
+
+## Atualização — Etapa 9 (15/12/2026 noite)
+
+O Word com as fichas dos protocolos de peptídeos chegou junto do resumo
+em PDF; conferência: **18/18 protocolos**, sem faltas, sobras ou
+duplicados (categoria, objetivo e duração conferem card a card). Ela
+pediu conferir e publicar. Os 18 foram importados localmente para a aba
+Peptídeos: busca, filtro por categoria temática, cards com duração e
+taxa de sucesso da ficha, página completa com composição clicável
+(**38 itens, 38 ligados** à apresentação peptídeo — exatamente as 38
+menções já registradas nas fichas, que viraram card completo sem
+duplicar) e vai-e-volta a partir da ficha do peptídeo. Limitação da
+fonte: a ficha lista os ativos **sem dose, via nem frequência** por
+item (o resumo também não traz composição); nada foi inventado e a
+pendência fica visível na aba e em cada protocolo, junto das categorias
+temáticas com 2 em "Outros". Registro em
+`docs/etapa-9-protocolos-peptideos.md`. Meus Protocolos segue vazio
+honesto (criação em etapa futura).

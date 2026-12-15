@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "fonte": "RESUMO_-_Protocolos_Peptideos.pdf (cards 3 por linha)",
+  "total_protocolos_resumo": 18,
+  "categorias": {
+   "Recuperação": 6,
+   "Anti-aging": 1,
+   "Outros": 2,
+   "Nootrópicos": 1,
+   "Cardiovascular": 2,
+   "Emagrecimento": 2,
+   "GH / Secretagogos": 1,
+   "Gut Health": 2,
+   "Imunidade": 1
+  },
+  "composicao_no_resumo": "ausente — cards trazem categoria, título, objetivo, duração e botão Prescrever, sem ativos/doses"
+ },
+ "protocolos": [
+  {
+   "titulo": "Anti-aging cutâneo",
+   "categoria_resumo": "Recuperação",
+   "objetivo": "Qualidade da pele e cicatrização",
+   "duracao_resumo": "8 semanas"
+  },
+  {
+   "titulo": "Anti-aging Integral",
+   "categoria_resumo": "Anti-aging",
+   "objetivo": "Longevidade celular + qualidade da pele + mitocôndria",
+   "duracao_resumo": "8 a 12 semanas (ciclos)"
+  },
+  {
+   "titulo": "Cardioproteção Pós-IAM ou Pós-Cirúrgico",
+   "categoria_resumo": "Recuperação",
+   "objetivo": "Recuperação pós-infarto, pós-cirurgia cardíaca, pós-angioplastia",
+   "duracao_resumo": "12 semanas (ciclos)"
+  },
+  {
+   "titulo": "Cicatrização Avançada de Feridas",
+   "categoria_resumo": "Outros",
+   "objetivo": "Úlceras crônicas, pé diabético, úlceras venosas, prevenção pós-cirúrgica",
+   "duracao_resumo": "4 a 12 semanas"
+  },
+  {
+   "titulo": "Cognição Russa",
+   "categoria_resumo": "Nootrópicos",
+   "objetivo": "Atenção, foco, ansiólise leve, fadiga mental",
+   "duracao_resumo": "14 a 21 dias"
+  },
+  {
+   "titulo": "Doença Arterial Periférica e Claudicação",
+   "categoria_resumo": "Cardiovascular",
+   "objetivo": "Claudicação intermitente, complicações vasculares diabéticas, disfunção endotelial",
+   "duracao_resumo": "12 semanas"
+  },
+  {
+   "titulo": "Emagrecimento Avançado",
+   "categoria_resumo": "Emagrecimento",
+   "objetivo": "Perda de peso significativa + preservação massa magra",
+   "duracao_resumo": "Titulação mensal + 12 semanas MOTS-c"
+  },
+  {
+   "titulo": "Emagrecimento metabólico",
+   "categoria_resumo": "Emagrecimento",
+   "objetivo": "Perda de peso e controle glicêmico",
+   "duracao_resumo": "Titulação mensal"
+  },
+  {
+   "titulo": "Estímulo de GH endógeno",
+   "categoria_resumo": "GH / Secretagogos",
+   "objetivo": "Composição corporal e qualidade do sono",
+   "duracao_resumo": "8 a 12 semanas com pausas"
+  },
+  {
+   "titulo": "Gut Restore",
+   "categoria_resumo": "Gut Health",
+   "objetivo": "Saúde intestinal, SII, permeabilidade aumentada, DII",
+   "duracao_resumo": "4 a 8 semanas"
+  },
+  {
+   "titulo": "Imunidade Reforçada",
+   "categoria_resumo": "Imunidade",
+   "objetivo": "Imunidade comprometida pós-infecção ou crônica",
+   "duracao_resumo": "8 a 12 semanas"
+  },
+  {
+   "titulo": "Otimização de GH (GH Optimizer)",
+   "categoria_resumo": "Recuperação",
+   "objetivo": "Composição corporal, qualidade do sono e recuperação em adultos saudáveis",
+   "duracao_resumo": "12 sem ON / 4 sem OFF"
+  },
+  {
+   "titulo": "Prevenção Cardiovascular em Alto Risco",
+   "categoria_resumo": "Cardiovascular",
+   "objetivo": "Prevenção primária/secundária em paciente com múltiplos fatores de risco e disfunção endotelial documentada",
+   "duracao_resumo": "Ciclos 12 sem ON / 4-8 sem OFF"
+  },
+  {
+   "titulo": "Recuperação Amplificada por GH",
+   "categoria_resumo": "Recuperação",
+   "objetivo": "Reparo tecidual com aceleração via eixo GH/IGF",
+   "duracao_resumo": "8 a 12 semanas"
+  },
+  {
+   "titulo": "Recuperação tecidual avançada",
+   "categoria_resumo": "Recuperação",
+   "objetivo": "Reparo de tendão / lesão crônica",
+   "duracao_resumo": "4 a 8 semanas"
+  },
+  {
+   "titulo": "SIBO e Disbiose Intestinal",
+   "categoria_resumo": "Gut Health",
+   "objetivo": "SIBO, disbiose, permeabilidade intestinal, doença inflamatória intestinal",
+   "duracao_resumo": "8 semanas (2 fases)"
+  },
+  {
+   "titulo": "Sinusite Crônica e Biofilme",
+   "categoria_resumo": "Outros",
+   "objetivo": "Sinusite crônica refratária a antibióticos e biofilme bacteriano",
+   "duracao_resumo": "4 a 8 semanas"
+  },
+  {
+   "titulo": "Stack Recuperação Total",
+   "categoria_resumo": "Recuperação",
+   "objetivo": "Reparo tecidual completo (lesão muscular, tendínea, articular)",
+   "duracao_resumo": "6 a 8 semanas"
+  }
+ ]
+}

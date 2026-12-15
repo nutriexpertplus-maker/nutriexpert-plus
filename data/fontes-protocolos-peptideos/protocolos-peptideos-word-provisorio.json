@@ -1,0 +1,1078 @@
+{
+ "meta": {
+  "fonte": "Protocolos_-_Pept_deos.docx (1 tabela, 18 células/fichas)",
+  "conferencia": "RESUMO_-_Protocolos_Peptideos.pdf (18 cards)",
+  "observacao": "A seção Ativos e Dosagens traz só os nomes dos ativos, sem dose, via ou frequência por item; o resumo também não traz composição."
+ },
+ "protocolos": [
+  {
+   "categoria": "Recuperação",
+   "titulo": "Anti-aging cutâneo",
+   "objetivo": "Qualidade da pele e cicatrização",
+   "taxa_sucesso": "Melhora cutânea clinicamente perceptível em ~75% dos casos em 8 semanas",
+   "composicao": [
+    {
+     "ativo": "GHK-Cu",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "ghk-cu",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "8 semanas",
+   "beneficios": [
+    "Redução de rugas finas",
+    "Atenuação visível em 4-8 semanas (ganho de viço e firmeza)",
+    "Cicatrização de marcas e cicatrizes",
+    "Estímulo de colágeno tipo I e remodelação de MEC",
+    "Melhora de textura cutânea",
+    "Hidratação e luminosidade perceptíveis em 2-3 semanas",
+    "Boa tolerância em pele sensível",
+    "Perfil de segurança elevado em uso cosmético/SC"
+   ],
+   "monitoramento": [
+    "Inspeção cutânea local(Semanal)",
+    "Detectar irritação, eritema persistente ou hiperpigmentação",
+    "Fotoproteção FPS 30+(Diária)",
+    "Pele em remodelação fica mais sensível a UV",
+    "Reavaliação fotográfica(A cada 4 semanas)",
+    "Mensurar resposta clínica objetivamente"
+   ],
+   "contraindicacoes": [
+    "Alergia ao cobre (no caso de GHK-Cu)",
+    "Pele com inflamação ativa não diagnosticada",
+    "Melanose ou hiperpigmentação descontrolada",
+    "Gestação e lactação (cautela — dados limitados)"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Anti-aging",
+   "titulo": "Anti-aging Integral",
+   "objetivo": "Longevidade celular + qualidade da pele + mitocôndria",
+   "taxa_sucesso": "~70-80% relatam melhora subjetiva de energia, sono e pele em 8-12 semanas",
+   "composicao": [
+    {
+     "ativo": "GHK-Cu",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "ghk-cu",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Epitalon",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "epitalon",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "NAD+",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "nad-mais--peptideo",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "8 a 12 semanas (ciclos)",
+   "beneficios": [
+    "Qualidade da pele e firmeza",
+    "GHK-Cu remodela MEC; ganho visual em 4-8 semanas",
+    "Normalização do ritmo circadiano",
+    "Epitalon restaura padrão de sono e secreção de melatonina",
+    "Função mitocondrial otimizada",
+    "NAD+ eleva sirtuínas e capacidade oxidativa",
+    "Redução de fadiga e melhora cognitiva",
+    "Sinergia mitocondrial + neurogênica",
+    "Potencial anti-aging celular sistêmico",
+    "Telomerase + biogênese mitocondrial em conjunto"
+   ],
+   "monitoramento": [
+    "Hemograma + função hepática (AST/ALT)(A cada 8 semanas)",
+    "Acompanhar tolerância sistêmica do NAD+",
+    "Cortisol salivar (curva)(Antes e após ciclo)",
+    "Avaliar resposta de Epitalon ao eixo circadiano",
+    "Glicemia de jejum + HbA1c(Trimestral)",
+    "NAD+ pode afetar sensibilidade insulínica",
+    "Pressão arterial(Mensal)",
+    "NAD+ IV pode causar hipotensão transitória"
+   ],
+   "contraindicacoes": [
+    "Neoplasia ativa ou em remissão <5 anos (telomerase é proliferativa)",
+    "Gestação e lactação",
+    "Insuficiência hepática avançada",
+    "Hipersensibilidade aos componentes"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Recuperação",
+   "titulo": "Cardioproteção Pós-IAM ou Pós-Cirúrgico",
+   "objetivo": "Recuperação pós-infarto, pós-cirurgia cardíaca, pós-angioplastia",
+   "taxa_sucesso": "Estudos pré-clínicos: redução de área infartada e melhora de FE em ~60-70% dos modelos",
+   "composicao": [
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "TB-500 (Timosina β4)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "tb-500",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "MOTS-c",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "mots-c",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "12 semanas (ciclos)",
+   "beneficios": [
+    "Suporte endotelial e angiogênese coronariana",
+    "BPC-157 modula VEGF/FGF-2 → neovascularização",
+    "Redução de fibrose miocárdica",
+    "TB-500 atenua remodelação adversa pós-IAM",
+    "Preservação de massa magra em recuperação",
+    "MOTS-c mantém função mitocondrial em estresse catabólico",
+    "Recuperação funcional acelerada",
+    "Retorno a atividades em 4-6 semanas vs 8-12 padrão",
+    "Melhora de FE em ECO de controle",
+    "Tendência positiva em ECOs sequenciais"
+   ],
+   "monitoramento": [
+    "Ecocardiograma com strain(Início, 6 sem, 12 sem)",
+    "Monitorar FE, remodelação e função regional",
+    "Troponina + BNP/NT-proBNP(A cada 4 semanas)",
+    "Detectar reinjúria miocárdica ou descompensação",
+    "Lipidograma + PCR ultrassensível(A cada 8 semanas)",
+    "Acompanhar inflamação residual e controle lipídico",
+    "Função renal (creatinina, ureia)(Mensal)",
+    "Especialmente se em diuréticos/IECA",
+    "Pressão arterial e FC em repouso(Semanal)",
+    "Detectar arritmias ou descompensação precoce"
+   ],
+   "contraindicacoes": [
+    "IAM nas primeiras 24h sem estabilização clínica",
+    "Arritmia ventricular maligna não controlada",
+    "Neoplasia ativa (BPC-157 e TB-500 são proangiogênicos)",
+    "Sangramento ativo ou anticoagulação descompensada",
+    "Insuficiência renal terminal"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Outros",
+   "titulo": "Cicatrização Avançada de Feridas",
+   "objetivo": "Úlceras crônicas, pé diabético, úlceras venosas, prevenção pós-cirúrgica",
+   "taxa_sucesso": "Taxa de cicatrização ~70-85% em úlceras crônicas resistentes em 8-12 semanas",
+   "composicao": [
+    {
+     "ativo": "LL-37",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "ll-37",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "TB-500 (Timosina β4)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "tb-500",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "GHK-Cu",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "ghk-cu",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 a 12 semanas",
+   "beneficios": [
+    "Redução de área da úlcera ≥50% em 4-8 sem",
+    "Sinergia tópico + sistêmico",
+    "Controle de carga microbiana",
+    "LL-37 ativo contra MRSA, Pseudomonas, biofilmes",
+    "Granulação ativa e neovascularização",
+    "BPC-157 + TB-500 promovem angiogênese e migração celular",
+    "Remodelação cutânea com cicatriz mais funcional",
+    "GHK-Cu organiza MEC e atenua hipertrofia cicatricial",
+    "Redução de necessidade de antibioticoterapia sistêmica",
+    "Em úlceras infectadas selecionadas"
+   ],
+   "monitoramento": [
+    "Mensuração planimétrica da ferida(Semanal)",
+    "Acompanhar % de redução de área (PUSH score)",
+    "Cultura + antibiograma(Inicial e se piora)",
+    "Identificar germes e resistência",
+    "Hemograma + PCR(Quinzenal)",
+    "Detectar infecção sistêmica oculta",
+    "Glicemia (se diabético)(Semanal)",
+    "Hiperglicemia retarda cicatrização",
+    "Avaliação vascular (ITB)(Inicial)",
+    "Excluir DAP descompensada como causa de não-cicatrização"
+   ],
+   "contraindicacoes": [
+    "Câncer cutâneo ativo no leito da ferida",
+    "Isquemia crítica de membro sem revascularização",
+    "Alergia ao cobre (GHK-Cu)",
+    "Hipersensibilidade a qualquer componente",
+    "Imunodeficiência grave não tratada (precaução com LL-37 sistêmico)"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Nootrópicos",
+   "titulo": "Cognição Russa",
+   "objetivo": "Atenção, foco, ansiólise leve, fadiga mental",
+   "taxa_sucesso": "Estudos russos: redução de ansiedade em ~75% e ganho cognitivo subjetivo em ~70%",
+   "composicao": [
+    {
+     "ativo": "Selank",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "selank",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Semax",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "semax",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "14 a 21 dias",
+   "beneficios": [
+    "Ansiólise sem sedação",
+    "Selank modula GABA/serotonina sem efeito hipnótico",
+    "Foco e atenção sustentados",
+    "Semax eleva BDNF/NGF e modula dopamina/serotonina",
+    "Melhora de memória de trabalho",
+    "Útil em demandas cognitivas prolongadas",
+    "Resiliência a estresse",
+    "Modulação combinada de eixo HHA",
+    "Sem síndrome de abstinência",
+    "Diferencial vs benzodiazepínicos e estimulantes"
+   ],
+   "monitoramento": [
+    "PHQ-9 + GAD-7(Início, sem 2, sem 4)",
+    "Mensurar resposta em humor e ansiedade",
+    "Sintomas adversos (cefaleia, irritabilidade)(Semanal)",
+    "Detectar tolerância ou efeito paradoxal",
+    "Pressão arterial(Semanal)",
+    "Semax pode elevar levemente PA em sensíveis",
+    "Avaliação cognitiva (testes breves)(Início e fim de ciclo)",
+    "Documentar ganho funcional objetivo"
+   ],
+   "contraindicacoes": [
+    "Transtorno bipolar não controlado (Semax pode precipitar elevação de humor)",
+    "Epilepsia descompensada",
+    "Gestação e lactação (dados limitados)",
+    "Hipersensibilidade aos peptídeos"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Cardiovascular",
+   "titulo": "Doença Arterial Periférica e Claudicação",
+   "objetivo": "Claudicação intermitente, complicações vasculares diabéticas, disfunção endotelial",
+   "taxa_sucesso": "Adjuvante: ganho médio de 30-50% na distância de claudicação em estudos pré-clínicos",
+   "composicao": [
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "TB-500 (Timosina β4)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "tb-500",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "12 semanas",
+   "beneficios": [
+    "Aumento da distância de claudicação",
+    "Sinergia angiogênica BPC-157 + TB-500",
+    "Melhora de função endotelial",
+    "Aumento de FMD em teste vascular",
+    "Redução de dor isquêmica em repouso",
+    "Em casos selecionados (Fontaine III)",
+    "Adjuvante a controle de fatores de risco",
+    "Não substitui cessação tabágica e controle metabólico",
+    "Suporte vascular pós-revascularização",
+    "Após bypass ou angioplastia periférica"
+   ],
+   "monitoramento": [
+    "Índice tornozelo-braquial (ITB)(Início, 6 sem, 12 sem)",
+    "Avaliar evolução vascular",
+    "Teste de caminhada de 6 min(Início, 6 sem, 12 sem)",
+    "Mensurar distância de claudicação objetivamente",
+    "HbA1c + lipidograma(Trimestral)",
+    "Controle metabólico é essencial",
+    "Inspeção dos pés(Mensal)",
+    "Detectar úlceras isquêmicas precoces",
+    "Avaliação tabágica(Mensal)",
+    "Cessação é mandatória para resposta clínica"
+   ],
+   "contraindicacoes": [
+    "Isquemia crítica de membro sem revascularização planejada",
+    "Neoplasia ativa (peptídeos angiogênicos)",
+    "Tabagismo ativo persistente (compromete eficácia)",
+    "Sangramento ativo ou anticoagulação descompensada"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Emagrecimento",
+   "titulo": "Emagrecimento Avançado",
+   "objetivo": "Perda de peso significativa + preservação massa magra",
+   "taxa_sucesso": "~65-80% atingem ≥10% perda em 6 meses; ~40% atingem ≥20% (SURMOUNT-1)",
+   "composicao": [
+    {
+     "ativo": "Tirzepatida",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "tirzepatida",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "MOTS-c",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "mots-c",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "Titulação mensal + 12 semanas MOTS-c",
+   "beneficios": [
+    "Perda de 15-22% do peso em 6 meses",
+    "Tirzepatida em titulação até 15mg/sem",
+    "Preservação de massa magra",
+    "MOTS-c mantém função muscular em déficit calórico",
+    "Melhora marcada de HbA1c",
+    "Redução ~2 pontos em diabéticos",
+    "Redução de gordura visceral",
+    "Efeito metabólico além da perda absoluta",
+    "Saciedade prolongada",
+    "Sinergia GIP+GLP-1"
+   ],
+   "monitoramento": [
+    "HbA1c + glicemia de jejum(Trimestral)",
+    "Risco de hipoglicemia se sulfonilureia/insulina",
+    "Função pancreática (amilase, lipase)(Trimestral ou se dor abdominal)",
+    "Risco de pancreatite aguda",
+    "TSH + T4 livre(Semestral)",
+    "Risco de carcinoma medular tireoide (rastreio em fatores de risco)",
+    "Função renal (creatinina, eGFR)(Trimestral)",
+    "Náuseas/vômitos podem causar desidratação",
+    "Bioimpedância ou DEXA(Início e a cada 12 sem)",
+    "Acompanhar massa magra vs gordura",
+    "Vesícula biliar (US se sintomas)(Se cólica)",
+    "Risco aumentado de colelitíase em perda rápida",
+    "Monitorar TSH, HbA1c e função pancreática trimestralmente"
+   ],
+   "contraindicacoes": [
+    "Carcinoma medular de tireoide pessoal ou familiar (CMT/MEN-2)",
+    "Pancreatite aguda ou recorrente",
+    "DM1 ou cetoacidose",
+    "Gestação e lactação",
+    "Retinopatia diabética proliferativa não tratada",
+    "Gastroparesia grave",
+    "IMC < 25 sem indicação metabólica"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Emagrecimento",
+   "titulo": "Emagrecimento metabólico",
+   "objetivo": "Perda de peso e controle glicêmico",
+   "taxa_sucesso": "~50-70% atingem ≥10% perda em 6 meses (STEP-1)",
+   "composicao": [
+    {
+     "ativo": "Semaglutida",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "semaglutida",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "Titulação mensal",
+   "beneficios": [
+    "Perda de 12-15% do peso em 6 meses",
+    "Em titulação até 2.4 mg/sem",
+    "Controle glicêmico em DM2",
+    "Redução de HbA1c ~1.5-1.8 pontos",
+    "Redução de risco CV em DM2",
+    "Evidência classe I em pacientes com DAC (SUSTAIN-6)",
+    "Benefício em IC FE preservada",
+    "Especialmente em obesos (STEP-HFpEF)",
+    "Saciedade prolongada e redução de fome",
+    "Mecanismo central + retardo de esvaziamento"
+   ],
+   "monitoramento": [
+    "HbA1c + glicemia de jejum(Trimestral)",
+    "Risco de hipoglicemia se associado a insulina/sulfonilureia",
+    "Função pancreática (amilase, lipase)(Trimestral ou se dor abdominal)",
+    "Risco de pancreatite aguda",
+    "TSH (rastreio CMT)(Anual)",
+    "Risco teórico de CMT (rara)",
+    "Vesícula biliar (US se cólica)(Se sintomas)",
+    "Colelitíase em perda rápida",
+    "Função renal(Trimestral)",
+    "Desidratação por náuseas/vômitos",
+    "Fundo de olho (se DM)(Anual)",
+    "Monitorar progressão de retinopatia",
+    "Monitorar TSH, HbA1c e função pancreática trimestralmente"
+   ],
+   "contraindicacoes": [
+    "Carcinoma medular de tireoide pessoal ou familiar (CMT/MEN-2)",
+    "Pancreatite aguda ou recorrente",
+    "DM1 ou cetoacidose",
+    "Gestação e lactação",
+    "Retinopatia diabética proliferativa não tratada",
+    "Gastroparesia grave",
+    "Histórico de transtorno alimentar restritivo grave"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "GH / Secretagogos",
+   "titulo": "Estímulo de GH endógeno",
+   "objetivo": "Composição corporal e qualidade do sono",
+   "taxa_sucesso": "Elevação de IGF-1 em ~80-90% dos usuários; ganho funcional reportado em ~70%",
+   "composicao": [
+    {
+     "ativo": "CJC-1295 (sem DAC)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "cjc-1295-sem-dac",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Ipamorelin",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "apelido",
+     "ativo_id_proposto": "ipamorelina",
+     "nota_casamento": "nome em inglês da ficha Ipamorelina"
+    }
+   ],
+   "duracao": "8 a 12 semanas com pausas",
+   "beneficios": [
+    "Pulso fisiológico de GH preservando ritmo circadiano",
+    "CJC sem DAC mantém pulsatilidade",
+    "Melhora de sono profundo",
+    "Estágios 3-4 NREM aumentados em 2-3 semanas",
+    "Redução de gordura visceral",
+    "Efeito metabólico de GH preservada",
+    "Ganho discreto de massa magra",
+    "Especialmente em adultos com decline somatotrópico",
+    "Sem aumento de cortisol/prolactina",
+    "Diferencial do Ipamorelin vs GHRP-2/6"
+   ],
+   "monitoramento": [
+    "IGF-1(Início, 6 sem, 12 sem)",
+    "Manter dentro de faixa fisiológica para idade",
+    "Glicemia de jejum + HbA1c(A cada 8 semanas)",
+    "GH eleva resistência insulínica",
+    "Pressão arterial(Quinzenal)",
+    "Retenção hídrica pode elevar PA",
+    "Função tireoidiana (TSH, T4L)(Trimestral)",
+    "GH pode aumentar conversão T4→T3",
+    "Sintomas de retenção/edema/STC(Semanal)",
+    "Reduzir dose se aparecerem"
+   ],
+   "contraindicacoes": [
+    "Neoplasia ativa ou em remissão <5 anos",
+    "Diabetes mellitus descompensado",
+    "Hipertensão intracraniana benigna ativa",
+    "Retinopatia diabética proliferativa",
+    "Gestação e lactação",
+    "Insuficiência respiratória grave"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Gut Health",
+   "titulo": "Gut Restore",
+   "objetivo": "Saúde intestinal, SII, permeabilidade aumentada, DII",
+   "taxa_sucesso": "Melhora sintomática em ~70-80% dos casos de SII funcional em 4-8 semanas",
+   "composicao": [
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "KPV",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "kpv",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 a 8 semanas",
+   "beneficios": [
+    "Redução de sintomas de SII",
+    "Dor abdominal, distensão e alteração intestinal",
+    "Restauração de barreira intestinal",
+    "Diminuição de permeabilidade (leaky gut)",
+    "Atenuação de inflamação em DII leve",
+    "Modulação de NF-κB e citocinas locais",
+    "Melhora de regularidade intestinal",
+    "Trânsito normalizado em 2-4 semanas",
+    "Tolerância alimentar ampliada",
+    "Em pacientes com intolerâncias múltiplas"
+   ],
+   "monitoramento": [
+    "Sintomas (Bristol stool + diário alimentar)(Semanal)",
+    "Acompanhar resposta clínica",
+    "Calprotectina fecal(Início e fim de ciclo)",
+    "Marcador de inflamação intestinal",
+    "Hemograma + ferritina(Início e 8 sem)",
+    "Excluir anemia ou má-absorção",
+    "Vitamina D, B12, zinco(Início)",
+    "Deficiências comuns em disbiose crônica"
+   ],
+   "contraindicacoes": [
+    "Neoplasia gastrointestinal ativa",
+    "Doença inflamatória intestinal grave em surto (avaliar caso a caso)",
+    "Sangramento digestivo ativo",
+    "Gestação (cautela — dados limitados)"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Imunidade",
+   "titulo": "Imunidade Reforçada",
+   "objetivo": "Imunidade comprometida pós-infecção ou crônica",
+   "taxa_sucesso": "Redução de ~40-50% em infecções recorrentes em estudos com idosos",
+   "composicao": [
+    {
+     "ativo": "Thymosin Alpha-1",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "apelido",
+     "ativo_id_proposto": "timosina-alfa-1",
+     "nota_casamento": "nome em inglês da ficha Timosina alfa-1"
+    }
+   ],
+   "duracao": "8 a 12 semanas",
+   "beneficios": [
+    "Redução de infecções respiratórias recorrentes",
+    "Modulação de células T e NK",
+    "Suporte em pós-viroses prolongadas",
+    "Long COVID, EBV reativado",
+    "Aumento de IFN-γ e atividade NK",
+    "Resposta antiviral celular aprimorada",
+    "Adjuvante em vacinação em idosos",
+    "Aumenta resposta sorológica",
+    "Tolerância elevada em uso prolongado",
+    "Sem efeitos imunossupressores"
+   ],
+   "monitoramento": [
+    "Hemograma com contagem de linfócitos(Início, 4 sem, 8 sem)",
+    "Acompanhar resposta imune celular",
+    "PCR, VHS(A cada 4 semanas)",
+    "Avaliar inflamação sistêmica",
+    "Imunoglobulinas (IgG, IgA, IgM)(Início e fim)",
+    "Em pacientes com imunodeficiência conhecida",
+    "Sintomas autoimunes(Mensal)",
+    "Tα1 pode precipitar flare em autoimunes"
+   ],
+   "contraindicacoes": [
+    "Doença autoimune ativa não controlada (LES, AR em surto)",
+    "Transplante de órgão sólido (uso de imunossupressores)",
+    "Hipersensibilidade ao Tα1",
+    "Gestação (cautela)",
+    "Não empilhar com outros imunomoduladores potentes"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Recuperação",
+   "titulo": "Otimização de GH (GH Optimizer)",
+   "objetivo": "Composição corporal, qualidade do sono e recuperação em adultos saudáveis",
+   "taxa_sucesso": "Elevação fisiológica de IGF-1 em ~85% dos usuários; resposta funcional em ~70%",
+   "composicao": [
+    {
+     "ativo": "CJC-1295 (sem DAC)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "cjc-1295-sem-dac",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Ipamorelin",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "apelido",
+     "ativo_id_proposto": "ipamorelina",
+     "nota_casamento": "nome em inglês da ficha Ipamorelina"
+    }
+   ],
+   "duracao": "12 sem ON / 4 sem OFF",
+   "beneficios": [
+    "Sono profundo aumentado",
+    "Estágios 3-4 NREM ampliados — recuperação noturna",
+    "Recomposição corporal lenta e sustentada",
+    "Sem retenção marcada (vs HGH exógeno)",
+    "Recuperação pós-treino otimizada",
+    "Útil em adultos ativos e atletas masters",
+    "Sem efeitos sobre cortisol/prolactina",
+    "Vantagem do Ipamorelin",
+    "Pele, cabelo e libido",
+    "Efeitos cosméticos secundários ao IGF-1 fisiológico"
+   ],
+   "monitoramento": [
+    "IGF-1(Início, 6 sem, 12 sem)",
+    "Manter em terço superior da faixa para idade",
+    "Glicemia de jejum + HbA1c(Trimestral)",
+    "GH eleva resistência insulínica",
+    "Pressão arterial e edemas(Quinzenal)",
+    "Retenção hídrica possível",
+    "Sintomas STC, artralgia(Semanal)",
+    "Sinais de excesso — reduzir dose",
+    "Função tireoidiana(Trimestral)",
+    "Conversão T4→T3 pode aumentar"
+   ],
+   "contraindicacoes": [
+    "Neoplasia ativa ou remissão <5 anos",
+    "DM2 descompensado",
+    "Retinopatia diabética proliferativa",
+    "Hipertensão intracraniana benigna",
+    "Gestação e lactação",
+    "Apneia obstrutiva grave não tratada"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Cardiovascular",
+   "titulo": "Prevenção Cardiovascular em Alto Risco",
+   "objetivo": "Prevenção primária/secundária em paciente com múltiplos fatores de risco e disfunção endotelial documentada",
+   "taxa_sucesso": "Adjuvante: tendência a melhora de marcadores endoteliais em ~70% dos casos",
+   "composicao": [
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "TB-500 (Timosina β4)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "tb-500",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "Ciclos 12 sem ON / 4-8 sem OFF",
+   "beneficios": [
+    "Melhora de função endotelial (FMD)",
+    "Dilatação mediada pelo fluxo melhorada em 6-8 sem",
+    "Redução de marcadores inflamatórios",
+    "PCR-us e IL-6 em queda progressiva",
+    "Adjuvante a estatinas e antiagregantes",
+    "Não substitui terapia de base",
+    "Potencial em redução de progressão de placa",
+    "Dados pré-clínicos sugestivos",
+    "Perfil de segurança elevado em uso intermitente",
+    "Ciclos ON/OFF reduzem riscos"
+   ],
+   "monitoramento": [
+    "Lipidograma + ApoB(Trimestral)",
+    "Manter LDL e ApoB nos alvos terapêuticos",
+    "PCR ultrassensível(A cada 6 sem)",
+    "Acompanhar inflamação residual",
+    "FMD ou IMT carotídeo(Semestral)",
+    "Mensurar função/morfologia vascular",
+    "Pressão arterial domiciliar(Diária)",
+    "Detectar variabilidade",
+    "Hemograma(Trimestral)",
+    "Monitorar anemia/policitemia"
+   ],
+   "contraindicacoes": [
+    "Neoplasia ativa ou em remissão <5 anos",
+    "Sangramento ativo",
+    "Anticoagulação descompensada",
+    "Síndrome coronariana aguda em curso (estabilizar primeiro)",
+    "Gestação e lactação"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Recuperação",
+   "titulo": "Recuperação Amplificada por GH",
+   "objetivo": "Reparo tecidual com aceleração via eixo GH/IGF",
+   "taxa_sucesso": "Aceleração de recuperação em ~70-80% dos casos vs reparo isolado",
+   "composicao": [
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "CJC-1295 (sem DAC)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "cjc-1295-sem-dac",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Ipamorelin",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "apelido",
+     "ativo_id_proposto": "ipamorelina",
+     "nota_casamento": "nome em inglês da ficha Ipamorelina"
+    }
+   ],
+   "duracao": "8 a 12 semanas",
+   "beneficios": [
+    "Cicatrização tecidual acelerada",
+    "BPC-157 + amplificação por GH/IGF-1",
+    "Recuperação de tendão e cartilagem",
+    "Síntese de colágeno potencializada",
+    "Hipertrofia muscular regenerativa",
+    "Em lesão muscular extensa",
+    "Sono profundo otimizado",
+    "Coadjuvante para reparo noturno",
+    "Retorno ao esporte/função em prazo reduzido",
+    "~30-40% mais rápido que reparo padrão"
+   ],
+   "monitoramento": [
+    "IGF-1(6 sem e 12 sem)",
+    "Manter dentro da faixa fisiológica",
+    "Glicemia + HbA1c(A cada 8 semanas)",
+    "GH eleva resistência insulínica",
+    "USG ou RM da lesão(Início e 8 sem)",
+    "Documentar reparo objetivo",
+    "PA + edemas(Quinzenal)",
+    "Retenção pode ocorrer",
+    "Função tireoidiana(Trimestral)",
+    "Conversão T4→T3 pode aumentar"
+   ],
+   "contraindicacoes": [
+    "Neoplasia ativa ou remissão <5 anos",
+    "DM2 descompensado",
+    "Hipertensão intracraniana",
+    "Retinopatia diabética proliferativa",
+    "Gestação e lactação"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Recuperação",
+   "titulo": "Recuperação tecidual avançada",
+   "objetivo": "Reparo de tendão / lesão crônica",
+   "taxa_sucesso": "Reparo tecidual em ~80-85% das lesões crônicas em 6-8 semanas",
+   "composicao": [
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "TB-500 (Timosina β4)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "tb-500",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 a 8 semanas",
+   "beneficios": [
+    "Cicatrização de lesão de tendão/ligamento",
+    "Sinergia angiogênica (BPC) + migração celular (TB-500)",
+    "Redução de dor e inflamação local",
+    "Em 1-2 semanas iniciais",
+    "Restauração de mobilidade articular",
+    "Em lesões crônicas refratárias",
+    "Aceleração de retorno funcional",
+    "~30% mais rápido em estudos pré-clínicos",
+    "Sinergia com fisioterapia ativa",
+    "Não substitui reabilitação"
+   ],
+   "monitoramento": [
+    "Avaliação clínica funcional (ROM, dor VAS)(Semanal)",
+    "Acompanhar resposta objetiva",
+    "USG músculo-esquelético(Início e 6 sem)",
+    "Documentar reparo tecidual",
+    "PCR + hemograma(A cada 4 sem)",
+    "Excluir inflamação sistêmica",
+    "Inspeção do local de injeção(Cada aplicação)",
+    "Detectar reação local"
+   ],
+   "contraindicacoes": [
+    "Neoplasia ativa ou remissão <5 anos (peptídeos proangiogênicos)",
+    "Drogas antiangiogênicas em uso (bevacizumab, sunitinib)",
+    "Infecção bacteriana ativa no local",
+    "Gestação e lactação"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Gut Health",
+   "titulo": "SIBO e Disbiose Intestinal",
+   "objetivo": "SIBO, disbiose, permeabilidade intestinal, doença inflamatória intestinal",
+   "taxa_sucesso": "Erradicação ou redução marcada em ~70% dos pacientes em 8 semanas",
+   "composicao": [
+    {
+     "ativo": "LL-37",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "ll-37",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "8 semanas (2 fases)",
+   "beneficios": [
+    "Erradicação ou redução marcada de SIBO",
+    "LL-37 antimicrobiano direto",
+    "Restauração de barreira intestinal",
+    "BPC-157 promove regeneração da mucosa",
+    "Redução de distensão, gases e flatulência",
+    "Em 2-4 semanas",
+    "Normalização de teste respiratório (lactulose/glicose)",
+    "Em ~60-70% dos casos",
+    "Tolerância alimentar ampliada",
+    "FODMAPs reintroduzidos gradualmente"
+   ],
+   "monitoramento": [
+    "Teste respiratório H2/CH4(Início e fim de protocolo)",
+    "Documentar erradicação",
+    "Calprotectina fecal(A cada 4 sem)",
+    "Monitorar inflamação local",
+    "Hemograma + ferritina + B12(Início e 8 sem)",
+    "Excluir má-absorção",
+    "Sintomas (diário alimentar)(Diário)",
+    "Identificar gatilhos",
+    "Função hepática(Após 4 semanas de antimicrobianos)",
+    "Sobrecarga hepática possível"
+   ],
+   "contraindicacoes": [
+    "Doença inflamatória intestinal grave em surto",
+    "Sangramento digestivo ativo",
+    "Gestação",
+    "Imunodeficiência grave (precaução com LL-37 sistêmico)",
+    "Alergia conhecida aos componentes"
+   ],
+   "residuo_voltar": true
+  },
+  {
+   "categoria": "Outros",
+   "titulo": "Sinusite Crônica e Biofilme",
+   "objetivo": "Sinusite crônica refratária a antibióticos e biofilme bacteriano",
+   "taxa_sucesso": "Melhora sintomática em ~65-75% dos casos refratários em 6-8 semanas",
+   "composicao": [
+    {
+     "ativo": "LL-37",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "ll-37",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 a 8 semanas",
+   "beneficios": [
+    "Disrupção de biofilme bacteriano",
+    "LL-37 ativo contra biofilmes resistentes",
+    "Redução de obstrução nasal e congestão",
+    "Em 2-3 semanas de uso combinado",
+    "Melhora de drenagem sinusal",
+    "Acoplado a NAC mucolítico",
+    "Redução de necessidade de antibioticoterapia repetida",
+    "Reduz ciclos de exacerbação",
+    "Alternativa antes de cirurgia sinusal",
+    "Em casos refratários selecionados"
+   ],
+   "monitoramento": [
+    "Sintomas (SNOT-22)(Quinzenal)",
+    "Acompanhar resposta clínica objetivamente",
+    "Endoscopia nasal(Início e 6 sem)",
+    "Avaliar mucosa e drenagem",
+    "Cultura nasal + antibiograma(Inicial e se piora)",
+    "Identificar germes resistentes",
+    "TC seios paranasais(Se refratário em 8 sem)",
+    "Excluir alterações anatômicas",
+    "Hemograma + PCR(A cada 4 sem)",
+    "Excluir infecção sistêmica"
+   ],
+   "contraindicacoes": [
+    "Polipose nasal severa com indicação cirúrgica",
+    "Imunodeficiência grave não tratada",
+    "Gestação (cautela)",
+    "Alergia conhecida aos componentes"
+   ],
+   "residuo_voltar": false
+  },
+  {
+   "categoria": "Recuperação",
+   "titulo": "Stack Recuperação Total",
+   "objetivo": "Reparo tecidual completo (lesão muscular, tendínea, articular)",
+   "taxa_sucesso": "Recuperação completa em ~85% das lesões mistas em 6-8 semanas",
+   "composicao": [
+    {
+     "ativo": "BPC-157",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "bpc-157",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "TB-500 (Timosina β4)",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "tb-500",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "GHK-Cu",
+     "dose": "",
+     "via": "",
+     "frequencia": "",
+     "casamento": "direto",
+     "ativo_id_proposto": "ghk-cu",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "6 a 8 semanas",
+   "beneficios": [
+    "Cicatrização tecidual em todas as fases",
+    "Inflamatória + proliferativa + remodelação",
+    "Redução marcada de tempo de recuperação",
+    "~30-40% mais rápido",
+    "Cicatriz funcional com menor fibrose",
+    "GHK-Cu organiza MEC",
+    "Recuperação articular e tendínea",
+    "Sinergia angiogênica + migração + remodelação",
+    "Cobertura ampla — lesão muscular, tendão, cartilagem",
+    "Protocolo de primeira escolha em lesões mistas"
+   ],
+   "monitoramento": [
+    "Avaliação funcional (ROM, força, dor)(Semanal)",
+    "Acompanhar resposta objetiva",
+    "USG ou RM(Início e 6 sem)",
+    "Documentar reparo tecidual",
+    "PCR + hemograma(A cada 4 sem)",
+    "Excluir inflamação sistêmica",
+    "Inspeção cutânea no local da injeção(Cada aplicação)",
+    "Detectar irritação ou eritema",
+    "Fotoproteção(Diária)",
+    "GHK-Cu pode aumentar sensibilidade UV"
+   ],
+   "contraindicacoes": [
+    "Neoplasia ativa ou remissão <5 anos",
+    "Drogas antiangiogênicas em uso",
+    "Alergia ao cobre (para GHK-Cu)",
+    "Infecção bacteriana ativa no local",
+    "Gestação e lactação"
+   ],
+   "residuo_voltar": false
+  }
+ ]
+}

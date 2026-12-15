@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock3, Pill, ScrollText, Syringe } from "lucide-react";
+import { ArrowLeft, Clock3, Dna, Pill, ScrollText, Syringe } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 import {
@@ -81,6 +81,8 @@ export default async function ProtocoloPage({
         <h2>
           {protocolo.categoria_protocolo === "injetavel" ? (
             <Syringe size={19} aria-hidden />
+          ) : protocolo.categoria_protocolo === "peptideo" ? (
+            <Dna size={19} aria-hidden />
           ) : (
             <Pill size={19} aria-hidden />
           )}{" "}
@@ -90,6 +92,8 @@ export default async function ProtocoloPage({
           Clique em um ativo para abrir a ficha completa dele.
           {protocolo.categoria_protocolo === "injetavel" &&
             " Item com selo de conferência ainda não tem link: o casamento com a ficha do ativo aguarda a sua decisão, sem fusão silenciosa."}
+          {protocolo.categoria_protocolo === "peptideo" &&
+            " A ficha recebida lista os ativos sem dose, via nem frequência por item; nada foi inventado — ver conferência pendente abaixo."}
         </p>
         <ul className="composicao-lista">
           {protocolo.composicao.map((item, i) => (

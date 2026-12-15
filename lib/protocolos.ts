@@ -5,9 +5,9 @@ import type { Ativo, MencaoProtocolo } from "@/lib/ativos";
 /**
  * Categorias de protocolos da biblioteca (esclarecimento da proprietária em
  * 15/12/2026): os 205 protocolos já publicados são de suplementação oral.
- * Os 23 injetáveis foram importados na Etapa 8, após conferência do Word
- * de fichas completas contra o resumo em PDF. Peptídeos entram quando o
- * documento completo chegar; "Meus Protocolos" é onde ficarão os
+ * Os 23 injetáveis foram importados na Etapa 8 e os 18 de peptídeos na
+ * Etapa 9, após conferência do Word de fichas contra o resumo em PDF.
+ * "Meus Protocolos" é onde ficarão os
  * protocolos criados por ela (criação em etapa futura).
  */
 export type CategoriaProtocolo = "oral" | "injetavel" | "peptideo" | "meus";
@@ -34,14 +34,12 @@ export function categoriaProtocoloDoParam(param: string | undefined): CategoriaP
 }
 
 /**
- * Contagens conhecidas fora da base importada, só para o estado honesto das
- * abas ainda não importadas (nenhum protocolo é inventado a partir daqui):
- * peptídeos são 18 títulos mencionados nas fichas dos peptídeos, sem
- * documento de protocolos completos ainda.
+ * Contagens conhecidas fora da base importada, só para o estado honesto de
+ * aba ainda não importada (nenhum protocolo é inventado a partir daqui).
+ * Hoje nenhuma categoria oficial aguarda documento: oral, injetáveis e
+ * peptídeos já foram importados.
  */
-export const PROTOCOLOS_AGUARDANDO_FICHAS: Partial<Record<CategoriaProtocolo, number>> = {
-  peptideo: 18,
-};
+export const PROTOCOLOS_AGUARDANDO_FICHAS: Partial<Record<CategoriaProtocolo, number>> = {};
 
 /**
  * Títulos mencionados nas fichas injetáveis que não são protocolos
@@ -79,7 +77,7 @@ export type Protocolo = {
   categoria_protocolo: CategoriaProtocolo;
   forma: string;
   objetivo: string;
-  /** Taxa de sucesso como escrita na ficha da proprietária (injetáveis). */
+  /** Taxa de sucesso como escrita na ficha da proprietária (injetáveis/peptídeos). */
   taxa_sucesso?: string;
   composicao: ItemComposicao[];
   modo_de_uso: string;
@@ -98,7 +96,7 @@ type ProtocoloBruto = Omit<Protocolo, "categoria_protocolo"> & {
 /**
  * Os 205 registros orais de data/protocolos.json não trazem
  * categoria_protocolo e são orais por padrão, sem alterar IDs nem links
- * existentes. Os 23 injetáveis trazem categoria_protocolo="injetavel".
+ * existentes. Injetáveis e peptídeos trazem sua categoria_protocolo.
  */
 export const PROTOCOLOS: Protocolo[] = (dados as { protocolos: ProtocoloBruto[] }).protocolos.map(
   (protocolo) => ({ ...protocolo, categoria_protocolo: protocolo.categoria_protocolo ?? "oral" }),
@@ -129,8 +127,8 @@ export type ProtocoloDoAtivo = {
  * Protocolos oficiais cuja composição contém esta apresentação, com a
  * dose dela. Protocolos orais casam também pela substância (a composição
  * oral aponta para a apresentação oral), para a ficha injetável/peptídeo
- * continuar mostrando os orais da substância; protocolos injetáveis só
- * casam pela apresentação exata, sem atribuir à via errada.
+ * continuar mostrando os orais da substância; protocolos injetáveis e
+ * de peptídeos só casam pela apresentação exata, sem atribuir à via errada.
  */
 export function protocolosDoAtivo(ativoId: string, substanciaId: string = ativoId): ProtocoloDoAtivo[] {
   const encontrados: ProtocoloDoAtivo[] = [];

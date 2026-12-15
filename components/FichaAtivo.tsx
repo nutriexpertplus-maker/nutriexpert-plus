@@ -135,14 +135,17 @@ export default function FichaAtivo({
   const rotuloMencao = ativo.via === "peptideo" ? "peptídeo" : "injetável";
   const protocolosPorCategoria = (categoria: CategoriaProtocolo) =>
     protocolos.filter((protocolo) => protocolo.categoria_protocolo === categoria);
+  const grupoDaVia = (
+    categoria: "injetavel" | "peptideo",
+    titulo: string,
+  ): { categoria: CategoriaProtocolo; titulo: string; itens: ProtocoloDoAtivo[] }[] =>
+    ativo.via === categoria || protocolosPorCategoria(categoria).length > 0
+      ? [{ categoria, titulo, itens: protocolosPorCategoria(categoria) }]
+      : [];
   const gruposLigados: { categoria: CategoriaProtocolo; titulo: string; itens: ProtocoloDoAtivo[] }[] = [
-    ...(ativo.via === "injetavel"
-      ? [{ categoria: "injetavel" as const, titulo: "Protocolos injetáveis completos que contêm esta apresentação", itens: protocolosPorCategoria("injetavel") }]
-      : []),
+    ...grupoDaVia("peptideo", "Protocolos de peptídeos completos que contêm esta apresentação"),
+    ...grupoDaVia("injetavel", "Protocolos injetáveis completos que contêm esta apresentação"),
     { categoria: "oral" as const, titulo: "Protocolos orais que contêm esta substância", itens: protocolosPorCategoria("oral") },
-    ...(ativo.via !== "injetavel" && protocolosPorCategoria("injetavel").length > 0
-      ? [{ categoria: "injetavel" as const, titulo: "Protocolos injetáveis completos que contêm esta apresentação", itens: protocolosPorCategoria("injetavel") }]
-      : []),
   ];
 
   return (
@@ -303,13 +306,13 @@ export default function FichaAtivo({
                 <div className="estado-vazio">
                   <ScrollText size={34} aria-hidden />
                   <h2>
-                    Nenhum protocolo {grupo.categoria === "oral" ? "oral" : "injetável"} ligado a{" "}
+                    Nenhum protocolo {grupo.categoria === "oral" ? "oral" : grupo.categoria === "peptideo" ? "de peptídeos" : "injetável"} ligado a{" "}
                     {grupo.categoria === "oral" ? "esta substância" : "esta apresentação"}
                   </h2>
                   <p>
                     {grupo.categoria === "oral"
                       ? "Esta substância ainda não aparece na composição de nenhum dos protocolos orais oficiais."
-                      : "Esta apresentação ainda não aparece ligada na composição de nenhum protocolo injetável completo; menções a conferir, se houver, ficam abaixo."}
+                      : `Esta apresentação ainda não aparece ligada na composição de nenhum protocolo ${grupo.categoria === "peptideo" ? "de peptídeos" : "injetável"} completo; menções a conferir, se houver, ficam abaixo.`}
                   </p>
                 </div>
               )}
@@ -320,28 +323,15 @@ export default function FichaAtivo({
             <>
               <div className="painel painel-mencoes">
                 <h2>
-                  {ativo.via === "injetavel"
-                    ? `Menções a conferir (${mencoes.length})`
-                    : `Protocolos de ${rotuloMencao} mencionados na ficha (${mencoes.length})`}
+                  {`Menções a conferir (${mencoes.length})`}
                 </h2>
                 <p>
-                  {ativo.via === "injetavel" ? (
-                    <>
-                      Menções da ficha que já viraram protocolo completo ligado a esta
-                      apresentação não duplicam aqui: elas estão nos cards acima. O que
-                      restou é para conferir — ou o protocolo completo existe, mas esta
-                      apresentação não consta na composição oficial dele (menção herdada
-                      ou casamento ainda pendente), ou não há protocolo injetável com
-                      esse título no documento recebido.
-                    </>
-                  ) : (
-                    <>
-                      São menções vindas da ficha do {rotuloMencao} (título, objetivo e
-                      duração). O protocolo completo ainda não foi importado para a
-                      Biblioteca de Protocolos, por isso estas menções ainda não têm
-                      página própria nem link.
-                    </>
-                  )}
+                  Menções da ficha que já viraram protocolo completo ligado a esta
+                  apresentação não duplicam aqui: elas estão nos cards acima. O que
+                  restou é para conferir — ou o protocolo completo existe, mas esta
+                  apresentação não consta na composição oficial dele (menção herdada
+                  ou casamento ainda pendente), ou não há protocolo de {rotuloMencao} com
+                  esse título no documento recebido.
                 </p>
               </div>
               {mencoes.length > 0 ? (
@@ -353,9 +343,7 @@ export default function FichaAtivo({
                         <span className="selo selo-incompleta">
                           {mencao.situacao === "fora_da_composicao"
                             ? "Não consta na composição oficial — conferir"
-                            : ativo.via === "injetavel"
-                              ? "Sem protocolo injetável correspondente"
-                              : "Composição ainda não importada"}
+                            : `Sem protocolo de ${rotuloMencao} correspondente`}
                         </span>
                       </div>
                       <h2>{mencao.titulo}</h2>
@@ -379,9 +367,8 @@ export default function FichaAtivo({
                   <ScrollText size={34} aria-hidden />
                   <h2>Nenhuma menção a conferir</h2>
                   <p>
-                    {ativo.via === "injetavel"
-                      ? "Todas as menções desta ficha já viraram protocolo completo ligado acima, ou a ficha não menciona nenhum protocolo."
-                      : `A ficha deste ${rotuloMencao} não menciona nenhum protocolo.`}
+                    Todas as menções desta ficha já viraram protocolo completo ligado
+                    acima, ou a ficha não menciona nenhum protocolo.
                   </p>
                 </div>
               )}

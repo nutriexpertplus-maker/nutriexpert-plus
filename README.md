@@ -35,18 +35,20 @@ Tudo nas contas da proprietária do sistema.
   categoria, apresentação, dose destacada e evidência; navegação
   entre apresentações da mesma substância e formas relacionadas;
   abas Visão Geral (com Dose por Indicação em pílula verde e Linha
-  do Tempo de Resultados), Protocolos (protocolos orais e injetáveis
-  completos ligados, com dose/via/frequência, e menções a conferir
-  separadas, sem link falso),
+  do Tempo de Resultados), Protocolos (protocolos orais, injetáveis e
+  de peptídeos completos ligados, com dose/via/frequência quando a
+  fonte traz, e menções a conferir separadas, sem link falso),
   Pesquisa e Sinergia (só combinações/interações). Campos vazios
   aparecem como "não informado", sem conteúdo inventado.
 - **Biblioteca de Protocolos** (`/bibliotecas/protocolos`): abas
-  Suplementação Oral (205), Injetáveis (23), Peptídeos (18 títulos
-  mencionados, aguardando documento completo) e Meus Protocolos (0),
-  com busca e filtros por categoria temática e forma/via. Protocolos
-  orais extraídos de `Protocolos.docx` (Etapa 5) e injetáveis do Word
-  de fichas completas conferido contra o resumo em PDF (Etapa 8,
-  script `scripts/importar-protocolos-injetaveis.py`), em
+  Suplementação Oral (205), Injetáveis (23), Peptídeos (18) e Meus
+  Protocolos (0), com busca e filtros por categoria temática e
+  forma/via. Protocolos orais extraídos de `Protocolos.docx` (Etapa 5),
+  injetáveis do Word de fichas completas conferido contra o resumo em
+  PDF (Etapa 8, script `scripts/importar-protocolos-injetaveis.py`) e
+  de peptídeos do Word conferido contra o resumo em PDF (Etapa 9,
+  script `scripts/importar-protocolos-peptideos.py`; a ficha lista os
+  ativos sem dose/via/frequência por item), em
   `data/protocolos.json`. A página de cada protocolo
   (`/bibliotecas/protocolos/[id]`) mostra a composição completa com
   link para a ficha de cada ativo casado, duração, benefícios,
@@ -54,8 +56,9 @@ Tudo nas contas da proprietária do sistema.
   ativo ↔ protocolo: do ativo, clicar num protocolo abre a página dele
   com seta "Voltar para [ativo]", retornando à ficha já na aba
   Protocolos. Registros em `docs/etapa-5-protocolos.md`,
-  `docs/protocolos-categorias.md` e
-  `docs/etapa-8-protocolos-injetaveis.md`.
+  `docs/protocolos-categorias.md`,
+  `docs/etapa-8-protocolos-injetaveis.md` e
+  `docs/etapa-9-protocolos-peptideos.md`.
 
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
@@ -108,7 +111,7 @@ components/
 data/
   ativos.json         262 substâncias, 292 apresentações (oral/injetável/tópico)
   fontes-injetaveis/  fontes versionadas da Etapa 6
-  protocolos.json     205 protocolos oficiais ligados aos ativos
+  protocolos.json     246 protocolos oficiais ligados aos ativos (205 orais, 23 injetáveis, 18 peptídeos)
 scripts/
   extrair-protocolos.py  extrai Protocolos.docx para data/protocolos.json
   importar-injetaveis.py importa os 56 injetáveis para data/ativos.json
