@@ -1,0 +1,1065 @@
+{
+ "meta": {
+  "fonte": "RESUMO_-_Protocolos_Injetaveis.pdf (4 páginas, cards 3 por linha)",
+  "status": "PROVISÓRIO — aguardando o Word com as fichas completas para conferência; NÃO importar ainda",
+  "total_protocolos_resumo": 23,
+  "categorias": {
+   "Outros": 16,
+   "Anti-Aging": 1,
+   "Estética": 1,
+   "Imunidade": 2,
+   "Recuperação": 3
+  },
+  "cards_com_composicao_truncada": 19,
+  "ativos_visiveis": 69,
+  "ativos_ocultos": 31,
+  "total_ativos_implicito": 100
+ },
+ "protocolos": [
+  {
+   "titulo": "Anemia (Reposição)",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Reposição de ferro e cofatores da eritropoese",
+   "composicao_visivel": [
+    {
+     "ativo": "Ferro sacarato / carboximaltose (EV)",
+     "dose": "1 ampola em 250 mL SF",
+     "via": "IV lento",
+     "frequencia": "Conforme déficit",
+     "linha_original": "1 ampola em 250 mL SF • IV lento • Conforme déficit"
+    },
+    {
+     "ativo": "Metilcobalamina (B12)",
+     "dose": "1.000 mcg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1.000 mcg • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Metilfolato (B9)",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "4 – 12 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Vitamina B6",
+    "Ácido fólico (Vitamina B9)",
+    "Cobre",
+    "Ferro (sacarato / carboximaltose férrica)"
+   ],
+   "pagina_pdf": 1
+  },
+  {
+   "titulo": "Ansiedade",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Modular neurotransmissores inibitórios (GABA/serotonina) e reduzir excitabilidade neuronal",
+   "composicao_visivel": [
+    {
+     "ativo": "Taurina",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "Semanal ou quinzenal",
+     "linha_original": "1 ampola • IM, IV ou SC • Semanal ou quinzenal"
+    },
+    {
+     "ativo": "Trio Metilador (B6+B9+B12)",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "Semanal ou quinzenal",
+     "linha_original": "1 ampola • IM, IV ou SC • Semanal ou quinzenal"
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1-2 ampolas",
+     "via": "IM, IV ou SC",
+     "frequencia": "Semanal ou quinzenal",
+     "linha_original": "1-2 ampolas • IM, IV ou SC • Semanal ou quinzenal"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 0,
+   "total_ativos_implicito_no_resumo": 3,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Vitamina B6",
+    "Ácido fólico (Vitamina B9)",
+    "Taurina",
+    "Baicalina"
+   ],
+   "pagina_pdf": 1
+  },
+  {
+   "titulo": "Anti-inflamatório (Protocolo Base)",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Controle de inflamação aguda e crônica — protocolo de entrada, baixo custo",
+   "composicao_visivel": [
+    {
+     "ativo": "Complexo B com B1",
+     "dose": "1 ampola",
+     "via": "IM ou SC",
+     "frequencia": "Semanal",
+     "linha_original": "1 ampola • IM ou SC • Semanal"
+    },
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou SC",
+     "frequencia": "Semanal",
+     "linha_original": "1 ampola • IM ou SC • Semanal"
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1 ampola",
+     "via": "IM ou SC",
+     "frequencia": "Semanal",
+     "linha_original": "1 ampola • IM ou SC • Semanal"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 0,
+   "total_ativos_implicito_no_resumo": 3,
+   "duracao_resumo": "1 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 3,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Baicalina",
+    "Curcumina lipossômica"
+   ],
+   "pagina_pdf": 1
+  },
+  {
+   "titulo": "Antioxidante / Longevidade",
+   "categoria_resumo": "Anti-Aging",
+   "forma": "Injetável",
+   "objetivo": "Suporte antioxidante sistêmico e protocolos de longevidade celular",
+   "composicao_visivel": [
+    {
+     "ativo": "NAD+",
+     "dose": "250-750 mg (titular)",
+     "via": "IV infusão LENTA (2-4 h)",
+     "frequencia": "1x/semana ou loading",
+     "linha_original": "250-750 mg (titular) • IV infusão LENTA (2-4 h) • 1x/semana ou loading"
+    },
+    {
+     "ativo": "Glutationa",
+     "dose": "1.200-2.000 mg",
+     "via": "IV push separado",
+     "frequencia": "1x/semana",
+     "linha_original": "1.200-2.000 mg • IV push separado • 1x/semana"
+    },
+    {
+     "ativo": "Ácido alfa-lipoico",
+     "dose": "300-600 mg",
+     "via": "IV infusão (proteger da luz)",
+     "frequencia": "1x/semana",
+     "linha_original": "300-600 mg • IV infusão (proteger da luz) • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "2 – 6 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Vitamina C",
+    "Glutationa reduzida",
+    "Ácido alfa-lipóico",
+    "NAD+"
+   ],
+   "pagina_pdf": 1
+  },
+  {
+   "titulo": "Ativação da Tireoide",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte à síntese de hormônios tireoidianos (T3/T4) e hipotireoidismo subclínico",
+   "composicao_visivel": [
+    {
+     "ativo": "Complexo B",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Pool de Minerais (Zn/Se/Cu)",
+     "dose": "1 ampola",
+     "via": "IV (selênio EV)",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IV (selênio EV) • 1x/semana"
+    },
+    {
+     "ativo": "L-Tirosina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 0,
+   "total_ativos_implicito_no_resumo": 3,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Zinco",
+    "Selênio",
+    "Cobre",
+    "L-Tirosina"
+   ],
+   "pagina_pdf": 1
+  },
+  {
+   "titulo": "Beauty — Pele, Cabelo e Unhas",
+   "categoria_resumo": "Estética",
+   "forma": "Injetável",
+   "objetivo": "Suporte estético: brilho da pele, queda capilar e fortalecimento ungueal",
+   "composicao_visivel": [
+    {
+     "ativo": "Biotina",
+     "dose": "5-10 mg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "5-10 mg • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2,5 g • IV infusão • 1x/semana"
+    },
+    {
+     "ativo": "Zinco",
+     "dose": "5 mg elementar",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "linha_original": "5 mg elementar • IV infusão • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "8 – 12 semanas",
+   "mencoes_nas_fichas_injetaveis": 4,
+   "ativos_que_mencionam": [
+    "Vitamina C",
+    "Biotina",
+    "Zinco",
+    "Glutationa reduzida"
+   ],
+   "pagina_pdf": 1
+  },
+  {
+   "titulo": "Candidíase",
+   "categoria_resumo": "Imunidade",
+   "forma": "Injetável",
+   "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+   "composicao_visivel": [
+    {
+     "ativo": "Pool de Minerais (Zn/Se/Cu)",
+     "dose": "1 ampola",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IV • 1x/semana"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Timomodulina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "8 – 12 semanas",
+   "mencoes_nas_fichas_injetaveis": 6,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Zinco",
+    "Selênio",
+    "Cobre",
+    "Baicalina",
+    "Timomodulina"
+   ],
+   "pagina_pdf": 2
+  },
+  {
+   "titulo": "Cognição e Memória (Idoso / TDAH)",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+   "composicao_visivel": [
+    {
+     "ativo": "Trio Metilador (B6+B9+B12)",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Blend de Aminoácidos",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "L-Carnitina",
+     "dose": "500-1.000 mg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "500-1.000 mg • IM ou IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "4 – 12 semanas",
+   "mencoes_nas_fichas_injetaveis": 8,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Vitamina B6",
+    "Ácido fólico (Vitamina B9)",
+    "L-Carnitina",
+    "Complexo de aminoácidos",
+    "L-Tirosina",
+    "Baicalina",
+    "NADH"
+   ],
+   "pagina_pdf": 2
+  },
+  {
+   "titulo": "Detox / Suporte Hepático",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte antioxidante hepático e fases de detoxificação",
+   "composicao_visivel": [
+    {
+     "ativo": "Glutationa",
+     "dose": "600-1.200 mg",
+     "via": "IV push lento (separado, ao final)",
+     "frequencia": "1-2x/semana",
+     "linha_original": "600-1.200 mg • IV push lento (separado, ao final) • 1-2x/semana"
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "2,5-7,5 g",
+     "via": "IV infusão",
+     "frequencia": "1-2x/semana",
+     "linha_original": "2,5-7,5 g • IV infusão • 1-2x/semana"
+    },
+    {
+     "ativo": "Ácido alfa-lipoico",
+     "dose": "300-600 mg",
+     "via": "IV infusão (proteger da luz)",
+     "frequencia": "1x/semana",
+     "linha_original": "300-600 mg • IV infusão (proteger da luz) • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "4 – 6 semanas",
+   "mencoes_nas_fichas_injetaveis": 4,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Vitamina C",
+    "Glutationa reduzida",
+    "Ácido alfa-lipóico"
+   ],
+   "pagina_pdf": 2
+  },
+  {
+   "titulo": "Dor Crônica",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+   "composicao_visivel": [
+    {
+     "ativo": "Tiamina (B1)",
+     "dose": "1 ampola (megadose)",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola (megadose) • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Metilcobalamina (B12)",
+     "dose": "2,5 mg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "2,5 mg • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 7,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Vitamina B1",
+    "Ácido alfa-lipóico",
+    "Vitamina B2",
+    "L-Fenilalanina",
+    "Baicalina",
+    "Curcumina lipossômica"
+   ],
+   "pagina_pdf": 2
+  },
+  {
+   "titulo": "Emagrecimento / Lipotrópico (MIC)",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte ao metabolismo de gordura como adjuvante de dieta e exercício",
+   "composicao_visivel": [
+    {
+     "ativo": "Metionina",
+     "dose": "25-50 mg",
+     "via": "IM",
+     "frequencia": "1-2x/semana",
+     "linha_original": "25-50 mg • IM • 1-2x/semana"
+    },
+    {
+     "ativo": "Inositol",
+     "dose": "25-50 mg",
+     "via": "IM",
+     "frequencia": "1-2x/semana",
+     "linha_original": "25-50 mg • IM • 1-2x/semana"
+    },
+    {
+     "ativo": "Colina",
+     "dose": "25-50 mg",
+     "via": "IM",
+     "frequencia": "1-2x/semana",
+     "linha_original": "25-50 mg • IM • 1-2x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "8 – 12 semanas",
+   "mencoes_nas_fichas_injetaveis": 3,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "MIC",
+    "L-Carnitina"
+   ],
+   "pagina_pdf": 2
+  },
+  {
+   "titulo": "Endometriose / Saúde Pélvica",
+   "categoria_resumo": "Imunidade",
+   "forma": "Injetável",
+   "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+   "composicao_visivel": [
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1-2x/semana"
+    },
+    {
+     "ativo": "NAC",
+     "dose": "600 mg",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "600 mg • IV • 1x/semana"
+    },
+    {
+     "ativo": "ALA",
+     "dose": "300-600 mg",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "300-600 mg • IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "4 – 24 semanas",
+   "mencoes_nas_fichas_injetaveis": 9,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Ácido fólico (Vitamina B9)",
+    "Vitamina D3",
+    "Zinco",
+    "Selênio",
+    "Ácido alfa-lipóico",
+    "N-Acetilcisteína (NAC)",
+    "Baicalina",
+    "Curcumina lipossômica"
+   ],
+   "pagina_pdf": 2
+  },
+  {
+   "titulo": "Energia / Performance / Antifadiga",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Combate à fadiga, baixa disposição e suporte ao metabolismo energético",
+   "composicao_visivel": [
+    {
+     "ativo": "Complexo B",
+     "dose": "1-2 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2 mL • IV • 1x/semana"
+    },
+    {
+     "ativo": "Hidroxocobalamina",
+     "dose": "1.000-5.000 mcg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1.000-5.000 mcg • IM ou IV • 1x/semana"
+    },
+    {
+     "ativo": "Sulfato de magnésio 50%",
+     "dose": "1-2 g",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2 g • IV lento • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Complexo B",
+    "Magnésio",
+    "NAD+",
+    "L-Carnitina"
+   ],
+   "pagina_pdf": 3
+  },
+  {
+   "titulo": "Estresse / Burnout / Suporte Adrenal",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Manejo de estresse crônico, exaustão e suporte ao eixo de estresse",
+   "composicao_visivel": [
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2,5 g • IV infusão • 1x/semana"
+    },
+    {
+     "ativo": "Sulfato de magnésio",
+     "dose": "1-2 g",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2 g • IV lento • 1x/semana"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 mL • IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 4,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Complexo B",
+    "Vitamina C",
+    "Magnésio"
+   ],
+   "pagina_pdf": 3
+  },
+  {
+   "titulo": "Imunidade / Antiviral",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte imunológico em infecções virais recorrentes e convalescença",
+   "composicao_visivel": [
+    {
+     "ativo": "Vitamina C",
+     "dose": "5-15 g (conforme estado)",
+     "via": "IV infusão lenta",
+     "frequencia": "1-3x/semana",
+     "linha_original": "5-15 g (conforme estado) • IV infusão lenta • 1-3x/semana"
+    },
+    {
+     "ativo": "Zinco (sulfato/gluconato)",
+     "dose": "5-10 mg elementar",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "linha_original": "5-10 mg elementar • IV infusão • 1x/semana"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 mL • IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "1 – 6 semanas",
+   "mencoes_nas_fichas_injetaveis": 4,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Vitamina C",
+    "Zinco",
+    "Glutationa reduzida"
+   ],
+   "pagina_pdf": 3
+  },
+  {
+   "titulo": "Inflamação Crônica",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Modular a inflamação sistêmica de baixo grau (PCR/citocinas)",
+   "composicao_visivel": [
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "linha_original": "1 ampola • IM, IV ou SC • 1-2x/semana"
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "linha_original": "1 ampola • IM, IV ou SC • 1-2x/semana"
+    },
+    {
+     "ativo": "Complexo B com B1",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 0,
+   "total_ativos_implicito_no_resumo": 3,
+   "duracao_resumo": "4 – 52 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Coenzima Q10",
+    "Vitamina A",
+    "Baicalina",
+    "Curcumina lipossômica"
+   ],
+   "pagina_pdf": 3
+  },
+  {
+   "titulo": "Myers' Cocktail Clássico",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Bem-estar geral, fadiga, enxaqueca, fibromialgia e suporte nutricional intravenoso",
+   "composicao_visivel": [
+    {
+     "ativo": "Sulfato de magnésio 50%",
+     "dose": "1-2 g (2-4 mL)",
+     "via": "IV (push lento ou infusão)",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2 g (2-4 mL) • IV (push lento ou infusão) • 1x/semana"
+    },
+    {
+     "ativo": "Gluconato de cálcio 10%",
+     "dose": "200-500 mg (1-3 mL)",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "linha_original": "200-500 mg (1-3 mL) • IV lento • 1x/semana"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 mL • IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 3,
+   "ativos_que_mencionam": [
+    "Vitamina B12",
+    "Complexo B",
+    "Vitamina C"
+   ],
+   "pagina_pdf": 3
+  },
+  {
+   "titulo": "Pré/Pós-Operatório (Cicatrização)",
+   "categoria_resumo": "Recuperação",
+   "forma": "Injetável",
+   "objetivo": "Otimização nutricional para cicatrização e recuperação cirúrgica",
+   "composicao_visivel": [
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g (perioperatório)",
+     "via": "IV infusão",
+     "frequencia": "pré-op e pós-op semanal",
+     "linha_original": "1-2,5 g (perioperatório) • IV infusão • pré-op e pós-op semanal"
+    },
+    {
+     "ativo": "Zinco",
+     "dose": "5-10 mg elementar",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "linha_original": "5-10 mg elementar • IV infusão • 1x/semana"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 mL • IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "1 – 4 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Vitamina C",
+    "Zinco",
+    "Glutationa reduzida",
+    "Arginina"
+   ],
+   "pagina_pdf": 3
+  },
+  {
+   "titulo": "Protocolo Mitocondrial",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+   "composicao_visivel": [
+    {
+     "ativo": "CoQ10 (Ubiquinol)",
+     "dose": "1 ampola",
+     "via": "IM (oleosa)",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM (oleosa) • 1x/semana"
+    },
+    {
+     "ativo": "NADH",
+     "dose": "Conforme protocolo",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "linha_original": "Conforme protocolo • IM, IV ou SC • 1-2x/semana"
+    },
+    {
+     "ativo": "PQQ",
+     "dose": "1-10 mg",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "linha_original": "1-10 mg • IM, IV ou SC • 1-2x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 3,
+   "total_ativos_implicito_no_resumo": 6,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 6,
+   "ativos_que_mencionam": [
+    "Magnésio",
+    "Ácido alfa-lipóico",
+    "Coenzima Q10",
+    "L-Carnitina",
+    "Geranilgeraniol",
+    "NADH"
+   ],
+   "pagina_pdf": 4
+  },
+  {
+   "titulo": "Queda de Cabelo",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+   "composicao_visivel": [
+    {
+     "ativo": "Biotina",
+     "dose": "1 ampola",
+     "via": "Pápulas no couro + IM",
+     "frequencia": "A cada 10 dias",
+     "linha_original": "1 ampola • Pápulas no couro + IM • A cada 10 dias"
+    },
+    {
+     "ativo": "D-Pantenol (B5)",
+     "dose": "1 ampola",
+     "via": "Pápulas no couro + IM",
+     "frequencia": "A cada 10 dias",
+     "linha_original": "1 ampola • Pápulas no couro + IM • A cada 10 dias"
+    },
+    {
+     "ativo": "Silício Orgânico",
+     "dose": "1 ampola",
+     "via": "Pápulas no couro + IM",
+     "frequencia": "A cada 10 dias",
+     "linha_original": "1 ampola • Pápulas no couro + IM • A cada 10 dias"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "4 – 24 semanas",
+   "mencoes_nas_fichas_injetaveis": 6,
+   "ativos_que_mencionam": [
+    "Biotina",
+    "Zinco",
+    "Vitamina B5",
+    "Ferro (sacarato / carboximaltose férrica)",
+    "L-Prolina",
+    "Silício orgânico"
+   ],
+   "pagina_pdf": 4
+  },
+  {
+   "titulo": "Recuperação / Pós-Treino (Atletas)",
+   "categoria_resumo": "Recuperação",
+   "forma": "Injetável",
+   "objetivo": "Reidratação, recuperação muscular e reposição pós- exercício intenso",
+   "composicao_visivel": [
+    {
+     "ativo": "Sulfato de magnésio",
+     "dose": "1-2 g",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2 g • IV lento • 1x/semana"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 mL • IV • 1x/semana"
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "linha_original": "1-2,5 g • IV infusão • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "1 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Vitamina C",
+    "Magnésio",
+    "Glutationa reduzida",
+    "L-Carnitina"
+   ],
+   "pagina_pdf": 4
+  },
+  {
+   "titulo": "Saúde Intestinal (Leaky Gut)",
+   "categoria_resumo": "Recuperação",
+   "forma": "Injetável",
+   "objetivo": "Cicatrizar a mucosa intestinal, reduzir inflamação e restaurar a barreira",
+   "composicao_visivel": [
+    {
+     "ativo": "Glutamina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1-2x/semana"
+    },
+    {
+     "ativo": "L-Prolina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1-2x/semana"
+    },
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 1,
+   "total_ativos_implicito_no_resumo": 4,
+   "duracao_resumo": "4 – 12 semanas",
+   "mencoes_nas_fichas_injetaveis": 5,
+   "ativos_que_mencionam": [
+    "Glutamina",
+    "Vitamina A",
+    "N-Acetilcisteína (NAC)",
+    "Curcumina lipossômica",
+    "L-Prolina"
+   ],
+   "pagina_pdf": 4
+  },
+  {
+   "titulo": "Suporte Hepático (TGP / GGT)",
+   "categoria_resumo": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+   "composicao_visivel": [
+    {
+     "ativo": "NAC",
+     "dose": "600 mg",
+     "via": "IV (60 min)",
+     "frequencia": "1-2x/semana",
+     "linha_original": "600 mg • IV (60 min) • 1-2x/semana"
+    },
+    {
+     "ativo": "ALA",
+     "dose": "300-600 mg",
+     "via": "IV (proteger da luz)",
+     "frequencia": "1x/semana",
+     "linha_original": "300-600 mg • IV (proteger da luz) • 1x/semana"
+    },
+    {
+     "ativo": "SAMe",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "linha_original": "1 ampola • IM ou IV • 1-2x/semana"
+    }
+   ],
+   "ativos_ocultos_no_resumo": 2,
+   "total_ativos_implicito_no_resumo": 5,
+   "duracao_resumo": "4 – 8 semanas",
+   "mencoes_nas_fichas_injetaveis": 8,
+   "ativos_que_mencionam": [
+    "Complexo B",
+    "Zinco",
+    "Glutationa reduzida",
+    "Ácido alfa-lipóico",
+    "N-Acetilcisteína (NAC)",
+    "Curcumina lipossômica",
+    "SAMe",
+    "Colina"
+   ],
+   "pagina_pdf": 4
+  }
+ ],
+ "mencoes_injetaveis_sem_card_no_resumo": [
+  {
+   "titulo": "Esteatose Hepática",
+   "mencoes": 1,
+   "ativos_que_mencionam": [
+    "Colina"
+   ]
+  },
+  {
+   "titulo": "Reposição para Gestantes",
+   "mencoes": 1,
+   "ativos_que_mencionam": [
+    "Colina"
+   ]
+  },
+  {
+   "titulo": "Prevenção Cabelo Branco",
+   "mencoes": 1,
+   "ativos_que_mencionam": [
+    "Metionina"
+   ]
+  }
+ ],
+ "titulos_peptideos_mencionados_nas_fichas": [
+  {
+   "titulo": "Anti-aging Integral",
+   "mencoes": 3
+  },
+  {
+   "titulo": "Anti-aging cutâneo",
+   "mencoes": 1
+  },
+  {
+   "titulo": "Cardioproteção Pós-IAM ou Pós-Cirúrgico",
+   "mencoes": 3
+  },
+  {
+   "titulo": "Cicatrização Avançada de Feridas",
+   "mencoes": 4
+  },
+  {
+   "titulo": "Cognição Russa",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Doença Arterial Periférica e Claudicação",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Emagrecimento Avançado",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Emagrecimento metabólico",
+   "mencoes": 1
+  },
+  {
+   "titulo": "Estímulo de GH endógeno",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Gut Restore",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Imunidade Reforçada",
+   "mencoes": 1
+  },
+  {
+   "titulo": "Otimização de GH (GH Optimizer)",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Prevenção Cardiovascular em Alto Risco",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Recuperação Amplificada por GH",
+   "mencoes": 3
+  },
+  {
+   "titulo": "Recuperação tecidual avançada",
+   "mencoes": 2
+  },
+  {
+   "titulo": "SIBO e Disbiose Intestinal",
+   "mencoes": 2
+  },
+  {
+   "titulo": "Sinusite Crônica e Biofilme",
+   "mencoes": 1
+  },
+  {
+   "titulo": "Stack Recuperação Total",
+   "mencoes": 3
+  }
+ ]
+}

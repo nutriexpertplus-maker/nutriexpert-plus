@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock3, Pill, ScrollText } from "lucide-react";
+import { ArrowLeft, Clock3, Pill, ScrollText, Syringe } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 import {
@@ -64,6 +64,12 @@ export default async function ProtocoloPage({
 
       <dl className="ficha-resumo">
         <div><dt>Objetivo</dt><dd>{protocolo.objetivo || "Não informado"}</dd></div>
+        {protocolo.taxa_sucesso && (
+          <div>
+            <dt>Taxa de sucesso (como está na ficha)</dt>
+            <dd>{protocolo.taxa_sucesso}</dd>
+          </div>
+        )}
         <div><dt>Modo de uso</dt><dd>{protocolo.modo_de_uso || "Não informado"}</dd></div>
         <div>
           <dt><Clock3 size={14} aria-hidden /> Duração total</dt>
@@ -72,20 +78,53 @@ export default async function ProtocoloPage({
       </dl>
 
       <section className="painel">
-        <h2><Pill size={19} aria-hidden /> Ativos e dosagens ({protocolo.composicao.length})</h2>
-        <p>Clique em um ativo para abrir a ficha completa dele.</p>
+        <h2>
+          {protocolo.categoria_protocolo === "injetavel" ? (
+            <Syringe size={19} aria-hidden />
+          ) : (
+            <Pill size={19} aria-hidden />
+          )}{" "}
+          Ativos e dosagens ({protocolo.composicao.length})
+        </h2>
+        <p>
+          Clique em um ativo para abrir a ficha completa dele.
+          {protocolo.categoria_protocolo === "injetavel" &&
+            " Item com selo de conferência ainda não tem link: o casamento com a ficha do ativo aguarda a sua decisão, sem fusão silenciosa."}
+        </p>
         <ul className="composicao-lista">
           {protocolo.composicao.map((item, i) => (
             <li key={`${item.ativo_nome}-${i}`} className="composicao-item">
-              {item.ativo_id ? (
-                <Link className="link-acao" href={`/bibliotecas/ativos/${item.ativo_id}`}>{item.ativo_nome}</Link>
-              ) : (
-                <span>
-                  {item.ativo_nome}{" "}
-                  <span className="selo selo-incompleta">sem ficha na biblioteca</span>
-                </span>
-              )}
-              <span className="composicao-dose">{item.dose}</span>
+              <span className="composicao-ativo">
+                {item.ativo_id ? (
+                  <Link className="link-acao" href={`/bibliotecas/ativos/${item.ativo_id}`}>{item.ativo_nome}</Link>
+                ) : (
+                  <span>
+                    {item.ativo_nome}{" "}
+                    <span className="selo selo-incompleta">
+                      {item.pendencia_casamento ? "conferência pendente — sem link" : "sem ficha na biblioteca"}
+                    </span>
+                  </span>
+                )}
+                {item.ativo_nome_original !== item.ativo_nome && (
+                  <span className="composicao-original">na ficha do protocolo: {item.ativo_nome_original}</span>
+                )}
+                {(item.via || item.frequencia) && (
+                  <span className="composicao-via">
+                    {[item.via && `Via: ${item.via}`, item.frequencia && `Frequência: ${item.frequencia}`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                )}
+                {item.pendencia_casamento && item.nota_casamento && (
+                  <span className="composicao-nota">{item.nota_casamento}</span>
+                )}
+              </span>
+              <span className="composicao-dose">
+                {item.dose}
+                {/ampola/i.test(item.dose) && (
+                  <span className="selo selo-incompleta">ampola sem concentração</span>
+                )}
+              </span>
             </li>
           ))}
         </ul>
@@ -105,6 +144,17 @@ export default async function ProtocoloPage({
           <Lista itens={protocolo.contraindicacoes} />
         </section>
       </div>
+
+      {protocolo.pendencias && protocolo.pendencias.length > 0 && (
+        <section className="painel painel-pendencias">
+          <h2>Conferência pendente — decidir depois</h2>
+          <p className="dose-legenda">
+            Estes pontos vieram assim da fonte e nenhuma versão foi escolhida
+            na importação; ficam em aberto para a proprietária decidir.
+          </p>
+          <Lista itens={protocolo.pendencias} />
+        </section>
+      )}
 
       <div className="painel painel-prescrever">
         <button type="button" className="botao-primario" disabled>

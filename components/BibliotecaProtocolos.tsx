@@ -8,6 +8,7 @@ import {
   PARAM_CATEGORIA_PROTOCOLO,
   PROTOCOLOS_AGUARDANDO_FICHAS,
   ROTULO_CATEGORIA_PROTOCOLO,
+  TITULOS_MENCIONADOS_SEM_PROTOCOLO_INJETAVEL,
   type CategoriaProtocolo,
 } from "@/lib/protocolos";
 
@@ -19,6 +20,12 @@ export type ProtocoloResumo = {
   forma: string;
   objetivo: string;
   modo_de_uso: string;
+  duracao: string | null;
+  taxa_sucesso?: string;
+  /** Vias dos itens da composição (injetáveis/peptídeos), para filtro. */
+  vias: string[];
+  itens_ampola_sem_concentracao: number;
+  itens_casamento_pendente: number;
   ativos: string[];
 };
 
@@ -52,21 +59,12 @@ function EstadoAguardando({ categoria }: { categoria: CategoriaProtocolo }) {
     <div className="estado-vazio">
       <Clock3 size={34} aria-hidden />
       <h2>Aguardando as fichas completas</h2>
-      {categoria === "injetavel" ? (
-        <p>
-          O resumo recebido traz <strong>{conhecidos} protocolos injetáveis</strong>, mas as
-          fichas completas ainda não foram importadas — estamos aguardando o Word para
-          conferir com o resumo antes de publicar qualquer um deles. Por isso esta aba
-          ainda não mostra protocolos nem links: nada aqui é inventado.
-        </p>
-      ) : (
-        <p>
-          As fichas dos peptídeos mencionam <strong>{conhecidos} títulos</strong> de
-          protocolos, mas o documento com as fichas completas ainda não chegou. Assim que
-          ele vier, os protocolos de peptídeos são conferidos e importados para esta aba.
-          Por enquanto, nenhum protocolo é mostrado nem inventado aqui.
-        </p>
-      )}
+      <p>
+        As fichas dos peptídeos mencionam <strong>{conhecidos} títulos</strong> de
+        protocolos, mas o documento com as fichas completas ainda não chegou. Assim que
+        ele vier, os protocolos de peptídeos são conferidos e importados para esta aba.
+        Por enquanto, nenhum protocolo é mostrado nem inventado aqui.
+      </p>
     </div>
   );
 }
@@ -92,18 +90,24 @@ export default function BibliotecaProtocolos({
     () => [...new Set(daCategoria.map((p) => p.categoria))].sort((a, b) => a.localeCompare(b, "pt-BR")),
     [daCategoria],
   );
+  const rotuloFormaVia = categoriaAtiva === "oral" ? "Forma" : "Via";
   const formas = useMemo(
-    () => [...new Set(daCategoria.map((p) => p.forma))].sort((a, b) => a.localeCompare(b, "pt-BR")),
-    [daCategoria],
+    () =>
+      [
+        ...new Set(
+          daCategoria.flatMap((p) => (categoriaAtiva === "oral" ? [p.forma] : p.vias)),
+        ),
+      ].sort((a, b) => a.localeCompare(b, "pt-BR")),
+    [daCategoria, categoriaAtiva],
   );
 
   const resultados = useMemo(() => {
     const termo = normalizar(busca);
     return daCategoria.filter((p) => {
       if (categoria && p.categoria !== categoria) return false;
-      if (forma && p.forma !== forma) return false;
+      if (forma && p.forma !== forma && !p.vias.includes(forma)) return false;
       if (!termo) return true;
-      const campos = [p.titulo, p.categoria, p.forma, p.objetivo, ...p.ativos];
+      const campos = [p.titulo, p.categoria, p.forma, p.objetivo, p.taxa_sucesso ?? "", ...p.vias, ...p.ativos];
       return campos.some((campo) => normalizar(campo).includes(termo));
     });
   }, [daCategoria, busca, categoria, forma]);
@@ -162,13 +166,29 @@ export default function BibliotecaProtocolos({
               </select>
             </label>
             <label className="filtro">
-              <span>Forma</span>
+              <span>{rotuloFormaVia}</span>
               <select value={forma} onChange={(e) => setForma(e.target.value)}>
-                <option value="">Todas as formas</option>
+                <option value="">{categoriaAtiva === "oral" ? "Todas as formas" : "Todas as vias"}</option>
                 {formas.map((f) => <option key={f} value={f}>{f}</option>)}
               </select>
             </label>
           </div>
+
+          {categoriaAtiva === "injetavel" && (
+            <div className="painel painel-pendencias">
+              <h2>Conferências pendentes — decidir depois</h2>
+              <p>
+                Nada aqui foi resolvido sem você: {daCategoria.filter((p) => p.categoria === "Outros").length} de{" "}
+                {daCategoria.length} protocolos estão na categoria temática “Outros” da fonte,{" "}
+                {daCategoria.reduce((total, p) => total + p.itens_ampola_sem_concentracao, 0)} itens têm dose em
+                ampola sem concentração informada e{" "}
+                {daCategoria.reduce((total, p) => total + p.itens_casamento_pendente, 0)} itens aguardam
+                confirmação de casamento com a ficha do ativo (sem link até você decidir). Os títulos{" "}
+                {TITULOS_MENCIONADOS_SEM_PROTOCOLO_INJETAVEL.join(", ")} são mencionados nas fichas, mas não são
+                protocolos injetáveis no documento recebido.
+              </p>
+            </div>
+          )}
 
           <p className="contador-resultados" aria-live="polite">
             {resultados.length} {resultados.length === 1 ? "protocolo encontrado" : "protocolos encontrados"} de {daCategoria.length} em {ROTULO_CATEGORIA_PROTOCOLO[categoriaAtiva]}
@@ -178,7 +198,7 @@ export default function BibliotecaProtocolos({
             <div className="estado-vazio">
               <Search size={34} aria-hidden />
               <h2>Nenhum protocolo encontrado</h2>
-              <p>Tente outro termo ou limpe os filtros de categoria e forma.</p>
+              <p>Tente outro termo ou limpe os filtros de categoria e {rotuloFormaVia.toLowerCase()}.</p>
             </div>
           ) : (
             <div className="grade-ativos">
@@ -199,7 +219,19 @@ export default function BibliotecaProtocolos({
                         <dt>Ativos</dt>
                         <dd>{visiveis.join(", ")}{restantes > 0 ? ` +${restantes} ativos` : ""}</dd>
                       </div>
-                      <div><dt>Modo de uso</dt><dd>{resumir(protocolo.modo_de_uso, 90)}</dd></div>
+                      {protocolo.categoria_protocolo === "oral" ? (
+                        <div><dt>Modo de uso</dt><dd>{resumir(protocolo.modo_de_uso, 90)}</dd></div>
+                      ) : (
+                        <>
+                          <div><dt>Duração</dt><dd>{protocolo.duracao ?? "Não informada"}</dd></div>
+                          {protocolo.taxa_sucesso && (
+                            <div><dt>Taxa de sucesso (ficha)</dt><dd>{resumir(protocolo.taxa_sucesso, 110)}</dd></div>
+                          )}
+                          {protocolo.vias.length > 0 && (
+                            <div><dt>Vias</dt><dd>{protocolo.vias.join(", ")}</dd></div>
+                          )}
+                        </>
+                      )}
                     </dl>
                     <Link className="link-acao" href={`/bibliotecas/protocolos/${protocolo.id}`}>
                       <ScrollText size={16} aria-hidden /> Ver protocolo completo

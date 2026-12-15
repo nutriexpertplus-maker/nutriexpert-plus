@@ -563,3 +563,10 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .sinergia-cabecalho { margin: 0 0 1rem; }
 .sinergia-cabecalho h2 { margin: 0 0 .3rem; color: var(--verde-escuro); font-size: 1.25rem; }
 .sinergia-legenda { margin: 0; color: var(--verde); font-size: .85rem; line-height: 1.5; }
+
+/* Protocolos injetáveis (Etapa 8): composição com via/frequência e pendências */
+.composicao-ativo { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.composicao-original, .composicao-via, .composicao-nota { color: var(--texto-suave); font-size: .88rem; line-height: 1.45; }
+.composicao-dose { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+.painel-pendencias { border-color: #fde68a; background: #fffbeb; }
+.painel-pendencias h2 { color: #92400e; }

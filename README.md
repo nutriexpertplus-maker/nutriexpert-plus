@@ -7,7 +7,7 @@ Tudo nas contas da proprietária do sistema.
 
 > Seus exames, com o seu olhar funcional
 
-## O que existe hoje — Módulo 1 + Etapas 2 a 6 da migração
+## O que existe hoje — Módulo 1 + Etapas 2 a 8 da migração
 
 - **Identidade visual da Versão 1**: verde NutriExpert
   (`#1A7A4C`, `#0E3D28`, menta `#EAF6EF`, fundo `#F2F7F3`), fontes
@@ -20,37 +20,42 @@ Tudo nas contas da proprietária do sistema.
   em etapa posterior, nada é gerado ou salvo ainda — e atalhos para
   Pacientes e Biblioteca.
 - **Biblioteca de Ativos** (`/bibliotecas`): abas Suplementação Oral
-  (233), Injetáveis (56), Peptídeos (0, aguardando cadastro) e Uso
-  Tópico (3); busca por nome, apelidos e componentes; filtros
+  (233), Injetáveis (56), Peptídeos (65) e Uso Tópico (3); busca por nome, apelidos e componentes; filtros
   rotulados por categoria e evidência; contador de resultados; cards
   com categoria, apresentação, dose típica destacada, evidência,
   meia-vida e selos honestos (ficha magra/incompleta, revisão
   clínica, ampola sem concentração). Modelo substância +
-  apresentações por via: 292 apresentações de 262 substâncias em
-  `data/ativos.json` (Etapa 1 + Etapa 6, script reproduzível em
-  `scripts/importar-injetaveis.py`, registro em
-  `docs/etapa-6-injetaveis.md`; edição e migração para tabelas do
+  apresentações por via: 357 apresentações de 324 substâncias em
+  `data/ativos.json` (Etapas 1, 6 e 7, scripts reproduzíveis em
+  `scripts/importar-injetaveis.py` e `scripts/importar-peptideos.py`,
+  registros em `docs/etapa-6-injetaveis.md` e
+  `docs/etapa-7-peptideos.md`; edição e migração para tabelas do
   Supabase são etapas posteriores).
 - **Ficha completa** (`/bibliotecas/ativos/[id]`): cabeçalho com
   categoria, apresentação, dose destacada e evidência; navegação
   entre apresentações da mesma substância e formas relacionadas;
   abas Visão Geral (com Dose por Indicação em pílula verde e Linha
-  do Tempo de Resultados nos injetáveis), Protocolos (protocolos
-  orais ligados, com a dose da substância em cada um, e menções a
-  protocolos injetáveis ainda sem composição, sem link falso),
+  do Tempo de Resultados), Protocolos (protocolos orais e injetáveis
+  completos ligados, com dose/via/frequência, e menções a conferir
+  separadas, sem link falso),
   Pesquisa e Sinergia (só combinações/interações). Campos vazios
   aparecem como "não informado", sem conteúdo inventado.
-- **Biblioteca de Protocolos** (`/bibliotecas/protocolos`): 205
-  protocolos oficiais extraídos de `Protocolos.docx` para
-  `data/protocolos.json` (script reproduzível em
-  `scripts/extrair-protocolos.py`), com busca, filtros por categoria e
-  forma e cards com objetivo, ativos e modo de uso. A página de cada
-  protocolo (`/bibliotecas/protocolos/[id]`) mostra a composição
-  completa com link para a ficha de cada ativo, modo de uso, duração
-  quando informada, benefícios, monitoramento e contraindicações.
-  Navegação ativo ↔ protocolo: do ativo, clicar num protocolo abre a
-  página dele com seta "Voltar para [ativo]", retornando à ficha já na
-  aba Protocolos. Registro da etapa em `docs/etapa-5-protocolos.md`.
+- **Biblioteca de Protocolos** (`/bibliotecas/protocolos`): abas
+  Suplementação Oral (205), Injetáveis (23), Peptídeos (18 títulos
+  mencionados, aguardando documento completo) e Meus Protocolos (0),
+  com busca e filtros por categoria temática e forma/via. Protocolos
+  orais extraídos de `Protocolos.docx` (Etapa 5) e injetáveis do Word
+  de fichas completas conferido contra o resumo em PDF (Etapa 8,
+  script `scripts/importar-protocolos-injetaveis.py`), em
+  `data/protocolos.json`. A página de cada protocolo
+  (`/bibliotecas/protocolos/[id]`) mostra a composição completa com
+  link para a ficha de cada ativo casado, duração, benefícios,
+  monitoramento, contraindicações e pendências abertas. Navegação
+  ativo ↔ protocolo: do ativo, clicar num protocolo abre a página dele
+  com seta "Voltar para [ativo]", retornando à ficha já na aba
+  Protocolos. Registros em `docs/etapa-5-protocolos.md`,
+  `docs/protocolos-categorias.md` e
+  `docs/etapa-8-protocolos-injetaveis.md`.
 
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.

@@ -1,0 +1,1695 @@
+{
+ "meta": {
+  "fonte": "Protocolos_-_injet_veis.docx",
+  "status": "PROVISÓRIO — conferido contra RESUMO_-_Protocolos_Injetaveis.pdf; NÃO importado ainda",
+  "total_protocolos": 23,
+  "total_itens_composicao": 100,
+  "conferencia_resumo": "23/23 títulos, composição 100 = 69 visíveis + 31 ocultos, itens visíveis idênticos"
+ },
+ "protocolos": [
+  {
+   "titulo": "Anemia (Reposição)",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Reposição de ferro e cofatores da eritropoese",
+   "taxa_sucesso": "Alta para anemia ferropriva/carencial documentada (evidência sólida)",
+   "composicao": [
+    {
+     "ativo": "Ferro sacarato / carboximaltose (EV)",
+     "dose": "1 ampola em 250 mL SF",
+     "via": "IV lento",
+     "frequencia": "Conforme déficit",
+     "ativo_id_proposto": "ferro-injetavel-ev",
+     "casamento": "variante",
+     "nota_casamento": "mesma substância da ficha Ferro (sacarato/carboximaltose férrica)"
+    },
+    {
+     "ativo": "Metilcobalamina (B12)",
+     "dose": "1.000 mcg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b12--injetavel",
+     "casamento": "apelido — forma a confirmar",
+     "nota_casamento": "há substância oral Metilcobalamina separada"
+    },
+    {
+     "ativo": "Metilfolato (B9)",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "acido-folico",
+     "casamento": "forma diferente — pendência",
+     "nota_casamento": "injetável na base é Ácido fólico (B9); Metilfolato só oral e substância separada"
+    },
+    {
+     "ativo": "Piridoxina (B6)",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b6--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 12 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Correção da anemia ferropriva e megaloblástica",
+    "Suporte completo à eritropoese (Fe + B12 + B9 + B6 + Cu)",
+    "Melhora de fadiga e queda capilar por ferritina baixa",
+    "Reposição dos estoques de ferro"
+   ],
+   "monitoramento": [
+    "Ferro EV: sempre com kit de emergência; infundir lento e diluído",
+    "Corrigir B12 ANTES de folato em anemia megaloblástica",
+    "Não usar em sobrecarga de ferro/hemocromatose",
+    "Reavaliar ferritina (alvo 70-150) e hemograma após o ciclo"
+   ],
+   "contraindicacoes": [
+    "Sobrecarga de ferro / hemocromatose",
+    "Infecção ativa (ferro EV)",
+    "Anemia megaloblástica sem exclusão de deficiência de B12"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Ansiedade",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Modular neurotransmissores inibitórios (GABA/serotonina) e reduzir excitabilidade neuronal",
+   "taxa_sucesso": "Alívio sintomático adjuvante (evidência funcional/baixa-moderada)",
+   "composicao": [
+    {
+     "ativo": "Taurina",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "Semanal ou quinzenal",
+     "ativo_id_proposto": "taurina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Trio Metilador (B6+B9+B12)",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "Semanal ou quinzenal",
+     "ativo_id_proposto": null,
+     "casamento": "blend sem ficha",
+     "nota_casamento": "componentes B6/B9/B12 injetáveis existem"
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1-2 ampolas",
+     "via": "IM, IV ou SC",
+     "frequencia": "Semanal ou quinzenal",
+     "ativo_id_proposto": "baicalina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Redução da ansiedade e do cortisol (taurina)",
+    "Suporte à síntese de serotonina/dopamina (trio metilador)",
+    "Ação ansiolítica GABA-érgica (baicalina)",
+    "Eficácia mesmo em polimorfismo MTHFR (formas metiladas)"
+   ],
+   "monitoramento": [
+    "Baicalina: efeito sedativo aditivo com ansiolíticos/sedativos",
+    "Baicalina incompatível com silício orgânico na mesma seringa",
+    "Avaliar causas orgânicas da ansiedade (tireoide, etc.)",
+    "Não substitui acompanhamento psiquiátrico quando indicado"
+   ],
+   "contraindicacoes": [
+    "Uso concomitante de sedativos sem avaliação (baicalina)",
+    "Gestação/lactação (baicalina)",
+    "Quadros psiquiátricos graves não acompanhados"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Anti-inflamatório (Protocolo Base)",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Controle de inflamação aguda e crônica — protocolo de entrada, baixo custo",
+   "taxa_sucesso": "Boa resposta anti-inflamatória de entrada (evidência funcional)",
+   "composicao": [
+    {
+     "ativo": "Complexo B com B1",
+     "dose": "1 ampola",
+     "via": "IM ou SC",
+     "frequencia": "Semanal",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "variante — confirmar",
+     "nota_casamento": "apelido da ficha: Complexo B (B1+B6+B12)"
+    },
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou SC",
+     "frequencia": "Semanal",
+     "ativo_id_proposto": "curcumina-lipossomica",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1 ampola",
+     "via": "IM ou SC",
+     "frequencia": "Semanal",
+     "ativo_id_proposto": "baicalina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "1 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 2
+   },
+   "beneficios": [
+    "Controle da inflamação aguda e crônica",
+    "Ação sinérgica em três frentes (neuro/tecidual/sistêmica)",
+    "Boa tolerância e custo acessível",
+    "Porta de entrada para a terapia injetável"
+   ],
+   "monitoramento": [
+    "Curcumina sempre lipossômica",
+    "Baicalina incompatível com silício na mesma seringa",
+    "Aplicação SC: volume reduzido por ponto",
+    "Reavaliar conforme resposta clínica"
+   ],
+   "contraindicacoes": [
+    "Gestação (curcumina/baicalina)",
+    "Uso de anticoagulantes sem avaliação"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Antioxidante / Longevidade",
+   "categoria": "Anti-aging",
+   "forma": "Injetável",
+   "objetivo": "Suporte antioxidante sistêmico e protocolos de longevidade celular",
+   "taxa_sucesso": "Benefício de longevidade não comprovado; efeito bioquímico real, desfecho clínico preliminar (evidência baixa)",
+   "composicao": [
+    {
+     "ativo": "NAD+",
+     "dose": "250-750 mg (titular)",
+     "via": "IV infusão LENTA (2-4 h)",
+     "frequencia": "1x/semana ou loading",
+     "ativo_id_proposto": "nad-mais",
+     "casamento": "direto",
+     "nota_casamento": "apresentação injetável, não a de peptídeo"
+    },
+    {
+     "ativo": "Glutationa",
+     "dose": "1.200-2.000 mg",
+     "via": "IV push separado",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "glutationa-reduzida",
+     "casamento": "variante",
+     "nota_casamento": "ficha injetável Glutationa reduzida"
+    },
+    {
+     "ativo": "Ácido alfa-lipoico",
+     "dose": "300-600 mg",
+     "via": "IV infusão (proteger da luz)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "acido-alfa-lipoico--injetavel",
+     "casamento": "variante",
+     "nota_casamento": "grafia lipóico × lipoico"
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "2,5-7,5 g",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "2 – 6 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Elevação de NAD+ celular (demonstrável bioquimicamente)",
+    "Aumento de capacidade antioxidante plasmática",
+    "Relato subjetivo de clareza mental/energia (evidência preliminar)"
+   ],
+   "monitoramento": [
+    "NAD+ rápido = aperto torácico, náusea, rubor e ansiedade — infundir LENTAMENTE e titular",
+    "Glutationa separada da vitamina C (instabilidade)",
+    "ALA pode causar hipoglicemia — refeição prévia",
+    "Desfechos de longevidade não comprovados — não prometer rejuvenescimento"
+   ],
+   "contraindicacoes": [
+    "Gestação/lactação (NAD+ sem dados de segurança)",
+    "Deficiência de G6PD (vitamina C/ALA)",
+    "Diabético em insulina sem ajuste (ALA)",
+    "Cardiopatia instável (atenção à infusão de NAD+)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Ativação da Tireoide",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte à síntese de hormônios tireoidianos (T3/T4) e hipotireoidismo subclínico",
+   "taxa_sucesso": "Suporte adjuvante; otimiza conversão hormonal, não substitui reposição em hipotireoidismo franco (evidência funcional)",
+   "composicao": [
+    {
+     "ativo": "Complexo B",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Pool de Minerais (Zn/Se/Cu)",
+     "dose": "1 ampola",
+     "via": "IV (selênio EV)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": null,
+     "casamento": "blend sem ficha",
+     "nota_casamento": "componentes Zinco/Selênio/Cobre injetáveis existem"
+    },
+    {
+     "ativo": "L-Tirosina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "tirosina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Suporte à conversão de T4 em T3 ativo (Zn/Se)",
+    "Fornecimento de precursor hormonal (tirosina)",
+    "Melhora de energia, disposição e metabolismo",
+    "Otimização em hipotireoidismo subclínico"
+   ],
+   "monitoramento": [
+    "Avaliar TSH + T3L + T4L + Anti-TPO em conjunto (TSH isolado é insuficiente)",
+    "Selênio SOMENTE EV (IM causa nódulo local)",
+    "Tirosina: cautela em ansiedade, hipertireoidismo e uso de estimulantes dopaminérgicos",
+    "Não substitui levotiroxina em hipotireoidismo franco"
+   ],
+   "contraindicacoes": [
+    "Hipertireoidismo / tireotoxicose",
+    "Ansiedade grave ou insônia importante",
+    "Uso de estimulantes dopaminérgicos (tirosina)",
+    "Doença de Wilson (cobre)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Beauty — Pele, Cabelo e Unhas",
+   "categoria": "Estética",
+   "forma": "Injetável",
+   "objetivo": "Suporte estético: brilho da pele, queda capilar e fortalecimento ungueal",
+   "taxa_sucesso": "Benefício estético objetivo limitado em não-deficientes (evidência baixa)",
+   "composicao": [
+    {
+     "ativo": "Biotina",
+     "dose": "5-10 mg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "biotina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Zinco",
+     "dose": "5 mg elementar",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "zinco-injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Glutationa",
+     "dose": "600-1.200 mg",
+     "via": "IV push separado",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "glutationa-reduzida",
+     "casamento": "variante",
+     "nota_casamento": "ficha injetável Glutationa reduzida"
+    }
+   ],
+   "duracao": "8 – 12 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Fortalecimento de cabelo/unhas em deficientes de biotina/zinco",
+    "Suporte à síntese de colágeno (vitamina C)",
+    "Relato de uniformização do tom da pele (glutationa, evidência fraca)"
+   ],
+   "monitoramento": [
+    "Biotina em dose alta FALSEIA exames (troponina, TSH, T4, vitamina D) — suspender antes de coletas",
+    "Glutationa separada da vitamina C (instabilidade)",
+    "Zinco crônico induz deficiência de cobre",
+    "Clareamento por glutationa IV não é aprovado para essa finalidade pela maioria das agências"
+   ],
+   "contraindicacoes": [
+    "Coleta de exames laboratoriais próxima (biotina)",
+    "Deficiência de G6PD (vitamina C)",
+    "Doença de Wilson / sobrecarga de cobre (zinco)",
+    "Gestação/lactação sem indicação"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Candidíase",
+   "categoria": "Imunidade",
+   "forma": "Injetável",
+   "objetivo": "Fortalecer a imunidade sistêmica/local e desfavorecer o crescimento de Candida",
+   "taxa_sucesso": "Redução de recorrência como suporte imune adjuvante (evidência funcional/baixa)",
+   "composicao": [
+    {
+     "ativo": "Pool de Minerais (Zn/Se/Cu)",
+     "dose": "1 ampola",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": null,
+     "casamento": "blend sem ficha",
+     "nota_casamento": "componentes Zinco/Selênio/Cobre injetáveis existem"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Timomodulina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "timomodulina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "baicalina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "8 – 12 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Fortalecimento da imunidade celular (timomodulina)",
+    "Ambiente desfavorável à Candida (baicalina)",
+    "Suporte antioxidante (pool de minerais)",
+    "Redução da recorrência"
+   ],
+   "monitoramento": [
+    "Selênio SOMENTE EV (IM causa nódulo)",
+    "Excesso de zinco induz deficiência de cobre (manter Zn:Cu ~10:1)",
+    "Timomodulina é de origem bovina — atenção a hipersensibilidade",
+    "Investigar e tratar fatores predisponentes (glicemia, antibióticos)"
+   ],
+   "contraindicacoes": [
+    "Doença de Wilson (cobre)",
+    "Hipersensibilidade a derivados bovinos (timomodulina)",
+    "Gestação (baicalina)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Cognição e Memória (Idoso / TDAH)",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suportar neurotransmissores, neuroplasticidade e reduzir neuroinflamação",
+   "taxa_sucesso": "Suporte cognitivo adjuvante; melhor em deficiências e declínio leve (evidência funcional)",
+   "composicao": [
+    {
+     "ativo": "Trio Metilador (B6+B9+B12)",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": null,
+     "casamento": "blend sem ficha",
+     "nota_casamento": "componentes B6/B9/B12 injetáveis existem"
+    },
+    {
+     "ativo": "Blend de Aminoácidos",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-de-aminoacidos",
+     "casamento": "provável variante — confirmar",
+     "nota_casamento": "base tem Complexo de aminoácidos (pool injetável); confirmar se é o mesmo blend"
+    },
+    {
+     "ativo": "L-Carnitina",
+     "dose": "500-1.000 mg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "l-carnitina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "NADH",
+     "dose": "Conforme protocolo",
+     "via": "IM, IV ou SC",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "nadh",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1-2 ampolas",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "baicalina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 12 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Suporte à síntese de neurotransmissores",
+    "Melhora de foco, memória e clareza mental",
+    "Suporte energético mitocondrial neuronal (NADH/carnitina)",
+    "Neuroproteção e redução da neuroinflamação"
+   ],
+   "monitoramento": [
+    "Metilfolato (B9 metilada) essencial em polimorfismo MTHFR",
+    "L-Tirosina: cautela com estimulantes dopaminérgicos e ansiedade",
+    "NADH: preparar na hora, proteger da luz",
+    "Associar estimulação cognitiva e atividade física"
+   ],
+   "contraindicacoes": [
+    "Hipertireoidismo/ansiedade grave (tirosina)",
+    "Uso de estimulantes dopaminérgicos sem avaliação",
+    "Gestação (baicalina)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Detox / Suporte Hepático",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte antioxidante hepático e fases de detoxificação",
+   "taxa_sucesso": "Evidência baixa para detox eletivo; benefício laboratorial antioxidante demonstrável, desfecho clínico não comprovado",
+   "composicao": [
+    {
+     "ativo": "Glutationa",
+     "dose": "600-1.200 mg",
+     "via": "IV push lento (separado, ao final)",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "glutationa-reduzida",
+     "casamento": "variante",
+     "nota_casamento": "ficha injetável Glutationa reduzida"
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "2,5-7,5 g",
+     "via": "IV infusão",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Ácido alfa-lipoico",
+     "dose": "300-600 mg",
+     "via": "IV infusão (proteger da luz)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "acido-alfa-lipoico--injetavel",
+     "casamento": "variante",
+     "nota_casamento": "grafia lipóico × lipoico"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 6 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Aumento da capacidade antioxidante plasmática (glutationa/ALA)",
+    "Suporte teórico às enzimas de fase II hepática",
+    "Relato subjetivo de melhora de disposição"
+   ],
+   "monitoramento": [
+    "NÃO misturar glutationa com vitamina C na mesma bolsa/seringa — administrar a glutationa por último e separada",
+    "Ácido alfa-lipoico pode causar hipoglicemia — orientar refeição prévia",
+    "ALA em altas doses requer atenção à reposição de tiamina (risco em deficientes)",
+    "Glutationa deve ser reconstituída na hora e protegida da luz"
+   ],
+   "contraindicacoes": [
+    "Deficiência de G6PD (vitamina C alta dose / ALA)",
+    "Diabéticos em uso de insulina/hipoglicemiantes sem ajuste (ALA)",
+    "Deficiência de tiamina não corrigida (ALA)",
+    "Asma instável"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Dor Crônica",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Reduzir neuroinflamação e sensibilização central na dor crônica",
+   "taxa_sucesso": "Alívio relevante em dor neuropática/neuroinflamatória (evidência funcional/moderada)",
+   "composicao": [
+    {
+     "ativo": "Tiamina (B1)",
+     "dose": "1 ampola (megadose)",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b1--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Metilcobalamina (B12)",
+     "dose": "2,5 mg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b12--injetavel",
+     "casamento": "apelido — forma a confirmar",
+     "nota_casamento": "há substância oral Metilcobalamina separada"
+    },
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "curcumina-lipossomica",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "baicalina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "ALA",
+     "dose": "300-600 mg",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "acido-alfa-lipoico--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "sigla"
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Redução da dor neuropática e da neuroinflamação",
+    "Regeneração de mielina (B12 metilada)",
+    "Analgesia anti-inflamatória (curcumina/baicalina)",
+    "Potencialização da analgesia endógena (fenilalanina)"
+   ],
+   "monitoramento": [
+    "Tiamina: preferir IM (cautela com EV em bolus)",
+    "L-Fenilalanina contraindicada na fenilcetonúria (PKU)",
+    "Curcumina sempre lipossômica; efeito antiplaquetário",
+    "Baicalina incompatível com silício orgânico na mesma seringa"
+   ],
+   "contraindicacoes": [
+    "Fenilcetonúria (L-fenilalanina)",
+    "Deficiência de G6PD (ALA)",
+    "Diabético em insulina sem ajuste (ALA)",
+    "Gestação (baicalina/curcumina)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Emagrecimento / Lipotrópico (MIC)",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte ao metabolismo de gordura como adjuvante de dieta e exercício",
+   "taxa_sucesso": "Sem comprovação de perda de peso isolada; eficácia depende totalmente de dieta/exercício (evidência baixa)",
+   "composicao": [
+    {
+     "ativo": "Metionina",
+     "dose": "25-50 mg",
+     "via": "IM",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "metionina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Inositol",
+     "dose": "25-50 mg",
+     "via": "IM",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "inositol",
+     "casamento": "só oral — sem apresentação injetável",
+     "nota_casamento": "componente do MIC; ficha só oral na base"
+    },
+    {
+     "ativo": "Colina",
+     "dose": "25-50 mg",
+     "via": "IM",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "colina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "L-carnitina",
+     "dose": "500-1.000 mg",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "l-carnitina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": "grafia caixa baixa"
+    },
+    {
+     "ativo": "Hidroxocobalamina (B12)",
+     "dose": "1.000 mcg",
+     "via": "IM",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b12--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "8 – 12 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Suporte ao transporte e metabolismo hepático de gorduras (teórico)",
+    "Possível auxílio à betaoxidação com exercício (L-carnitina)",
+    "Reposição de B12/colina em dietas restritivas"
+   ],
+   "monitoramento": [
+    "Não é emagrecedor isolado — exige déficit calórico e exercício",
+    "Aplicação IM pode causar dor/nódulo local",
+    "Cautela com TMAO elevado (colina/L-carnitina) em risco cardiovascular alto",
+    "B12 não deve ser associado a vitamina C na mesma via (degradação)"
+   ],
+   "contraindicacoes": [
+    "Gestação e lactação",
+    "Doença hepática descompensada",
+    "Risco cardiovascular alto (colina/carnitina-TMAO)",
+    "Transtorno alimentar"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Endometriose / Saúde Pélvica",
+   "categoria": "Imunidade",
+   "forma": "Injetável",
+   "objetivo": "Reduzir inflamação e estresse oxidativo pélvico e modular a imunidade",
+   "taxa_sucesso": "Suporte adjuvante com redução de dor/inflamação (evidência funcional/emergente)",
+   "composicao": [
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "curcumina-lipossomica",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "NAC",
+     "dose": "600 mg",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "n-acetilcisteina--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "ALA",
+     "dose": "300-600 mg",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "acido-alfa-lipoico--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "sigla"
+    },
+    {
+     "ativo": "Vitamina D3 (com K2)",
+     "dose": "Conforme 25-OH-D",
+     "via": "IM",
+     "frequencia": "Mensal",
+     "ativo_id_proposto": "vitamina-d3--injetavel",
+     "casamento": "blend — confirmar",
+     "nota_casamento": "K2 MK-7 injetável existe como componente"
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "baicalina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 24 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Redução da inflamação e da dor pélvica",
+    "Suporte antioxidante pélvico (NAC/ALA)",
+    "Imunomodulação (D3/Zn/Se)",
+    "Inibição da proliferação endometriótica (baicalina/curcumina)"
+   ],
+   "monitoramento": [
+    "Adjuvante — não substitui acompanhamento ginecológico",
+    "Curcumina sempre lipossômica; efeito antiplaquetário",
+    "D3 sempre com K2; dosar 25-OH-D antes",
+    "Baicalina/curcumina: cautela/gestação"
+   ],
+   "contraindicacoes": [
+    "Gestação (curcumina/baicalina/D3 megadose)",
+    "Deficiência de G6PD (ALA)",
+    "Hipercalcemia (vitamina D)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Energia / Performance / Antifadiga",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Combate à fadiga, baixa disposição e suporte ao metabolismo energético",
+   "taxa_sucesso": "Bom em fadiga por deficiência comprovada; baixo/preliminar para NAD+ em eutróficos",
+   "composicao": [
+    {
+     "ativo": "Complexo B",
+     "dose": "1-2 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Hidroxocobalamina",
+     "dose": "1.000-5.000 mcg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b12--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "grafia hidroxi × hidroxo nos apelidos"
+    },
+    {
+     "ativo": "Sulfato de magnésio 50%",
+     "dose": "1-2 g",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "magnesio--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "concentração 50% no item"
+    },
+    {
+     "ativo": "L-carnitina",
+     "dose": "500-1.000 mg",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "l-carnitina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": "grafia caixa baixa"
+    },
+    {
+     "ativo": "NAD+",
+     "dose": "250-500 mg (titular)",
+     "via": "IV infusão LENTA (2-4 h)",
+     "frequencia": "1x/semana ou ciclo de loading",
+     "ativo_id_proposto": "nad-mais",
+     "casamento": "direto",
+     "nota_casamento": "apresentação injetável, não a de peptídeo"
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Correção de fadiga associada a deficiência de B12/magnésio",
+    "Suporte ao transporte de ácidos graxos (L-carnitina)",
+    "Relato subjetivo de mais disposição (NAD+, evidência preliminar)"
+   ],
+   "monitoramento": [
+    "NAD+ DEVE ser infundido lentamente — acelerar provoca aperto torácico, náusea e ansiedade",
+    "Magnésio em push rápido causa hipotensão e rubor",
+    "B12 degrada na presença de vitamina C — não associar na mesma via",
+    "Avaliar deficiência real antes de repor (dosar B12, ferritina, magnésio)"
+   ],
+   "contraindicacoes": [
+    "Insuficiência renal grave (magnésio)",
+    "Bradiarritmia / bloqueio AV (magnésio)",
+    "Convulsão / epilepsia não controlada (cautela com NAD+ rápido)",
+    "Gestação (segurança de NAD+ não estabelecida)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Estresse / Burnout / Suporte Adrenal",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Manejo de estresse crônico, exaustão e suporte ao eixo de estresse",
+   "taxa_sucesso": "Alívio sintomático parcial, sobretudo em deficiências; sem comprovação para burnout (evidência baixa)",
+   "composicao": [
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Sulfato de magnésio",
+     "dose": "1-2 g",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "magnesio--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Hidroxocobalamina",
+     "dose": "1.000 mcg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b12--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "grafia hidroxi × hidroxo nos apelidos"
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Melhora de sintomas de tensão/irritabilidade em deficientes de magnésio",
+    "Suporte nutricional ao metabolismo energético sob estresse",
+    "Sensação relatada de relaxamento (magnésio)"
+   ],
+   "monitoramento": [
+    "Fadiga adrenal não é diagnóstico validado — não substituir investigação endócrina (cortisol, TSH)",
+    "Magnésio em push rápido causa hipotensão/rubor",
+    "B12 degrada com vitamina C na mesma via",
+    "Vitamina C alta dose contraindicada em G6PD"
+   ],
+   "contraindicacoes": [
+    "Insuficiência renal/cardíaca (magnésio)",
+    "Bloqueio AV / bradiarritmia (magnésio)",
+    "Deficiência de G6PD (vitamina C)",
+    "Insuficiência adrenal verdadeira não tratada (requer endocrinologia)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Imunidade / Antiviral",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Suporte imunológico em infecções virais recorrentes e convalescença",
+   "taxa_sucesso": "Benefício sintomático modesto e variável em infecções respiratórias (evidência moderada-baixa)",
+   "composicao": [
+    {
+     "ativo": "Vitamina C",
+     "dose": "5-15 g (conforme estado)",
+     "via": "IV infusão lenta",
+     "frequencia": "1-3x/semana",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Zinco (sulfato/gluconato)",
+     "dose": "5-10 mg elementar",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "zinco-injetavel",
+     "casamento": "variante",
+     "nota_casamento": "apelidos da ficha: sulfato/cloreto; gluconato não consta"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Glutationa",
+     "dose": "600 mg",
+     "via": "IV push separado",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "glutationa-reduzida",
+     "casamento": "variante",
+     "nota_casamento": "ficha injetável Glutationa reduzida"
+    }
+   ],
+   "duracao": "1 – 6 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Possível redução de duração/intensidade de sintomas respiratórios",
+    "Suporte à função de neutrófilos e linfócitos (vitamina C/zinco)",
+    "Reposição de micronutrientes em convalescença"
+   ],
+   "monitoramento": [
+    "Zinco em excesso/crônico induz deficiência de cobre — não usar dose alta prolongada",
+    "Vitamina C alta dose contraindicada na deficiência de G6PD (risco de hemólise)",
+    "Glutationa separada da vitamina C; B12 degrada com vitamina C",
+    "Hidratação e função renal antes de vitamina C alta dose (risco de oxalato)"
+   ],
+   "contraindicacoes": [
+    "Deficiência de G6PD (vitamina C ≥ doses altas)",
+    "Insuficiência renal / litíase de oxalato (vitamina C alta dose)",
+    "Hemocromatose ou sobrecarga de ferro",
+    "Doença de Wilson (zinco com cautela)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Inflamação Crônica",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Modular a inflamação sistêmica de baixo grau (PCR/citocinas)",
+   "taxa_sucesso": "Redução de marcadores inflamatórios e sintomas com uso continuado (evidência funcional/moderada)",
+   "composicao": [
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "curcumina-lipossomica",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Baicalina",
+     "dose": "1 ampola",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "baicalina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Complexo B com B1",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "variante — confirmar",
+     "nota_casamento": "apelido da ficha: Complexo B (B1+B6+B12)"
+    }
+   ],
+   "duracao": "4 – 52 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Redução de citocinas pró-inflamatórias (IL-6, TNF-α, NF-kB)",
+    "Queda da PCR ultrassensível",
+    "Alívio de dor visceral e articular",
+    "Suporte mitocondrial e antioxidante"
+   ],
+   "monitoramento": [
+    "Curcumina sempre lipossômica; efeito antiplaquetário (perioperatório)",
+    "Baicalina incompatível com silício na mesma seringa",
+    "CoQ10 oleosa: SOMENTE IM",
+    "Monitorar PCR-us e marcadores específicos da condição de base"
+   ],
+   "contraindicacoes": [
+    "Gestação (curcumina/baicalina)",
+    "Uso de anticoagulantes sem avaliação (curcumina)",
+    "Perioperatório imediato"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Myers' Cocktail Clássico",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Bem-estar geral, fadiga, enxaqueca, fibromialgia e suporte nutricional intravenoso",
+   "taxa_sucesso": "Sem dados controlados consistentes; benefício relatado subjetivo e variável (evidência baixa)",
+   "composicao": [
+    {
+     "ativo": "Sulfato de magnésio 50%",
+     "dose": "1-2 g (2-4 mL)",
+     "via": "IV (push lento ou infusão)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "magnesio--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "concentração 50% no item"
+    },
+    {
+     "ativo": "Gluconato de cálcio 10%",
+     "dose": "200-500 mg (1-3 mL)",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "calcio-gluconato",
+     "casamento": "apelido",
+     "nota_casamento": "concentração 10% no item"
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Hidroxocobalamina (B12)",
+     "dose": "1.000 mcg (1 mL)",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-b12--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-5 g",
+     "via": "IV (infusão)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Possível alívio de fadiga e enxaqueca em relatos clínicos",
+    "Reposição rápida de magnésio em estados de baixa ingestão",
+    "Sensação de bem-estar relatada por pacientes (sem comprovação robusta)"
+   ],
+   "monitoramento": [
+    "Push de magnésio muito rápido causa rubor, calor, hipotensão e gosto metálico — administrar lentamente",
+    "A vitamina C degrada a B12 na mesma seringa/bolsa; proteger da luz e idealmente separar o B12",
+    "Cuidado em cardiopatas, nefropatas e em uso de digoxina (magnésio/cálcio)",
+    "Evidência científica fraca: não apresentar como tratamento de doença"
+   ],
+   "contraindicacoes": [
+    "Insuficiência renal avançada (risco de hipermagnesemia/hipercalcemia)",
+    "Bloqueio AV / bradiarritmias (magnésio)",
+    "Hipercalcemia ou uso de digitálicos sem monitorização",
+    "Deficiência de G6PD (vitamina C em dose alta)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Pré/Pós-Operatório (Cicatrização)",
+   "categoria": "Recuperação",
+   "forma": "Injetável",
+   "objetivo": "Otimização nutricional para cicatrização e recuperação cirúrgica",
+   "taxa_sucesso": "Benefício claro em deficientes; ganho adicional em eutróficos incerto (evidência baixa-moderada)",
+   "composicao": [
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g (perioperatório)",
+     "via": "IV infusão",
+     "frequencia": "pré-op e pós-op semanal",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Zinco",
+     "dose": "5-10 mg elementar",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "zinco-injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Glutationa",
+     "dose": "600-1.200 mg",
+     "via": "IV push separado",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "glutationa-reduzida",
+     "casamento": "variante",
+     "nota_casamento": "ficha injetável Glutationa reduzida"
+    },
+    {
+     "ativo": "L-arginina",
+     "dose": "conforme produto/protocolo",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "arginina--injetavel",
+     "casamento": "variante",
+     "nota_casamento": "ficha Arginina injetável"
+    }
+   ],
+   "duracao": "1 – 4 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Suporte à síntese de colágeno e força da cicatriz (vitamina C)",
+    "Otimização da reepitelização (zinco)",
+    "Correção de deficiências que atrasam a cicatrização"
+   ],
+   "monitoramento": [
+    "Coordenar com equipe cirúrgica/anestésica — informar todos os componentes",
+    "Vitamina C alta dose contraindicada em G6PD e litíase de oxalato",
+    "Zinco prolongado induz deficiência de cobre (que prejudica cicatrização)",
+    "Glutationa separada da vitamina C; avaliar função renal"
+   ],
+   "contraindicacoes": [
+    "Deficiência de G6PD (vitamina C)",
+    "Insuficiência renal / litíase de oxalato (vitamina C alta dose)",
+    "Herpes ativo ou risco (L-arginina pode favorecer replicação)",
+    "Hipotensão / sepse (L-arginina/óxido nítrico com cautela)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Protocolo Mitocondrial",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Otimizar a produção energética mitocondrial e a biogênese",
+   "taxa_sucesso": "Bom suporte energético em fadiga e disfunção mitocondrial (evidência funcional/moderada)",
+   "composicao": [
+    {
+     "ativo": "CoQ10 (Ubiquinol)",
+     "dose": "1 ampola",
+     "via": "IM (oleosa)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "coenzima-q10--injetavel",
+     "casamento": "variante",
+     "nota_casamento": "forma ubiquinol citada nos apelidos"
+    },
+    {
+     "ativo": "NADH",
+     "dose": "Conforme protocolo",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "nadh",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "PQQ",
+     "dose": "1-10 mg",
+     "via": "IM, IV ou SC",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "pqq--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "ALA",
+     "dose": "300-600 mg",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "acido-alfa-lipoico--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "sigla"
+    },
+    {
+     "ativo": "L-Carnitina",
+     "dose": "500-1.000 mg",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "l-carnitina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Geranilgeraniol",
+     "dose": "1 ampola",
+     "via": "IM (oleosa)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "geranilgeraniol",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Aumento da produção de ATP (CoQ10/NADH)",
+    "Biogênese de novas mitocôndrias (PQQ)",
+    "Suporte a usuários de estatina (GGOH/CoQ10)",
+    "Redução de fadiga e melhora de performance"
+   ],
+   "monitoramento": [
+    "CoQ10 e Geranilgeraniol são OLEOSOS: SOMENTE IM, nunca EV/SC",
+    "NADH: preparar na hora, proteger da luz",
+    "PQQ incompatível com BHB/HMB na mesma seringa",
+    "ALA pode causar hipoglicemia — refeição prévia"
+   ],
+   "contraindicacoes": [
+    "Deficiência de G6PD (ALA)",
+    "Diabético em insulina sem ajuste (ALA)",
+    "Insuficiência renal grave (magnésio)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Queda de Cabelo",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Nutrir e estimular folículos capilares e reduzir a queda nutricional",
+   "taxa_sucesso": "Boa resposta em queda nutricional/eflúvio; adjuvante na androgenética (evidência funcional)",
+   "composicao": [
+    {
+     "ativo": "Biotina",
+     "dose": "1 ampola",
+     "via": "Pápulas no couro + IM",
+     "frequencia": "A cada 10 dias",
+     "ativo_id_proposto": "biotina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "D-Pantenol (B5)",
+     "dose": "1 ampola",
+     "via": "Pápulas no couro + IM",
+     "frequencia": "A cada 10 dias",
+     "ativo_id_proposto": "vitamina-b5--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Silício Orgânico",
+     "dose": "1 ampola",
+     "via": "Pápulas no couro + IM",
+     "frequencia": "A cada 10 dias",
+     "ativo_id_proposto": "silicio-organico--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Prolina ou Metionina",
+     "dose": "1 ampola",
+     "via": "IM",
+     "frequencia": "A cada 10 dias",
+     "ativo_id_proposto": null,
+     "casamento": "alternativa entre duas fichas",
+     "nota_casamento": "L-Prolina e Metionina injetáveis; item oferece escolha"
+    }
+   ],
+   "duracao": "4 – 24 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Estímulo ao folículo e à queratinização",
+    "Fortalecimento da bainha capilar (silício)",
+    "Correção de causas nutricionais (ferro/zinco)",
+    "Redução da queda e melhora da densidade"
+   ],
+   "monitoramento": [
+    "Silício orgânico incompatível com baicalina/picnogenol na mesma seringa",
+    "Dosar ferritina (queda começa com <50 ng/mL) e zinco",
+    "Biotina interfere em exames laboratoriais — suspender antes de coletas",
+    "Técnica mista: pápulas (2 mL) no couro + restante IM"
+   ],
+   "contraindicacoes": [
+    "Coleta de exames próxima (biotina)",
+    "Sobrecarga de ferro (ferro)",
+    "Infecção/dermatite ativa no couro cabeludo"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Recuperação / Pós-Treino (Atletas)",
+   "categoria": "Recuperação",
+   "forma": "Injetável",
+   "objetivo": "Reidratação, recuperação muscular e reposição pós-exercício intenso",
+   "taxa_sucesso": "Reidratação eficaz quando há desidratação real; ganho de recuperação adicional modesto (evidência baixa-moderada)",
+   "composicao": [
+    {
+     "ativo": "Sulfato de magnésio",
+     "dose": "1-2 g",
+     "via": "IV lento",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "magnesio--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Complexo B",
+     "dose": "1 mL",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "complexo-b",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Vitamina C",
+     "dose": "1-2,5 g",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "vitamina-c--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "L-carnitina",
+     "dose": "1.000 mg",
+     "via": "IV infusão",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "l-carnitina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": "grafia caixa baixa"
+    },
+    {
+     "ativo": "Glutationa",
+     "dose": "600 mg",
+     "via": "IV push separado",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "glutationa-reduzida",
+     "casamento": "variante",
+     "nota_casamento": "ficha injetável Glutationa reduzida"
+    }
+   ],
+   "duracao": "1 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 3,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Reidratação rápida em desidratação relevante",
+    "Reposição de magnésio e redução de cãibras",
+    "Suporte antioxidante ao estresse oxidativo agudo"
+   ],
+   "monitoramento": [
+    "WADA: infusões/injeções IV acima de 100 mL por 12 h são proibidas (exceto indicação clínica legítima) — risco de doping",
+    "Excesso de antioxidantes (vitamina C/glutationa) pode reduzir adaptações de treino",
+    "Magnésio em push rápido causa hipotensão",
+    "Glutationa separada da vitamina C"
+   ],
+   "contraindicacoes": [
+    "Atletas sob controle antidoping (limite de volume WADA)",
+    "Insuficiência renal/cardíaca (volume e magnésio)",
+    "Deficiência de G6PD (vitamina C)",
+    "Hiponatremia / distúrbio hidroeletrolítico não avaliado"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Saúde Intestinal (Leaky Gut)",
+   "categoria": "Recuperação",
+   "forma": "Injetável",
+   "objetivo": "Cicatrizar a mucosa intestinal, reduzir inflamação e restaurar a barreira",
+   "taxa_sucesso": "Bom suporte ao reparo da mucosa como parte de abordagem integrativa (evidência funcional)",
+   "composicao": [
+    {
+     "ativo": "Glutamina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "glutamina--injetavel",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "L-Prolina",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "l-prolina",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "curcumina-lipossomica",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "NAC",
+     "dose": "600 mg",
+     "via": "IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "n-acetilcisteina--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 12 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 3
+   },
+   "beneficios": [
+    "Reparo da barreira intestinal (glutamina/prolina)",
+    "Redução da inflamação da mucosa (curcumina)",
+    "Suporte antioxidante local (NAC)",
+    "Integridade epitelial (vitamina A)"
+   ],
+   "monitoramento": [
+    "Glutamina: não exceder 0,5 g/kg/dia; evitar em doença crítica/hepatopatia grave",
+    "Vitamina A oleosa: SOMENTE IM, nunca EV; evitar em gestantes",
+    "Curcumina sempre lipossômica",
+    "Associar suporte oral (magnésio dimalato) e ajuste alimentar"
+   ],
+   "contraindicacoes": [
+    "Doença crítica/hepatopatia grave (glutamina)",
+    "Gestação (vitamina A, curcumina)",
+    "Asma instável (NAC)"
+   ],
+   "avisos": []
+  },
+  {
+   "titulo": "Suporte Hepático (TGP / GGT)",
+   "categoria": "Outros",
+   "forma": "Injetável",
+   "objetivo": "Redução de marcadores de inflamação hepática (TGP/ALT e GGT) e detox de fase I/II",
+   "taxa_sucesso": "Bom em esteatose/elevação de transaminases por estresse oxidativo (evidência funcional/moderada)",
+   "composicao": [
+    {
+     "ativo": "NAC",
+     "dose": "600 mg",
+     "via": "IV (60 min)",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "n-acetilcisteina--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "ALA",
+     "dose": "300-600 mg",
+     "via": "IV (proteger da luz)",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "acido-alfa-lipoico--injetavel",
+     "casamento": "apelido",
+     "nota_casamento": "sigla"
+    },
+    {
+     "ativo": "SAMe",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1-2x/semana",
+     "ativo_id_proposto": "same",
+     "casamento": "direto",
+     "nota_casamento": ""
+    },
+    {
+     "ativo": "Glutationa",
+     "dose": "600-1.200 mg",
+     "via": "IV push separado",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "glutationa-reduzida",
+     "casamento": "variante",
+     "nota_casamento": "ficha injetável Glutationa reduzida"
+    },
+    {
+     "ativo": "Curcumina lipossômica",
+     "dose": "1 ampola",
+     "via": "IM ou IV",
+     "frequencia": "1x/semana",
+     "ativo_id_proposto": "curcumina-lipossomica",
+     "casamento": "direto",
+     "nota_casamento": ""
+    }
+   ],
+   "duracao": "4 – 8 semanas",
+   "secoes": {
+    "Benefícios Esperados": 4,
+    "Avisos e Monitoramento": 0,
+    "Monitoramento": 4,
+    "Contraindicações": 4
+   },
+   "beneficios": [
+    "Redução de TGP/ALT e GGT",
+    "Aumento da glutationa hepática (NAC/SAMe/glutationa)",
+    "Estímulo ao detox de fase II",
+    "Proteção contra dano oxidativo"
+   ],
+   "monitoramento": [
+    "NÃO misturar Glutationa com Vitamina C na mesma bolsa/seringa",
+    "ALA pode causar hipoglicemia — refeição prévia",
+    "SAMe: cautela em bipolar e uso de serotoninérgicos",
+    "Curcumina sempre lipossômica e protegida da luz; efeito antiplaquetário"
+   ],
+   "contraindicacoes": [
+    "Deficiência de G6PD (ALA)",
+    "Diabético em insulina sem ajuste (ALA)",
+    "Transtorno bipolar (SAMe)",
+    "Asma instável (NAC)"
+   ],
+   "avisos": []
+  }
+ ]
+}

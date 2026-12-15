@@ -4,8 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, BookOpenCheck, FlaskConical, Link2, ScrollText } from "lucide-react";
 import { rotuloCategoria, rotuloVia } from "@/lib/texto";
-import type { Ativo, Interacao, InteracaoEspelhada, MencaoProtocolo } from "@/lib/ativos";
-import type { ProtocoloDoAtivo } from "@/lib/protocolos";
+import type { Ativo, Interacao, InteracaoEspelhada } from "@/lib/ativos";
+import {
+  ROTULO_CATEGORIA_PROTOCOLO,
+  type CategoriaProtocolo,
+  type MencaoClassificada,
+  type ProtocoloDoAtivo,
+} from "@/lib/protocolos";
 
 const ABAS = [
   { id: "geral", rotulo: "Visão Geral", Icone: BookOpenCheck },
@@ -114,21 +119,31 @@ function ListaEspelhadas({ itens }: { itens: InteracaoEspelhada[] }) {
 export default function FichaAtivo({
   ativo,
   protocolos,
+  mencoes = [],
   espelhadas = [],
   abaInicial = "geral",
 }: {
   ativo: Ativo;
   protocolos: ProtocoloDoAtivo[];
+  mencoes?: MencaoClassificada[];
   espelhadas?: InteracaoEspelhada[];
   abaInicial?: Aba;
 }) {
   const [aba, setAba] = useState<Aba>(abaInicial);
   const ficha = ativo.ficha;
-  const mencoes = ativo.protocolos_mencionados.filter(
-    (m): m is MencaoProtocolo => typeof m !== "string",
-  );
   const totalProtocolos = protocolos.length + mencoes.length;
   const rotuloMencao = ativo.via === "peptideo" ? "peptídeo" : "injetável";
+  const protocolosPorCategoria = (categoria: CategoriaProtocolo) =>
+    protocolos.filter((protocolo) => protocolo.categoria_protocolo === categoria);
+  const gruposLigados: { categoria: CategoriaProtocolo; titulo: string; itens: ProtocoloDoAtivo[] }[] = [
+    ...(ativo.via === "injetavel"
+      ? [{ categoria: "injetavel" as const, titulo: "Protocolos injetáveis completos que contêm esta apresentação", itens: protocolosPorCategoria("injetavel") }]
+      : []),
+    { categoria: "oral" as const, titulo: "Protocolos orais que contêm esta substância", itens: protocolosPorCategoria("oral") },
+    ...(ativo.via !== "injetavel" && protocolosPorCategoria("injetavel").length > 0
+      ? [{ categoria: "injetavel" as const, titulo: "Protocolos injetáveis completos que contêm esta apresentação", itens: protocolosPorCategoria("injetavel") }]
+      : []),
+  ];
 
   return (
     <div>
@@ -239,54 +254,94 @@ export default function FichaAtivo({
 
       {aba === "protocolos" && (
         <div>
-          <div className="painel">
-            <h2>Protocolos orais que contêm esta substância ({protocolos.length})</h2>
-            <p>
-              Clique em um protocolo para abrir a página completa dele. Lá, a seta
-              de retorno traz você de volta para esta ficha, nesta aba, para
-              continuar olhando este ativo e os protocolos dele.
-            </p>
-          </div>
-          {protocolos.length > 0 ? (
-            <div className="grade-ativos">
-              {protocolos.map((protocolo) => (
-                <article className="ativo-card" key={protocolo.id}>
-                  <div className="ativo-card-topo">
-                    <span className="selo selo-categoria">{protocolo.categoria}</span>
-                    <span className="selo">{protocolo.forma}</span>
-                    <span className="selo">Protocolo oral</span>
-                  </div>
-                  <h2>{protocolo.titulo}</h2>
-                  <p className="ativo-descricao">{protocolo.objetivo}</p>
-                  <dl className="ativo-dados">
-                    <div><dt>Neste protocolo</dt><dd>{ativo.substancia_nome} — {protocolo.dose}</dd></div>
-                  </dl>
-                  <Link
-                    className="link-acao"
-                    href={`/bibliotecas/protocolos/${protocolo.id}?voltar=${ativo.id}`}
-                  >
-                    Ver protocolo completo <ArrowRight size={16} aria-hidden />
-                  </Link>
-                </article>
-              ))}
+          {gruposLigados.map((grupo) => (
+            <div key={grupo.categoria}>
+              <div className="painel">
+                <h2>{grupo.titulo} ({grupo.itens.length})</h2>
+                <p>
+                  Clique em um protocolo para abrir a página completa dele. Lá, a seta
+                  de retorno traz você de volta para esta ficha, nesta aba, para
+                  continuar olhando este ativo e os protocolos dele.
+                </p>
+              </div>
+              {grupo.itens.length > 0 ? (
+                <div className="grade-ativos">
+                  {grupo.itens.map((protocolo) => (
+                    <article className="ativo-card" key={protocolo.id}>
+                      <div className="ativo-card-topo">
+                        <span className="selo selo-categoria">{protocolo.categoria}</span>
+                        <span className="selo">{protocolo.forma}</span>
+                        <span className="selo">
+                          Protocolo {ROTULO_CATEGORIA_PROTOCOLO[protocolo.categoria_protocolo].toLowerCase()}
+                        </span>
+                      </div>
+                      <h2>{protocolo.titulo}</h2>
+                      <p className="ativo-descricao">{protocolo.objetivo}</p>
+                      <dl className="ativo-dados">
+                        <div>
+                          <dt>Neste protocolo</dt>
+                          <dd>
+                            {ativo.nome} — {protocolo.dose}
+                            {protocolo.via ? ` · Via: ${protocolo.via}` : ""}
+                            {protocolo.frequencia ? ` · Frequência: ${protocolo.frequencia}` : ""}
+                          </dd>
+                        </div>
+                        {protocolo.duracao && (
+                          <div><dt>Duração</dt><dd>{protocolo.duracao}</dd></div>
+                        )}
+                      </dl>
+                      <Link
+                        className="link-acao"
+                        href={`/bibliotecas/protocolos/${protocolo.id}?voltar=${ativo.id}`}
+                      >
+                        Ver protocolo completo <ArrowRight size={16} aria-hidden />
+                      </Link>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="estado-vazio">
+                  <ScrollText size={34} aria-hidden />
+                  <h2>
+                    Nenhum protocolo {grupo.categoria === "oral" ? "oral" : "injetável"} ligado a{" "}
+                    {grupo.categoria === "oral" ? "esta substância" : "esta apresentação"}
+                  </h2>
+                  <p>
+                    {grupo.categoria === "oral"
+                      ? "Esta substância ainda não aparece na composição de nenhum dos protocolos orais oficiais."
+                      : "Esta apresentação ainda não aparece ligada na composição de nenhum protocolo injetável completo; menções a conferir, se houver, ficam abaixo."}
+                  </p>
+                </div>
+              )}
             </div>
-          ) : (
-            <div className="estado-vazio">
-              <ScrollText size={34} aria-hidden />
-              <h2>Nenhum protocolo oral com esta substância</h2>
-              <p>Esta substância ainda não aparece na composição de nenhum dos protocolos orais oficiais.</p>
-            </div>
-          )}
+          ))}
 
           {(ativo.via === "injetavel" || ativo.via === "peptideo") && (
             <>
               <div className="painel painel-mencoes">
-                <h2>Protocolos de {rotuloMencao} mencionados na ficha ({mencoes.length})</h2>
+                <h2>
+                  {ativo.via === "injetavel"
+                    ? `Menções a conferir (${mencoes.length})`
+                    : `Protocolos de ${rotuloMencao} mencionados na ficha (${mencoes.length})`}
+                </h2>
                 <p>
-                  São menções vindas da ficha do {rotuloMencao} (título, objetivo e
-                  {ativo.via === "peptideo" ? " duração" : " frequência"}).
-                  O protocolo completo ainda não foi importado para a Biblioteca
-                  de Protocolos, por isso estas menções ainda não têm página própria nem link.
+                  {ativo.via === "injetavel" ? (
+                    <>
+                      Menções da ficha que já viraram protocolo completo ligado a esta
+                      apresentação não duplicam aqui: elas estão nos cards acima. O que
+                      restou é para conferir — ou o protocolo completo existe, mas esta
+                      apresentação não consta na composição oficial dele (menção herdada
+                      ou casamento ainda pendente), ou não há protocolo injetável com
+                      esse título no documento recebido.
+                    </>
+                  ) : (
+                    <>
+                      São menções vindas da ficha do {rotuloMencao} (título, objetivo e
+                      duração). O protocolo completo ainda não foi importado para a
+                      Biblioteca de Protocolos, por isso estas menções ainda não têm
+                      página própria nem link.
+                    </>
+                  )}
                 </p>
               </div>
               {mencoes.length > 0 ? (
@@ -295,21 +350,39 @@ export default function FichaAtivo({
                     <article className="ativo-card" key={`${mencao.titulo}-${i}`}>
                       <div className="ativo-card-topo">
                         <span className="selo">Protocolo de {rotuloMencao} mencionado</span>
-                        <span className="selo selo-incompleta">Composição ainda não importada</span>
+                        <span className="selo selo-incompleta">
+                          {mencao.situacao === "fora_da_composicao"
+                            ? "Não consta na composição oficial — conferir"
+                            : ativo.via === "injetavel"
+                              ? "Sem protocolo injetável correspondente"
+                              : "Composição ainda não importada"}
+                        </span>
                       </div>
                       <h2>{mencao.titulo}</h2>
                       <p className="ativo-descricao">{mencao.objetivo}</p>
                       <dl className="ativo-dados">
                         <div><dt>{ativo.via === "peptideo" ? "Duração" : "Frequência de uso"}</dt><dd>{mencao.frequencia_uso}</dd></div>
                       </dl>
+                      {mencao.protocolo_id && (
+                        <Link
+                          className="link-acao"
+                          href={`/bibliotecas/protocolos/${mencao.protocolo_id}?voltar=${ativo.id}`}
+                        >
+                          Abrir protocolo mencionado <ArrowRight size={16} aria-hidden />
+                        </Link>
+                      )}
                     </article>
                   ))}
                 </div>
               ) : (
                 <div className="estado-vazio">
                   <ScrollText size={34} aria-hidden />
-                  <h2>Nenhum protocolo de {rotuloMencao} mencionado</h2>
-                  <p>A ficha deste {rotuloMencao} não menciona nenhum protocolo.</p>
+                  <h2>Nenhuma menção a conferir</h2>
+                  <p>
+                    {ativo.via === "injetavel"
+                      ? "Todas as menções desta ficha já viraram protocolo completo ligado acima, ou a ficha não menciona nenhum protocolo."
+                      : `A ficha deste ${rotuloMencao} não menciona nenhum protocolo.`}
+                  </p>
                 </div>
               )}
             </>

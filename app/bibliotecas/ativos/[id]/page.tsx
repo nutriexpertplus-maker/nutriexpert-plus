@@ -10,7 +10,7 @@ import {
   ROTULOS_SELO,
   rotuloVia,
 } from "@/lib/ativos";
-import { protocolosDoAtivo } from "@/lib/protocolos";
+import { mencoesAConferir, protocolosDoAtivo } from "@/lib/protocolos";
 import { rotuloCategoria } from "@/lib/texto";
 
 export default async function FichaAtivoPage({
@@ -30,6 +30,7 @@ export default async function FichaAtivoPage({
     .map((relacaoId) => buscarAtivo(relacaoId))
     .filter((a) => a !== undefined);
   const abaQuery = aba === "protocolos" || aba === "sinergia" ? `?aba=${aba}` : "";
+  const protocolos = protocolosDoAtivo(ativo.id, ativo.substancia_id);
 
   return (
     <PaginaInterna>
@@ -89,7 +90,8 @@ export default async function FichaAtivoPage({
       </dl>
       <FichaAtivo
         ativo={ativo}
-        protocolos={protocolosDoAtivo(ativo.substancia_id)}
+        protocolos={protocolos}
+        mencoes={mencoesAConferir(ativo, protocolos)}
         espelhadas={interacoesEspelhadas(ativo)}
         abaInicial={aba === "protocolos" || aba === "sinergia" ? aba : "geral"}
       />

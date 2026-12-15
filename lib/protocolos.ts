@@ -1,11 +1,14 @@
 import dados from "@/data/protocolos.json";
+import { normalizar } from "@/lib/texto";
+import type { Ativo, MencaoProtocolo } from "@/lib/ativos";
 
 /**
  * Categorias de protocolos da biblioteca (esclarecimento da proprietária em
  * 15/12/2026): os 205 protocolos já publicados são de suplementação oral.
- * Injetáveis e peptídeos entram quando as fichas completas forem importadas
- * de forma auditada; "Meus Protocolos" é onde ficarão os protocolos criados
- * por ela (criação em etapa futura).
+ * Os 23 injetáveis foram importados na Etapa 8, após conferência do Word
+ * de fichas completas contra o resumo em PDF. Peptídeos entram quando o
+ * documento completo chegar; "Meus Protocolos" é onde ficarão os
+ * protocolos criados por ela (criação em etapa futura).
  */
 export type CategoriaProtocolo = "oral" | "injetavel" | "peptideo" | "meus";
 
@@ -33,15 +36,23 @@ export function categoriaProtocoloDoParam(param: string | undefined): CategoriaP
 /**
  * Contagens conhecidas fora da base importada, só para o estado honesto das
  * abas ainda não importadas (nenhum protocolo é inventado a partir daqui):
- * - injetáveis: 23 protocolos no resumo em PDF enviado em 15/12/2026,
- *   aguardando o Word com as fichas completas para conferência;
- * - peptídeos: 18 títulos mencionados nas fichas dos peptídeos, sem
- *   documento de protocolos completos ainda.
+ * peptídeos são 18 títulos mencionados nas fichas dos peptídeos, sem
+ * documento de protocolos completos ainda.
  */
 export const PROTOCOLOS_AGUARDANDO_FICHAS: Partial<Record<CategoriaProtocolo, number>> = {
-  injetavel: 23,
   peptideo: 18,
 };
+
+/**
+ * Títulos mencionados nas fichas injetáveis que não são protocolos
+ * injetáveis no documento da proprietária (conferido no Word da Etapa 8).
+ * Ficam como menção honesta, sem link falso, aguardando decisão dela.
+ */
+export const TITULOS_MENCIONADOS_SEM_PROTOCOLO_INJETAVEL = [
+  "Esteatose Hepática",
+  "Reposição para Gestantes",
+  "Prevenção Cabelo Branco",
+];
 
 export type ItemComposicao = {
   ativo_nome_original: string;
@@ -52,6 +63,11 @@ export type ItemComposicao = {
   via?: string;
   /** Frequência do item, quando a ficha do protocolo trouxer. */
   frequencia?: string;
+  /** Como o item casou com a ficha do ativo na conferência da importação. */
+  casamento?: string;
+  nota_casamento?: string;
+  /** Item sem link por casamento ainda não confirmado pela proprietária. */
+  pendencia_casamento?: boolean;
 };
 
 export type Protocolo = {
@@ -63,12 +79,16 @@ export type Protocolo = {
   categoria_protocolo: CategoriaProtocolo;
   forma: string;
   objetivo: string;
+  /** Taxa de sucesso como escrita na ficha da proprietária (injetáveis). */
+  taxa_sucesso?: string;
   composicao: ItemComposicao[];
   modo_de_uso: string;
   duracao: string | null;
   beneficios: string[];
   monitoramento: string[];
   contraindicacoes: string[];
+  /** Divergências aguardando decisão da proprietária, sem escolha nossa. */
+  pendencias?: string[];
 };
 
 type ProtocoloBruto = Omit<Protocolo, "categoria_protocolo"> & {
@@ -76,9 +96,9 @@ type ProtocoloBruto = Omit<Protocolo, "categoria_protocolo"> & {
 };
 
 /**
- * Os 205 registros atuais de data/protocolos.json são os protocolos orais;
- * registros sem categoria_protocolo são orais por padrão, sem alterar IDs
- * nem links existentes.
+ * Os 205 registros orais de data/protocolos.json não trazem
+ * categoria_protocolo e são orais por padrão, sem alterar IDs nem links
+ * existentes. Os 23 injetáveis trazem categoria_protocolo="injetavel".
  */
 export const PROTOCOLOS: Protocolo[] = (dados as { protocolos: ProtocoloBruto[] }).protocolos.map(
   (protocolo) => ({ ...protocolo, categoria_protocolo: protocolo.categoria_protocolo ?? "oral" }),
@@ -100,13 +120,26 @@ export type ProtocoloDoAtivo = {
   forma: string;
   objetivo: string;
   dose: string;
+  via?: string;
+  frequencia?: string;
+  duracao: string | null;
 };
 
-/** Protocolos oficiais cuja composição contém o ativo, com a dose dele. */
-export function protocolosDoAtivo(ativoId: string): ProtocoloDoAtivo[] {
+/**
+ * Protocolos oficiais cuja composição contém esta apresentação, com a
+ * dose dela. Protocolos orais casam também pela substância (a composição
+ * oral aponta para a apresentação oral), para a ficha injetável/peptídeo
+ * continuar mostrando os orais da substância; protocolos injetáveis só
+ * casam pela apresentação exata, sem atribuir à via errada.
+ */
+export function protocolosDoAtivo(ativoId: string, substanciaId: string = ativoId): ProtocoloDoAtivo[] {
   const encontrados: ProtocoloDoAtivo[] = [];
   for (const protocolo of PROTOCOLOS) {
-    const item = protocolo.composicao.find((i) => i.ativo_id === ativoId);
+    const item = protocolo.composicao.find(
+      (i) =>
+        i.ativo_id === ativoId ||
+        (protocolo.categoria_protocolo === "oral" && i.ativo_id === substanciaId),
+    );
     if (item) {
       encontrados.push({
         id: protocolo.id,
@@ -116,8 +149,56 @@ export function protocolosDoAtivo(ativoId: string): ProtocoloDoAtivo[] {
         forma: protocolo.forma,
         objetivo: protocolo.objetivo,
         dose: item.dose,
+        via: item.via,
+        frequencia: item.frequencia,
+        duracao: protocolo.duracao,
       });
     }
   }
   return encontrados;
+}
+
+export type MencaoClassificada = MencaoProtocolo & {
+  /** Página do protocolo mencionado, quando ele já foi importado. */
+  protocolo_id: string | null;
+  categoria_protocolo: CategoriaProtocolo | null;
+  /**
+   * "fora_da_composicao": o protocolo completo existe, mas esta
+   * apresentação não consta na composição oficial dele (menção herdada
+   * ou casamento ainda pendente) — conferir, sem duplicar o ligado.
+   * "sem_protocolo": nenhum protocolo importado tem esse título.
+   */
+  situacao: "fora_da_composicao" | "sem_protocolo";
+};
+
+/**
+ * Menções da ficha que ainda não viraram protocolo ligado a esta
+ * apresentação. Menção cujo título já aparece entre os protocolos
+ * ligados não duplica: ela some da lista de menções e vale o card
+ * completo, clicável, com vai-e-volta.
+ */
+export function mencoesAConferir(
+  ativo: Ativo,
+  protocolosLigados: ProtocoloDoAtivo[],
+): MencaoClassificada[] {
+  const titulosLigados = new Set(protocolosLigados.map((p) => normalizar(p.titulo)));
+  const categoriaDaVia: CategoriaProtocolo | null =
+    ativo.via === "injetavel" ? "injetavel" : ativo.via === "peptideo" ? "peptideo" : null;
+  const restantes: MencaoClassificada[] = [];
+  for (const mencao of ativo.protocolos_mencionados) {
+    if (typeof mencao === "string") continue;
+    if (titulosLigados.has(normalizar(mencao.titulo))) continue;
+    const candidatos = PROTOCOLOS.filter(
+      (p) => normalizar(p.titulo) === normalizar(mencao.titulo),
+    );
+    const protocolo =
+      candidatos.find((p) => p.categoria_protocolo === categoriaDaVia) ?? candidatos[0];
+    restantes.push({
+      ...mencao,
+      protocolo_id: protocolo?.id ?? null,
+      categoria_protocolo: protocolo?.categoria_protocolo ?? null,
+      situacao: protocolo ? "fora_da_composicao" : "sem_protocolo",
+    });
+  }
+  return restantes;
 }

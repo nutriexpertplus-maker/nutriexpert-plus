@@ -81,3 +81,20 @@ também existem como protocolos orais; conferir no Word).
 
 O mesmo caminho vale para os protocolos de peptídeos quando o documento
 chegar (18 títulos mencionados).
+
+## Atualização — Etapa 8 (15/12/2026 noite)
+
+O Word com as fichas completas dos protocolos injetáveis chegou, foi
+conferido contra o resumo (**23/23**, composição de **100 itens** =
+69 visíveis + 31 ocultos) e, com aprovação dela ("importa os 23
+protocolos injetáveis e publica"), os 23 foram importados localmente
+para a aba Injetáveis: busca, filtros por categoria temática e via,
+cards com duração e taxa de sucesso da ficha, página completa com
+composição ligada às fichas (87 itens ligados; 13 casamentos pendentes
+sem link) e vai-e-volta a partir da ficha do ativo injetável, com as
+menções que viraram protocolo completo sem duplicar e as restantes como
+"menções a conferir". Pendências abertas registradas em
+`docs/etapa-8-protocolos-injetaveis.md` (categorias temáticas com 16 em
+"Outros", 38 doses em ampola sem concentração, 13 casamentos, 3 títulos
+mencionados sem protocolo). Peptídeos seguem aguardando o documento
+completo (18 títulos mencionados); Meus Protocolos segue vazio honesto.
