@@ -3,7 +3,11 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Pill, ScrollText } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
-import { buscarProtocolo } from "@/lib/protocolos";
+import {
+  PARAM_CATEGORIA_PROTOCOLO,
+  ROTULO_CATEGORIA_PROTOCOLO,
+  buscarProtocolo,
+} from "@/lib/protocolos";
 
 function Lista({ itens }: { itens: string[] }) {
   if (itens.length === 0) return <p className="nao-informado">Não informado no protocolo.</p>;
@@ -38,8 +42,11 @@ export default async function ProtocoloPage({
           {ativoOrigem.via !== "oral" ? ` (apresentação ${rotuloVia(ativoOrigem.via).toLowerCase()})` : ""}
         </Link>
       ) : (
-        <Link className="voltar" href="/bibliotecas/protocolos">
-          <ArrowLeft size={17} aria-hidden /> Voltar para a Biblioteca de Protocolos
+        <Link
+          className="voltar"
+          href={`/bibliotecas/protocolos?categoria=${PARAM_CATEGORIA_PROTOCOLO[protocolo.categoria_protocolo]}`}
+        >
+          <ArrowLeft size={17} aria-hidden /> Voltar para a Biblioteca de Protocolos ({ROTULO_CATEGORIA_PROTOCOLO[protocolo.categoria_protocolo]})
         </Link>
       )}
 
@@ -50,6 +57,7 @@ export default async function ProtocoloPage({
         </div>
         <div className="ficha-selos">
           <span className="selo selo-categoria">{protocolo.categoria}</span>
+          <span className="selo">{ROTULO_CATEGORIA_PROTOCOLO[protocolo.categoria_protocolo]}</span>
           <span className="selo">{protocolo.forma}</span>
         </div>
       </div>

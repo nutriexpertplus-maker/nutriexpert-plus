@@ -39,7 +39,7 @@ export default function DashboardPage() {
         </section>
         <section className="painel">
           <h2><BookOpen size={20} aria-hidden /> Biblioteca de Ativos</h2>
-          <p>{ATIVOS.length} ativos na base fundida e auditada e {PROTOCOLOS.length} protocolos oficiais, ligados entre si: do ativo você abre o protocolo e volta pela seta de retorno.</p>
+          <p>{ATIVOS.length} ativos na base fundida e auditada e {PROTOCOLOS.length} protocolos orais oficiais, ligados entre si: do ativo você abre o protocolo e volta pela seta de retorno.</p>
           <Link className="link-acao" href="/bibliotecas">Abrir Ativos</Link>{" · "}
           <Link className="link-acao" href="/bibliotecas/protocolos">Abrir Protocolos</Link>
         </section>
