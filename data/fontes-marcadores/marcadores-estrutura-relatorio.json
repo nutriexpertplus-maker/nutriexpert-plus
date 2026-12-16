@@ -1,0 +1,1637 @@
+{
+  "fonte": "Relatório DraLab anexado pela proprietária (9 páginas; tabela de indicadores nas páginas 1-4). Sem valores pessoais: só estrutura, unidades e referências impressas.",
+  "total_marcadores": 92,
+  "grupos": {
+    "Hemograma — série vermelha": 7,
+    "Hemograma — série branca": 10,
+    "Plaquetas e coagulação": 6,
+    "Perfil metabólico / glicêmico": 5,
+    "Cardiovascular / lipídios": 6,
+    "Perfil metabólico": 1,
+    "Renal": 2,
+    "Hepático": 6,
+    "Hepático / ósseo": 1,
+    "Proteínas": 4,
+    "Eletrólitos": 3,
+    "Eletrólitos / mineral": 1,
+    "Ferro / anemia": 2,
+    "Hormônios": 10,
+    "Vitaminas": 4,
+    "Hormônios / adrenal": 2,
+    "Tireoide": 3,
+    "Minerais": 2,
+    "Cardiovascular / metilação": 1,
+    "Intestino / inflamação": 1,
+    "Intestino": 1,
+    "Infeccioso / intestino": 2,
+    "Marcador tumoral": 1,
+    "Imunidade / alergia": 1,
+    "Intestino / fungos": 1,
+    "Fungos / imunidade": 4,
+    "Inflamação": 1,
+    "Intestino / disbiose": 1,
+    "Tireoide / autoimune": 3
+  },
+  "marcadores": [
+    {
+      "nome": "Hemácias",
+      "unidade_no_relatorio": "milhões/mm³",
+      "referencia_ideal_no_relatorio_dralab": "4.0 - 5.0 milhões/mm³",
+      "grupo_sugerido": "Hemograma — série vermelha",
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Hemoglobina",
+      "unidade_no_relatorio": "g/dL",
+      "referencia_ideal_no_relatorio_dralab": "13.5 - 15.5 g/dL",
+      "grupo_sugerido": "Hemograma — série vermelha",
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Hematócrito",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "38 - 44%",
+      "grupo_sugerido": "Hemograma — série vermelha",
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "VCM (volume corpuscular médio)",
+      "unidade_no_relatorio": "fL",
+      "referencia_ideal_no_relatorio_dralab": "85 - 95 fL",
+      "grupo_sugerido": "Hemograma — série vermelha",
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "HCM (hemoglobina corpuscular média)",
+      "unidade_no_relatorio": "pg",
+      "referencia_ideal_no_relatorio_dralab": "29 - 31 pg",
+      "grupo_sugerido": "Hemograma — série vermelha",
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "CHCM",
+      "unidade_no_relatorio": "g/dL",
+      "referencia_ideal_no_relatorio_dralab": "32 - 35 g/dL",
+      "grupo_sugerido": "Hemograma — série vermelha",
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "RDW",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "12.0 - 13.5%",
+      "grupo_sugerido": "Hemograma — série vermelha",
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Leucócitos",
+      "unidade_no_relatorio": "/mm³",
+      "referencia_ideal_no_relatorio_dralab": "5.000 - 7.000/mm³",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Basófilos",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "< 1%",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Eosinófilos",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "1 - 4%",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Mielócitos",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "Ausente",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Metamielócitos",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "Ausente",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Bastões",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "0 - 4%",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Segmentados",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "50 - 65%",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Linfócitos",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "30 - 40%",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Monócitos",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "4 - 8%",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Blastos",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "Ausente",
+      "grupo_sugerido": "Hemograma — série branca",
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Plaquetas",
+      "unidade_no_relatorio": "mil/mm³",
+      "referencia_ideal_no_relatorio_dralab": "200.000 - 350.000/mm³",
+      "grupo_sugerido": "Plaquetas e coagulação",
+      "capitulo_livro_vol1": "As plaquetas",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "dha-vegetal",
+          "nome": "DHA vegetal",
+          "via": "oral"
+        },
+        {
+          "id": "omega-3",
+          "nome": "Ômega 3",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-e",
+          "nome": "Vitamina E",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "TAP (tempo de protrombina)",
+      "unidade_no_relatorio": "segundos",
+      "referencia_ideal_no_relatorio_dralab": "12 - 13 segundos",
+      "grupo_sugerido": "Plaquetas e coagulação",
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar no livro)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Atividade da protrombina",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "70 - 120 %",
+      "grupo_sugerido": "Plaquetas e coagulação",
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "INR",
+      "unidade_no_relatorio": "—",
+      "referencia_ideal_no_relatorio_dralab": "1.0",
+      "grupo_sugerido": "Plaquetas e coagulação",
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Padrão do dia (TAP)",
+      "unidade_no_relatorio": "segundos",
+      "referencia_ideal_no_relatorio_dralab": "12 - 13 segundos",
+      "grupo_sugerido": "Plaquetas e coagulação",
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "PTT (tempo de tromboplastina)",
+      "unidade_no_relatorio": "segundos",
+      "referencia_ideal_no_relatorio_dralab": "28 - 33 segundos",
+      "grupo_sugerido": "Plaquetas e coagulação",
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Glicose",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "75 - 85 mg/dL",
+      "grupo_sugerido": "Perfil metabólico / glicêmico",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "acido-alfa-lipoico",
+          "nome": "Ácido alfa lipóico",
+          "via": "oral"
+        },
+        {
+          "id": "berberina",
+          "nome": "Berberina",
+          "via": "oral"
+        },
+        {
+          "id": "canela",
+          "nome": "Canela",
+          "via": "oral"
+        },
+        {
+          "id": "go-bhb",
+          "nome": "Go BHB",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio",
+          "nome": "Magnésio",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-citrato",
+          "nome": "Magnésio Citrato",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-dimalato",
+          "nome": "Magnésio dimalato",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-glicina",
+          "nome": "Magnésio glicina",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-quelado",
+          "nome": "Magnésio quelado",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-treonato",
+          "nome": "Magnésio treonato",
+          "via": "oral"
+        },
+        {
+          "id": "picolinato-de-cromo",
+          "nome": "Picolinato de cromo",
+          "via": "oral"
+        },
+        {
+          "id": "cromo-injetavel",
+          "nome": "Cromo",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Colesterol total",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 180 mg/dL",
+      "grupo_sugerido": "Cardiovascular / lipídios",
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "berberina",
+          "nome": "Berberina",
+          "via": "oral"
+        },
+        {
+          "id": "dha-vegetal",
+          "nome": "DHA vegetal",
+          "via": "oral"
+        },
+        {
+          "id": "omega-3",
+          "nome": "Ômega 3",
+          "via": "oral"
+        },
+        {
+          "id": "psyllium",
+          "nome": "Psyllium",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-b3",
+          "nome": "Vitamina B3",
+          "via": "oral"
+        },
+        {
+          "id": "wellmune",
+          "nome": "Wellmune",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "HDL-colesterol",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "> 60 mg/dL",
+      "grupo_sugerido": "Cardiovascular / lipídios",
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Colesterol LDL",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 100 mg/dL",
+      "grupo_sugerido": "Cardiovascular / lipídios",
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "berberina",
+          "nome": "Berberina",
+          "via": "oral"
+        },
+        {
+          "id": "dha-vegetal",
+          "nome": "DHA vegetal",
+          "via": "oral"
+        },
+        {
+          "id": "omega-3",
+          "nome": "Ômega 3",
+          "via": "oral"
+        },
+        {
+          "id": "psyllium",
+          "nome": "Psyllium",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Colesterol não-HDL",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 130 mg/dL",
+      "grupo_sugerido": "Cardiovascular / lipídios",
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Triglicerídeos",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 80 mg/dL",
+      "grupo_sugerido": "Cardiovascular / lipídios",
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "berberina",
+          "nome": "Berberina",
+          "via": "oral"
+        },
+        {
+          "id": "dha-vegetal",
+          "nome": "DHA vegetal",
+          "via": "oral"
+        },
+        {
+          "id": "omega-3",
+          "nome": "Ômega 3",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Colesterol VLDL",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 30 mg/dL",
+      "grupo_sugerido": "Cardiovascular / lipídios",
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Ácido úrico",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 5.5 mg/dL",
+      "grupo_sugerido": "Perfil metabólico",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "quercetina",
+          "nome": "Quercetina",
+          "via": "oral"
+        },
+        {
+          "id": "rutina",
+          "nome": "Rutina",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-c",
+          "nome": "Vitamina C",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-c-revestida",
+          "nome": "Vitamina C revestida",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Ureia (soro)",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "10 - 35 mg/dL",
+      "grupo_sugerido": "Renal",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Creatinina",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 1.0 mg/dL",
+      "grupo_sugerido": "Renal",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "creatina",
+          "nome": "Creatina",
+          "via": "oral"
+        },
+        {
+          "id": "creatina-monohidratada",
+          "nome": "Creatina monohidratada",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "TGO (AST)",
+      "unidade_no_relatorio": "U/L",
+      "referencia_ideal_no_relatorio_dralab": "< 25 U/L",
+      "grupo_sugerido": "Hepático",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "cardo-mariano",
+          "nome": "Cardo mariano",
+          "via": "oral"
+        },
+        {
+          "id": "cisteina",
+          "nome": "Cisteína",
+          "via": "oral"
+        },
+        {
+          "id": "echinacea-purpurea",
+          "nome": "Echinacea purpurea",
+          "via": "oral"
+        },
+        {
+          "id": "glucosamina",
+          "nome": "Glucosamina",
+          "via": "oral"
+        },
+        {
+          "id": "melatonina",
+          "nome": "Melatonina",
+          "via": "oral"
+        },
+        {
+          "id": "n-acetil-glucosamina",
+          "nome": "N-acetil glucosamina",
+          "via": "oral"
+        },
+        {
+          "id": "n-acetilcisteina",
+          "nome": "N-AcetilCisteína",
+          "via": "oral"
+        },
+        {
+          "id": "nutricolin",
+          "nome": "Nutricolin",
+          "via": "oral"
+        },
+        {
+          "id": "rutina",
+          "nome": "Rutina",
+          "via": "oral"
+        },
+        {
+          "id": "silimarina",
+          "nome": "Silimarina",
+          "via": "oral"
+        },
+        {
+          "id": "testofen",
+          "nome": "Testofen",
+          "via": "oral"
+        },
+        {
+          "id": "tirosina",
+          "nome": "Tirosina",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "TGP (ALT)",
+      "unidade_no_relatorio": "U/L",
+      "referencia_ideal_no_relatorio_dralab": "< 30 U/L",
+      "grupo_sugerido": "Hepático",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "cardo-mariano",
+          "nome": "Cardo mariano",
+          "via": "oral"
+        },
+        {
+          "id": "cisteina",
+          "nome": "Cisteína",
+          "via": "oral"
+        },
+        {
+          "id": "echinacea-purpurea",
+          "nome": "Echinacea purpurea",
+          "via": "oral"
+        },
+        {
+          "id": "glucosamina",
+          "nome": "Glucosamina",
+          "via": "oral"
+        },
+        {
+          "id": "melatonina",
+          "nome": "Melatonina",
+          "via": "oral"
+        },
+        {
+          "id": "n-acetil-glucosamina",
+          "nome": "N-acetil glucosamina",
+          "via": "oral"
+        },
+        {
+          "id": "n-acetilcisteina",
+          "nome": "N-AcetilCisteína",
+          "via": "oral"
+        },
+        {
+          "id": "nutricolin",
+          "nome": "Nutricolin",
+          "via": "oral"
+        },
+        {
+          "id": "rutina",
+          "nome": "Rutina",
+          "via": "oral"
+        },
+        {
+          "id": "silimarina",
+          "nome": "Silimarina",
+          "via": "oral"
+        },
+        {
+          "id": "testofen",
+          "nome": "Testofen",
+          "via": "oral"
+        },
+        {
+          "id": "tirosina",
+          "nome": "Tirosina",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Gama GT",
+      "unidade_no_relatorio": "U/L",
+      "referencia_ideal_no_relatorio_dralab": "< 30 U/L",
+      "grupo_sugerido": "Hepático",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "cardo-mariano",
+          "nome": "Cardo mariano",
+          "via": "oral"
+        },
+        {
+          "id": "cisteina",
+          "nome": "Cisteína",
+          "via": "oral"
+        },
+        {
+          "id": "echinacea-purpurea",
+          "nome": "Echinacea purpurea",
+          "via": "oral"
+        },
+        {
+          "id": "n-acetilcisteina",
+          "nome": "N-AcetilCisteína",
+          "via": "oral"
+        },
+        {
+          "id": "nutricolin",
+          "nome": "Nutricolin",
+          "via": "oral"
+        },
+        {
+          "id": "rutina",
+          "nome": "Rutina",
+          "via": "oral"
+        },
+        {
+          "id": "silimarina",
+          "nome": "Silimarina",
+          "via": "oral"
+        },
+        {
+          "id": "testofen",
+          "nome": "Testofen",
+          "via": "oral"
+        },
+        {
+          "id": "glutationa-reduzida",
+          "nome": "Glutationa reduzida",
+          "via": "injetavel"
+        },
+        {
+          "id": "n-acetilcisteina--injetavel",
+          "nome": "N-Acetilcisteína (NAC)",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Fosfatase alcalina",
+      "unidade_no_relatorio": "U/L",
+      "referencia_ideal_no_relatorio_dralab": "50 - 100 U/L",
+      "grupo_sugerido": "Hepático / ósseo",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Bilirrubina total",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 1.0 mg/dL",
+      "grupo_sugerido": "Hepático",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Bilirrubina direta",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 0.3 mg/dL",
+      "grupo_sugerido": "Hepático",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Bilirrubina indireta",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 0.8 mg/dL",
+      "grupo_sugerido": "Hepático",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Proteínas totais",
+      "unidade_no_relatorio": "g/dL",
+      "referencia_ideal_no_relatorio_dralab": "6.8 - 7.8 g/dL",
+      "grupo_sugerido": "Proteínas",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Albumina",
+      "unidade_no_relatorio": "g/dL",
+      "referencia_ideal_no_relatorio_dralab": "4.2 - 4.8 g/dL",
+      "grupo_sugerido": "Proteínas",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Globulinas",
+      "unidade_no_relatorio": "g/dL",
+      "referencia_ideal_no_relatorio_dralab": "2.0 - 3.5 g/dL",
+      "grupo_sugerido": "Proteínas",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Relação A/G",
+      "unidade_no_relatorio": "—",
+      "referencia_ideal_no_relatorio_dralab": "1.5 - 2.2",
+      "grupo_sugerido": "Proteínas",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Sódio",
+      "unidade_no_relatorio": "mEq/L (ref. em mmol/L)",
+      "referencia_ideal_no_relatorio_dralab": "135 - 142 mmol/L",
+      "grupo_sugerido": "Eletrólitos",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Potássio (sangue)",
+      "unidade_no_relatorio": "mEq/L",
+      "referencia_ideal_no_relatorio_dralab": "4.0 - 4.8 mEq/L",
+      "grupo_sugerido": "Eletrólitos",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Cálcio (soro)",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "9.2 - 10.0 mg/dL",
+      "grupo_sugerido": "Eletrólitos / mineral",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "acido-folinico",
+          "nome": "Ácido folínico",
+          "via": "oral"
+        },
+        {
+          "id": "boro-quelado",
+          "nome": "Boro quelado",
+          "via": "oral"
+        },
+        {
+          "id": "calcio-citrato",
+          "nome": "Cálcio citrato",
+          "via": "oral"
+        },
+        {
+          "id": "calcio-d-glucarato",
+          "nome": "Cálcio D-glucarato",
+          "via": "oral"
+        },
+        {
+          "id": "calcio-quelado",
+          "nome": "Cálcio quelado",
+          "via": "oral"
+        },
+        {
+          "id": "go-bhb",
+          "nome": "Go BHB",
+          "via": "oral"
+        },
+        {
+          "id": "metilfolato",
+          "nome": "Metilfolato",
+          "via": "oral"
+        },
+        {
+          "id": "pantotenato-de-calcio",
+          "nome": "Pantotenato de cálcio",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-b5",
+          "nome": "Vitamina B5",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-c",
+          "nome": "Vitamina C",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-d",
+          "nome": "Vitamina D",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-d3",
+          "nome": "Vitamina D3",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Hemoglobina glicada (A1c)",
+      "unidade_no_relatorio": "%",
+      "referencia_ideal_no_relatorio_dralab": "4.8 - 5.2%",
+      "grupo_sugerido": "Perfil metabólico / glicêmico",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "acido-alfa-lipoico",
+          "nome": "Ácido alfa lipóico",
+          "via": "oral"
+        },
+        {
+          "id": "berberina",
+          "nome": "Berberina",
+          "via": "oral"
+        },
+        {
+          "id": "picolinato-de-cromo",
+          "nome": "Picolinato de cromo",
+          "via": "oral"
+        },
+        {
+          "id": "cromo-injetavel",
+          "nome": "Cromo",
+          "via": "injetavel"
+        },
+        {
+          "id": "acido-alfa-lipoico--injetavel",
+          "nome": "Ácido alfa-lipóico",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Glicose estimada média",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "< 100 mg/dL",
+      "grupo_sugerido": "Perfil metabólico / glicêmico",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Ferro sérico",
+      "unidade_no_relatorio": "µg/dL",
+      "referencia_ideal_no_relatorio_dralab": "80 - 130 µg/dL",
+      "grupo_sugerido": "Ferro / anemia",
+      "capitulo_livro_vol1": "Anemia",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "ferro-bisglicinato",
+          "nome": "Ferro bisglicinato",
+          "via": "oral"
+        },
+        {
+          "id": "ferro-quelado",
+          "nome": "Ferro quelado",
+          "via": "oral"
+        },
+        {
+          "id": "ferro-injetavel-ev",
+          "nome": "Ferro (sacarato / carboximaltose férrica)",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Testosterona",
+      "unidade_no_relatorio": "ng/dL",
+      "referencia_ideal_no_relatorio_dralab": "40 - 60 ng/dL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário do vol. 1 (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "ashwagandha",
+          "nome": "Ashwagandha",
+          "via": "oral"
+        },
+        {
+          "id": "maca-peruana",
+          "nome": "Maca peruana",
+          "via": "oral"
+        },
+        {
+          "id": "tribulus-terrestris",
+          "nome": "Tribulus terrestris",
+          "via": "oral"
+        },
+        {
+          "id": "vinitrox",
+          "nome": "Vinitrox",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-d",
+          "nome": "Vitamina D",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-d3",
+          "nome": "Vitamina D3",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-carnosina",
+          "nome": "Zinco carnosina",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-quelado",
+          "nome": "Zinco quelado",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-injetavel",
+          "nome": "Zinco",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Vitamina B12",
+      "unidade_no_relatorio": "pg/mL",
+      "referencia_ideal_no_relatorio_dralab": "600 - 900 pg/mL",
+      "grupo_sugerido": "Vitaminas",
+      "capitulo_livro_vol1": "Anemia (B12) / perfil metabólico",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "metilcobalamina",
+          "nome": "Metilcobalamina",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-b12",
+          "nome": "Vitamina B12",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Vitamina C",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "1.5 - 2.0 mg/dL",
+      "grupo_sugerido": "Vitaminas",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "vitamina-c",
+          "nome": "Vitamina C",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-c-revestida",
+          "nome": "Vitamina C revestida",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Cortisol basal",
+      "unidade_no_relatorio": "µg/dL",
+      "referencia_ideal_no_relatorio_dralab": "15 - 20 µg/dL (jejum, 8h)",
+      "grupo_sugerido": "Hormônios / adrenal",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "ashwagandha",
+          "nome": "Ashwagandha",
+          "via": "oral"
+        },
+        {
+          "id": "fosfatidilserina",
+          "nome": "Fosfatidilserina",
+          "via": "oral"
+        },
+        {
+          "id": "go-bhb",
+          "nome": "Go BHB",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio",
+          "nome": "Magnésio",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-citrato",
+          "nome": "Magnésio Citrato",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-dimalato",
+          "nome": "Magnésio dimalato",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-glicina",
+          "nome": "Magnésio glicina",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-quelado",
+          "nome": "Magnésio quelado",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-treonato",
+          "nome": "Magnésio treonato",
+          "via": "oral"
+        },
+        {
+          "id": "rhodiola-rosea",
+          "nome": "Rhodiola rosea",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "TSH ultrassensível",
+      "unidade_no_relatorio": "µIU/mL",
+      "referencia_ideal_no_relatorio_dralab": "0.5 - 2.0 µIU/mL",
+      "grupo_sugerido": "Tireoide",
+      "capitulo_livro_vol1": "Perfil metabólico (tireoide no final do livro)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "i-plus",
+          "nome": "I-Plus",
+          "via": "oral"
+        },
+        {
+          "id": "iodo",
+          "nome": "Iodo",
+          "via": "oral"
+        },
+        {
+          "id": "selenio",
+          "nome": "Selênio",
+          "via": "oral"
+        },
+        {
+          "id": "selenio-quelado",
+          "nome": "Selênio Quelado",
+          "via": "oral"
+        },
+        {
+          "id": "tirosina",
+          "nome": "Tirosina",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-carnosina",
+          "nome": "Zinco carnosina",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-quelado",
+          "nome": "Zinco quelado",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-injetavel",
+          "nome": "Zinco",
+          "via": "injetavel"
+        },
+        {
+          "id": "tirosina--injetavel",
+          "nome": "L-Tirosina",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "T4 livre",
+      "unidade_no_relatorio": "ng/dL",
+      "referencia_ideal_no_relatorio_dralab": "1.2 - 1.6 ng/dL",
+      "grupo_sugerido": "Tireoide",
+      "capitulo_livro_vol1": "Perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Estradiol",
+      "unidade_no_relatorio": "pg/mL",
+      "referencia_ideal_no_relatorio_dralab": "15 - 350 pg/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Estrona",
+      "unidade_no_relatorio": "pg/mL",
+      "referencia_ideal_no_relatorio_dralab": "10 - 60 pg/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "FSH (hormônio folículo-estimulante)",
+      "unidade_no_relatorio": "mUI/mL",
+      "referencia_ideal_no_relatorio_dralab": "4 - 8 mUI/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "LH (hormônio luteinizante)",
+      "unidade_no_relatorio": "mUI/mL",
+      "referencia_ideal_no_relatorio_dralab": "4 - 10 mUI/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Progesterona",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "0.2 - 1.5 ng/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Prolactina",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "8 - 15 ng/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Di-hidrotestosterona (DHT)",
+      "unidade_no_relatorio": "pg/mL",
+      "referencia_ideal_no_relatorio_dralab": "20 - 50 pg/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Androstenediona",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "0.3 - 3.0 ng/mL",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "SHBG",
+      "unidade_no_relatorio": "nmol/L",
+      "referencia_ideal_no_relatorio_dralab": "40 - 60 nmol/L",
+      "grupo_sugerido": "Hormônios",
+      "capitulo_livro_vol1": "Cardiovascular (SHBG citado) / hormônios",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "DHEA-S (sulfato de dehidroepiandrosterona)",
+      "unidade_no_relatorio": "µg/dL",
+      "referencia_ideal_no_relatorio_dralab": "250 - 400 µg/dL",
+      "grupo_sugerido": "Hormônios / adrenal",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Cloretos (soro)",
+      "unidade_no_relatorio": "mEq/L",
+      "referencia_ideal_no_relatorio_dralab": "98 - 107 mEq/L",
+      "grupo_sugerido": "Eletrólitos",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Magnésio",
+      "unidade_no_relatorio": "mg/dL",
+      "referencia_ideal_no_relatorio_dralab": "2.2 - 2.6 mg/dL",
+      "grupo_sugerido": "Minerais",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "go-bhb",
+          "nome": "Go BHB",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio",
+          "nome": "Magnésio",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-citrato",
+          "nome": "Magnésio Citrato",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-dimalato",
+          "nome": "Magnésio dimalato",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-glicina",
+          "nome": "Magnésio glicina",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-quelado",
+          "nome": "Magnésio quelado",
+          "via": "oral"
+        },
+        {
+          "id": "magnesio-treonato",
+          "nome": "Magnésio treonato",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Ferritina sérica",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "80 - 150 ng/mL",
+      "grupo_sugerido": "Ferro / anemia",
+      "capitulo_livro_vol1": "Anemia / perfil metabólico",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "ferro-bisglicinato",
+          "nome": "Ferro bisglicinato",
+          "via": "oral"
+        },
+        {
+          "id": "ferro-quelado",
+          "nome": "Ferro quelado",
+          "via": "oral"
+        },
+        {
+          "id": "ferro-injetavel-ev",
+          "nome": "Ferro (sacarato / carboximaltose férrica)",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Homocisteína",
+      "unidade_no_relatorio": "µmol/L",
+      "referencia_ideal_no_relatorio_dralab": "< 9 µmol/L",
+      "grupo_sugerido": "Cardiovascular / metilação",
+      "capitulo_livro_vol1": "Cardiovascular / perfil metabólico",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "metilcobalamina",
+          "nome": "Metilcobalamina",
+          "via": "oral"
+        },
+        {
+          "id": "metilfolato",
+          "nome": "Metilfolato",
+          "via": "oral"
+        },
+        {
+          "id": "piridoxal-5-fosfato",
+          "nome": "Piridoxal 5-fosfato",
+          "via": "oral"
+        },
+        {
+          "id": "riboflavina",
+          "nome": "Riboflavina",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-b12",
+          "nome": "Vitamina B12",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-b2",
+          "nome": "Vitamina B2",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-b6",
+          "nome": "Vitamina B6",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Zinco",
+      "unidade_no_relatorio": "µg/dL",
+      "referencia_ideal_no_relatorio_dralab": "90 - 110 µg/dL",
+      "grupo_sugerido": "Minerais",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "zinco-carnosina",
+          "nome": "Zinco carnosina",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-quelado",
+          "nome": "Zinco quelado",
+          "via": "oral"
+        },
+        {
+          "id": "zinco-injetavel",
+          "nome": "Zinco",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Peptídeo C",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "0.8 - 3.1 ng/mL",
+      "grupo_sugerido": "Perfil metabólico / glicêmico",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Ácido fólico",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "10 - 20 ng/mL",
+      "grupo_sugerido": "Vitaminas",
+      "capitulo_livro_vol1": "Anemia (folato)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "acido-folinico",
+          "nome": "Ácido folínico",
+          "via": "oral"
+        },
+        {
+          "id": "metilfolato",
+          "nome": "Metilfolato",
+          "via": "oral"
+        },
+        {
+          "id": "acido-folico",
+          "nome": "Ácido fólico (Vitamina B9)",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Vitamina D3 25-hidroxi",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "60 - 80 ng/mL",
+      "grupo_sugerido": "Vitaminas",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar) — demo NutriExpert usa funcional 50-70",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "vitamina-d",
+          "nome": "Vitamina D",
+          "via": "oral"
+        },
+        {
+          "id": "vitamina-d3",
+          "nome": "Vitamina D3",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Insulina basal",
+      "unidade_no_relatorio": "µIU/mL",
+      "referencia_ideal_no_relatorio_dralab": "2.0 - 5.0 µIU/mL",
+      "grupo_sugerido": "Perfil metabólico / glicêmico",
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "berberina",
+          "nome": "Berberina",
+          "via": "oral"
+        },
+        {
+          "id": "inositol",
+          "nome": "Inositol",
+          "via": "oral"
+        },
+        {
+          "id": "picolinato-de-cromo",
+          "nome": "Picolinato de cromo",
+          "via": "oral"
+        },
+        {
+          "id": "cromo-injetavel",
+          "nome": "Cromo",
+          "via": "injetavel"
+        },
+        {
+          "id": "mic",
+          "nome": "MIC",
+          "via": "injetavel"
+        }
+      ]
+    },
+    {
+      "nome": "Calprotectina fecal",
+      "unidade_no_relatorio": "µg/g",
+      "referencia_ideal_no_relatorio_dralab": "< 50 µg/g",
+      "grupo_sugerido": "Intestino / inflamação",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "beta-glucana",
+          "nome": "Beta glucana",
+          "via": "oral"
+        },
+        {
+          "id": "bifidobacterium-longum",
+          "nome": "Bifidobacterium longum",
+          "via": "oral"
+        },
+        {
+          "id": "glutamina",
+          "nome": "Glutamina",
+          "via": "oral"
+        },
+        {
+          "id": "imunel",
+          "nome": "Imunel",
+          "via": "oral"
+        },
+        {
+          "id": "l-teanina",
+          "nome": "L-Teanina",
+          "via": "oral"
+        },
+        {
+          "id": "saccharomyces-boulardii",
+          "nome": "Saccharomyces boulardii",
+          "via": "oral"
+        },
+        {
+          "id": "wellmune",
+          "nome": "Wellmune",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Sangue oculto, pesquisa",
+      "unidade_no_relatorio": "qualitativo",
+      "referencia_ideal_no_relatorio_dralab": "Negativo",
+      "grupo_sugerido": "Intestino",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Helicobacter pylori IgG",
+      "unidade_no_relatorio": "UR/mL",
+      "referencia_ideal_no_relatorio_dralab": "< 10 UR/mL",
+      "grupo_sugerido": "Infeccioso / intestino",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Enolase neuronal específica",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "< 16 ng/mL",
+      "grupo_sugerido": "Marcador tumoral",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "IgE total",
+      "unidade_no_relatorio": "UI/mL",
+      "referencia_ideal_no_relatorio_dralab": "< 50 UI/mL",
+      "grupo_sugerido": "Imunidade / alergia",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "bifidobacterium-longum",
+          "nome": "Bifidobacterium longum",
+          "via": "oral"
+        },
+        {
+          "id": "quercetina",
+          "nome": "Quercetina",
+          "via": "oral"
+        },
+        {
+          "id": "rutina",
+          "nome": "Rutina",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Pesquisa de fungos",
+      "unidade_no_relatorio": "qualitativo",
+      "referencia_ideal_no_relatorio_dralab": "Negativo",
+      "grupo_sugerido": "Intestino / fungos",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "bifidobacterium-longum",
+          "nome": "Bifidobacterium longum",
+          "via": "oral"
+        },
+        {
+          "id": "go-mct",
+          "nome": "Go MCT",
+          "via": "oral"
+        },
+        {
+          "id": "mucosave",
+          "nome": "Mucosave",
+          "via": "oral"
+        },
+        {
+          "id": "oli-ola",
+          "nome": "Oli-Ola",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Anticorpos IgM anti-Candida albicans",
+      "unidade_no_relatorio": "qualitativo",
+      "referencia_ideal_no_relatorio_dralab": "Negativo",
+      "grupo_sugerido": "Fungos / imunidade",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Título IgM anti-Candida albicans",
+      "unidade_no_relatorio": "título",
+      "referencia_ideal_no_relatorio_dralab": "Negativo",
+      "grupo_sugerido": "Fungos / imunidade",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Candida albicans IgG, anticorpos anti",
+      "unidade_no_relatorio": "NTU",
+      "referencia_ideal_no_relatorio_dralab": "< 20 NTU",
+      "grupo_sugerido": "Fungos / imunidade",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Anticorpos IgA anti-Helicobacter pylori",
+      "unidade_no_relatorio": "índice",
+      "referencia_ideal_no_relatorio_dralab": "< 1.0",
+      "grupo_sugerido": "Infeccioso / intestino",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Fator de necrose tumoral (TNF)",
+      "unidade_no_relatorio": "pg/mL",
+      "referencia_ideal_no_relatorio_dralab": "< 8 pg/mL",
+      "grupo_sugerido": "Inflamação",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Indican, pesquisa",
+      "unidade_no_relatorio": "qualitativo",
+      "referencia_ideal_no_relatorio_dralab": "Negativo",
+      "grupo_sugerido": "Intestino / disbiose",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": [
+        {
+          "id": "bifidobacterium-longum",
+          "nome": "Bifidobacterium longum",
+          "via": "oral"
+        },
+        {
+          "id": "glutamina",
+          "nome": "Glutamina",
+          "via": "oral"
+        },
+        {
+          "id": "l-teanina",
+          "nome": "L-Teanina",
+          "via": "oral"
+        }
+      ]
+    },
+    {
+      "nome": "Candida albicans IgA, anticorpos anti",
+      "unidade_no_relatorio": "NTU",
+      "referencia_ideal_no_relatorio_dralab": "< 11 NTU",
+      "grupo_sugerido": "Fungos / imunidade",
+      "capitulo_livro_vol1": "Fora do sumário",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "T3 total",
+      "unidade_no_relatorio": "ng/mL",
+      "referencia_ideal_no_relatorio_dralab": "0.8 - 2.0 ng/mL",
+      "grupo_sugerido": "Tireoide",
+      "capitulo_livro_vol1": "Perfil metabólico (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "TRAb (anticorpo antirreceptor de TSH)",
+      "unidade_no_relatorio": "UI/L",
+      "referencia_ideal_no_relatorio_dralab": "< 1.0 UI/L",
+      "grupo_sugerido": "Tireoide / autoimune",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Anti-TPO (tireoperoxidase)",
+      "unidade_no_relatorio": "UI/mL",
+      "referencia_ideal_no_relatorio_dralab": "< 10 UI/mL",
+      "grupo_sugerido": "Tireoide / autoimune",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    },
+    {
+      "nome": "Anticorpo antitireoglobulina",
+      "unidade_no_relatorio": "UI/mL",
+      "referencia_ideal_no_relatorio_dralab": "< 20 UI/mL",
+      "grupo_sugerido": "Tireoide / autoimune",
+      "capitulo_livro_vol1": "Fora do sumário (confirmar)",
+      "ativos_relacionados_candidatos": []
+    }
+  ]
+}

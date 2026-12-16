@@ -67,6 +67,16 @@ Tudo nas contas da proprietária do sistema.
   `docs/etapa-8-protocolos-injetaveis.md` e
   `docs/etapa-9-protocolos-peptideos.md`.
 
+- **Biblioteca de Marcadores** (`/bibliotecas/marcadores`, Fase A da
+  análise de exames): 92 marcadores laboratoriais em
+  `data/marcadores.json` (script `scripts/gerar-marcadores.py`, fonte
+  em `data/fontes-marcadores/`), com busca por nome/sinônimo, filtro
+  por grupo, painel de faixas funcionais pendentes (91 de 92) e ficha
+  com "Testar um valor" em barrinha por quartis. Faixa funcional só
+  onde a proprietária já definiu (Vitamina D 50–70 ng/mL, laboratorial
+  30–100); a referência impressa no relatório anexado fica marcada
+  "a confirmar" e não vira faixa. Registro em
+  `docs/fase-a-banco-marcadores.md`.
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada

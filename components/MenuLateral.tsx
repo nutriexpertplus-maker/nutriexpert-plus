@@ -9,7 +9,16 @@ import { createClient } from "@/lib/supabase/client";
 const ITENS = [
   { rotulo: "Dashboard", href: "/dashboard", Icone: LayoutDashboard },
   { rotulo: "Pacientes", href: "/pacientes", Icone: Users },
-  { rotulo: "Bibliotecas", href: "/bibliotecas", Icone: BookOpen },
+  {
+    rotulo: "Bibliotecas",
+    href: "/bibliotecas",
+    Icone: BookOpen,
+    subitens: [
+      { rotulo: "Ativos", href: "/bibliotecas" },
+      { rotulo: "Protocolos", href: "/bibliotecas/protocolos" },
+      { rotulo: "Marcadores", href: "/bibliotecas/marcadores" },
+    ],
+  },
   { rotulo: "Estoque", href: "/estoque", Icone: Package },
   { rotulo: "Configurações", href: "/configuracoes", Icone: Settings },
   { rotulo: "Tutorial", href: "/tutorial", Icone: GraduationCap },
@@ -40,12 +49,37 @@ export default function MenuLateral({ email }: { email: string }) {
         </button>
       </div>
       <nav className="menu-nav">
-        {ITENS.map(({ rotulo, href, Icone }) => {
+        {ITENS.map((item) => {
+          const { rotulo, href, Icone } = item;
           const ativo = pathname === href || pathname.startsWith(`${href}/`);
+          const subitens = "subitens" in item ? item.subitens : undefined;
           return (
-            <Link key={href} href={href} className={`menu-item${ativo ? " ativo" : ""}`} onClick={() => setAberto(false)}>
-              <Icone size={19} aria-hidden />{rotulo}
-            </Link>
+            <div key={href}>
+              <Link href={href} className={`menu-item${ativo && !subitens ? " ativo" : ""}`} onClick={() => setAberto(false)}>
+                <Icone size={19} aria-hidden />{rotulo}
+              </Link>
+              {subitens && (
+                <div className="menu-subitens">
+                  {subitens.map((sub) => {
+                    const subAtivo =
+                      sub.href === "/bibliotecas"
+                        ? pathname === "/bibliotecas" || pathname.startsWith("/bibliotecas/ativos")
+                        : pathname === sub.href || pathname.startsWith(`${sub.href}/`);
+                    return (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        className={`menu-subitem${subAtivo ? " ativo" : ""}`}
+                        aria-current={subAtivo ? "page" : undefined}
+                        onClick={() => setAberto(false)}
+                      >
+                        {sub.rotulo}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           );
         })}
       </nav>

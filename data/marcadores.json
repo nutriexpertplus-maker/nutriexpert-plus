@@ -1,0 +1,2596 @@
+{
+  "descricao": "Banco de marcadores laboratoriais do NutriExpert (Fase A). Estrutura dos 92 marcadores do relatório anexado pela proprietária, sem valores pessoais. Faixa funcional só onde ela já definiu (Vitamina D 50–70 ng/mL); as demais aguardam definição clínica com fonte.",
+  "total": 92,
+  "marcadores": [
+    {
+      "id": "chcm",
+      "nome": "CHCM",
+      "sinonimos": [
+        "MCHC",
+        "Concentração de hemoglobina corpuscular média"
+      ],
+      "grupo": "Hemograma — série vermelha",
+      "unidade_padrao": "g/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "32 - 35 g/dL",
+        "tipo": "faixa",
+        "min": 32.0,
+        "max": 35.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "hcm",
+      "nome": "HCM (hemoglobina corpuscular média)",
+      "sinonimos": [
+        "HCM",
+        "MCH",
+        "Hemoglobina corpuscular média"
+      ],
+      "grupo": "Hemograma — série vermelha",
+      "unidade_padrao": "pg",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "29 - 31 pg",
+        "tipo": "faixa",
+        "min": 29.0,
+        "max": 31.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "hematocrito",
+      "nome": "Hematócrito",
+      "sinonimos": [
+        "Ht",
+        "HCT"
+      ],
+      "grupo": "Hemograma — série vermelha",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "38 - 44%",
+        "tipo": "faixa",
+        "min": 38.0,
+        "max": 44.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "hemoglobina",
+      "nome": "Hemoglobina",
+      "sinonimos": [
+        "Hb",
+        "HGB"
+      ],
+      "grupo": "Hemograma — série vermelha",
+      "unidade_padrao": "g/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "13.5 - 15.5 g/dL",
+        "tipo": "faixa",
+        "min": 13.5,
+        "max": 15.5,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "hemacias",
+      "nome": "Hemácias",
+      "sinonimos": [
+        "Eritrócitos",
+        "Glóbulos vermelhos",
+        "RBC"
+      ],
+      "grupo": "Hemograma — série vermelha",
+      "unidade_padrao": "milhões/mm³",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "4.0 - 5.0 milhões/mm³",
+        "tipo": "faixa",
+        "min": 4.0,
+        "max": 5.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "rdw",
+      "nome": "RDW",
+      "sinonimos": [
+        "Amplitude de distribuição dos eritrócitos"
+      ],
+      "grupo": "Hemograma — série vermelha",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "12.0 - 13.5%",
+        "tipo": "faixa",
+        "min": 12.0,
+        "max": 13.5,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "vcm",
+      "nome": "VCM (volume corpuscular médio)",
+      "sinonimos": [
+        "VCM",
+        "MCV",
+        "Volume corpuscular médio"
+      ],
+      "grupo": "Hemograma — série vermelha",
+      "unidade_padrao": "fL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "85 - 95 fL",
+        "tipo": "faixa",
+        "min": 85.0,
+        "max": 95.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "O hemograma / Anemia",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "bastoes",
+      "nome": "Bastões",
+      "sinonimos": [
+        "Neutrófilos bastonetes",
+        "Bastonetes"
+      ],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "0 - 4%",
+        "tipo": "faixa",
+        "min": 0.0,
+        "max": 4.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "basofilos",
+      "nome": "Basófilos",
+      "sinonimos": [],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 1%",
+        "tipo": "limite",
+        "max": 1.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "blastos",
+      "nome": "Blastos",
+      "sinonimos": [],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Ausente",
+        "tipo": "qualitativo",
+        "esperado": "Ausente",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "eosinofilos",
+      "nome": "Eosinófilos",
+      "sinonimos": [],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "1 - 4%",
+        "tipo": "faixa",
+        "min": 1.0,
+        "max": 4.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "leucocitos",
+      "nome": "Leucócitos",
+      "sinonimos": [
+        "Glóbulos brancos",
+        "WBC"
+      ],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "/mm³",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "5.000 - 7.000/mm³",
+        "tipo": "faixa",
+        "min": 5000.0,
+        "max": 7000.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "linfocitos",
+      "nome": "Linfócitos",
+      "sinonimos": [],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "30 - 40%",
+        "tipo": "faixa",
+        "min": 30.0,
+        "max": 40.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "metamielocitos",
+      "nome": "Metamielócitos",
+      "sinonimos": [],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Ausente",
+        "tipo": "qualitativo",
+        "esperado": "Ausente",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "mielocitos",
+      "nome": "Mielócitos",
+      "sinonimos": [],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Ausente",
+        "tipo": "qualitativo",
+        "esperado": "Ausente",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "monocitos",
+      "nome": "Monócitos",
+      "sinonimos": [],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "4 - 8%",
+        "tipo": "faixa",
+        "min": 4.0,
+        "max": 8.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "segmentados",
+      "nome": "Segmentados",
+      "sinonimos": [
+        "Neutrófilos segmentados"
+      ],
+      "grupo": "Hemograma — série branca",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "50 - 65%",
+        "tipo": "faixa",
+        "min": 50.0,
+        "max": 65.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Série branca",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "atividade-da-protrombina",
+      "nome": "Atividade da protrombina",
+      "sinonimos": [
+        "Atividade protrombínica"
+      ],
+      "grupo": "Plaquetas e coagulação",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "70 - 120 %",
+        "tipo": "faixa",
+        "min": 70.0,
+        "max": 120.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "inr",
+      "nome": "INR",
+      "sinonimos": [
+        "RNI",
+        "Relação normatizada internacional"
+      ],
+      "grupo": "Plaquetas e coagulação",
+      "unidade_padrao": "índice (sem unidade)",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "1.0",
+        "tipo": "valor_unico",
+        "valor": 1.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "padrao-do-dia-tap",
+      "nome": "Padrão do dia (TAP)",
+      "sinonimos": [
+        "Padrão do dia"
+      ],
+      "grupo": "Plaquetas e coagulação",
+      "unidade_padrao": "segundos",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "12 - 13 segundos",
+        "tipo": "faixa",
+        "min": 12.0,
+        "max": 13.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "plaquetas",
+      "nome": "Plaquetas",
+      "sinonimos": [
+        "PLT",
+        "Contagem de plaquetas"
+      ],
+      "grupo": "Plaquetas e coagulação",
+      "unidade_padrao": "/mm³",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "200.000 - 350.000/mm³",
+        "tipo": "faixa",
+        "min": 200000.0,
+        "max": 350000.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "As plaquetas",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "No relatório a unidade veio em mil/mm³ e a referência em número absoluto; conferir a unidade do laudo ao lançar."
+      ]
+    },
+    {
+      "id": "ptt",
+      "nome": "PTT (tempo de tromboplastina)",
+      "sinonimos": [
+        "PTT",
+        "TTPa",
+        "Tempo de tromboplastina parcial ativada"
+      ],
+      "grupo": "Plaquetas e coagulação",
+      "unidade_padrao": "segundos",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "28 - 33 segundos",
+        "tipo": "faixa",
+        "min": 28.0,
+        "max": 33.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "tap",
+      "nome": "TAP (tempo de protrombina)",
+      "sinonimos": [
+        "TAP",
+        "TP",
+        "Tempo de protrombina"
+      ],
+      "grupo": "Plaquetas e coagulação",
+      "unidade_padrao": "segundos",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "12 - 13 segundos",
+        "tipo": "faixa",
+        "min": 12.0,
+        "max": 13.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "As plaquetas (coagulação — confirmar no livro)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "colesterol-ldl",
+      "nome": "Colesterol LDL",
+      "sinonimos": [
+        "LDL",
+        "LDL-colesterol"
+      ],
+      "grupo": "Cardiovascular / lipídios",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 100 mg/dL",
+        "tipo": "limite",
+        "max": 100.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados": [
+        "omega-3",
+        "berberina",
+        "psyllium"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Cardiovascular"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "colesterol-nao-hdl",
+      "nome": "Colesterol não-HDL",
+      "sinonimos": [
+        "Não-HDL"
+      ],
+      "grupo": "Cardiovascular / lipídios",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 130 mg/dL",
+        "tipo": "limite",
+        "max": 130.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Cardiovascular"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "colesterol-total",
+      "nome": "Colesterol total",
+      "sinonimos": [
+        "Colesterol"
+      ],
+      "grupo": "Cardiovascular / lipídios",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 180 mg/dL",
+        "tipo": "limite",
+        "max": 180.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados": [
+        "omega-3",
+        "berberina",
+        "psyllium"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Cardiovascular"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "colesterol-vldl",
+      "nome": "Colesterol VLDL",
+      "sinonimos": [
+        "VLDL",
+        "VLDL-colesterol"
+      ],
+      "grupo": "Cardiovascular / lipídios",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 30 mg/dL",
+        "tipo": "limite",
+        "max": 30.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Cardiovascular"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "hdl-colesterol",
+      "nome": "HDL-colesterol",
+      "sinonimos": [
+        "HDL",
+        "Colesterol HDL"
+      ],
+      "grupo": "Cardiovascular / lipídios",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "> 60 mg/dL",
+        "tipo": "limite",
+        "min": 60.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Cardiovascular"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "homocisteina",
+      "nome": "Homocisteína",
+      "sinonimos": [
+        "Hcy"
+      ],
+      "grupo": "Cardiovascular / lipídios",
+      "unidade_padrao": "µmol/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 9 µmol/L",
+        "tipo": "limite",
+        "max": 9.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular / perfil metabólico",
+      "ativos_relacionados": [
+        "metilfolato",
+        "metilcobalamina",
+        "piridoxal-5-fosfato"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Cardiovascular"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "triglicerideos",
+      "nome": "Triglicerídeos",
+      "sinonimos": [
+        "Triglicérides",
+        "TG"
+      ],
+      "grupo": "Cardiovascular / lipídios",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 80 mg/dL",
+        "tipo": "limite",
+        "max": 80.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular",
+      "ativos_relacionados": [
+        "omega-3",
+        "berberina"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Cardiovascular"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "glicose",
+      "nome": "Glicose",
+      "sinonimos": [
+        "Glicemia",
+        "Glicose de jejum"
+      ],
+      "grupo": "Perfil metabólico / glicêmico",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "75 - 85 mg/dL",
+        "tipo": "faixa",
+        "min": 75.0,
+        "max": 85.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados": [
+        "berberina",
+        "picolinato-de-cromo",
+        "acido-alfa-lipoico"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Metabólica"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "glicose-estimada-media",
+      "nome": "Glicose estimada média",
+      "sinonimos": [
+        "Glicemia média estimada",
+        "eAG"
+      ],
+      "grupo": "Perfil metabólico / glicêmico",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 100 mg/dL",
+        "tipo": "limite",
+        "max": 100.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Metabólica"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "hemoglobina-glicada-a1c",
+      "nome": "Hemoglobina glicada (A1c)",
+      "sinonimos": [
+        "Hemoglobina glicada",
+        "HbA1c",
+        "A1c"
+      ],
+      "grupo": "Perfil metabólico / glicêmico",
+      "unidade_padrao": "%",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "4.8 - 5.2%",
+        "tipo": "faixa",
+        "min": 4.8,
+        "max": 5.2,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados": [
+        "berberina",
+        "picolinato-de-cromo",
+        "acido-alfa-lipoico"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Metabólica"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "insulina-basal",
+      "nome": "Insulina basal",
+      "sinonimos": [
+        "Insulina",
+        "Insulina de jejum"
+      ],
+      "grupo": "Perfil metabólico / glicêmico",
+      "unidade_padrao": "µIU/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "2.0 - 5.0 µIU/mL",
+        "tipo": "faixa",
+        "min": 2.0,
+        "max": 5.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados": [
+        "berberina",
+        "inositol",
+        "picolinato-de-cromo"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Metabólica"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "peptideo-c",
+      "nome": "Peptídeo C",
+      "sinonimos": [
+        "Peptídeo C basal"
+      ],
+      "grupo": "Perfil metabólico / glicêmico",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "0.8 - 3.1 ng/mL",
+        "tipo": "faixa",
+        "min": 0.8,
+        "max": 3.1,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Metabólica"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "acido-urico",
+      "nome": "Ácido úrico",
+      "sinonimos": [
+        "Uricemia"
+      ],
+      "grupo": "Perfil metabólico / glicêmico",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 5.5 mg/dL",
+        "tipo": "limite",
+        "max": 5.5,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Metabólica"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "bilirrubina-direta",
+      "nome": "Bilirrubina direta",
+      "sinonimos": [],
+      "grupo": "Hepático",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 0.3 mg/dL",
+        "tipo": "limite",
+        "max": 0.3,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Detox e Saúde Hepática"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "bilirrubina-indireta",
+      "nome": "Bilirrubina indireta",
+      "sinonimos": [],
+      "grupo": "Hepático",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 0.8 mg/dL",
+        "tipo": "limite",
+        "max": 0.8,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Detox e Saúde Hepática"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "bilirrubina-total",
+      "nome": "Bilirrubina total",
+      "sinonimos": [],
+      "grupo": "Hepático",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 1.0 mg/dL",
+        "tipo": "limite",
+        "max": 1.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Detox e Saúde Hepática"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "fosfatase-alcalina",
+      "nome": "Fosfatase alcalina",
+      "sinonimos": [
+        "FA",
+        "ALP"
+      ],
+      "grupo": "Hepático",
+      "unidade_padrao": "U/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "50 - 100 U/L",
+        "tipo": "faixa",
+        "min": 50.0,
+        "max": 100.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Detox e Saúde Hepática"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "gama-gt",
+      "nome": "Gama GT",
+      "sinonimos": [
+        "GGT",
+        "Gama glutamil transferase"
+      ],
+      "grupo": "Hepático",
+      "unidade_padrao": "U/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 30 U/L",
+        "tipo": "limite",
+        "max": 30.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [
+        "cardo-mariano",
+        "silimarina",
+        "n-acetilcisteina"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Detox e Saúde Hepática"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "tgo-ast",
+      "nome": "TGO (AST)",
+      "sinonimos": [
+        "TGO",
+        "AST",
+        "Transaminase oxalacética",
+        "Aspartato aminotransferase"
+      ],
+      "grupo": "Hepático",
+      "unidade_padrao": "U/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 25 U/L",
+        "tipo": "limite",
+        "max": 25.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [
+        "cardo-mariano",
+        "silimarina",
+        "n-acetilcisteina"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Detox e Saúde Hepática"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "tgp-alt",
+      "nome": "TGP (ALT)",
+      "sinonimos": [
+        "TGP",
+        "ALT",
+        "Transaminase pirúvica",
+        "Alanina aminotransferase"
+      ],
+      "grupo": "Hepático",
+      "unidade_padrao": "U/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 30 U/L",
+        "tipo": "limite",
+        "max": 30.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [
+        "cardo-mariano",
+        "silimarina",
+        "n-acetilcisteina"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Detox e Saúde Hepática"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "albumina",
+      "nome": "Albumina",
+      "sinonimos": [],
+      "grupo": "Proteínas",
+      "unidade_padrao": "g/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "4.2 - 4.8 g/dL",
+        "tipo": "faixa",
+        "min": 4.2,
+        "max": 4.8,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "globulinas",
+      "nome": "Globulinas",
+      "sinonimos": [],
+      "grupo": "Proteínas",
+      "unidade_padrao": "g/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "2.0 - 3.5 g/dL",
+        "tipo": "faixa",
+        "min": 2.0,
+        "max": 3.5,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "proteinas-totais",
+      "nome": "Proteínas totais",
+      "sinonimos": [],
+      "grupo": "Proteínas",
+      "unidade_padrao": "g/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "6.8 - 7.8 g/dL",
+        "tipo": "faixa",
+        "min": 6.8,
+        "max": 7.8,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "relacao-a-g",
+      "nome": "Relação A/G",
+      "sinonimos": [
+        "Relação albumina/globulina"
+      ],
+      "grupo": "Proteínas",
+      "unidade_padrao": "índice (sem unidade)",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "1.5 - 2.2",
+        "tipo": "faixa",
+        "min": 1.5,
+        "max": 2.2,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "creatinina",
+      "nome": "Creatinina",
+      "sinonimos": [],
+      "grupo": "Renal",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 1.0 mg/dL",
+        "tipo": "limite",
+        "max": 1.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "ureia-soro",
+      "nome": "Ureia (soro)",
+      "sinonimos": [
+        "Ureia",
+        "Uréia"
+      ],
+      "grupo": "Renal",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "10 - 35 mg/dL",
+        "tipo": "faixa",
+        "min": 10.0,
+        "max": 35.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "cloretos-soro",
+      "nome": "Cloretos (soro)",
+      "sinonimos": [
+        "Cloretos",
+        "Cloro",
+        "Cl"
+      ],
+      "grupo": "Eletrólitos e minerais",
+      "unidade_padrao": "mEq/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "98 - 107 mEq/L",
+        "tipo": "faixa",
+        "min": 98.0,
+        "max": 107.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "calcio-soro",
+      "nome": "Cálcio (soro)",
+      "sinonimos": [
+        "Cálcio",
+        "Calcemia"
+      ],
+      "grupo": "Eletrólitos e minerais",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "9.2 - 10.0 mg/dL",
+        "tipo": "faixa",
+        "min": 9.2,
+        "max": 10.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "magnesio",
+      "nome": "Magnésio",
+      "sinonimos": [],
+      "grupo": "Eletrólitos e minerais",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "2.2 - 2.6 mg/dL",
+        "tipo": "faixa",
+        "min": 2.2,
+        "max": 2.6,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [
+        "magnesio-quelado"
+      ],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "potassio-sangue",
+      "nome": "Potássio (sangue)",
+      "sinonimos": [
+        "Potássio",
+        "K",
+        "Calemia"
+      ],
+      "grupo": "Eletrólitos e minerais",
+      "unidade_padrao": "mEq/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "4.0 - 4.8 mEq/L",
+        "tipo": "faixa",
+        "min": 4.0,
+        "max": 4.8,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "sodio",
+      "nome": "Sódio",
+      "sinonimos": [
+        "Na",
+        "Natremia"
+      ],
+      "grupo": "Eletrólitos e minerais",
+      "unidade_padrao": "mEq/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "135 - 142 mmol/L",
+        "tipo": "faixa",
+        "min": 135.0,
+        "max": 142.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Avaliação e perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "No relatório a referência veio em mmol/L; conferir a unidade do laudo ao lançar."
+      ]
+    },
+    {
+      "id": "zinco",
+      "nome": "Zinco",
+      "sinonimos": [],
+      "grupo": "Eletrólitos e minerais",
+      "unidade_padrao": "µg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "90 - 110 µg/dL",
+        "tipo": "faixa",
+        "min": 90.0,
+        "max": 110.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [
+        "zinco-quelado"
+      ],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "ferritina-serica",
+      "nome": "Ferritina sérica",
+      "sinonimos": [
+        "Ferritina"
+      ],
+      "grupo": "Ferro / anemia",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "80 - 150 ng/mL",
+        "tipo": "faixa",
+        "min": 80.0,
+        "max": 150.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Anemia / perfil metabólico",
+      "ativos_relacionados": [
+        "ferro-bisglicinato",
+        "ferro-quelado"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Reposição de Nutrientes"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "ferro-serico",
+      "nome": "Ferro sérico",
+      "sinonimos": [
+        "Ferro"
+      ],
+      "grupo": "Ferro / anemia",
+      "unidade_padrao": "µg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "80 - 130 µg/dL",
+        "tipo": "faixa",
+        "min": 80.0,
+        "max": 130.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Anemia",
+      "ativos_relacionados": [
+        "ferro-bisglicinato",
+        "ferro-quelado"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Reposição de Nutrientes"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "vitamina-b12",
+      "nome": "Vitamina B12",
+      "sinonimos": [
+        "Cobalamina",
+        "B12"
+      ],
+      "grupo": "Vitaminas",
+      "unidade_padrao": "pg/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "600 - 900 pg/mL",
+        "tipo": "faixa",
+        "min": 600.0,
+        "max": 900.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Anemia (B12) / perfil metabólico",
+      "ativos_relacionados": [
+        "metilcobalamina",
+        "vitamina-b12"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Reposição de Nutrientes"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "vitamina-c",
+      "nome": "Vitamina C",
+      "sinonimos": [
+        "Ácido ascórbico"
+      ],
+      "grupo": "Vitaminas",
+      "unidade_padrao": "mg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "1.5 - 2.0 mg/dL",
+        "tipo": "faixa",
+        "min": 1.5,
+        "max": 2.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [
+        "vitamina-c"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Reposição de Nutrientes"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "vitamina-d3-25-hidroxi",
+      "nome": "Vitamina D3 25-hidroxi",
+      "sinonimos": [
+        "Vitamina D",
+        "25-OH vitamina D",
+        "25-hidroxivitamina D",
+        "Vitamina D 25-hidroxi"
+      ],
+      "grupo": "Vitaminas",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "60 - 80 ng/mL",
+        "tipo": "faixa",
+        "min": 60.0,
+        "max": 80.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": {
+        "min": 30,
+        "max": 100,
+        "unidade": "ng/mL",
+        "fonte": "Demonstração Vitamina D do NutriExpert (faixa laboratorial 30–100)."
+      },
+      "faixa_funcional": {
+        "min": 50,
+        "max": 70,
+        "unidade": "ng/mL",
+        "fonte": "Definição da proprietária na demonstração do NutriExpert (faixa funcional 50–70)."
+      },
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [
+        "vitamina-d3",
+        "vitamina-d"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Reposição de Nutrientes"
+      ],
+      "pendencias": [
+        "Divergência registrada: o relatório anexado traz “ideal” 60–80 ng/mL, diferente da faixa funcional 50–70 definida pela proprietária — decidir depois, sem escolha nossa."
+      ]
+    },
+    {
+      "id": "acido-folico",
+      "nome": "Ácido fólico",
+      "sinonimos": [
+        "Folato"
+      ],
+      "grupo": "Vitaminas",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "10 - 20 ng/mL",
+        "tipo": "faixa",
+        "min": 10.0,
+        "max": 20.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Anemia (folato)",
+      "ativos_relacionados": [
+        "metilfolato",
+        "acido-folinico"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Reposição de Nutrientes"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "anti-tpo",
+      "nome": "Anti-TPO (tireoperoxidase)",
+      "sinonimos": [
+        "Anti-TPO",
+        "Anticorpo antiperoxidase"
+      ],
+      "grupo": "Tireoide",
+      "unidade_padrao": "UI/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 10 UI/mL",
+        "tipo": "limite",
+        "max": 10.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "anticorpo-antitireoglobulina",
+      "nome": "Anticorpo antitireoglobulina",
+      "sinonimos": [
+        "Anti-Tg",
+        "Antitireoglobulina"
+      ],
+      "grupo": "Tireoide",
+      "unidade_padrao": "UI/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 20 UI/mL",
+        "tipo": "limite",
+        "max": 20.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "t3-total",
+      "nome": "T3 total",
+      "sinonimos": [
+        "Triiodotironina total"
+      ],
+      "grupo": "Tireoide",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "0.8 - 2.0 ng/mL",
+        "tipo": "faixa",
+        "min": 0.8,
+        "max": 2.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "t4-livre",
+      "nome": "T4 livre",
+      "sinonimos": [
+        "Tiroxina livre",
+        "FT4"
+      ],
+      "grupo": "Tireoide",
+      "unidade_padrao": "ng/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "1.2 - 1.6 ng/dL",
+        "tipo": "faixa",
+        "min": 1.2,
+        "max": 1.6,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Perfil metabólico (confirmar)",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "trab",
+      "nome": "TRAb (anticorpo antirreceptor de TSH)",
+      "sinonimos": [
+        "TRAb",
+        "Anticorpo antirreceptor de TSH"
+      ],
+      "grupo": "Tireoide",
+      "unidade_padrao": "UI/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 1.0 UI/L",
+        "tipo": "limite",
+        "max": 1.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "tsh-ultrassensivel",
+      "nome": "TSH ultrassensível",
+      "sinonimos": [
+        "TSH"
+      ],
+      "grupo": "Tireoide",
+      "unidade_padrao": "µIU/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "0.5 - 2.0 µIU/mL",
+        "tipo": "faixa",
+        "min": 0.5,
+        "max": 2.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Perfil metabólico (tireoide no final do livro)",
+      "ativos_relacionados": [
+        "selenio",
+        "zinco-quelado",
+        "iodo",
+        "tirosina"
+      ],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "androstenediona",
+      "nome": "Androstenediona",
+      "sinonimos": [],
+      "grupo": "Hormônios",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "0.3 - 3.0 ng/mL",
+        "tipo": "faixa",
+        "min": 0.3,
+        "max": 3.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "cortisol-basal",
+      "nome": "Cortisol basal",
+      "sinonimos": [
+        "Cortisol"
+      ],
+      "grupo": "Hormônios",
+      "unidade_padrao": "µg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "15 - 20 µg/dL (jejum, 8h)",
+        "tipo": "faixa",
+        "min": 15.0,
+        "max": 20.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [
+        "ashwagandha",
+        "fosfatidilserina",
+        "magnesio-quelado"
+      ],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "dhea-s",
+      "nome": "DHEA-S (sulfato de dehidroepiandrosterona)",
+      "sinonimos": [
+        "DHEA-S",
+        "Sulfato de dehidroepiandrosterona",
+        "SDHEA"
+      ],
+      "grupo": "Hormônios",
+      "unidade_padrao": "µg/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "250 - 400 µg/dL",
+        "tipo": "faixa",
+        "min": 250.0,
+        "max": 400.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "di-hidrotestosterona-dht",
+      "nome": "Di-hidrotestosterona (DHT)",
+      "sinonimos": [
+        "DHT",
+        "Di-hidrotestosterona"
+      ],
+      "grupo": "Hormônios",
+      "unidade_padrao": "pg/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "20 - 50 pg/mL",
+        "tipo": "faixa",
+        "min": 20.0,
+        "max": 50.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "estradiol",
+      "nome": "Estradiol",
+      "sinonimos": [],
+      "grupo": "Hormônios",
+      "unidade_padrao": "pg/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "15 - 350 pg/mL",
+        "tipo": "faixa",
+        "min": 15.0,
+        "max": 350.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "estrona",
+      "nome": "Estrona",
+      "sinonimos": [],
+      "grupo": "Hormônios",
+      "unidade_padrao": "pg/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "10 - 60 pg/mL",
+        "tipo": "faixa",
+        "min": 10.0,
+        "max": 60.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "fsh",
+      "nome": "FSH (hormônio folículo-estimulante)",
+      "sinonimos": [
+        "FSH"
+      ],
+      "grupo": "Hormônios",
+      "unidade_padrao": "mUI/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "4 - 8 mUI/mL",
+        "tipo": "faixa",
+        "min": 4.0,
+        "max": 8.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "lh",
+      "nome": "LH (hormônio luteinizante)",
+      "sinonimos": [
+        "LH"
+      ],
+      "grupo": "Hormônios",
+      "unidade_padrao": "mUI/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "4 - 10 mUI/mL",
+        "tipo": "faixa",
+        "min": 4.0,
+        "max": 10.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "progesterona",
+      "nome": "Progesterona",
+      "sinonimos": [],
+      "grupo": "Hormônios",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "0.2 - 1.5 ng/mL",
+        "tipo": "faixa",
+        "min": 0.2,
+        "max": 1.5,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "prolactina",
+      "nome": "Prolactina",
+      "sinonimos": [],
+      "grupo": "Hormônios",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "8 - 15 ng/mL",
+        "tipo": "faixa",
+        "min": 8.0,
+        "max": 15.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "shbg",
+      "nome": "SHBG",
+      "sinonimos": [
+        "Globulina ligadora de hormônios sexuais"
+      ],
+      "grupo": "Hormônios",
+      "unidade_padrao": "nmol/L",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "40 - 60 nmol/L",
+        "tipo": "faixa",
+        "min": 40.0,
+        "max": 60.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": "Cardiovascular (SHBG citado) / hormônios",
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório."
+      ]
+    },
+    {
+      "id": "testosterona",
+      "nome": "Testosterona",
+      "sinonimos": [],
+      "grupo": "Hormônios",
+      "unidade_padrao": "ng/dL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "40 - 60 ng/dL",
+        "tipo": "faixa",
+        "min": 40.0,
+        "max": 60.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "anticorpos-iga-anti-helicobacter-pylori",
+      "nome": "Anticorpos IgA anti-Helicobacter pylori",
+      "sinonimos": [
+        "H. pylori IgA",
+        "Anti-H. pylori IgA"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "índice",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 1.0",
+        "tipo": "limite",
+        "max": 1.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "anticorpos-igm-anti-candida-albicans",
+      "nome": "Anticorpos IgM anti-Candida albicans",
+      "sinonimos": [
+        "Candida albicans IgM"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "qualitativo",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Negativo",
+        "tipo": "qualitativo",
+        "esperado": "Negativo",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "calprotectina-fecal",
+      "nome": "Calprotectina fecal",
+      "sinonimos": [
+        "Calprotectina"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "µg/g",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 50 µg/g",
+        "tipo": "limite",
+        "max": 50.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [
+        "glutamina",
+        "saccharomyces-boulardii",
+        "bifidobacterium-longum"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "candida-albicans-iga-anticorpos-anti",
+      "nome": "Candida albicans IgA, anticorpos anti",
+      "sinonimos": [
+        "Candida albicans IgA"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "NTU",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 11 NTU",
+        "tipo": "limite",
+        "max": 11.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "candida-albicans-igg-anticorpos-anti",
+      "nome": "Candida albicans IgG, anticorpos anti",
+      "sinonimos": [
+        "Candida albicans IgG"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "NTU",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 20 NTU",
+        "tipo": "limite",
+        "max": 20.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "enolase-neuronal-especifica",
+      "nome": "Enolase neuronal específica",
+      "sinonimos": [
+        "NSE"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "ng/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 16 ng/mL",
+        "tipo": "limite",
+        "max": 16.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "fator-de-necrose-tumoral-tnf",
+      "nome": "Fator de necrose tumoral (TNF)",
+      "sinonimos": [
+        "TNF",
+        "TNF-alfa"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "pg/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 8 pg/mL",
+        "tipo": "limite",
+        "max": 8.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "helicobacter-pylori-igg",
+      "nome": "Helicobacter pylori IgG",
+      "sinonimos": [
+        "H. pylori IgG",
+        "Anti-H. pylori IgG"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "UR/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 10 UR/mL",
+        "tipo": "limite",
+        "max": 10.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "ige-total",
+      "nome": "IgE total",
+      "sinonimos": [
+        "Imunoglobulina E total"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "UI/mL",
+      "tipo_resultado": "quantitativo",
+      "referencia_relatorio": {
+        "texto": "< 50 UI/mL",
+        "tipo": "limite",
+        "max": 50.0,
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "indican-pesquisa",
+      "nome": "Indican, pesquisa",
+      "sinonimos": [
+        "Pesquisa de indican",
+        "Indican urinário"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "qualitativo",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Negativo",
+        "tipo": "qualitativo",
+        "esperado": "Negativo",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [
+        "glutamina",
+        "bifidobacterium-longum"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "pesquisa-de-fungos",
+      "nome": "Pesquisa de fungos",
+      "sinonimos": [
+        "Fungos, pesquisa"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "qualitativo",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Negativo",
+        "tipo": "qualitativo",
+        "esperado": "Negativo",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [
+        "saccharomyces-boulardii"
+      ],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "sangue-oculto-pesquisa",
+      "nome": "Sangue oculto, pesquisa",
+      "sinonimos": [
+        "Pesquisa de sangue oculto",
+        "Sangue oculto nas fezes"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "qualitativo",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Negativo",
+        "tipo": "qualitativo",
+        "esperado": "Negativo",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    },
+    {
+      "id": "titulo-igm-anti-candida-albicans",
+      "nome": "Título IgM anti-Candida albicans",
+      "sinonimos": [
+        "Candida albicans IgM, título"
+      ],
+      "grupo": "Intestino / fungos / imunidade",
+      "unidade_padrao": "título",
+      "tipo_resultado": "qualitativo",
+      "referencia_relatorio": {
+        "texto": "Negativo",
+        "tipo": "qualitativo",
+        "esperado": "Negativo",
+        "origem": "Referência impressa no relatório anexado pela proprietária (faixa “ideal” daquele relatório, sem fonte) — a confirmar contra o laudo do laboratório."
+      },
+      "faixa_laboratorial": null,
+      "faixa_funcional": null,
+      "capitulo_livro_vol1": null,
+      "ativos_relacionados": [],
+      "categorias_protocolos_relacionadas": [
+        "Saúde Intestinal",
+        "Cândida",
+        "Imunidade"
+      ],
+      "pendencias": [
+        "Faixa funcional aguardando definição clínica com fonte.",
+        "Faixa laboratorial a confirmar no laudo do laboratório.",
+        "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
+      ]
+    }
+  ]
+}

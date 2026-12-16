@@ -24,9 +24,9 @@ function viasDoProtocolo(vias: (string | undefined)[]): string[] {
 export default async function ProtocolosPage({
   searchParams,
 }: {
-  searchParams: Promise<{ categoria?: string }>;
+  searchParams: Promise<{ categoria?: string; tema?: string }>;
 }) {
-  const { categoria } = await searchParams;
+  const { categoria, tema } = await searchParams;
   const orais = protocolosDaCategoria("oral").length;
   const injetaveis = protocolosDaCategoria("injetavel").length;
   const peptideos = protocolosDaCategoria("peptideo").length;
@@ -44,6 +44,7 @@ export default async function ProtocolosPage({
       <AbasBibliotecas ativa="protocolos" />
       <BibliotecaProtocolos
         categoriaInicial={categoriaProtocoloDoParam(categoria)}
+        categoriaTematicaInicial={tema}
         ativosSugestao={ATIVOS.map((a) => ({
           id: a.id,
           nome: a.nome,

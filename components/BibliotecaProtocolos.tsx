@@ -73,14 +73,24 @@ export default function BibliotecaProtocolos({
   protocolos,
   ativosSugestao = [],
   categoriaInicial = "oral",
+  categoriaTematicaInicial,
 }: {
   protocolos: ProtocoloResumo[];
   ativosSugestao?: AtivoSugestao[];
   categoriaInicial?: CategoriaProtocolo;
+  /** Categoria temática vinda de link (ex.: ficha do marcador, ?tema=...). */
+  categoriaTematicaInicial?: string;
 }) {
   const [categoriaAtiva, setCategoriaAtiva] = useState<CategoriaProtocolo>(categoriaInicial);
   const [busca, setBusca] = useState("");
-  const [categoria, setCategoria] = useState("");
+  const [categoria, setCategoria] = useState(
+    categoriaTematicaInicial &&
+      protocolos.some(
+        (p) => p.categoria_protocolo === categoriaInicial && p.categoria === categoriaTematicaInicial,
+      )
+      ? categoriaTematicaInicial
+      : "",
+  );
   const [forma, setForma] = useState("");
   const [favoritosIds, setFavoritosIds] = useState<Set<string>>(new Set());
   const [totalPersonalizados, setTotalPersonalizados] = useState(0);

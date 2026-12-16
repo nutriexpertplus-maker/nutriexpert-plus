@@ -631,3 +631,32 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .form-ativo-linha { grid-template-columns: 1fr 1fr; }
   .modal-cartao { padding: 1.1rem; }
 }
+
+/* Marcadores laboratoriais (Fase A da análise de exames) */
+.menu-subitens { display: flex; flex-direction: column; gap: .15rem; margin: .1rem 0 .4rem 2.35rem; }
+.menu-subitem { padding: .38rem .7rem; border-radius: 8px; color: #cdeeda; font-size: .92rem; }
+.menu-subitem:hover { background: rgba(255,255,255,.12); color: #fff; }
+.menu-subitem.ativo { background: #fff; color: var(--verde-escuro); font-weight: 700; }
+.filtros-marcadores { grid-template-columns: 2fr 1fr; }
+.pendencias-grupos { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.pendencia-grupo { border: 1px solid #fde68a; background: #fff; color: #92400e; border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .88rem; cursor: pointer; }
+.pendencia-grupo:hover { background: #fffbeb; }
+.referencia-nota { color: var(--texto-suave); font-size: .85em; }
+.marcador-fonte { margin: 0 0 .8rem; }
+.teste-valor-campo { max-width: 320px; margin-bottom: 1rem; }
+.teste-valor-erro { color: var(--erro-texto); font-weight: 650; }
+.barra-faixas { position: relative; height: 18px; border-radius: 999px; overflow: hidden; background: var(--borda); margin: .6rem 0 .7rem; }
+.barra-segmento { position: absolute; top: 0; bottom: 0; }
+.barra-fora { background: #fca5a5; }
+.barra-otimizar { background: #fbbf24; }
+.barra-funcional { background: var(--verde); }
+.barra-referencia { background: #6ee7a8; }
+.barra-marcador { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: var(--verde-escuro); border-radius: 2px; box-shadow: 0 0 0 2px #fff; }
+.barra-legenda { display: flex; flex-wrap: wrap; gap: 1rem; color: var(--texto-suave); font-size: .88rem; margin-bottom: .8rem; }
+.barra-ponto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .3rem; }
+.teste-valor-titulo { font-weight: 800; color: var(--verde-escuro); margin: 0 0 .3rem; }
+.teste-valor-quartil { color: var(--texto-suave); font-size: .92rem; }
+@media (max-width: 760px) {
+  .filtros-marcadores { grid-template-columns: 1fr; }
+  .menu-subitens { flex-direction: row; flex-wrap: wrap; margin-left: 0; }
+}
