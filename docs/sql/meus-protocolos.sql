@@ -83,3 +83,8 @@ create policy "protocolos_favoritos_delete_proprio"
   on public.protocolos_favoritos for delete
   to authenticated
   using (user_id = auth.uid());
+
+-- Privilégios de tabela (necessários além das policies RLS; sem isto a página
+-- mostra "permission denied for table"). Aplicado em 15/12/2026.
+grant select, insert, update, delete on public.meus_protocolos to authenticated;
+grant select, insert, delete on public.protocolos_favoritos to authenticated;
