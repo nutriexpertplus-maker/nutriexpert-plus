@@ -76,7 +76,15 @@ Tudo nas contas da proprietária do sistema.
   onde a proprietária já definiu (Vitamina D 50–70 ng/mL, laboratorial
   30–100); a referência impressa no relatório anexado fica marcada
   "a confirmar" e não vira faixa. Registro em
-  `docs/fase-a-banco-marcadores.md`.
+  `docs/fase-a-banco-marcadores.md`. **Camada de catálogo (Fase A2):**
+  831 exames do Manual Hermes Pardini 2015/2016 deduplicados em
+  `data/catalogo-marcadores.json` (script
+  `scripts/gerar-catalogo-marcadores.py`), cada um com pequeno resumo
+  em síntese própria do que avalia, selo rotina/especializado, código
+  TUSS quando consta e faixa funcional pendente; 87 dos 92 marcadores
+  de análise ligados ao catálogo. Alternância Análise × Catálogo
+  completo na mesma biblioteca, com busca, filtros e "carregar mais".
+  Registro em `docs/fase-a2-catalogo-marcadores.md`.
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada
