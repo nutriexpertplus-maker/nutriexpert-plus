@@ -1,6 +1,7 @@
 import PaginaInterna from "@/components/PaginaInterna";
 import AbasBibliotecas from "@/components/AbasBibliotecas";
 import BibliotecaProtocolos from "@/components/BibliotecaProtocolos";
+import { ATIVOS } from "@/lib/ativos";
 import {
   PROTOCOLOS,
   categoriaProtocoloDoParam,
@@ -35,13 +36,21 @@ export default async function ProtocolosPage({
       <p className="descricao">
         Protocolos oficiais do NutriExpert, em um só lugar e separados por categoria:
         {" "}{orais} de Suplementação Oral, {injetaveis} Injetáveis e {peptideos} de
-        Peptídeos já importados e conferidos; os Meus Protocolos ficam na aba abaixo.
+        Peptídeos já importados e conferidos. Na aba Meus Protocolos você monta os
+        seus protocolos e guarda os favoritos da biblioteca (estrela nos cards).
         Abra um protocolo para
         ver a composição completa, com link para a ficha de cada ativo.
       </p>
       <AbasBibliotecas ativa="protocolos" />
       <BibliotecaProtocolos
         categoriaInicial={categoriaProtocoloDoParam(categoria)}
+        ativosSugestao={ATIVOS.map((a) => ({
+          id: a.id,
+          nome: a.nome,
+          apelidos: a.apelidos,
+          via: a.via,
+          dose_tipica: a.dose_tipica,
+        }))}
         protocolos={PROTOCOLOS.map((p) => ({
           id: p.id,
           titulo: p.titulo,

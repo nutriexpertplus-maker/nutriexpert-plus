@@ -42,8 +42,15 @@ Tudo nas contas da proprietária do sistema.
   aparecem como "não informado", sem conteúdo inventado.
 - **Biblioteca de Protocolos** (`/bibliotecas/protocolos`): abas
   Suplementação Oral (205), Injetáveis (23), Peptídeos (18) e Meus
-  Protocolos (0), com busca e filtros por categoria temática e
-  forma/via. Protocolos orais extraídos de `Protocolos.docx` (Etapa 5),
+  Protocolos, com busca e filtros por categoria temática e
+  forma/via. **Meus Protocolos** (Etapa 10): protocolos personalizados
+  criados pela proprietária (formulário com sugestões da biblioteca,
+  `ativo_id` quando ela escolhe uma apresentação, texto livre permitido)
+  e favoritos da biblioteca oficial (estrela nos cards e na página do
+  protocolo), salvos no Supabase dela com RLS
+  (`meus_protocolos`/`protocolos_favoritos`, schema em
+  `docs/sql/meus-protocolos.sql`, registro em
+  `docs/etapa-10-meus-protocolos.md`). Protocolos orais extraídos de `Protocolos.docx` (Etapa 5),
   injetáveis do Word de fichas completas conferido contra o resumo em
   PDF (Etapa 8, script `scripts/importar-protocolos-injetaveis.py`) e
   de peptídeos do Word conferido contra o resumo em PDF (Etapa 9,

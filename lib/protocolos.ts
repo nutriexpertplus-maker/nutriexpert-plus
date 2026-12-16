@@ -7,8 +7,9 @@ import type { Ativo, MencaoProtocolo } from "@/lib/ativos";
  * 15/12/2026): os 205 protocolos já publicados são de suplementação oral.
  * Os 23 injetáveis foram importados na Etapa 8 e os 18 de peptídeos na
  * Etapa 9, após conferência do Word de fichas contra o resumo em PDF.
- * "Meus Protocolos" é onde ficarão os
- * protocolos criados por ela (criação em etapa futura).
+ * "Meus Protocolos" (Etapa 10) guarda os protocolos personalizados
+ * criados por ela e os favoritos, no Supabase dela — ver
+ * lib/meus-protocolos.ts; não entram nesta base oficial versionada.
  */
 export type CategoriaProtocolo = "oral" | "injetavel" | "peptideo" | "meus";
 

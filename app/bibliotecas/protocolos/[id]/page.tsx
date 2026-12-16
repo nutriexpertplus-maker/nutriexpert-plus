@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Dna, Pill, ScrollText, Syringe } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
+import BotaoFavorito from "@/components/BotaoFavorito";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 import {
   PARAM_CATEGORIA_PROTOCOLO,
@@ -59,6 +60,11 @@ export default async function ProtocoloPage({
           <span className="selo selo-categoria">{protocolo.categoria}</span>
           <span className="selo">{ROTULO_CATEGORIA_PROTOCOLO[protocolo.categoria_protocolo]}</span>
           <span className="selo">{protocolo.forma}</span>
+          <BotaoFavorito
+            protocoloId={protocolo.id}
+            categoria={protocolo.categoria_protocolo}
+            comRotulo
+          />
         </div>
       </div>
 

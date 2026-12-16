@@ -1,9 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Clock3, FolderHeart, Pill, ScrollText, Search, Syringe, Dna } from "lucide-react";
+import BotaoFavorito from "@/components/BotaoFavorito";
+import MeusProtocolos from "@/components/MeusProtocolos";
 import { normalizar } from "@/lib/texto";
+import type { AtivoSugestao } from "@/lib/meus-protocolos";
+import {
+  desfavoritarProtocolo,
+  favoritarProtocolo,
+  listarFavoritos,
+  listarMeusProtocolos,
+} from "@/lib/meus-protocolos-dados";
 import {
   PARAM_CATEGORIA_PROTOCOLO,
   PROTOCOLOS_AGUARDANDO_FICHAS,
@@ -42,19 +51,6 @@ function resumir(texto: string, limite = 140): string {
 
 function EstadoAguardando({ categoria }: { categoria: CategoriaProtocolo }) {
   const conhecidos = PROTOCOLOS_AGUARDANDO_FICHAS[categoria];
-  if (categoria === "meus") {
-    return (
-      <div className="estado-vazio">
-        <FolderHeart size={34} aria-hidden />
-        <h2>Nenhum protocolo seu ainda</h2>
-        <p>
-          Meus Protocolos é onde ficarão os protocolos criados por você, separados dos
-          protocolos oficiais da biblioteca. A criação de protocolos entra em uma próxima
-          etapa; por enquanto, esta aba fica vazia, sem nada inventado.
-        </p>
-      </div>
-    );
-  }
   return (
     <div className="estado-vazio">
       <Clock3 size={34} aria-hidden />
@@ -75,15 +71,69 @@ function EstadoAguardando({ categoria }: { categoria: CategoriaProtocolo }) {
 
 export default function BibliotecaProtocolos({
   protocolos,
+  ativosSugestao = [],
   categoriaInicial = "oral",
 }: {
   protocolos: ProtocoloResumo[];
+  ativosSugestao?: AtivoSugestao[];
   categoriaInicial?: CategoriaProtocolo;
 }) {
   const [categoriaAtiva, setCategoriaAtiva] = useState<CategoriaProtocolo>(categoriaInicial);
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("");
   const [forma, setForma] = useState("");
+  const [favoritosIds, setFavoritosIds] = useState<Set<string>>(new Set());
+  const [totalPersonalizados, setTotalPersonalizados] = useState(0);
+  const [erroFavorito, setErroFavorito] = useState("");
+
+  // Favoritos e contagem de personalizados vêm do Supabase dela; se a
+  // leitura falhar, a biblioteca oficial continua funcionando e a aba
+  // Meus Protocolos mostra o erro com opção de tentar de novo.
+  useEffect(() => {
+    let ativo = true;
+    listarFavoritos()
+      .then((favoritos) => {
+        if (ativo) setFavoritosIds(new Set(favoritos.map((f) => f.protocolo_id)));
+      })
+      .catch(() => {});
+    listarMeusProtocolos()
+      .then((meus) => {
+        if (ativo) setTotalPersonalizados(meus.length);
+      })
+      .catch(() => {});
+    return () => {
+      ativo = false;
+    };
+  }, []);
+
+  const alternarFavorito = useCallback(
+    async (protocoloId: string, categoriaProtocolo: string, favoritar: boolean) => {
+      setErroFavorito("");
+      setFavoritosIds((atual) => {
+        const proximo = new Set(atual);
+        if (favoritar) proximo.add(protocoloId);
+        else proximo.delete(protocoloId);
+        return proximo;
+      });
+      try {
+        if (favoritar) await favoritarProtocolo(protocoloId, categoriaProtocolo);
+        else await desfavoritarProtocolo(protocoloId);
+      } catch (e) {
+        setFavoritosIds((atual) => {
+          const proximo = new Set(atual);
+          if (favoritar) proximo.delete(protocoloId);
+          else proximo.add(protocoloId);
+          return proximo;
+        });
+        setErroFavorito(
+          e instanceof Error
+            ? `Não foi possível atualizar o favorito: ${e.message}`
+            : "Não foi possível atualizar o favorito.",
+        );
+      }
+    },
+    [],
+  );
 
   const daCategoria = useMemo(
     () => protocolos.filter((p) => p.categoria_protocolo === categoriaAtiva),
@@ -129,6 +179,7 @@ export default function BibliotecaProtocolos({
   }
 
   function contadorAba(categoria: CategoriaProtocolo): number {
+    if (categoria === "meus") return totalPersonalizados;
     const importados = protocolos.filter((p) => p.categoria_protocolo === categoria).length;
     return importados > 0 ? importados : (PROTOCOLOS_AGUARDANDO_FICHAS[categoria] ?? 0);
   }
@@ -150,10 +201,19 @@ export default function BibliotecaProtocolos({
         ))}
       </nav>
 
-      {daCategoria.length === 0 ? (
+      {categoriaAtiva === "meus" ? (
+        <MeusProtocolos
+          protocolosOficiais={protocolos}
+          ativosSugestao={ativosSugestao}
+          onContagemPersonalizados={setTotalPersonalizados}
+        />
+      ) : daCategoria.length === 0 ? (
         <EstadoAguardando categoria={categoriaAtiva} />
       ) : (
         <>
+          {erroFavorito && (
+            <div className="mensagem-erro" role="alert"><p>{erroFavorito}</p></div>
+          )}
           <div className="filtros">
             <label className="filtro filtro-busca">
               <span>Buscar protocolo, objetivo ou ativo</span>
@@ -230,6 +290,14 @@ export default function BibliotecaProtocolos({
                       <span className="selo selo-categoria">{protocolo.categoria}</span>
                       <span className="selo">{ROTULO_CATEGORIA_PROTOCOLO[protocolo.categoria_protocolo]}</span>
                       <span className="selo">{protocolo.forma}</span>
+                      <span className="card-estrela">
+                        <BotaoFavorito
+                          protocoloId={protocolo.id}
+                          categoria={protocolo.categoria_protocolo}
+                          favorito={favoritosIds.has(protocolo.id)}
+                          onAlternar={(id, cat, favoritar) => void alternarFavorito(id, cat, favoritar)}
+                        />
+                      </span>
                     </div>
                     <h2>{protocolo.titulo}</h2>
                     <p className="ativo-descricao">{resumir(protocolo.objetivo)}</p>
