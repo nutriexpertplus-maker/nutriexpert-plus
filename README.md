@@ -30,7 +30,11 @@ Tudo nas contas da proprietária do sistema.
   `scripts/importar-injetaveis.py` e `scripts/importar-peptideos.py`,
   registros em `docs/etapa-6-injetaveis.md` e
   `docs/etapa-7-peptideos.md`; edição e migração para tabelas do
-  Supabase são etapas posteriores).
+  Supabase são etapas posteriores). Complementação de 17/12/2026:
+  56 fichas orais com partes ausentes (mecanismo/interações)
+  importadas por `scripts/importar-complementacao-fichas-orais.py`,
+  registro em `docs/complementacao-fichas-orais.md` e lista das
+  incompletas restantes em `docs/fichas-incompletas-restantes.md`.
 - **Ficha completa** (`/bibliotecas/ativos/[id]`): cabeçalho com
   categoria, apresentação, dose destacada e evidência; navegação
   entre apresentações da mesma substância e formas relacionadas;

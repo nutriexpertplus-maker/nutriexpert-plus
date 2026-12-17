@@ -284,6 +284,12 @@
      "decisao": "Não é peptídeo; entra na aba Peptídeos como apresentação da L-Carnitina já existente, como veio no material da proprietária. Ficha magra, sem evidência/meia-vida nesta fonte."
     }
    ]
+  },
+  "complementacao_fichas_orais_2026_12_17": {
+   "fonte": "Partes_das_fichas_incompletas.docx (56 fichas orais), fonte versionada em data/fontes/complementacao-fichas-incompletas.json",
+   "script": "scripts/importar-complementacao-fichas-orais.py",
+   "fichas_complementadas": 56,
+   "nota": "Fichas já marcadas completas, com partes ausentes (mecanismo/interações). Nenhuma das 33 orais magras veio neste Word; divergências reais ficaram pendentes."
   }
  },
  "ativos": [
@@ -875,7 +881,9 @@
      "No ensaio clínico de referência usou-se 150 mg/dia por 6 meses.",
      "Ativo nutracêutico patenteado padronizado obtido de extrato de alcachofra (Cynara cardunculus / Cynara scolymus), titulado em ácido clorogênico e seus derivados (incluindo luteolina).",
      "Comercializado como ativo de uso oral para suporte hepático e cardiometabólico.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Altilix® Supplement Containing Chlorogenic Acid and Luteolin Improves Liver Function and Metabolic Control in MetS Patients - 2019",
+     "A Nutraceutical Containing Chlorogenic Acid and Luteolin Improves Cardiometabolic and Vascular Function in Pre-obesity Individuals - 2023"
     ],
     "interacoes": [
      {
@@ -1718,13 +1726,16 @@
      "Prebióticos (FOS, GOS, inulina, HMO) - efeito simbiótico",
      "Fibras fermentáveis"
     ],
-    "mecanismo": "",
+    "mecanismo": "Fermenta carboidratos complexos e oligossacarideos produzindo acetato e lactato, acidificando o lumen e inibindo o crescimento de patogenos e leveduras (incluindo Candida). Reforca a barreira epitelial, modula respostas imunes Th1/Th2 e a producao de citocinas, e exerce exclusao competitiva contra microrganismos indesejaveis no eixo gastrointestinal e urogenital.",
     "pesquisas": [
      "Uma das espécies bifidobacterianas mais versáteis na fermentação de oligossacarídeos, incluindo oligossacarídeos do leite humano (HMO).",
      "Cepas como B. breve M-16V e BR03 são usadas em suplementos e fórmulas infantis.",
      "Predominante na microbiota intestinal de lactentes amamentados e também presente no adulto.",
      "Investigado para parâmetros metabólicos e de peso corporal (suporte a canetas emagrecedoras).",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Bifidobacterium breve as a probiotic for children: an updated review - 2014",
+     "Bifidobacterium breve BR03 and B632 modulate microbiota and reduce intestinal permeability (clinical studies in pediatric populations) - 2017",
+     "Health benefits and mechanisms of action of Bifidobacterium breve strains - 2021"
     ],
     "interacoes": [],
     "reconstituicao": "Fácil",
@@ -1733,7 +1744,18 @@
      "Meia-vida diverge nas fontes: “Nao estabelecida (microrganismo vivo; colonizacao transitoria, eliminacao tipicamente em 1-3 semanas apos suspensao)” (resumo 253 (Bifidobacterium breve), exibido hoje na ficha); “Não estabelecida (organismo vivo; colonização transitória).” (Versão 1 (Bifidobacterium breve)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Probiótico Canetas Emagrecedoras",
+    "Probiótico Cistite Fase Ativa",
+    "Prevenção do Fotoenvelhecimento",
+    "Elasticidade e Hidratação",
+    "Probiótico Anti-Inflamação",
+    "Probiótico Cistite Fase Latente",
+    "Probiótico Cândida Fase Latente",
+    "Probiótico Fotoenvelhecimento Completo",
+    "Probiótico Cândida Fase Ativa",
+    "Probiótico Primeira Infância"
+   ],
    "substancia_id": "bifidobacterium-breve",
    "substancia_nome": "Bifidobacterium breve",
    "selos": [
@@ -1854,7 +1876,8 @@
      "Bifidobacterium animalis subsp. lactis BB-12 Protects against Antibiotic-Induced Functional and Compositional Changes in Human Fecal Microbiome - 2021"
     ],
     "interacoes": [
-     "Nenhuma interação documentada envolvendo este Probiótico."
+     "Nenhuma interação documentada envolvendo este Probiótico.",
+     "Bifidobacterium lactis + Lactobacillus Acidophilus — Sinergia: Lactobacillus Acidophilus + Bifidobacterium lactis. Bifidobacterium lactis (Bi-07/BB-12)"
     ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
@@ -1890,7 +1913,15 @@
    "protocolos_mencionados": [
     "Prevenção do Fotoenvelhecimento",
     "Probiótico Fotoenvelhecimento Completo",
-    "Probiótico Cicatricial"
+    "Probiótico Cicatricial",
+    "Probiótico Cistite Fase Ativa",
+    "Probiótico Anti-Inflamação",
+    "Probiótico Cistite Fase Latente",
+    "Saúde Intestinal",
+    "Probiótico Cândida Fase Latente",
+    "Disbiose Intestinal",
+    "Probiótico Gestacional 3° Sem.",
+    "Probiótico Cândida Fase Ativa"
    ],
    "substancia_id": "bifidobacterium-lactis",
    "substancia_nome": "Bifidobacterium lactis",
@@ -1934,17 +1965,29 @@
      "Outras cepas de Bifidobacterium e Lactobacillus (blends multicepas)",
      "Cranberry/D-manose (suporte ao trato urinário)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Coloniza e modula a microbiota intestinal por exclusão competitiva de patógenos, produção de ácidos orgânicos (acetato, lactato) que reduzem o pH luminal, reforço da barreira epitelial e modulação da resposta imune (regulação de citocinas e IgA secretora). Fermenta oligossacarídeos, contribuindo para o equilíbrio do microbioma e inibição de Candida e uropatógenos.",
     "pesquisas": [
      "Bactéria probiótica Gram-positiva, anaeróbia, comensal do trato gastrointestinal humano, presente desde os primeiros dias de vida e um dos principais habitantes do cólon e da microbiota da mucosa.",
      "Amplamente utilizada como probiótico em formulações para saúde intestinal, imunológica e ginecológica/urinária.",
      "A eficácia é cepa-específica e cepa-dependente (ex.: B. longum subsp. infantis, BB536).",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Bifidobacterium longum: Protection against Inflammatory Bowel Disease and modulation of the gut microbiota - 2021",
+     "Probiotics for the treatment and prevention of bacterial vaginosis and urinary tract infections - 2020",
+     "Bifidobacterium longum subsp. infantis and the role in the gut microbiota - 2018"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Probiótico Cistite Fase Ativa",
+    "Probiótico Gestacional 1° e 2° Sem.",
+    "Probiótico Cicatricial",
+    "Probiótico Anti-Inflamação",
+    "Probiótico Cândida Fase Latente",
+    "Probiótico Gestacional 3° Sem.",
+    "Probiótico Cândida Fase Ativa",
+    "Probiótico Primeira Infância"
+   ],
    "substancia_id": "bifidobacterium-longum",
    "substancia_nome": "Bifidobacterium longum",
    "selos": [],
@@ -2100,18 +2143,44 @@
      "Demais vitaminas do complexo B",
      "Cisteína/metionina e aminoácidos sulfurados para queratina"
     ],
-    "mecanismo": "",
+    "mecanismo": "Funciona como grupo prostetico de carboxilases dependentes de biotina (piruvato carboxilase, acetil-CoA carboxilase, propionil-CoA carboxilase, metilcrotonil-CoA carboxilase), participando da gliconeogenese, sintese de acidos graxos e catabolismo de aminoacidos; tambem influencia a expressao genica e a producao de queratina em ceratinocitos e matriz ungueal/folicular.",
     "pesquisas": [
      "A deficiência franca é rara, mas causa alopecia, dermatite e fragilidade ungueal, o que fundamenta seu uso estético.",
      "Evidência de benefício em cabelo/unha é robusta apenas em deficiência ou em onicodistrofia; em indivíduos sem deficiência a evidência é fraca.",
      "Muito segura, sem toxicidade conhecida em altas doses.",
      "ALERTA CLÍNICO IMPORTANTE: a biotina em doses altas interfere em imunoensaios baseados em biotina-estreptavidina, podendo gerar resultados FALSOS de TSH, T4, T3, troponina, beta-hCG, PTH e outros.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Patel DP, Swink SM, Castelo-Soccio L. A Review of the Use of Biotin for Hair Loss - 2017",
+     "Office of Dietary Supplements - Biotin: Fact Sheet for Health Professionals - 2022",
+     "Li D, Radulescu A, Shrestha RT, et al. Association of Biotin Ingestion With Performance of Hormone and Nonhormone Assays - 2017"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Biotina + Nutricolin — Sinergia: Nutricolin + Biotina. Biotina",
+     "Biotina + Picolinato de cromo — Sinergia: Picolinato de cromo + Biotina. Biotina (melhora de marcadores glicemicos em estudos combinados)",
+     "Biotina + Ácido alfa lipóico — Sinergia: Ácido alfa lipóico + Biotina. Biotina (cuidado: doses altas de ALA podem competir/depletar biotina)",
+     "Biotina + Silício orgânico — Sinergia: Biotina + Silício orgânico. Silicio organico (Exsynutriment/Nutricolin)",
+     "Biotina + Vitamina B5 — Sinergia: Vitamina B5 + Biotina. Biotina (vitamina B7)",
+     "Biotina + Ácido R-Alfa Lipóico — Sinergia: Ácido R-Alfa Lipóico + Biotina. Biotina (metabolismo da glicose)",
+     "Biotina + Cromo picolinato — Sinergia: Cromo picolinato + Biotina. Biotina (sinergia no metabolismo da glicose - cromo+biotina)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Alopecia Androgênica",
+    "Queda Capilar na Gestação",
+    "Queda Capilar Fase Reprodutiva",
+    "Fortalecimento de Unhas",
+    "Alopecia Areata",
+    "Pré Gestação",
+    "Queda Capilar Gestação/Lactação",
+    "SOP - Resistência Insulínica",
+    "Reposição para Queda Capilar",
+    "Fortalecimento e Prevenção da Queda",
+    "Resistência dos Fios",
+    "Antiqueda Dose de Ataque",
+    "Antiqueda Cápsulas",
+    "Resistência e Espessura Capilar"
+   ],
    "substancia_id": "biotina",
    "substancia_nome": "Biotina",
    "selos": [],
@@ -3171,9 +3240,11 @@
      "CAVAQ (comercializado como CAVAQ10, fornecido pela Galena, tecnologia Wacker) é uma forma patenteada de Coenzima Q10 (ubiquinona) complexada em gama-ciclodextrina, resultando em um pó dispersível em água com biodisponibilidade muito superior (relatada como cerca de 1800% maior) à da CoQ10 convencional lipossolúvel.",
      "É vegana, livre de alérgenos e de lecitina, e altamente estável (até cerca de 200°C).",
      "Por ser ubiquinona estável, é convertida em ubiquinol (forma ativa) no organismo.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Enhancement of oral bioavailability of coenzyme Q10 by complexation with gamma-cyclodextrin in healthy adults - 2006",
+     "Coenzyme Q10: The essential nutrient - 2011"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
    "protocolos_mencionados": [
@@ -3226,18 +3297,31 @@
      "Castanha-da-índia (escina)",
      "Colágeno e vitamina C (síntese de matriz dérmica)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Os triterpenos estimulam a proliferação de fibroblastos e a síntese de colágeno tipo I e fibronectina, melhorando o tônus da parede venosa e a integridade do tecido conjuntivo perivascular. Adicionalmente reduz a permeabilidade capilar e a hiperpressão venosa, com efeito anti-inflamatório e modulador do edema e da microcirculação.",
     "pesquisas": [
      "A Centella asiática é uma planta medicinal da família Apiaceae, tradicionalmente usada na medicina ayurvédica e na fitoterapia ocidental.",
      "Seu uso clínico baseia-se na fração triterpênica padronizada (asiaticosídeo, madecassosídeo, ácido asiático e ácido madecássico).",
      "Em formulações orais é empregada principalmente como agente venotônico e modulador do tecido conjuntivo.",
      "Dose oral usual da fração triterpênica padronizada (TTFCA/TECA) varia de 30 a 180 mg/dia; extratos secos da planta podem ser usados em doses maiores (ex.: 200 mg).",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Centella asiatica in cosmetology - 2013",
+     "Actions and Therapeutic Potential of Madecassoside and Other Major Constituents of Centella asiatica - 2021",
+     "The microcirculatory activity of Centella asiatica in venous insufficiency. A double-blind study - 1994"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Castanha da índia + Centella asiática — Sinergia: Castanha da índia + Centella asiática. Centella asiatica (suporte vascular e do tecido conjuntivo)",
+     "Aesculus hippocastanum + Centella asiática — Sinergia: Aesculus hippocastanum + Centella asiática. Centella asiatica (trofismo e tônus vascular)",
+     "Centella asiática + Taraxacum officinale — Sinergia: Taraxacum officinale + Centella asiática. Centella asiatica",
+     "Centella asiática + Equisetum Arvense — Sinergia: Equisetum Arvense + Centella asiática. Centella asiatica (suporte ao colágeno/microcirculação)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Estimulante Metabólico Completo",
+    "Anticelulítico Definição",
+    "Prevenção Celulite Puberdade",
+    "Redução de Queixo Duplo"
+   ],
    "substancia_id": "centella-asiatica",
    "substancia_nome": "Centella asiática",
    "selos": [],
@@ -3281,7 +3365,7 @@
      "Laranja amarga (sinefrina)",
      "Coleus forskohlii"
     ],
-    "mecanismo": "",
+    "mecanismo": "As catequinas, especialmente o EGCG, inibem a enzima catecol-O-metiltransferase (COMT), prolongando a ação da noradrenalina e estimulando a termogênese e a oxidação de gorduras (lipólise). A cafeína associada potencializa esse efeito termogênico simpaticomimético, e os polifenóis exercem ação antioxidante e modulam a absorção de carboidratos e lipídeos.",
     "pesquisas": [
      "Extrato seco padronizado das folhas de Camellia sinensis, rico em polifenóis do tipo catequinas, sendo o galato de epigalocatequina (EGCG) o principal componente bioativo.",
      "Também contém cafeína e teanina em proporções variáveis conforme a padronização.",
@@ -3290,12 +3374,29 @@
      "Há sinal de hepatotoxicidade idiossincrática com extratos concentrados de EGCG, especialmente em jejum e em doses elevadas (acima de cerca de 800 mg EGCG/dia em bolus único).",
      "EFSA estima margem de segurança até cerca de 338 mg EGCG/dia para uso prolongado em suplemento sólido.",
      "EGCG: aproximadamente 3 a 5 horas (catequinas plasmáticas); pico em 1,5 a 2,5 horas após dose oral.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "The safety of green tea and green tea extract consumption in adults – Results of a systematic review - 2018",
+     "Scientific opinion on the safety of green tea catechins (EFSA) - 2018",
+     "The Safety and Efficacy of Dietary Epigallocatechin Gallate Supplementation (revisão) - 2024",
+     "Effect of Acute and Chronic Dietary Supplementation with Green Tea Catechins on thermogenesis and fat oxidation - 2021"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Chá verde + Picolinato de cromo — Sinergia: Chá verde + Picolinato de cromo. Cromo (picolinato)",
+     "Chá verde + Punica granatum — Sinergia: Punica granatum + Chá verde. Chá verde (EGCG) e vitamina C (sinergia antioxidante demonstrada em ensaios)",
+     "Chá verde + L-Carnitina — Sinergia: Chá verde + L-Carnitina. L-carnitina",
+     "Chá verde + Coleus forskohlii — Sinergia: Chá verde + Coleus forskohlii. Coleus forskohlii",
+     "Chá verde + Ilex Paraguariensis — Sinergia: Ilex Paraguariensis + Chá verde. Chá verde (Camellia sinensis / EGCG)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Pós Lipoenzimática",
+    "Acelerador Metabólico II",
+    "Termogênico",
+    "Redução de Medidas I",
+    "Pré-Treino Feminino",
+    "Redução de Gordura e Diurético"
+   ],
    "substancia_id": "cha-verde",
    "substancia_nome": "Chá verde",
    "selos": [],
@@ -3594,7 +3695,8 @@
     "L-Cystine",
     "dímero de L-cisteína",
     "Cys-Cys (dimero dissulfeto de cisteina)",
-    "Componente principal do Pantogar/Pantovigar"
+    "Componente principal do Pantogar/Pantovigar",
+    "3,3'-ditiobis(2-aminopropanoic acid)"
    ],
    "via": "oral",
    "categoria": "Aminoácido",
@@ -3604,7 +3706,7 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Aminoácido sulfurado, bloco estrutural da queratina, usado como suporte para cabelos e unhas.",
-    "o_que_e": "L-Cistina é um aminoácido formado pela dimerização de duas moléculas de L-cisteína unidas por uma ponte dissulfeto. É um componente estrutural fundamental da queratina (cabelo e unhas) e da glutationa. É classicamente empregada em suplementos para saúde capilar, frequentemente associada a outros nutrientes. Na fórmula aparece na dose de 25mg, voltada a Queda Capilar. E um aminoacido sulfurado e o principal componente estrutural da queratina, a proteina majoritaria do cabelo e das unhas. E o ativo aminoacidico classico das formulas de eflúvio telogeno (componente central do Pantogar/Pantovigar).",
+    "o_que_e": "L-Cistina é um aminoácido formado pela dimerização de duas moléculas de L-cisteína unidas por uma ponte dissulfeto. É um componente estrutural fundamental da queratina (cabelo e unhas) e da glutationa. É classicamente empregada em suplementos para saúde capilar, frequentemente associada a outros nutrientes. Na fórmula aparece na dose de 25mg, voltada a Queda Capilar. E um aminoacido sulfurado e o principal componente estrutural da queratina, a proteina majoritaria do cabelo e das unhas. E o ativo aminoacidico classico das formulas de eflúvio telogeno (componente central do Pantogar/Pantovigar). Largamente utilizada por via oral em fórmulas para saúde capilar, unhas e nutrição estética.",
     "beneficios": [
      "Suporte a síntese de queratina (força da fibra capilar e unhas)",
      "Coadjuvante em quadros de queda/fragilidade capilar (em fórmulas combinadas)",
@@ -3613,10 +3715,13 @@
      "Substrato direto para sintese de queratina",
      "Aumenta a taxa de cabelos em anageno no eflúvio telogeno (evidencia em estudo controlado com Pantogar)",
      "Suporte estrutural a unhas e cabelo",
-     "Fonte de enxofre para pontes dissulfeto"
+     "Fonte de enxofre para pontes dissulfeto",
+     "Auxílio no manejo da queda capilar e em fases de crescimento do fio",
+     "Fonte de cisteína para produção de glutationa (antioxidante)",
+     "Aporte de aminoácido sulfurado relevante na gestação (formação de tecidos)"
     ],
-    "observacoes": "Dose de 25mg é baixa em relação aos protocolos clínicos de queda capilar, que costumam usar L-cistina em centenas de mg combinada a vitaminas do complexo B, zinco e/ou extratos (ex.: associações com gelatina/queratina, pantotenato, biotina, medroxiprogesterona tópica não se aplica aqui). A evidência robusta vem de fórmulas combinadas (ex.: com Serenoa repens, óleo de semente de abóbora), não da L-cistina isolada. Geralmente bem tolerada; doses altas podem causar desconforto gastrintestinal. Cautela teórica em cistinúria/cálculos de cistina. Dose tipica oral de 20 mg em formulas capilares; em ensaios classicos com Pantogar a cistina e usada em doses bem maiores (ex.: ~20 mg por capsula, multiplas capsulas/dia, somando dezenas a centenas de mg/dia) associada a pantotenato de calcio e levedura medicinal. Bem tolerada como nutriente. Manter ingestao hidrica adequada.",
-    "contraindicacoes": "Cistinúria / história de cálculos renais de cistina (cautela); Hipersensibilidade ao aminoácido ou excipientes; Dados limitados de segurança em doses altas na gestação/lactação; Cistinuria (risco de nefrolitiase por cistina); Hipersensibilidade ao produto; Cautela em insuficiencia renal com historico de calculos",
+    "observacoes": "Dose de 25mg é baixa em relação aos protocolos clínicos de queda capilar, que costumam usar L-cistina em centenas de mg combinada a vitaminas do complexo B, zinco e/ou extratos (ex.: associações com gelatina/queratina, pantotenato, biotina, medroxiprogesterona tópica não se aplica aqui). A evidência robusta vem de fórmulas combinadas (ex.: com Serenoa repens, óleo de semente de abóbora), não da L-cistina isolada. Geralmente bem tolerada; doses altas podem causar desconforto gastrintestinal. Cautela teórica em cistinúria/cálculos de cistina. Dose tipica oral de 20 mg em formulas capilares; em ensaios classicos com Pantogar a cistina e usada em doses bem maiores (ex.: ~20 mg por capsula, multiplas capsulas/dia, somando dezenas a centenas de mg/dia) associada a pantotenato de calcio e levedura medicinal. Bem tolerada como nutriente. Manter ingestao hidrica adequada. Dose típica em formulações: 25 mg (doses orais para cabelo/unhas costumam ser mais altas, frequentemente associada a tiamina/B6/B5, zinco e metionina). Aminoácido consagrado e bem tolerado. Pela carga sulfurada, atenção em altas doses. Uso oral, reconstituição fácil.",
+    "contraindicacoes": "Cistinúria / história de cálculos renais de cistina (cautela); Hipersensibilidade ao aminoácido ou excipientes; Dados limitados de segurança em doses altas na gestação/lactação; Cistinuria (risco de nefrolitiase por cistina); Hipersensibilidade ao produto; Cautela em insuficiencia renal com historico de calculos Hipersensibilidade a aminoácidos sulfurados",
     "sinergias": [
      "Vitaminas do complexo B, especialmente B5 (pantotenato) e B7 (biotina)",
      "Zinco (cofator da síntese proteica e da saúde capilar)",
@@ -3626,19 +3731,28 @@
      "Pantotenato de calcio (vitamina B5) - combinacao classica em formulas capilares",
      "Metionina - aminoacido sulfurado precursor",
      "Biotina e zinco - queratinizacao",
-     "Levedura medicinal/complexo B - cofatores do metabolismo do foliculo"
+     "Levedura medicinal/complexo B - cofatores do metabolismo do foliculo",
+     "Tiamina (vitamina B1) — sinergia documentada no estímulo a queratinócitos",
+     "Biotina, zinco e metionina (saúde capilar e ungueal)",
+     "Vitamina B6 e ácido pantotênico (B5)",
+     "Vitamina C (antioxidante e colágeno)",
+     "Queratina hidrolisada (Kera-Diet® e similares)"
     ],
-    "mecanismo": "Fornece enxofre e cisteína para a síntese de queratina, cujas pontes dissulfeto dão resistência e estrutura à fibra capilar. Também é precursora da glutationa, principal antioxidante intracelular, contribuindo para a proteção do folículo piloso contra estresse oxidativo. A oferta adequada de cistina/cisteina sustenta a sintese proteica das celulas da matriz do foliculo durante a fase anagena, ajudando a normalizar a razao anageno/telogeno no eflúvio telogeno.",
+    "mecanismo": "Fornece enxofre e cisteína para a síntese de queratina, cujas pontes dissulfeto dão resistência e estrutura à fibra capilar. Também é precursora da glutationa, principal antioxidante intracelular, contribuindo para a proteção do folículo piloso contra estresse oxidativo. A oferta adequada de cistina/cisteina sustenta a sintese proteica das celulas da matriz do foliculo durante a fase anagena, ajudando a normalizar a razao anageno/telogeno no eflúvio telogeno. Estudos sugerem que a cistina (associada à tiamina) estimula a proliferação de queratinócitos e modula o ciclo do folículo piloso, favorecendo a fase de crescimento (anágena).",
     "pesquisas": [
      "Efficacy and tolerability of an oral supplement containing amino acids, zinc and B vitamins in hair loss - 2023",
      "Oral Supplementation with l-Cystine, Serenoa repens, Cucurbita pepo, and vitamins on hair density - 2025",
      "Dietary supplement increases anagen hair rate in women with telogen effluvium: results of a double-blind, placebo-controlled trial (Pantogar - L-cistina + acido pantotenico + levedura medicinal) - 2006",
-     "The Role of Vitamins and Minerals in Hair Loss: A Review - 2019"
+     "The Role of Vitamins and Minerals in Hair Loss: A Review - 2019",
+     "L-Cystine-Containing Hair-Growth Formulation Supports Protection, Strength, and Growth of Hair - 2020",
+     "Cystine-thiamin-containing hair-growth formulation modulates the response to UV radiation in an in vitro model for growth-limiting conditions of human keratinocytes - 2018",
+     "Efficacy and Safety of L-Cystine Associated or not to a Natural Keratin (Kera-Diet®) Hydrolysate on Hair and Nails: Randomised Placebo-Controlled Clinical Trial on Healthy Females - 2019"
     ],
     "interacoes": [
      "Cistina L + Vitamina C - Sinergia: Cistina L + Vitamina C. Vitamina C (sinergia na síntese de colágeno/antioxidante)",
      "Cistina L + Zinco quelado - Sinergia: Cistina L + Zinco quelado. Zinco (cofator da síntese proteica e da saúde capilar)",
-     "L cistina + Pantotenato de cálcio — Sinergia: L cistina + Pantotenato de cálcio. Pantotenato de calcio (vitamina B5) - combinacao classica em formulas capilares Peptídeo"
+     "L cistina + Pantotenato de cálcio — Sinergia: L cistina + Pantotenato de cálcio. Pantotenato de calcio (vitamina B5) - combinacao classica em formulas capilares Peptídeo",
+     "Cistina + Vitamina C — Sinergia: Cistina + Vitamina C. Vitamina C (antioxidante e colágeno)"
     ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
@@ -3672,7 +3786,12 @@
    },
    "protocolos_mencionados": [
     "Resistência e Espessura Capilar",
-    "Fortalecimento e Prevenção da Queda"
+    "Fortalecimento e Prevenção da Queda",
+    "Queda Capilar na Gestação",
+    "Fortalecimento de Unhas",
+    "Queda Capilar Gestação/Lactação",
+    "Antiqueda Dose de Ataque",
+    "Antiqueda Cápsulas"
    ],
    "substancia_id": "cistina",
    "substancia_nome": "Cistina",
@@ -3773,19 +3892,25 @@
      "Naringina e hesperidina (flavonoides que potencializam a p-sinefrina)",
      "Outros termogênicos e lipolíticos em fórmulas de emagrecimento"
     ],
-    "mecanismo": "",
+    "mecanismo": "A p-sinefrina atua como agonista adrenérgico com seletividade relativa por receptores beta-3-adrenérgicos, estimulando a lipólise e a termogênese e aumentando discretamente o gasto energético e a oxidação de gordura, com menor impacto cardiovascular do que a efedrina. Flavonoides associados (naringina, hesperidina) podem potencializar o efeito termogênico.",
     "pesquisas": [
      "Fitoterápico cujo fruto imaturo é rico em alcaloides protoadrenérgicos, sobretudo a p-sinefrina (sinefrina).",
      "Os extratos usados em suplementos para controle de peso são padronizados em teor de p-sinefrina (comumente 4% a 6%).",
      "Substituiu a efedra em produtos termogênicos por apresentar perfil de segurança mais favorável.",
      "Doses de p-sinefrina estudadas geralmente ficam em ~10 a 50 mg/dia.",
      "Eficácia para perda de peso é modesta e atua como coadjuvante, não substituindo dieta e exercício.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Uso da Laranja Amarga (Citrus aurantium) como Coadjuvante no Tratamento da Obesidade - 2020",
+     "p-Synephrine / bitter orange safety and thermogenic effects (revisões de segurança) - 2017"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Estimulante Metabólico Completo",
+    "Estimulante Metabólico Detox",
+    "Termogênico"
+   ],
    "substancia_id": "citrus-aurantium",
    "substancia_nome": "Citrus Aurantium",
    "selos": [],
@@ -3889,17 +4014,54 @@
      "Selênio (complementaridade no sistema antioxidante; estudo KiSel-10)",
      "PQQ (sinergia na biogênese e função mitocondrial)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Na cadeia respiratoria mitocondrial transporta eletrons dos complexos I e II para o complexo III, sendo essencial a fosforilacao oxidativa e a producao de ATP. Em sua forma reduzida (ubiquinol) atua como antioxidante lipofilico, protegendo membranas e lipoproteinas da peroxidacao e regenerando a vitamina E. A absorcao oral e lenta e limitada, melhorada por veiculos lipidicos e formulacoes solubilizadas.",
     "pesquisas": [
      "Sem UL formal estabelecido.",
      "Meia-vida de eliminação de aproximadamente 33 horas após absorção oral; Tmax em torno de 6 horas.",
      "Estudo KiSel-10 citado para a complementaridade com selênio no sistema antioxidante.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Bioavailability of Coenzyme Q10: An Overview of the Absorption Process and Subsequent Metabolism - 2020",
+     "Coenzyme Q10: Absorption, tissue uptake, metabolism and pharmacokinetics - 2006",
+     "Coenzyme Q10 supplementation in cardiovascular disease (Q-SYMBIO trial) - 2014"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Coenzima Q10 + Selênio — Sinergia: Coenzima Q10 + Selênio. Selenio (complementaridade no sistema antioxidante; estudo KiSel-10)",
+     "Coenzima Q10 + PQQ — Sinergia: Coenzima Q10 + PQQ. PQQ (sinergia na biogenese e funcao mitocondrial)",
+     "Coenzima Q10 + Vitamina E — Sinergia: Coenzima Q10 + Vitamina E. Vitamina E (regeneracao mutua e protecao antioxidante de membranas)",
+     "Coenzima Q10 + L-Carnitina — Sinergia: Coenzima Q10 + L-Carnitina. L-carnitina (sinergia bioenergetica mitocondrial)",
+     "Coenzima Q10 + Riagev — Sinergia: Riagev + Coenzima Q10. Coenzima Q10",
+     "Coenzima Q10 + Selenometionina — Sinergia: Selenometionina + Coenzima Q10. Coenzima Q10 (combinacao estudada em saude cardiovascular)",
+     "Coenzima Q10 + Ômega 3 — Sinergia: Ômega 3 + Coenzima Q10. Coenzima Q10 (saude cardiovascular)",
+     "Coenzima Q10 + D-Ribose — Sinergia: D-Ribose + Coenzima Q10. Coenzima Q10",
+     "Coenzima Q10 + Selênio Quelado — Sinergia: Selênio Quelado + Coenzima Q10. Coenzima Q10",
+     "Coenzima Q10 + Vitamina C — Sinergia: Coenzima Q10 + Vitamina C. Vitamina C (recicla a vitamina E, complementando o sistema redox)",
+     "Bergavit + Coenzima Q10 — Sinergia: Bergavit + Coenzima Q10. Coenzima Q10 (suporte mitocondrial/cardiovascular)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Sachê Anti-Idade",
+    "SOP - Metabolismo de Glicose",
+    "Cápsulas Anti-Idade I",
+    "Circulação / Edema TPM",
+    "Pós-Climatério Cardiovascular",
+    "Energia e Disposição",
+    "Anti-inflamatório Celular",
+    "Fadiga e Baixa Energia",
+    "Pós-Viral",
+    "Reposição para Performance Muscular",
+    "Reposição para Estresse e Esgotamento",
+    "Névoa Mental e Foco",
+    "Hipertrofia e Performance",
+    "Dislipidemia",
+    "Hipertensão Leve",
+    "Sachê Melhora Dérmica I",
+    "Fertilidade Masculina",
+    "Nutricosmético Anti-Idade",
+    "Moduladores de Insulina",
+    "Suporte Antioxidante Hepático",
+    "Diminuir Fibrose"
+   ],
    "substancia_id": "coenzima-q10",
    "substancia_nome": "Coenzima Q10",
    "selos": [],
@@ -3994,18 +4156,35 @@
      "Zinco, cobre e silício - cofatores da matriz extracelular",
      "Sulfato de condroitina e glucosamina - saúde articular"
     ],
-    "mecanismo": "",
+    "mecanismo": "Apos ingestao, e digerido em aminoacidos livres e peptideos bioativos (como prolil-hidroxiprolina) que servem de substrato para a sintese de colageno endogeno e podem sinalizar fibroblastos e condrocitos a aumentar a producao de matriz extracelular. Fornece os blocos construtores especificos do colageno tecidual.",
     "pesquisas": [
      "Proteína de colágeno submetida a hidrólise enzimática, gerando peptídeos de baixo peso molecular com alta biodisponibilidade.",
      "Rico nos aminoácidos glicina, prolina e hidroxiprolina.",
      "Na dose de 5 g/dia atua como suporte nutricional e reposição proteica para pele, articulações e tecidos conjuntivos.",
      "Suplemento amplamente regulamentado e disponível no Brasil.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Significant Amounts of Functional Collagen Peptides Can Be Incorporated in the Diet While Maintaining Indispensable Amino Acid Balance - 2019",
+     "Oral Collagen Supplementation: A Systematic Review of Dermatological Applications - 2019",
+     "Collagen peptide supplementation in combination with exercise on body composition and muscle strength - 2015"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Colágeno Hidrolisado + Vitamina C — Sinergia: Vitamina C + Colágeno Hidrolisado. Colageno (otimiza a hidroxilacao para sintese de colageno)",
+     "Colágeno Hidrolisado + N-acetil glucosamina — Sinergia: N-acetil glucosamina + Colágeno Hidrolisado. Colageno",
+     "Colágeno Hidrolisado + Ácido hialurônico — Sinergia: Ácido hialurônico + Colágeno Hidrolisado. Colágeno hidrolisado (peptídeos de colágeno)",
+     "Colágeno Hidrolisado + Ácido ascórbico — Sinergia: Ácido ascórbico + Colágeno Hidrolisado. Colágeno hidrolisado (Collys) — síntese de colágeno",
+     "Colágeno Hidrolisado + Silício orgânico — Sinergia: Silício orgânico + Colágeno Hidrolisado. Colágeno hidrolisado",
+     "Colágeno Hidrolisado + Vitamina C revestida — Sinergia: Vitamina C revestida + Colágeno Hidrolisado. Colageno (otimiza a hidroxilacao para sintese de colageno)",
+     "Colágeno Hidrolisado + Colágeno tipo II — Sinergia: Colágeno tipo II + Colágeno Hidrolisado. Colageno hidrolisado (peptideos) - suporte estrutural complementar",
+     "Colágeno Hidrolisado + Dimpless — Sinergia: Dimpless + Colágeno Hidrolisado. Colágeno (peptídeos bioativos) para firmeza/flacidez"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Alopecia Androgênica",
+    "Prevenção de Flacidez Gestação",
+    "Prevenção de Estrias Gestação",
+    "Sachê Colágeno Completo"
+   ],
    "substancia_id": "colageno-hidrolisado",
    "substancia_nome": "Colágeno Hidrolisado",
    "selos": [],
@@ -4077,19 +4256,29 @@
      "L-carnitina (oxidação de gordura)",
      "Citrus aurantium / sinefrina (termogênico, com cautela cardiovascular)"
     ],
-    "mecanismo": "",
+    "mecanismo": "A forscolina ativa diretamente a enzima adenilato ciclase, elevando os níveis intracelulares de AMP cíclico (cAMP). O aumento de cAMP estimula a lipase hormônio-sensível, favorecendo a lipólise (quebra de gordura), além de influenciar vias hormonais (ex.: aumento de testosterona em homens em alguns estudos).",
     "pesquisas": [
      "Coleus forskohlii (sinônimo Plectranthus barbatus) é uma planta da família das Lamiáceas, tradicionalmente usada na medicina ayurvédica.",
      "O composto ativo de interesse é a forscolina (forskolin), um diterpeno labdano extraído da raiz.",
      "Extratos são geralmente padronizados em 10% de forscolina e estudados para perda de gordura e modulação da composição corporal.",
      "Dose mais estudada: 250 mg de extrato padronizado a 10% de forscolina (igual a 25 mg de forscolina), duas vezes ao dia, por 12 semanas.",
      "As evidências são modestas: alguns ensaios mostram alteração favorável de composição corporal e hormônios, mas com perda de peso clínica limitada e resultados heterogêneos.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Body composition and hormonal adaptations associated with forskolin consumption in overweight and obese men - 2005",
+     "Effects of Coleus forskohlii supplementation on body composition and hematological profiles in mildly overweight women - 2005",
+     "Forskolin (monograph) — uses, evidence and safety - 2024"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Chá verde + Coleus forskohlii — Sinergia: Chá verde + Coleus forskohlii. Coleus forskohlii",
+     "Coleus forskohlii + L-Carnitina — Sinergia: Coleus forskohlii + L-Carnitina. L-carnitina (oxidação de gordura)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Estimulante Metabólico Completo",
+    "Estimulante Metabólico Detox",
+    "Redução de Medidas II"
+   ],
    "substancia_id": "coleus-forskohlii",
    "substancia_nome": "Coleus forskohlii",
    "selos": [],
@@ -4325,7 +4514,7 @@
      "Beta-alanina e cafeína (estratégias de nutrição esportiva)",
      "HMB e proteína do soro (preservação de massa magra)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua principalmente como reserva rápida de fosfato de alta energia: a fosfocreatina doa um grupo fosfato ao ADP via creatina-quinase, regenerando ATP durante esforços intensos e de curta duração. Aumenta também a hidratação celular (efeito osmótico/volumização), a sinalização anabólica e a disponibilidade energética em tecidos de alta demanda, incluindo o cérebro.",
     "pesquisas": [
      "Composto nitrogenado derivado dos aminoácidos arginina, glicina e metionina, sintetizado endogenamente no fígado, rins e pâncreas e também obtido pela dieta (carnes e peixes).",
      "Cerca de 95% do estoque corporal localiza-se no músculo esquelético, predominantemente como fosfocreatina.",
@@ -4333,12 +4522,26 @@
      "Amplamente reconhecida como o suplemento ergogênico nutricional mais eficaz e seguro disponível.",
      "Segurança bem estabelecida em uso crônico (até 30 g/dia por até 5 anos em estudos).",
      "Meia-vida: Aproximadamente 3 horas (creatina plasmática livre); a saturação intramuscular tem cinética muito mais lenta, com washout de ~4 a 6 semanas após cessação.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine - 2017",
+     "Creatine supplementation and exercise in aging: a narrative review - 2025",
+     "Effects of creatine supplementation on cognitive function of healthy individuals: a systematic review of randomized controlled trials - 2018"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Creatina + Whey protein — Sinergia: Whey protein + Creatina. Creatina (ganho de força e massa)",
+     "Creatina + Leucina:valina:isoleucina — Sinergia: Leucina:valina:isoleucina + Creatina. Creatina (efeito complementar em desempenho e ganho muscular)",
+     "BCAA + Creatina — Sinergia: BCAA + Creatina. Creatina (efeitos ergogenicos complementares)",
+     "Creatina + D-Ribose — Sinergia: D-Ribose + Creatina. Creatina"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Prevenção de Sarcopenia",
+    "Prevenção de Perda Muscular",
+    "Pré-Treino Sprint",
+    "Reposição para Performance Muscular",
+    "Hipertrofia e Performance"
+   ],
    "substancia_id": "creatina",
    "substancia_nome": "Creatina",
    "selos": [],
@@ -4543,19 +4746,31 @@
      "Resveratrol e quercetina (antioxidante/longevidade)",
      "Boswellia serrata (saúde articular)"
     ],
-    "mecanismo": "",
+    "mecanismo": "A curcumina inibe a via do fator de transcrição NF-κB e enzimas pró-inflamatórias (COX-2, LOX, iNOS), reduzindo citocinas inflamatórias; atua também como antioxidante direto e indutor de enzimas antioxidantes endógenas (via Nrf2). Modula múltiplas vias de sinalização ligadas à inflamação, ao estresse oxidativo e ao metabolismo.",
     "pesquisas": [
      "Principal curcuminoide polifenólico extraído do rizoma da cúrcuma (Curcuma longa), responsável pela cor amarela e por grande parte das propriedades farmacológicas da planta.",
      "É um dos nutracêuticos mais estudados, com ampla evidência pré-clínica e ensaios clínicos em condições inflamatórias.",
      "Sua principal limitação é a baixíssima biodisponibilidade oral, que motiva o uso de formas otimizadas (com piperina, fitossomos, nanopartículas).",
      "Doses em ensaios variam de 500 a 2.000 mg/dia (curcuminoides).",
      "Formas tecnológicas (fitossomo, micelar, nano) tendem a ser mais eficazes que a coadministração com piperina, cujo efeito é questionado por estudos recentes.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Curcumin: A Review of Its Effects on Human Health - 2017",
+     "Recent Developments in Delivery, Bioavailability, Absorption and Metabolism of Curcumin - 2013",
+     "Influence of piperine on the pharmacokinetics of curcumin in animals and human volunteers - 1998",
+     "A pharmacokinetic study and critical reappraisal of curcumin - 2025"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Curcumina + Diglothin — Sinergia: Diglothin + Curcumina. Curcumina (anti-inflamatório/metabólico)",
+     "Curcumina + Piperina — Sinergia: Curcumina + Piperina. Piperina (biodisponibilidade — citada classicamente)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Detox Hepático",
+    "Síndrome do Intestino Irritável",
+    "Detox para Pele e Acne",
+    "Longevidade Celular"
+   ],
    "substancia_id": "curcumina",
    "substancia_nome": "Curcumina",
    "selos": [],
@@ -4965,7 +5180,10 @@
     "pesquisas": [
      "Estudo clínico do fornecedor com 40 mg/dia por 56 dias relatou redução de cerca de 11 por cento na celulite mesmo sem dieta/exercício.",
      "A evidência publicada de forma independente e revisada por pares é limitada; boa parte dos dados é do fabricante.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Oral supplementation with a cantaloupe melon SOD-rich concentrate reduces oxidative stress markers in humans - 2004",
+     "Antioxidant and anti-inflammatory effects of a Cucumis melo LC extract rich in superoxide dismutase - 2004",
+     "Dimpless - documentação técnica e estudo clínico do fornecedor (40 mg/56 dias, redução da celulite) - 2015"
     ],
     "interacoes": [
      {
@@ -5222,7 +5440,10 @@
     "pesquisas": [
      "A estabilização em colágeno marinho hidrolisado busca aumentar a biodisponibilidade do silício, que na forma livre tende a polimerizar e perder absorção.",
      "Dados específicos do ativo não publicados para meia-vida; o silício elementar absorvido tem meia-vida plasmática de algumas horas, com excreção renal.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Exsynutriment - Informativo tecnico do fornecedor (Biotec Dermocosmeticos): acido ortossilicico estabilizado em colageno marinho hidrolisado para uso oral - s/d",
+     "Eficacia do silicio organico no rejuvenescimento - revisao - s/d",
+     "Barel A, Calomme M, Timchenko A, et al. Effect of oral intake of choline-stabilized orthosilicic acid on skin, nails and hair in women with photodamaged skin - 2005"
     ],
     "interacoes": [
      {
@@ -5447,7 +5668,8 @@
     "Ferrochel (marca registrada Albion/Balchem)",
     "Ferrous bisglycinate",
     "Iron (II) bis-glycinate chelate",
-    "Quelato de ferro e glicina"
+    "Quelato de ferro e glicina",
+    "Ferro aminoquelado"
    ],
    "via": "oral",
    "categoria": "Mineral",
@@ -5457,30 +5679,51 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Ferro quelado de alta biodisponibilidade e boa tolerância gástrica para corrigir deficiência ligada a queda capilar.",
-    "o_que_e": "Forma de ferro ligado a aminoácidos (tipicamente glicina, formando o bisglicinato ferroso/ferro quelato glicina) ou a outros agentes quelantes orgânicos. É uma fonte de ferro de uso oral com maior biodisponibilidade e melhor tolerabilidade gastrointestinal do que sais inorgânicos como o sulfato ferroso. Usado para corrigir/prevenir deficiência de ferro, condição frequentemente associada a eflúvio telógeno e queda capilar, sobretudo em mulheres.",
+    "o_que_e": "Forma de ferro ligado a aminoácidos (tipicamente glicina, formando o bisglicinato ferroso/ferro quelato glicina) ou a outros agentes quelantes orgânicos. É uma fonte de ferro de uso oral com maior biodisponibilidade e melhor tolerabilidade gastrointestinal do que sais inorgânicos como o sulfato ferroso. Usado para corrigir/prevenir deficiência de ferro, condição frequentemente associada a eflúvio telógeno e queda capilar, sobretudo em mulheres. Ferro quelado e o ferro mineral ligado a aminoacidos (mais comumente o bisglicinato ferroso), formando um complexo estavel e altamente biodisponivel. A forma patenteada de referencia e o Ferrochel (bisglicinato ferroso quelado, Albion/Balchem).",
     "beneficios": [
      "Corrige/previne deficiência de ferro e ferritina baixa",
      "Suporta a fase anágena do folículo, reduzindo eflúvio telógeno em pacientes ferro-deficientes",
      "Maior biodisponibilidade que sais inorgânicos",
      "Melhor tolerabilidade gastrointestinal (menos constipação e náusea)",
-     "Menor interação negativa com fitatos e polifenóis"
+     "Menor interação negativa com fitatos e polifenóis",
+     "Reposicao eficaz de ferro e correcao de ferritina baixa",
+     "Tratamento e prevencao da anemia ferropriva",
+     "Alta biodisponibilidade (superior ao sulfato ferroso)",
+     "Suporte na queda capilar associada a deficiencia de ferro/ferritina baixa",
+     "Suporte a demanda aumentada na gestacao e nos ciclos menstruais"
     ],
-    "observacoes": "Dose típica de 15 mg de ferro elementar por dose; doses terapêuticas para anemia geralmente são maiores (com acompanhamento de ferritina e hemograma). Repor ferro para queda capilar só faz sentido com deficiência/ferritina baixa documentada (muitos protocolos visam ferritina acima de 40 a 70 ng/mL). Tomar preferencialmente longe de laticínios, café, chá e cálcio; vitamina C aumenta a absorção. O bisglicinato costuma causar menos constipação, náusea e epigastralgia que o sulfato ferroso. Risco de sobrecarga de ferro em hemocromatose. Manter fora do alcance de crianças (intoxicação aguda por ferro é potencialmente fatal).",
-    "contraindicacoes": "Hemocromatose e estados de sobrecarga de ferro; Anemias não ferroprivas (sideroblástica, talassemia sem deficiência); Hipersensibilidade ao produto; Cautela em doença inflamatória intestinal ativa; Risco de intoxicação aguda em crianças",
+    "observacoes": "Dose típica de 15 mg de ferro elementar por dose; doses terapêuticas para anemia geralmente são maiores (com acompanhamento de ferritina e hemograma). Repor ferro para queda capilar só faz sentido com deficiência/ferritina baixa documentada (muitos protocolos visam ferritina acima de 40 a 70 ng/mL). Tomar preferencialmente longe de laticínios, café, chá e cálcio; vitamina C aumenta a absorção. O bisglicinato costuma causar menos constipação, náusea e epigastralgia que o sulfato ferroso. Risco de sobrecarga de ferro em hemocromatose. Manter fora do alcance de crianças (intoxicação aguda por ferro é potencialmente fatal). Dose informada de 10 mg de ferro elementar e adequada como suporte/manutencao; o tratamento de anemia ferropriva costuma exigir doses maiores (30-100 mg/dia de ferro elementar) conforme prescricao e exames. Absorcao favorecida com vitamina C e estomago vazio; reduzida por calcio, cha, cafe, fitatos e inibidores de bomba de protons.",
+    "contraindicacoes": "Hemocromatose e estados de sobrecarga de ferro; Anemias não ferroprivas (sideroblástica, talassemia sem deficiência); Hipersensibilidade ao produto; Cautela em doença inflamatória intestinal ativa; Risco de intoxicação aguda em crianças Risco de toxicidade aguda em criancas por ingestao acidental Interacoes: reduz absorcao de levotiroxina, tetraciclinas, quinolonas, bifosfonatos (espacar administracao)",
     "sinergias": [
      "Vitamina C (ácido ascórbico) - aumenta absorção",
      "Cobre - cofator na mobilização do ferro",
      "Vitamina B12 e ácido fólico - eritropoese",
-     "Lisina - pode favorecer absorção/retenção de ferro"
+     "Lisina - pode favorecer absorção/retenção de ferro",
+     "Acido folico e vitamina B12 (eritropoiese)",
+     "Vitamina A (mobilizacao de ferro hepatico)"
     ],
-    "mecanismo": "O ferro é cofator essencial da ribonucleotídeo redutase, enzima limitante da síntese de DNA necessária à alta taxa de proliferação das células da matriz do folículo piloso; a deficiência reduz a fase anágena e favorece o eflúvio telógeno. A forma quelada é absorvida em parte por via dipeptídica/aminoacídica, contornando parcialmente a competição no DMT-1 e a inibição por fitatos/polifenóis.",
+    "mecanismo": "O ferro é cofator essencial da ribonucleotídeo redutase, enzima limitante da síntese de DNA necessária à alta taxa de proliferação das células da matriz do folículo piloso; a deficiência reduz a fase anágena e favorece o eflúvio telógeno. A forma quelada é absorvida em parte por via dipeptídica/aminoacídica, contornando parcialmente a competição no DMT-1 e a inibição por fitatos/polifenóis. O ferro ligado a duas moleculas de glicina e absorvido de forma intacta por vias de transporte de dipeptideos/aminoacidos no enterocito, o que aumenta a biodisponibilidade (relatada 4-7x maior que o sulfato ferroso) e reduz a interferencia de fitatos, polifenois e do pH. A absorcao e regulada pelas reservas corporais via hepcidina, e o ferro e incorporado a hemoglobina, mioglobina e enzimas dependentes de ferro.",
     "pesquisas": [
      "Diet and hair loss: effects of nutrient deficiency and supplement use (revisão sobre ferro/ferritina e eflúvio telógeno) - 2017",
      "Ferrous bisglycinate 25 mg iron is as effective as ferrous sulfate 50 mg iron in the prophylaxis of iron deficiency - 2008",
-     "Iron plays a certain role in patterned hair loss / The role of iron in hair biology - 2013"
+     "Iron plays a certain role in patterned hair loss / The role of iron in hair biology - 2013",
+     "The effects of oral ferrous bisglycinate supplementation on hemoglobin and ferritin concentrations in adults and children: a systematic review and meta-analysis of randomized controlled trials - 2023",
+     "Effect of supplementation with ferrous sulfate or iron bis-glycinate chelate on ferritin concentration in Mexican schoolchildren: a randomized controlled trial - 2014",
+     "Safety Evaluation of Ferrous Bisglycinate Chelate - 2000"
     ],
     "interacoes": [
-     "Ferro Quelato + Vitamina C - Sinergia: Ferro Quelato + Vitamina C. Vitamina C (ácido ascórbico) - aumenta absorção"
+     "Ferro Quelato + Vitamina C - Sinergia: Ferro Quelato + Vitamina C. Vitamina C (ácido ascórbico) - aumenta absorção",
+     "Cobre + Ferro quelado — Sinergia: Ferro quelado + Cobre. Cobre (mobilizacao do ferro)",
+     "Ferro quelado + Metilcobalamina — Sinergia: Metilcobalamina + Ferro quelado. Ferro (eritropoiese conjunta)",
+     "Ferro quelado + Vitamina A — Sinergia: Ferro quelado + Vitamina A. Vitamina A (mobilizacao de ferro hepatico)",
+     "Ferro quelado + Vitamina B2 — Sinergia: Vitamina B2 + Ferro quelado. Ferro",
+     "Ferro quelado + Metilfolato — Sinergia: Metilfolato + Ferro quelado. Ferro (suporte à eritropoese)",
+     "Ferro quelado + Vitamina C revestida — Sinergia: Vitamina C revestida + Ferro quelado. Ferro (aumenta absorcao do ferro nao-heme)",
+     "Ferro quelado + Vitamina B12 — Sinergia: Vitamina B12 + Ferro quelado. Ferro (correcao de anemias mistas)",
+     "Cálcio quelado + Ferro quelado — Cálcio reduz a absorção do ferro não-heme — não administrar na mesma tomada; espaçar 2h.",
+     "Ferro quelado + Vitamina C — Sinergia: Vitamina C + Ferro quelado. Ferro (aumenta absorcao do ferro nao-heme)",
+     "Cálcio citrato + Ferro quelado — Cálcio reduz a absorção do ferro — espaçar as tomadas.",
+     "Ferro quelado + Zinco quelado — Zinco e ferro competem pelos mesmos transportadores em altas doses — espaçar a administração (idealmente em refeições diferentes)."
     ],
     "reconstituicao": "Fácil",
     "pendencias": [
@@ -5490,7 +5733,15 @@
     ]
    },
    "protocolos_mencionados": [
-    "Resistência e Espessura Capilar"
+    "Resistência e Espessura Capilar",
+    "Queda Capilar Fase Reprodutiva",
+    "Pré Gestação",
+    "Queda Capilar Gestação/Lactação",
+    "Energia e Disposição",
+    "Reposição para Queda Capilar",
+    "Resistência dos Fios",
+    "Antiqueda Cápsulas",
+    "Reposição para Gestantes"
    ],
    "substancia_id": "ferro-quelado",
    "substancia_nome": "Ferro quelado",
@@ -5701,7 +5952,9 @@
      "Phosphatidylserine, inflammation, and central nervous system diseases - 2022",
      "FDA Qualified Health Claim for Phosphatidylserine and cognitive dysfunction/dementia - 2003"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Fosfatidilserina + Neuravena — Sinergia: Neuravena + Fosfatidilserina. Fosfatidilserina (cognição/estresse)"
+    ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
      {
@@ -5731,7 +5984,11 @@
     ]
    },
    "protocolos_mencionados": [
-    "Redução de Cortisol / Testosterona"
+    "Redução de Cortisol / Testosterona",
+    "Estresse e Cortisol Alto",
+    "Pós-Climatério Cognitivo",
+    "Modulação Ansiedade Esportista",
+    "Performance Cognitiva e Memória"
    ],
    "substancia_id": "fosfatidilserina",
    "substancia_nome": "Fosfatidilserina",
@@ -5891,21 +6148,41 @@
      "Picolinato de cromo (suporte metabólico/glicêmico)",
      "Pimenta (capsaicina) em fórmulas termogênicas"
     ],
-    "mecanismo": "",
+    "mecanismo": "Os gingerois e shogaois exercem acao anti-inflamatoria (inibicao de COX/LOX e vias de NF-kB), antioxidante e procinetica gastrointestinal, alem de efeito antiemetico via antagonismo de receptores 5-HT3. Ha evidencia de modulacao da termogenese, da sensibilidade a insulina e do perfil lipidico em estudos clinicos e pre-clinicos.",
     "pesquisas": [
      "Rico em compostos fenólicos como gingerois (6-gingerol) e shogaois.",
      "Reconhecido pela ANVISA como planta medicinal/fitoterápico, com indicações consagradas para náusea e dispepsia.",
      "Pode melhorar perfil glicêmico e lipídico em estudos clínicos.",
      "Meia-vida: Não estabelecida de forma clássica no material enviado; compostos ativos têm meia-vida plasmática de poucas horas.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Ginger on Human Health: A Comprehensive Systematic Review of 109 Randomized Controlled Trials - 2020",
+     "Orally consumed ginger and human health: an umbrella review - 2022",
+     "Pharmacological properties of ginger (Zingiber officinale Roscoe) - 2025"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Boldo + Gengibre — Sinergia: Boldo + Gengibre. Gengibre (dispepsia)",
+     "Gengibre + Picolinato de cromo — Sinergia: Gengibre + Picolinato de cromo. Picolinato de cromo (suporte metabolico/glicemico)",
+     "Alcachofra + Gengibre — Sinergia: Alcachofra + Gengibre. Gengibre (dispepsia funcional)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Aproximadamente 2 horas para 6-gingerol e seus metabolitos glucuronidados (eliminacao relativamente rapida)” (resumo 253 (Gengibre)); “Não estabelecida de forma clássica no material enviado; compostos ativos têm meia-vida plasmática de poucas horas.” (Versão 1 (Gengibre), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Acelerador Metabólico I",
+    "Desparasitação — Foco Protozoários (Giardia/Amebíase)",
+    "Pós Lipoenzimática",
+    "Acelerador Metabólico II",
+    "Pós Criolipólise",
+    "Termogênico",
+    "Redução do Processo Inflamatório",
+    "Redução de Medidas I",
+    "Pré-Treino Feminino",
+    "Pós-Excessos Alimentares",
+    "Desparasitação — Protocolo Suave (sem tujona)",
+    "Modulação Lipolítica"
+   ],
    "substancia_id": "gengibre",
    "substancia_nome": "Gengibre",
    "selos": [
@@ -6067,21 +6344,36 @@
      "Arginina",
      "Whey/proteínas em recuperação muscular"
     ],
-    "mecanismo": "",
+    "mecanismo": "Serve como combustível preferencial para enterócitos e linfócitos, doador de nitrogênio para síntese de nucleotídeos, precursor de glutationa (antioxidante) e regulador da integridade da barreira intestinal (expressão de proteínas de junção firme). Modula a resposta imune e a proliferação de células de turnover rápido.",
     "pesquisas": [
      "Aminoácido livre mais abundante no plasma e na musculatura, classificado como condicionalmente essencial.",
      "Em situações de estresse metabólico (trauma, infecção, exercício intenso, cirurgia) a demanda excede a síntese endógena.",
      "Principal substrato energético dos enterócitos e de células imunes.",
      "Precursora de glutationa (antioxidante endógeno).",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Glutamine: Metabolism and Immune Function, Supplementation and Clinical Translation - 2018",
+     "Glutamine and the regulation of intestinal permeability: from bench to bedside - 2017",
+     "Role of glutamine in immune cell function and proliferation - 2018"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Arginina + Glutamina — Sinergia: Glutamina + Arginina. Arginina",
+     "Glutamina + Imunel — Sinergia: Imunel + Glutamina. Glutamina (saude da mucosa intestinal)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Aproximadamente 1 hora no plasma após administração oral; aminoácido com turnover rápido e amplo metabolismo de primeira passagem (intestino e fígado).” (resumo 253 (Glutamina), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; aminoácido com turnover plasmático rápido, em horas.” (Versão 1 (Glutamina)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Alopecia Areata",
+    "Saúde Intestinal",
+    "Refluxo e Gastrite Funcional",
+    "Permeabilidade Intestinal",
+    "Disbiose Intestinal",
+    "Imunidade Intestinal",
+    "Síndrome do Intestino Irritável",
+    "Manutenção da Microbiota"
+   ],
    "substancia_id": "glutamina",
    "substancia_nome": "Glutamina",
    "selos": [
@@ -6421,22 +6713,33 @@
      "Magnésio - suporte a função neuronal e relaxamento",
      "L-teanina - sinergia para sono e relaxamento"
     ],
-    "mecanismo": "",
+    "mecanismo": "O 5-HTP atravessa a barreira hematoencefalica e e convertido diretamente em serotonina (5-HT) por descarboxilacao, sem necessidade do triptofano hidroxilase. O aumento da serotonina central promove saciedade, reduz a ingestao alimentar (especialmente de carboidratos) e modula humor e sono.",
     "pesquisas": [
      "A Griffonia simplicifolia é uma planta leguminosa nativa da África Ocidental cujas sementes são a principal fonte natural de 5-hidroxitriptofano (5-HTP).",
      "Os extratos são padronizados pelo teor de 5-HTP, geralmente entre 20% e 99%.",
      "Na dose de 100 mg, o conteúdo de 5-HTP varia conforme a padronização do extrato.",
      "É amplamente utilizada em fórmulas voltadas a saciedade, humor e qualidade do sono.",
      "Historicamente associada a controvérsia da síndrome eosinofilia-mialgia (atribuída a contaminantes, não ao 5-HTP em si).",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "5-Hydroxytryptophan (5-HTP): Natural Occurrence, Analysis, Biosynthesis, Biotechnology, Physiology and Toxicology - 2021",
+     "Effects of oral 5-hydroxy-tryptophan on energy intake and macronutrient selection in non-insulin dependent diabetic patients - 1998",
+     "Influence of Griffonia simplicifolia on male sexual behavior and food intake in rats - 2011"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Griffonia simplicifolia + Vitamina B6 — Sinergia: Griffonia simplicifolia + Vitamina B6. Vitamina B6 (piridoxina) - cofator da descarboxilacao do 5-HTP em serotonina"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Aproximadamente 2-4 horas (referente ao 5-HTP, seu principio ativo)” (resumo 253 (Griffonia simplicifolia)); “Não estabelecida de forma clássica no material enviado; 5-HTP com ação curta e necessidade de uso contínuo.” (Versão 1 (Griffonia simplicifolia), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "TPM Modulip",
+    "Controle de Apetite e Doces",
+    "TPM / Compulsão Alimentar",
+    "TPM / Ansiedade",
+    "TPM - Compulsão por Doces"
+   ],
    "substancia_id": "griffonia-simplicifolia",
    "substancia_nome": "Griffonia simplicifolia",
    "selos": [
@@ -7449,7 +7752,18 @@
     ],
     "interacoes": [
      "L-theanina + Melatonina — Sinergia: L-theanina + Melatonina. Melatonina (qualidade do sono)",
-     "L-theanina + Magnésio dimalato — Sinergia: L-theanina + Magnésio dimalato. Magnesio (relaxamento e sono)"
+     "L-theanina + Magnésio dimalato — Sinergia: L-theanina + Magnésio dimalato. Magnesio (relaxamento e sono)",
+     "L-Teanina + Neuravena — Sinergia: Neuravena + L-Teanina. L-teanina (foco e relaxamento)",
+     "L-Teanina + Magnésio dimalato — Sinergia: L-Teanina + Magnésio dimalato. Magnesio (relaxamento e sono)",
+     "Camelia Sinensis + L-Teanina — Sinergia: Camelia Sinensis + L-Teanina. L-teanina (foco e atenuacao do efeito estimulante)",
+     "L-Teanina + Magnolia officinalis — Sinergia: Magnolia officinalis + L-Teanina. L-teanina",
+     "L-Teanina + Serenzo — Sinergia: Serenzo + L-Teanina. L-teanina",
+     "L-Teanina + Melatonina — Sinergia: L-Teanina + Melatonina. Melatonina (qualidade do sono)",
+     "Ashwagandha + L-Teanina — Sinergia: Ashwagandha + L-Teanina. L-teanina (relaxamento sem sedação)",
+     "L-Teanina + Teacrine — Sinergia: Teacrine + L-Teanina. L-teanina (foco com suavização do estímulo)",
+     "L-Teanina + Natur-Cell Lavanda — Sinergia: Natur-Cell Lavanda + L-Teanina. L-teanina (relaxamento sem sedacao)",
+     "L-Teanina + Magnésio treonato — Sinergia: Magnésio treonato + L-Teanina. L-teanina (ansiólise/relaxamento sem sedação)",
+     "Green Tea + L-Teanina — Sinergia: Green Tea + L-Teanina. L-teanina (equilibra estimulacao, presente no proprio cha verde)"
     ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
@@ -7480,7 +7794,12 @@
     ]
    },
    "protocolos_mencionados": [
-    "Redução da Ansiedade Shot"
+    "Redução da Ansiedade Shot",
+    "Ansiedade Leve",
+    "TPM / Compulsão Alimentar",
+    "TPM Vitex",
+    "Síndrome do Intestino Irritável",
+    "Insônia e Sono Não Reparador"
    ],
    "substancia_id": "l-teanina",
    "substancia_nome": "L-Teanina",
@@ -7526,22 +7845,37 @@
      "Cranberry (proantocianidinas) na profilaxia de cistite",
      "L-glutamina (mucosa intestinal)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Produz ácido lático e bacteriocinas que reduzem o pH local e inibem patógenos; promove exclusão competitiva por adesão ao epitélio; reforça a barreira de muco e as junções firmes; modula a resposta imune da mucosa. No trato geniturinário, contribui para a acidez vaginal que limita o crescimento de Candida e uropatógenos.",
     "pesquisas": [
      "A cepa patenteada NCFM (North Carolina Food Microbiology) é uma das mais estudadas, comercializada nos EUA desde os anos 1970.",
      "Amplamente usado em suplementos orais e alimentos fermentados.",
      "Evidência para cistite e cândida é promissora porém heterogênea e cepa-dependente.",
      "Boa segurança em imunocompetentes, inclusive na gestação (dados tranquilizadores, mas individualizar).",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Invited review: the scientific basis of Lactobacillus acidophilus NCFM functionality as a probiotic - 2001",
+     "Effect of Probiotics on Oral Candidiasis: A Systematic Review and Meta-Analysis - 2019",
+     "Probiotics for prevention of recurrent urinary tract infections - 2015"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Cranberry + Lactobacillus Acidophilus — Sinergia: Lactobacillus Acidophilus + Cranberry. Cranberry (proantocianidinas) na profilaxia de cistite",
+     "Bifidobacterium lactis + Lactobacillus Acidophilus — Sinergia: Lactobacillus Acidophilus + Bifidobacterium lactis. Bifidobacterium lactis (Bi-07/BB-12)",
+     "Lactobacillus Acidophilus + Lactobacillus rhamnosus — Sinergia: Lactobacillus Acidophilus + Lactobacillus rhamnosus. Lactobacillus rhamnosus (GR-1) e L. reuteri (RC-14) na saúde geniturinária"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Evidência diverge nas fontes: “Em estudos clínicos” (resumo 253 (Lactobacillus Acidophilus), exibido hoje na ficha); “Aprovado ANVISA” (Versão 1 (Lactobacillus acidophilus)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
      "Meia-vida diverge nas fontes: “Não estabelecida (colonização transitória; detectável nas fezes por dias a semanas após o uso, sem persistência permanente na maioria dos indivíduos).” (resumo 253 (Lactobacillus Acidophilus), exibido hoje na ficha); “Não estabelecida (organismo vivo; colonização transitória).” (Versão 1 (Lactobacillus acidophilus)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Probiótico Canetas Emagrecedoras",
+    "Probiótico Cistite Fase Ativa",
+    "Probiótico Gestacional 1° e 2° Sem.",
+    "Probiótico Anti-Inflamação",
+    "Probiótico Cândida Fase Latente",
+    "Probiótico Gestacional 3° Sem.",
+    "Probiótico Cândida Fase Ativa"
+   ],
    "substancia_id": "lactobacillus-acidophilus",
    "substancia_nome": "Lactobacillus acidophilus",
    "selos": [
@@ -7961,15 +8295,21 @@
      "Vitamina D3 (sinergia imune em estudos)",
      "L-glutamina (mucosa intestinal)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Adere ao epitélio e exerce exclusão competitiva de patógenos; produz reuterina (substância antimicrobiana de amplo espectro derivada do glicerol), ácido lático e bacteriocinas; modula a imunidade (células T reguladoras, FoxP3) e reduz marcadores inflamatórios intestinais (calprotectina). Auxilia na manutenção do equilíbrio da microbiota vaginal e intestinal.",
     "pesquisas": [
      "Reclassificado em 2020 de Lactobacillus reuteri para Limosilactobacillus reuteri.",
      "Cepas patenteadas como DSM 17938 (BioGaia, Protectis) e ATCC PTA 6475 (Gastrus) possuem o maior corpo de evidência clínica.",
      "Redução de cólica e regurgitação infantil (cepa DSM 17938, evidência consolidada em pediatria).",
      "Produtor de reuterina com atividade antimicrobiana sobre patógenos.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "The efficacy of Lactobacillus reuteri DSM 17938 in infants and children: a review of the current evidence - 2014",
+     "Lactobacillus reuteri in digestive system diseases: focus on clinical trials and mechanisms - 2023",
+     "Antimicrobial activity of reuterin produced by Lactobacillus reuteri - 1988"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Lactobacillus Reuteri + Vitamina D3 — Sinergia: Lactobacillus Reuteri + Vitamina D3. Vitamina D3 (sinergia imune em estudos)",
+     "Lactobacillus Gasseri + Lactobacillus Reuteri — Sinergia: Lactobacillus Gasseri + Lactobacillus Reuteri. Lactobacillus reuteri"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Dose típica diverge nas fontes: “1 BLH UFC” (resumo 253 (Lactobacillus Reuteri)); “1 bilhão UFC” (Versão 1 (Lactobacillus reuteri), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
@@ -7977,7 +8317,14 @@
      "Meia-vida diverge nas fontes: “Não estabelecida (conceito de meia-vida não se aplica a probióticos; colonização transitória, normalmente detectável nas fezes por dias a algumas semanas após interrupção).” (resumo 253 (Lactobacillus Reuteri), exibido hoje na ficha); “Não estabelecida (organismo vivo; colonização transitória).” (Versão 1 (Lactobacillus reuteri)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Probiótico Canetas Emagrecedoras",
+    "Probiótico Gestacional 1° e 2° Sem.",
+    "Probiótico Anti-Inflamação",
+    "Probiótico Cândida Fase Latente",
+    "Probiótico Gestacional 3° Sem.",
+    "Probiótico Cândida Fase Ativa"
+   ],
    "substancia_id": "lactobacillus-reuteri",
    "substancia_nome": "Lactobacillus reuteri",
    "selos": [
@@ -8019,17 +8366,33 @@
      "Saccharomyces boulardii (saúde intestinal)",
      "D-manose e cranberry (prevenção de cistite)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua por exclusão competitiva (adesão ao epitélio e ocupação de nichos), produção de ácidos orgânicos e bacteriocinas que reduzem o pH e inibem patógenos, reforço da barreira epitelial (estímulo a junções oclusivas e muco) e imunomodulação. Contra Candida albicans, exopolissacarídeos ricos em galactose e hidrolases de peptidoglicano (Msp1) inibem a formação de hifas, a adesão e reprimem a síntese de ergosterol, além de competir por glicose.",
     "pesquisas": [
      "Cepa GG (ATCC 53103) entre as mais estudadas do mundo.",
      "A ANVISA reconhece o gênero Lactobacillus como probiótico de uso alimentar/suplemento, condicionado à comprovação de viabilidade e segurança da cepa.",
      "Reclassificação em 2020 para Lacticaseibacillus rhamnosus.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Antifungal defense of probiotic Lactobacillus rhamnosus GG is mediated by blocking adhesion and nutrient depletion - 2017",
+     "Interplay between Lactobacillus rhamnosus GG and Candida and the involvement of exopolysaccharides - 2017",
+     "Lactobacillus rhamnosus GG (ATCC 53103): a review of clinical use and efficacy - 2019",
+     "Probiotics for the treatment of women with bacterial vaginosis / urogenital infections - 2003"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Lactobacillus rhamnosus + Saccharomyces boulardii — Sinergia: Lactobacillus rhamnosus + Saccharomyces boulardii. Saccharomyces boulardii (saúde intestinal)",
+     "Lactobacillus Acidophilus + Lactobacillus rhamnosus — Sinergia: Lactobacillus Acidophilus + Lactobacillus rhamnosus. Lactobacillus rhamnosus (GR-1) e L. reuteri (RC-14) na saúde geniturinária"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Prevenção do Fotoenvelhecimento",
+    "Probiótico Cicatricial",
+    "Elasticidade e Hidratação",
+    "Saúde Intestinal",
+    "Disbiose Intestinal",
+    "Probiótico Fotoenvelhecimento Completo",
+    "Manutenção da Microbiota",
+    "Probiótico Primeira Infância"
+   ],
    "substancia_id": "lactobacillus-rhamnosus",
    "substancia_nome": "Lactobacillus rhamnosus",
    "selos": [],
@@ -8270,19 +8633,28 @@
      "Outros carotenoides (betacaroteno, luteína)",
      "Gorduras/óleos na refeição (aumentam absorção)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua como potente sequestrador de espécies reativas de oxigênio (especialmente oxigênio singlete), reduzindo o estresse oxidativo e a peroxidação lipídica, incluindo a oxidação da LDL. Modula vias inflamatórias e há evidência de inibição da enzima conversora de angiotensina, contribuindo para efeitos sobre pressão arterial e função endotelial.",
     "pesquisas": [
      "O licopeno é um carotenoide lipofílico de coloração vermelha, sem atividade pró-vitamina A, encontrado principalmente no tomate e em frutas vermelhas.",
      "É um dos antioxidantes dietéticos mais potentes contra oxigênio singlete.",
      "Utilizado como nutracêutico oral pelo perfil antioxidante e cardiovascular.",
      "Doses orais usuais variam de 5 a 30 mg/dia; 10 mg/dia é dose suplementar comum.",
      "Meia-vida longa, de aproximadamente 2 a 3 dias (cerca de 28 a 60 horas) após dose oral única, devido à deposição em tecidos e lipoproteínas; carotenoide lipofílico com acúmulo tecidual.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Lycopene: A Potent Antioxidant with Multiple Health Benefits - 2024",
+     "Single-Dose Pharmacokinetic Study of Lycopene Delivered in a Well-Defined Food-Based Lycopene Delivery System - 2004",
+     "Lycopene: A Natural Arsenal in the War against Oxidative Stress and Cardiovascular Diseases - 2022"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Licopeno + Vitamina C — Sinergia: Licopeno + Vitamina C. Vitamina C"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Anti-inflamatório Celular",
+    "Próstata e Longevidade",
+    "Booster Anti-inflamatório"
+   ],
    "substancia_id": "licopeno",
    "substancia_nome": "Licopeno",
    "selos": [],
@@ -8618,16 +8990,68 @@
      "Potássio e cálcio (equilíbrio eletrolítico)",
      "L-teanina e melatonina em fórmulas de sono/ansiedade"
     ],
-    "mecanismo": "",
+    "mecanismo": "O magnésio atua como cofator de mais de 300 reações enzimáticas, incluindo as ATPases envolvidas na síntese e utilização de ATP, na regulação da excitabilidade neuromuscular (modulação dos canais de cálcio e dos receptores NMDA) e na condução nervosa. O ácido málico participa do ciclo do ácido cítrico (Krebs), contribuindo teoricamente para a produção de energia mitocondrial.",
     "pesquisas": [
      "Uma das formas orgânicas de magnésio mais usadas por sua boa biodisponibilidade e baixo efeito laxativo em comparação a sais inorgânicos como o óxido de magnésio.",
      "Fornece tanto o mineral magnésio quanto o ácido málico, intermediário do ciclo de Krebs.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Bioavailability of US commercial magnesium preparations - 2003",
+     "Magnesium in man: implications for health and disease - 2015",
+     "Dietary Reference Intakes for Calcium and Magnesium (RDA/UL) - 2022",
+     "Effects of magnesium supplementation on subjective anxiety and stress: a systematic review - 2017"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Magnésio dimalato + Zinco quelado — Sinergia: Zinco quelado + Magnésio dimalato. Magnesio (cofatores complementares, comum em formulas femininas)",
+     "Magnésio dimalato + Serenzo — Sinergia: Serenzo + Magnésio dimalato. Magnésio",
+     "L-Teanina + Magnésio dimalato — Sinergia: L-Teanina + Magnésio dimalato. Magnesio (relaxamento e sono)",
+     "Cálcio citrato + Magnésio dimalato — Sinergia: Cálcio citrato + Magnésio dimalato. Magnesio",
+     "D-Ribose + Magnésio dimalato — Sinergia: D-Ribose + Magnésio dimalato. Magnesio (cofator de reacoes de fosforilacao)",
+     "Magnésio dimalato + Vanádio quelado — Sinergia: Vanádio quelado + Magnésio dimalato. Magnesio (metabolismo da glicose)",
+     "Boro quelado + Magnésio dimalato — Sinergia: Boro quelado + Magnésio dimalato. Magnesio",
+     "Apigenina + Magnésio dimalato — Sinergia: Apigenina + Magnésio dimalato. Magnesio (relaxamento neuromuscular)",
+     "Magnésio dimalato + Potássio citrato — Sinergia: Potássio citrato + Magnésio dimalato. Magnésio (inibidor adicional de cristalização urinária)",
+     "5-HTP + Magnésio dimalato — Sinergia: 5-HTP + Magnésio dimalato. Magnesio",
+     "L-theanina + Magnésio dimalato — Sinergia: L-theanina + Magnésio dimalato. Magnesio (relaxamento e sono)",
+     "Magnésio dimalato + Vitamina B1 — Sinergia: Vitamina B1 + Magnésio dimalato. Magnesio (cofator para conversao em TPP)",
+     "Ashwagandha + Magnésio dimalato — Sinergia: Ashwagandha + Magnésio dimalato. Magnésio (sono e estresse)",
+     "Magnésio dimalato + Vitamina B6 — Sinergia: Vitamina B6 + Magnésio dimalato. Magnesio (sinergia bem documentada em TPM e funcao neuromuscular)",
+     "Magnésio dimalato + Taurina — Sinergia: Taurina + Magnésio dimalato. Magnesio",
+     "Magnésio dimalato + Picolinato de cromo — Sinergia: Picolinato de cromo + Magnésio dimalato. Magnesio (suporte metabolico/glicemico)",
+     "Magnésio dimalato + Vitamina D3 — Sinergia: Magnésio dimalato + Vitamina D3. Vitamina D (magnésio é cofator do metabolismo da vitamina D)",
+     "Magnésio dimalato + Testofen — Sinergia: Testofen + Magnésio dimalato. Magnésio",
+     "Magnésio dimalato + Melatonina — Sinergia: Melatonina + Magnésio dimalato. Magnesio (relaxamento neuromuscular e sono)",
+     "Magnésio dimalato + Vitamina D — Sinergia: Vitamina D + Magnésio dimalato. Magnesio (cofator das hidroxilases e do metabolismo da vitamina D)",
+     "Magnésio dimalato + Salix Alba — Sinergia: Salix Alba + Magnésio dimalato. Magnesio (dismenorreia/dor)",
+     "Magnésio dimalato + Natur-Cell Lavanda — Sinergia: Natur-Cell Lavanda + Magnésio dimalato. Magnesio (treonato/glicinato) para sono e relaxamento muscular",
+     "Magnésio dimalato + Triptofano — Sinergia: Triptofano + Magnésio dimalato. Magnesio (cofator e relaxamento)",
+     "Magnolia + Magnésio dimalato — Sinergia: Magnolia + Magnésio dimalato. Magnésio (relaxamento e modulação do estresse)",
+     "Magnolia officinalis + Magnésio dimalato — Sinergia: Magnolia officinalis + Magnésio dimalato. Magnesio",
+     "Magnésio dimalato + Vitamina K2 — Sinergia: Vitamina K2 + Magnésio dimalato. Magnesio",
+     "Magnésio dimalato + Piridoxal — Sinergia: Piridoxal + Magnésio dimalato. Magnesio (sinergia classica para TPM e funcao neuromuscular)",
+     "Cálcio quelado + Magnésio dimalato — Sinergia: Cálcio quelado + Magnésio dimalato. Magnesio"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Climatério - Melhora do Sono",
+    "Climatério - Saúde Óssea",
+    "Compulsão Emocional",
+    "Pós-Treino Ciclismo",
+    "Endometriose Anti-inflamatória",
+    "Climatério - Ansiedade",
+    "Pós-Climatério Articular",
+    "Prevenção de Perda Muscular",
+    "Pós-Treino Natação",
+    "Fadiga e Baixa Energia",
+    "Reposição para Performance Muscular",
+    "Hipertrofia e Performance",
+    "Hipertensão Leve",
+    "Biogênese Mitocondrial",
+    "Climatério - Fogachos",
+    "Serenzo - Sono",
+    "Serenzo - Ansiedade e Estresse",
+    "Reposição para Saúde Óssea"
+   ],
    "substancia_id": "magnesio-dimalato",
    "substancia_nome": "Magnésio dimalato",
    "selos": [],
@@ -8700,7 +9124,8 @@
     "Magnesium bisglycinate",
     "Magnesium chelate",
     "Magnésio Quelato",
-    "Magnésio quelato aminoácido"
+    "Magnésio quelato aminoácido",
+    "Magnesio aminoquelato"
    ],
    "via": "oral",
    "categoria": "Mineral",
@@ -8710,28 +9135,42 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Magnésio quelado a aminoácidos, de alta biodisponibilidade e boa tolerância gastrointestinal, útil na TPM.",
-    "o_que_e": "Magnésio quelato é o mineral magnésio ligado quimicamente a aminoácidos (quelação), como na forma bisglicinato (glicinato) de magnésio. A quelação melhora a absorção intestinal e reduz o efeito laxativo comparado a sais inorgânicos (óxido/cloreto). É um mineral essencial, cofator de mais de 300 reações enzimáticas. Dose típica em fórmulas: 200 mg de magnésio elementar.",
+    "o_que_e": "Magnésio quelato é o mineral magnésio ligado quimicamente a aminoácidos (quelação), como na forma bisglicinato (glicinato) de magnésio. A quelação melhora a absorção intestinal e reduz o efeito laxativo comparado a sais inorgânicos (óxido/cloreto). É um mineral essencial, cofator de mais de 300 reações enzimáticas. Dose típica em fórmulas: 200 mg de magnésio elementar. O magnesio quelado e a forma do mineral magnesio ligada a aminoacidos (bisglicinato/glicinato), acidos organicos ou outros quelantes, o que aumenta sua biodisponibilidade e tolerabilidade gastrointestinal em comparacao com sais inorganicos (oxido, cloreto). O magnesio e um cofator essencial para mais de 300 reacoes enzimaticas, incluindo metabolismo energetico (ATP), sintese proteica e funcao neuromuscular. Na dose de 200 mg fornece parte da necessidade diaria (RDA adulto ~310-420 mg de magnesio elementar).",
     "beneficios": [
      "Redução de sintomas de TPM (humor, retenção hídrica, dismenorreia) - especialmente com vitamina B6",
      "Apoio à função neuromuscular e redução de cãibras",
      "Alta biodisponibilidade e boa tolerância gastrointestinal",
-     "Suporte ao metabolismo energético e ao sono/relaxamento"
+     "Suporte ao metabolismo energético e ao sono/relaxamento",
+     "Repoe deficiencia de magnesio com boa tolerancia gastrointestinal",
+     "Contribui para qualidade do sono e relaxamento (especialmente glicinato)",
+     "Cofator do metabolismo energetico e da acao da insulina (suporte metabolico)",
+     "Pode auxiliar na modulacao do humor/ansiedade e do eixo HPA"
     ],
-    "observacoes": "Dose usual: 200-400 mg de magnésio elementar/dia; em TPM, ensaios usam 200-250 mg/dia, frequentemente associado a vitamina B6 (~40 mg), por 1-2 ciclos, para potencializar o efeito. Atenção: rótulos podem expressar peso do quelato vs. magnésio elementar. Formas queladas têm menor incidência de diarreia. Ajustar/evitar em insuficiência renal pelo risco de hipermagnesemia.",
-    "contraindicacoes": "Insuficiência renal moderada a grave (risco de hipermagnesemia); Bloqueio atrioventricular / bradiarritmias graves; Miastenia gravis (cautela); Pode reduzir absorção de tetraciclinas, quinolonas e bifosfonatos (espaçar administração)",
+    "observacoes": "Dose usual: 200-400 mg de magnésio elementar/dia; em TPM, ensaios usam 200-250 mg/dia, frequentemente associado a vitamina B6 (~40 mg), por 1-2 ciclos, para potencializar o efeito. Atenção: rótulos podem expressar peso do quelato vs. magnésio elementar. Formas queladas têm menor incidência de diarreia. Ajustar/evitar em insuficiência renal pelo risco de hipermagnesemia. Posologia oral usual: 200-400 mg de magnesio elementar/dia, frequentemente fracionada ou a noite (glicinato favorece sono/relaxamento). Excesso causa diarreia e desconforto GI. Pode reduzir absorcao de antibioticos (quinolonas, tetraciclinas) e bifosfonatos: espacar 2 h.",
+    "contraindicacoes": "Insuficiência renal moderada a grave (risco de hipermagnesemia); Bloqueio atrioventricular / bradiarritmias graves; Miastenia gravis (cautela); Pode reduzir absorção de tetraciclinas, quinolonas e bifosfonatos (espaçar administração) Cautela com diureticos poupadores e altas doses Doses elevadas podem causar diarreia e desconforto abdominal",
     "sinergias": [
      "Vitamina B6 (piridoxina) - sinergia consagrada na TPM",
      "Vitamina D (cofator do metabolismo do magnésio)",
      "Cálcio (balanço mineral; com cautela quanto à competição de absorção)",
-     "Taurina e L-teanina em protocolos de relaxamento/sono"
+     "Taurina e L-teanina em protocolos de relaxamento/sono",
+     "Vitamina B6 (melhora retencao intracelular e efeito no humor)",
+     "Potassio e calcio (equilibrio eletrolitico)",
+     "Picolinato de cromo (suporte metabolico/glicemico conjunto)"
     ],
-    "mecanismo": "O magnésio atua como cofator enzimático em metabolismo energético (ATP), síntese proteica e regulação neuromuscular e vascular, modulando canais de cálcio e a excitabilidade neuronal. Na TPM/dismenorreia, contribui para relaxamento da musculatura lisa uterina, modulação de prostaglandinas e estabilização do humor e do tônus vascular.",
+    "mecanismo": "O magnésio atua como cofator enzimático em metabolismo energético (ATP), síntese proteica e regulação neuromuscular e vascular, modulando canais de cálcio e a excitabilidade neuronal. Na TPM/dismenorreia, contribui para relaxamento da musculatura lisa uterina, modulação de prostaglandinas e estabilização do humor e do tônus vascular. Atua como cofator de enzimas dependentes de ATP, estabiliza membranas e modula canais de calcio e receptores NMDA, contribuindo para relaxamento muscular, modulacao do eixo HPA e sensibilidade a insulina. A forma quelada (ex.: bisglicinato) e absorvida via transportadores de dipeptideos/aminoacidos, reduzindo o efeito laxativo osmotico tipico dos sais inorganicos.",
     "pesquisas": [
      "Evaluating the effect of magnesium and magnesium plus vitamin B6 supplement on the severity of premenstrual syndrome — 2010",
      "Effect of magnesium supplementation on women's health and well-being — 2021",
-     "Effectiveness of Magnesium on Menstrual Symptoms Among Dysmenorrheic Patients (RCT 150/300 mg) — 2019"
+     "Effectiveness of Magnesium on Menstrual Symptoms Among Dysmenorrheic Patients (RCT 150/300 mg) — 2019",
+     "Magnesium Basics - 2012",
+     "Magnesium bioavailability from magnesium citrate and magnesium oxide - 1990",
+     "Magnesium in Prevention and Therapy - 2015"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Magnésio quelado + Vitamina D3 — Sinergia: Magnésio quelado + Vitamina D3. Vitamina D (magnesio e cofator do metabolismo da vitamina D)",
+     "Magnésio quelado + Vitamina B6 — Sinergia: Magnésio quelado + Vitamina B6. Vitamina B6 (melhora retencao intracelular e efeito no humor)",
+     "Magnésio quelado + Picolinato de cromo — Sinergia: Magnésio quelado + Picolinato de cromo. Picolinato de cromo (suporte metabolico/glicemico conjunto)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Categoria diverge nas fontes: “Anemias não ferroprivas (ex.: talassemia sem deficiência, anemia sideroblástica)” (ATIVOS.docx (Magnésio Quelato)); “Mineral” (resumo 253 (Magnésio quelado), resumo 253 (Magnésio Quelato), Versão 1 (Magnésio Quelato), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem.",
@@ -8742,7 +9181,16 @@
     "SOP - Metabolismo de Glicose",
     "TPM / Ansiedade",
     "TPM / Compulsão Alimentar",
-    "TPM Vitex"
+    "TPM Vitex",
+    "Estimulante Metabólico Completo",
+    "Controle de Apetite e Doces",
+    "Redução do Apetite e Saciedade",
+    "Resistência Insulínica",
+    "Booster Mitocondrial",
+    "Imunidade Esportiva",
+    "Reposição Básica de Vitaminas e Minerais",
+    "Testosterona e Energia",
+    "Saciedade com Saffrim"
    ],
    "substancia_id": "magnesio-quelado",
    "substancia_nome": "Magnésio quelado",
@@ -9024,17 +9472,33 @@
      "Demais vitaminas do complexo B",
      "Ferro (eritropoiese conjunta)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua como cofator da enzima metionina sintase, transferindo um grupo metil da homocisteína para formar metionina e regenerar tetra-hidrofolato, sustentando a metilação celular, a síntese de DNA e a remielinização. Reduz os níveis de homocisteína e participa do metabolismo de aminoácidos e neurotransmissores.",
     "pesquisas": [
      "Uma das formas coenzimáticas e bioativas da vitamina B12 (cobalamina), naturalmente ativa no organismo sem necessidade de conversão metabólica.",
      "Excelente perfil de segurança (vitamina hidrossolúvel, excesso eliminado pela urina; sem limite superior tolerável estabelecido).",
      "Recomenda-se dosar B12 e homocisteína; a correção de B12 sem folato adequado pode mascarar deficiência.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Vitamin B12 - Fact Sheet for Health Professionals - 2022",
+     "Methylcobalamin: a potential vitamin of multiple health benefits - 2021",
+     "Vitamin B12 in Health and Disease - 2010"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Ferro quelado + Metilcobalamina — Sinergia: Metilcobalamina + Ferro quelado. Ferro (eritropoiese conjunta)",
+     "Metilcobalamina + Vitamina B6 — Sinergia: Metilcobalamina + Vitamina B6. Vitamina B6 (piridoxina) na redução da homocisteína"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "SOP - Redução de Cistos",
+    "SOP - Parâmetros Endócrinos",
+    "Pré Gestação",
+    "Anemia Ferropriva na Gestação",
+    "Fadiga e Baixa Energia",
+    "Reposição Básica de Vitaminas e Minerais",
+    "Reposição para Veganos",
+    "Reposição de Complexo B",
+    "Reposição para Gestantes"
+   ],
    "substancia_id": "metilcobalamina",
    "substancia_nome": "Metilcobalamina",
    "selos": [],
@@ -9312,10 +9776,16 @@
      "Ensaios pivotais usaram 400 mg/dia por 12 semanas.",
      "Resultados em redução de peso, IMC e circunferências tornam-se significativos a partir de cerca de 4 a 12 semanas de uso contínuo.",
      "Padronizado em antocianinas e ácidos fenólicos.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Effectiveness of \"Moro\" Blood Orange Citrus sinensis Osbeck Standardized Extract on Weight Loss in Overweight but Otherwise Healthy Men and Women - A Randomized Double-Blind Placebo-Controlled Study - 2022",
+     "Clinical evaluation of Moro (Citrus sinensis L. Osbeck) orange juice supplementation for the weight management - 2015",
+     "A standardized extract of Moro orange (Morosil) and its anti-obesity effects: mechanistic and clinical evidence - 2021"
     ],
-    "interacoes": "",
-    "reconstituicao": "Fácil"
+    "interacoes": [],
+    "reconstituicao": "Fácil",
+    "pendencias": [
+     "Dose típica diverge na complementação de 17/12/2026: “500mg” (Partes_das_fichas_incompletas.docx); “400 a 500mg” exibido hoje na ficha. Decidir qual versão vale — nenhuma foi escolhida na importação."
+    ]
    },
    "protocolos_mencionados": [
     "Acelerador Metabólico II",
@@ -9336,7 +9806,9 @@
    ],
    "substancia_id": "morosil",
    "substancia_nome": "Morosil",
-   "selos": [],
+   "selos": [
+    "conferencia_pendente"
+   ],
    "componentes": [],
    "relacoes": []
   },
@@ -9530,7 +10002,8 @@
     "N-acetyl-L-cysteine",
     "NAC",
     "N-acetylcysteine",
-    "Fluimucil (nome comercial de referência)"
+    "Fluimucil (nome comercial de referência)",
+    "INCI: Acetyl Cysteine"
    ],
    "via": "oral",
    "categoria": "Aminoacido",
@@ -9540,7 +10013,7 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Precursor da glutationa, mucolítico e antioxidante intracelular de uso oral consagrado.",
-    "o_que_e": "A N-acetilcisteína (NAC) é o derivado N-acetilado do aminoácido L-cisteína. É um composto antioxidante e mucolítico amplamente utilizado, com aprovação regulatória como medicamento (mucolítico e antídoto da intoxicação por paracetamol). Em doses nutracêuticas/manipuladas é empregada como precursor de glutationa, com aplicações em saúde intestinal, hepática, respiratória e capilar. É reconhecida em farmacopeias e possui registro como medicamento, além de uso em suplementação manipulada. Em formulações da categoria Gestação costuma ser empregada em baixas doses (ex.: 100 mg) como antioxidante e doador de cisteína para síntese de glutationa.",
+    "o_que_e": "A N-acetilcisteína (NAC) é o derivado N-acetilado do aminoácido L-cisteína. É um composto antioxidante e mucolítico amplamente utilizado, com aprovação regulatória como medicamento (mucolítico e antídoto da intoxicação por paracetamol). Em doses nutracêuticas/manipuladas é empregada como precursor de glutationa, com aplicações em saúde intestinal, hepática, respiratória e capilar. É reconhecida em farmacopeias e possui registro como medicamento, além de uso em suplementação manipulada. Em formulações da categoria Gestação costuma ser empregada em baixas doses (ex.: 100 mg) como antioxidante e doador de cisteína para síntese de glutationa. Atua principalmente como precursor da glutationa, o principal antioxidante intracelular. Na dose de 300mg integra formulas de detox hepatico, imunidade e nutricao estetica.",
     "beneficios": [
      "Aumento da síntese de glutationa e capacidade antioxidante",
      "Ação mucolítica (fluidifica secreções respiratórias)",
@@ -9549,17 +10022,24 @@
      "Uso em saúde capilar pela redução do estresse oxidativo folicular",
      "Precursor de glutationa — suporte antioxidante e detox hepática",
      "Antídoto na intoxicação por paracetamol (uso médico)",
-     "Adjuvante em condições com estresse oxidativo elevado"
+     "Adjuvante em condições com estresse oxidativo elevado",
+     "Acao antioxidante sistemica",
+     "Suporte em SOP/ciclos da mulher (sensibilidade insulinica e ovulacao)",
+     "Beneficio estetico indireto pela protecao antioxidante da pele e anexos",
+     "Suporte ao sistema imunologico"
     ],
-    "observacoes": "Biodisponibilidade oral baixa (~4-10%) devido a desacetilação na mucosa intestinal; pico plasmático em ~1 h. Doses orais usuais variam de 600 a 1200 mg/dia (a dose de 100 mg da fórmula é baixa, mais voltada a suporte antioxidante combinado). Geralmente bem tolerada; efeitos adversos mais comuns são gastrointestinais (náusea, dispepsia). Odor sulfuroso característico. Pode interferir em ensaios laboratoriais e na coagulação em doses altas. Doses mucolíticas habituais 600-1200 mg/dia; como antioxidante/adjuvante doses menores (100-600 mg). Uso oral, reconstituição fácil. Em obstetrícia foi estudada como adjuvante (ex.: prevenção de parto prematuro associado a infecção, pré-eclâmpsia) sem sinal de teratogenicidade, porém o uso na gestação deve ser orientado por profissional. Pode reduzir levemente a agregação plaquetária em doses altas.",
-    "contraindicacoes": "Hipersensibilidade a acetilcisteína; Asma/broncoespasmo (cautela, especialmente em formas inalatórias); Úlcera péptica ativa (cautela pela ação sobre o muco gástrico); Uso concomitante com nitroglicerina (potencialização de hipotensão/cefaleia); Cautela em asma/broncoespasmo (raro broncoespasmo, sobretudo inalatório); Uso na gestação/lactação somente sob orientação profissional",
+    "observacoes": "Biodisponibilidade oral baixa (~4-10%) devido a desacetilação na mucosa intestinal; pico plasmático em ~1 h. Doses orais usuais variam de 600 a 1200 mg/dia (a dose de 100 mg da fórmula é baixa, mais voltada a suporte antioxidante combinado). Geralmente bem tolerada; efeitos adversos mais comuns são gastrointestinais (náusea, dispepsia). Odor sulfuroso característico. Pode interferir em ensaios laboratoriais e na coagulação em doses altas. Doses mucolíticas habituais 600-1200 mg/dia; como antioxidante/adjuvante doses menores (100-600 mg). Uso oral, reconstituição fácil. Em obstetrícia foi estudada como adjuvante (ex.: prevenção de parto prematuro associado a infecção, pré-eclâmpsia) sem sinal de teratogenicidade, porém o uso na gestação deve ser orientado por profissional. Pode reduzir levemente a agregação plaquetária em doses altas. Dose de 300mg/dia em formulas; doses terapeuticas variam (600-1800mg/dia, ate doses altas em protocolos especificos). Uso oral; pode causar nauseas, desconforto GI e odor sulfuroso. Tomar preferencialmente longe de refeicoes para melhor absorcao. Cautela em asmaticos (raro broncoespasmo) e em uso com nitroglicerina (potencializa hipotensao/cefaleia). Em ciclos da mulher, ha evidencia de uso em SOP (sindrome dos ovarios policisticos) melhorando sensibilidade insulinica e parametros ovulatorios. No Brasil ja foi alvo de discussao regulatoria da ANVISA sobre status de medicamento vs suplemento - verificar enquadramento atual da materia-prima.",
+    "contraindicacoes": "Hipersensibilidade a acetilcisteína; Asma/broncoespasmo (cautela, especialmente em formas inalatórias); Úlcera péptica ativa (cautela pela ação sobre o muco gástrico); Uso concomitante com nitroglicerina (potencialização de hipotensão/cefaleia); Cautela em asma/broncoespasmo (raro broncoespasmo, sobretudo inalatório); Uso na gestação/lactação somente sob orientação profissional Ulcera peptica ativa - cautela pelo potencial irritativo Distúrbios de coagulacao - possivel efeito antiplaquetario leve em altas doses",
     "sinergias": [
      "Glicina e ácido glutâmico (cofatores da síntese de glutationa)",
      "Vitamina C e selênio (sistema antioxidante)",
      "Zinco e biotina em fórmulas de saúde capilar",
      "Ácido ascórbico (vitamina C) — regeneração de antioxidantes",
      "Selênio e vitamina E (sistema glutationa)",
-     "Ácido alfa-lipoico"
+     "Ácido alfa-lipoico",
+     "Glicina e acido glutamico - aminoacidos precursores da glutationa",
+     "Selenio - cofator da glutationa peroxidase",
+     "Vitamina C e vitamina E - reciclagem do sistema antioxidante"
     ],
     "mecanismo": "Fornece cisteína, o aminoácido limitante na síntese de glutationa (GSH), elevando as defesas antioxidantes intracelulares. Seu grupo tiol livre neutraliza diretamente espécies reativas de oxigênio e rompe pontes dissulfeto (ação mucolítica, reduzindo a viscosidade do muco) e modula vias inflamatórias e a biodisponibilidade de óxido nítrico. Fornece grupos tiol (-SH) que rompem pontes dissulfeto do muco, reduzindo sua viscosidade (efeito mucolítico). Como precursora da cisteína, repõe os estoques de glutationa intracelular, atuando como antioxidante e na destoxificação hepática; também sequestra radicais livres diretamente e modula a inflamação.",
     "pesquisas": [
@@ -9569,7 +10049,11 @@
      "Pharmacokinetics and Safety of Single and Multiple Doses of Oral N-Acetylcysteine in Healthy Chinese and Caucasian Volunteers - 2021",
      "N-acetylcysteine: a review of clinical usefulness (an old drug with new tricks) - 2021",
      "The role of glutathione in human disease and the therapeutic use of N-acetylcysteine - 2019",
-     "Acetylcysteine for acetaminophen poisoning - 2008"
+     "Acetylcysteine for acetaminophen poisoning - 2008",
+     "The Multifaceted Therapeutic Role of N-Acetylcysteine (NAC) in Disorders Characterized by Oxidative Stress - 2021",
+     "N-acetylcysteine for the treatment of psychiatric disorders: a review of current evidence - 2018",
+     "N-acetyl-cysteine in clomiphene citrate resistant polycystic ovary syndrome - 2007",
+     "Acetylcysteine in acetaminophen poisoning - approved antidote (FDA/EMA label) - 2004"
     ],
     "interacoes": [
      "N-AcetilCisteína + Taurina — Sinergia: Taurina + N-AcetilCisteína. N-acetilcisteína (NAC)",
@@ -9624,7 +10108,12 @@
    },
    "protocolos_mencionados": [
     "Resistência e Espessura Capilar",
-    "Queda Capilar na Gestação"
+    "Queda Capilar na Gestação",
+    "Controle Inflamação e Energia",
+    "Pós-Viral",
+    "Esteatose Hepática",
+    "Detox Hepático",
+    "Detox para Pele e Acne"
    ],
    "substancia_id": "n-acetilcisteina",
    "substancia_nome": "N-AcetilCisteína",
@@ -9737,7 +10226,11 @@
      "Usado como nootrópico/adaptógeno suave em formulações orais para função cognitiva e modulação do humor.",
      "Doses estudadas variam tipicamente de 800 a 1.600 mg/dia em ensaios de cognição (efeito agudo observado em ~800 mg).",
      "Perfil de segurança favorável nos ensaios de curto/médio prazo.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Acute effects of a wild green-oat (Avena sativa) extract on cognitive function in middle-aged adults: A double-blind, placebo-controlled, within-subjects trial - 2015",
+     "Chronic Effects of a Wild Green Oat Extract Supplementation on Cognitive Performance in Older Adults: A Randomised, Double-Blind, Placebo-Controlled, Crossover Trial - 2012",
+     "Effects of a Green Oat Herb Extract on Cognitive Performance and Neurophysiological Activity: An Acute Randomized Crossover Trial - 2021",
+     "Dietary supplementation with a wild green oat extract (Avena sativa) — effects on cognition - 2024"
     ],
     "interacoes": [
      {
@@ -9852,7 +10345,10 @@
      "Estudos de referência usaram cerca de 10 mg de silício elementar/dia.",
      "Resultados aparecem tipicamente após 9 a 20 semanas de uso contínuo.",
      "Boa tolerabilidade nos ensaios.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Barel A, Calomme M, Timchenko A, et al. Effect of oral intake of choline-stabilized orthosilicic acid on skin, nails and hair in women with photodamaged skin - 2005",
+     "Assessment of anti-ageing effects of oral choline-stabilized orthosilicic acid (ch-OSA) on hair, skin and nails - s/d",
+     "Nutricolin - Informativo cientifico do fornecedor (Galena) - s/d"
     ],
     "interacoes": [
      {
@@ -10024,9 +10520,10 @@
      "Ingrediente de uso oral estudado para suporte antioxidante, cardiovascular e de saúde da pele.",
      "Apesar do nome sugestivo, NÃO é um probiótico (microrganismo vivo).",
      "Faixa de extrato de oliveira comumente estudada: 250 a 1000 mg/dia.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "The effect of olive leaf extract on cardiovascular health markers: a randomized placebo-controlled clinical trial - 2021"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
    "protocolos_mencionados": [
@@ -10317,7 +10814,7 @@
      "Mio-inositol e magnesio (controle glicemico em SOP)",
      "Vitamina C (favorece absorcao do cromo)"
     ],
-    "mecanismo": "Potencializa a acao da insulina ao compor a cromodulina (substancia de baixo peso molecular que liga cromo), que amplifica a atividade tirosina-quinase do receptor de insulina, favorecendo a sinalizacao e a captacao de glicose. Resultado: melhora da sensibilidade insulinica e do controle glicemico.",
+    "mecanismo": "Potencializa a acao da insulina ao compor a cromodulina (substancia de baixo peso molecular que liga cromo), que amplifica a atividade tirosina-quinase do receptor de insulina, favorecendo a sinalizacao e a captacao de glicose. Resultado: melhora da sensibilidade insulinica e do controle glicemico. A melhora da sinalizacao insulinica e associada a possivel reducao do desejo por carboidratos/compulsao alimentar em alguns estudos.",
     "pesquisas": [
      "Complexo do cromo trivalente (Cr3+) com o ácido picolínico; uma das formas mais biodisponíveis de cromo para uso oral.",
      "Faixa de estudos: 200 a 1000 mcg/dia.",
@@ -10326,7 +10823,10 @@
      "Evidência: Aprovado ANVISA.",
      "Chromium picolinate improves insulin sensitivity in obese subjects with polycystic ovary syndrome - 2006",
      "The effect of chromium supplementation on insulin resistance: a systematic review and meta-analysis of RCTs - 2021",
-     "Effectiveness of mineral supplements (magnesium, chromium, zinc) on insulin resistance in PCOS - 2024"
+     "Effectiveness of mineral supplements (magnesium, chromium, zinc) on insulin resistance in PCOS - 2024",
+     "Beneficial effects of oral chromium picolinate supplementation on glycemic control in patients with type 2 diabetes: a randomized clinical study - 2020",
+     "Chromium - Micronutrient Information Center - 2023",
+     "Effects of chromium supplementation on glucose metabolism and lipids: a systematic review and meta-analysis - 2017"
     ],
     "interacoes": [
      "Cromo picolinato + Fucus Vesiculosus — Sinergia: Fucus Vesiculosus + Cromo picolinato. Cromo picolinato (suporte ao metabolismo de carboidratos)",
@@ -10338,7 +10838,24 @@
      "Cromo picolinato + Vanádio quelado — Sinergia: Cromo picolinato + Vanádio quelado. Vanadio (acao insulino-mimetica complementar)",
      "Cromo picolinato + Ácido Alfa-lipóico — Sinergia: Cromo picolinato + Ácido Alfa-lipóico. Acido alfa-lipoico (melhora aditiva da sensibilidade insulinica)",
      "Cromo picolinato + Vitamina C — Sinergia: Cromo picolinato + Vitamina C. Vitamina C (favorece absorcao do cromo)",
-     "Biotina + Cromo picolinato — Sinergia: Cromo picolinato + Biotina. Biotina (sinergia no metabolismo da glicose - cromo+biotina)"
+     "Biotina + Cromo picolinato — Sinergia: Cromo picolinato + Biotina. Biotina (sinergia no metabolismo da glicose - cromo+biotina)",
+     "Picolinato de cromo + Vitamina B3 — Sinergia: Vitamina B3 + Picolinato de cromo. Cromo (metabolismo glicidico)",
+     "Biotina + Picolinato de cromo — Sinergia: Picolinato de cromo + Biotina. Biotina (melhora de marcadores glicemicos em estudos combinados)",
+     "Green Coffee + Picolinato de cromo — Sinergia: Green Coffee + Picolinato de cromo. Cromo (controle glicêmico)",
+     "Chá verde extrato seco + Picolinato de cromo — Sinergia: Chá verde extrato seco + Picolinato de cromo. Cromo (controle glicêmico no manejo de peso)",
+     "Picolinato de cromo + SlimCarb — Sinergia: SlimCarb + Picolinato de cromo. Cromo (suporte a sensibilidade insulinica e controle glicemico)",
+     "Berinjela + Picolinato de cromo — Sinergia: Berinjela + Picolinato de cromo. Picolinato de cromo (controle glicemico em formulas de emagrecimento)",
+     "Gengibre + Picolinato de cromo — Sinergia: Gengibre + Picolinato de cromo. Picolinato de cromo (suporte metabolico/glicemico)",
+     "Ilex Paraguariensis + Picolinato de cromo — Sinergia: Ilex Paraguariensis + Picolinato de cromo. Cromo (controle glicêmico)",
+     "Chá verde + Picolinato de cromo — Sinergia: Chá verde + Picolinato de cromo. Cromo (picolinato)",
+     "Camelia Sinensis + Picolinato de cromo — Sinergia: Camelia Sinensis + Picolinato de cromo. Cromo (controle glicemico)",
+     "Faseolamina + Picolinato de cromo — Sinergia: Faseolamina + Picolinato de cromo. Cromo (picolinato) e fibras para controle glicemico e saciedade",
+     "Diglothin + Picolinato de cromo — Sinergia: Diglothin + Picolinato de cromo. Cromo (sensibilidade insulínica)",
+     "Modulip CG + Picolinato de cromo — Sinergia: Modulip CG + Picolinato de cromo. Picolinato de cromo (controle glicêmico e compulsão)",
+     "Magnésio dimalato + Picolinato de cromo — Sinergia: Picolinato de cromo + Magnésio dimalato. Magnesio (suporte metabolico/glicemico)",
+     "Green Tea + Picolinato de cromo — Sinergia: Green Tea + Picolinato de cromo. Cromo (controle glicemico/apetite)",
+     "Id-alG + Picolinato de cromo — Sinergia: Id-alG + Picolinato de cromo. Cromo (controle glicemico)",
+     "Magnésio quelado + Picolinato de cromo — Sinergia: Magnésio quelado + Picolinato de cromo. Picolinato de cromo (suporte metabolico/glicemico conjunto)"
     ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
@@ -10368,7 +10885,14 @@
     ]
    },
    "protocolos_mencionados": [
-    "SOP - Resistência Insulínica"
+    "SOP - Resistência Insulínica",
+    "Estimulante Metabólico Completo",
+    "Controle de Apetite e Doces",
+    "Redução do Apetite e Saciedade",
+    "Compulsão Emocional",
+    "Compulsão Alimentar",
+    "SOP - Metabolismo de Glicose",
+    "Redução de Apetite Serotoninérgica"
    ],
    "substancia_id": "picolinato-de-cromo",
    "substancia_nome": "Picolinato de cromo",
@@ -11364,16 +11888,22 @@
      "Centella asiática e castanha-da-índia (escina)",
      "Quercetina (metabólito e flavonoide afim)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Reduz a permeabilidade e a fragilidade capilar e melhora a resistência da parede vascular, com efeito antioxidante e anti-inflamatório por modulação de mediadores e proteção do endotélio. Inibe a agregação plaquetária e a hialuronidase, contribuindo para a redução do edema e melhora do tônus e da microcirculação venosa.",
     "pesquisas": [
      "A rutina é um glicosídeo flavonoide (quercetina-3-O-rutinosídeo), classicamente associada à atividade da chamada vitamina P por seu efeito sobre a permeabilidade e a resistência capilar.",
      "Está presente em fontes vegetais como trigo-sarraceno, cítricos e Sophora japonica.",
      "É usada por via oral como agente venotônico e protetor vascular, frequentemente na forma de oxerutina/hidroxietilrutosídeos.",
      "Meia-vida variável e relativamente longa para os derivados venoativos; os hidroxietilrutosídeos (oxerutina) apresentam meia-vida de cerca de 10 a 25 horas.",
      "A rutina propriamente dita tem baixa biodisponibilidade oral e é amplamente metabolizada pela microbiota a quercetina e metabólitos fenólicos.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "The Pharmacological Potential of Rutin - 2017",
+     "Hydroxyethylrutoside - an overview - 2020",
+     "Venoactive Drugs, Summary of the Clinical Trials and Guidelines - 2021"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Quercetina + Rutina — Sinergia: Rutina + Quercetina. Quercetina (metabólito e flavonoide afim)",
+     "Rutina + Vitamina C — Sinergia: Rutina + Vitamina C. Vitamina C (efeito clássico sobre integridade capilar)"
+    ],
     "reconstituicao": "Fácil",
     "dose_por_indicacao": [
      {
@@ -11402,7 +11932,12 @@
      "Dose típica diverge nas fontes: “100mg” (resumo 253 (Rutina)); “200mg” (Versão 1 (Rutina), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Anticelulítico I",
+    "Celulite/Circulação II",
+    "Circulação / Edema TPM",
+    "Anticelulítico Definição"
+   ],
    "substancia_id": "rutina",
    "substancia_nome": "Rutina",
    "selos": [
@@ -11446,21 +11981,30 @@
      "Probióticos bacterianos (Lactobacillus, Bifidobacterium)",
      "Zinco e glutamina (saúde da mucosa intestinal)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua por multiplos mecanismos: efeito antagonista direto contra patogenos (incluindo Candida e Clostridioides difficile), neutralizacao de toxinas bacterianas (toxinas A e B do C. difficile), producao de proteases, reforco da barreira intestinal, modulacao da resposta imune (aumento de IgA secretora) e modulacao da microbiota.",
     "pesquisas": [
      "Levedura probiótica não patogênica e termotolerante (37 graus C), considerada uma subespécie de Saccharomyces cerevisiae.",
      "Por ser um fungo, é naturalmente resistente a antibióticos antibacterianos, podendo ser usada concomitantemente.",
      "Considerada segura na população geral.",
      "Risco raro mas relevante de fungemia em pacientes criticamente doentes, imunossuprimidos ou portadores de cateter venoso central.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Saccharomyces boulardii: a review of recent research contributions and emerging mechanistic insights - 2010",
+     "Systematic review and meta-analysis: Saccharomyces boulardii in the prevention of antibiotic-associated diarrhea - 2015"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Lactobacillus rhamnosus + Saccharomyces boulardii — Sinergia: Lactobacillus rhamnosus + Saccharomyces boulardii. Saccharomyces boulardii (saúde intestinal)",
+     "Lactobacillus bulgaricus + Saccharomyces boulardii — Sinergia: Lactobacillus bulgaricus + Saccharomyces boulardii. Saccharomyces boulardii (suporte intestinal complementar)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Nao aplicavel (microrganismo vivo); nao coloniza permanentemente o intestino e e eliminado nas fezes em 2-5 dias apos a interrupcao do uso.” (resumo 253 (Saccharomyces boulardii), exibido hoje na ficha); “Não estabelecida (levedura probiótica viva; colonização transitória, eliminada em dias após cessação).” (Versão 1 (Saccharomyces boulardii)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Disbiose Intestinal",
+    "Imunidade Intestinal",
+    "Tratamento de Candidíase"
+   ],
    "substancia_id": "saccharomyces-boulardii",
    "substancia_nome": "Saccharomyces boulardii",
    "selos": [
@@ -11565,9 +12109,12 @@
      "Extratos padronizados de açafrão são clinicamente estudados em 28-30 mg/dia para humor e ~176,5 mg/dia para saciedade.",
      "A dose típica de manipulação é de 90 mg/dia (formas de ~88,25 mg também são comercializadas).",
      "Doses elevadas de açafrão (>1,5 g/dia) podem causar toxicidade.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Satiereal, a Crocus sativus L extract, reduces snacking and increases satiety in a randomized placebo-controlled study of mildly overweight, healthy women - 2010",
+     "Affron®, a novel saffron extract (Crocus sativus L.), improves mood in healthy adults over 4 weeks in a double-blind, parallel, randomized, placebo-controlled clinical trial - 2018",
+     "Saffron and its active ingredients against human disorders (revisão) - 2022"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
    "protocolos_mencionados": [
@@ -11710,7 +12257,7 @@
      "Vitamina C",
      "Coenzima Q10 (saúde cardiovascular em idosos)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua como cofator de selenoproteínas, notadamente as glutationa-peroxidases (defesa antioxidante contra peróxidos) e as iodotironina-deiodinases (conversão de T4 em T3 ativo), além das tiorredoxina-redutases. Assim, modula o estresse oxidativo, a função tireoidiana e a resposta imune.",
     "pesquisas": [
      "Selênio é um oligoelemento (mineral-traço) essencial, componente de selenoproteínas com papel antioxidante, na função tireoidiana e imunológica.",
      "Em suplementação é fornecido como selenometionina, selenita ou selenato de sódio.",
@@ -11718,15 +12265,37 @@
      "Margem terapêutica estreita: o Limite Superior Tolerável (UL) é de 400 mcg/dia.",
      "Selenometionina tem melhor biodisponibilidade que formas inorgânicas.",
      "Auxílio na redução de anticorpos em tireoidite autoimune (estudos).",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Selenium and Human Health (revisão) - 2012",
+     "Selenium - Dietary Reference Intakes / Fact Sheet for Health Professionals - 2023",
+     "Selenium supplementation in the treatment of Hashimoto's thyroiditis: a systematic review and meta-analysis - 2010"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Coenzima Q10 + Selênio — Sinergia: Coenzima Q10 + Selênio. Selenio (complementaridade no sistema antioxidante; estudo KiSel-10)",
+     "Iodo + Selênio — Sinergia: Selênio + Iodo. Iodo (saúde tireoidiana)",
+     "Betacaroteno + Selênio — Sinergia: Betacaroteno + Selênio. Selenio",
+     "Saw palmetto + Selênio — Sinergia: Saw palmetto + Selênio. Selenio (apoio antioxidante prostatico)",
+     "Cisteína + Selênio — Sinergia: Cisteína + Selênio. Selênio (cofator da glutationa peroxidase)",
+     "N-Acetil-Cisteína + Selênio — Sinergia: N-Acetil-Cisteína + Selênio. Selenio (cofator da glutationa peroxidase)",
+     "Selênio + Zinco quelado — Sinergia: Selênio + Zinco quelado. Zinco",
+     "Selênio + Vitamina C — Sinergia: Selênio + Vitamina C. Vitamina C",
+     "Selênio + Vitamina E — Sinergia: Vitamina E + Selênio. Selênio (cofator da glutationa peroxidase, ação antioxidante complementar)",
+     "Selênio + Tirosina — Sinergia: Tirosina + Selênio. Selenio (funcao tireoidiana)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Variável conforme a forma; meia-vida biológica de aproximadamente 100 dias (selênio corporal total); selenometionina incorpora-se a proteínas com retenção prolongada” (resumo 253 (Selênio), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; mineral-traço com retenção corporal e homeostase regulada.” (Versão 1 (Selênio)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Hipotireoidismo Funcional",
+    "Pré Gestação",
+    "Imunidade Fase Adulta",
+    "Reposição para Imunidade",
+    "Imunidade do Idoso",
+    "Próstata e Longevidade",
+    "Fertilidade Masculina"
+   ],
    "substancia_id": "selenio",
    "substancia_nome": "Selênio",
    "selos": [
@@ -11965,7 +12534,10 @@
      "Evidência ainda limitada (estudos abertos/observacionais e do fornecedor), portanto interpretar com cautela.",
      "Perfil de segurança alimentar favorável nas doses estudadas.",
      "Não substitui tratamento de transtornos de ansiedade/depressão estabelecidos.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Serenzo - food supplement ingredient for stress relief and well-being (ficha técnica do fabricante) - 2024",
+     "SupplySide West Review: Sinensis Extract for Stress Relief (ensaio de 12 semanas, 40 sujeitos, 500 mg Serenzo) - 2012",
+     "Effect of Sweet Orange Aroma on Experimental Anxiety in Humans - 2012"
     ],
     "interacoes": [
      {
@@ -12384,19 +12956,29 @@
      "L-teanina (foco com suavização do estímulo)",
      "Pré-treinos termogênicos e estimulantes"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua como antagonista dos receptores de adenosina e modula a sinalização dopaminérgica, promovendo energia, motivação, foco e redução da percepção de fadiga, de forma análoga porém mais prolongada e estável que a cafeína. Diferentemente da cafeína, tende a não elevar significativamente frequência cardíaca e pressão arterial nas doses estudadas.",
     "pesquisas": [
      "TeaCrine é a forma patenteada e padronizada de teacrina (1,3,7,9-tetrametilácido úrico), um alcaloide de purina estruturalmente relacionado à cafeína, encontrado naturalmente na planta Camellia assamica var. kucha e em algumas frutas.",
      "É comercializado pela Compound Solutions como ativo para energia, foco e desempenho.",
      "Não causa habituação/taquifilaxia significativa em até 8 semanas de uso.",
      "Estudos de até 8 semanas com 200-300 mg mostraram boa tolerância sem alterações relevantes de hemodinâmica ou marcadores laboratoriais.",
      "Meia-vida longa, de aproximadamente 20 a 24 horas, mais prolongada que a da cafeína, o que confere energia mais sustentada e sem o crash característico.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "The effects of TeaCrine and caffeine on endurance and cognitive performance during a simulated match in high-level soccer players - 2019",
+     "Effects of TeaCrine (theacrine), Dynamine (methylliberine), and caffeine on... (preprint) - 2021",
+     "Bioavailability, Potency of Theacrine Enhanced When Combined With Caffeine - 2017"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "L-Teanina + Teacrine — Sinergia: Teacrine + L-Teanina. L-teanina (foco com suavização do estímulo)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Pré-Treino Tênis",
+    "Acelerador Metabólico I",
+    "Pré-Treino Ciclismo",
+    "Foco e Energia Mental"
+   ],
    "substancia_id": "teacrine",
    "substancia_nome": "Teacrine",
    "selos": [],
@@ -12760,25 +13342,36 @@
      "Redução de unhas quebradiças e estímulo ao crescimento ungueal"
     ],
     "observacoes": "Dose validada de 2,5 g/dia por no mínimo 8 semanas para resultados em rugas e elasticidade; ciclos de 12 semanas ou mais para cabelo e unhas. Uso oral, dissolve facilmente em líquidos frios ou quentes, sem sabor pronunciado. Bem tolerado; eventos adversos raros e leves (gastrointestinais). Origem bovina - relevante para restrições religiosas/alimentares. Resultados são dependentes de uso contínuo. Pode ser combinado em fórmulas de definição corporal, flacidez e climatério.",
-    "contraindicacoes": "Alergia ou hipersensibilidade a proteínas bovinas; Restrições dietéticas/religiosas a derivados bovinos; Cautela em fenilcetonúria apenas se a formulação contiver fenilalanina adicionada; Gestação/lactação - usar sob orientação profissional por ausência de estudos específicos",
+    "contraindicacoes": "Alergia ou hipersensibilidade a proteínas bovinas; Restrições dietéticas/religiosas a derivados bovinos; Cautela em fenilcetonúria apenas se a formulação contiver fenilalanina adicionada; Gestação/lactação - usar sob orientação profissional por ausência de estudos específicos Cautela em fenilcetonuria apenas se a formulacao contiver fenilalanina adicionada (o peptideo em si nao e contraindicado por padrao)",
     "sinergias": [
      "Vitamina C - cofator essencial da síntese e hidroxilação do colágeno",
      "Ácido hialurônico - hidratação e suporte dérmico",
      "Zinco e silício orgânico - suporte a matriz extracelular e anexos cutâneos",
      "Biotina - saúde de cabelos e unhas"
     ],
-    "mecanismo": "",
+    "mecanismo": "Os peptideos bioativos especificos (di e tripeptideos contendo hidroxiprolina) atuam como sinais que estimulam os fibroblastos da derme a aumentar a sintese de colageno proprio (tipo I), elastina e proteoglicanos/acido hialuronico, melhorando densidade dermica, elasticidade e hidratacao. O mesmo principio aplica-se aos foliculos e matriz ungueal.",
     "pesquisas": [
      "Marca registrada da GELITA composta por Peptídeos Bioativos de Colágeno (Bioactive Collagen Peptides) de origem bovina, com peso molecular específico otimizado para estimular fibroblastos da derme.",
      "Diferencia-se do colágeno hidrolisado comum por ter perfil peptídico padronizado para a área cosmética/dermatológica (beleza de dentro para fora).",
      "Dose baixa e eficaz de 2,5 g/dia, validada por múltiplos ensaios clínicos específicos da marca.",
      "Redução de rugas periorbitais comprovada em ensaio clínico.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "Oral supplementation of specific collagen peptides has beneficial effects on human skin physiology: a double-blind, placebo-controlled study - 2014",
+     "Oral intake of specific bioactive collagen peptides reduces skin wrinkles and increases dermal matrix synthesis - 2014",
+     "Effect of oral supplementation with specific bioactive collagen peptides on nail growth and reduction of symptoms of brittle nails - 2017",
+     "VERISOL: Confirmed to Elevate Skin Hydration and Elasticity While Reducing Wrinkles - 2024"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Sachê Anti-Idade",
+    "Firmeza e Definição",
+    "Climatério - Colágeno",
+    "Sachê Melhora Dérmica I",
+    "Nutricosmético Anti-Idade",
+    "Envelhecimento Cutâneo"
+   ],
    "substancia_id": "verisol",
    "substancia_nome": "Verisol",
    "selos": [],
@@ -12823,9 +13416,11 @@
      "Posicionado como otimizador natural de óxido nítrico e da performance esportiva, com respaldo de estudo clínico em atletas.",
      "Estudo clínico em atletas usou ~500 mg.",
      "Evidência clínica disponível, porém limitada a poucos estudos e majoritariamente patrocinados pelo fornecedor.",
-     "Evidência: Em estudos clínicos."
+     "Evidência: Em estudos clínicos.",
+     "An Acute Dose of Specific Grape and Apple Polyphenols Improves Endurance Performance: A Randomized, Crossover, Double-Blind versus Placebo Controlled Study - 2017",
+     "Effects of Acute Specific Grape and Apple Polyphenols (Vinitrox) Supplementation on Cycling Endurance - 2017"
     ],
-    "interacoes": "",
+    "interacoes": [],
     "reconstituicao": "Fácil"
    },
    "protocolos_mencionados": [
@@ -13023,18 +13618,30 @@
      "Ferro (correção de anemias mistas)",
      "Ácidos graxos ômega-3 (saúde neurológica)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua como cofator de duas enzimas-chave: a metionina sintase (regeneracao de metionina e do ciclo do folato/metilacao do DNA) e a L-metilmalonil-CoA mutase (metabolismo de acidos graxos e aminoacidos). A deficiencia leva a anemia megaloblastica e a desmielinizacao neurologica.",
     "pesquisas": [
      "Vitamina hidrossolúvel essencial, contendo cobalto, indispensável para a síntese de DNA, formação de eritrócitos e função neurológica.",
      "Não é sintetizada por plantas nem por animais, mas por microrganismos, sendo obtida na dieta de origem animal.",
      "Em fórmulas magistrais aparece nas formas cianocobalamina, metilcobalamina, hidroxicobalamina e adenosilcobalamina.",
      "Vitamina hidrossolúvel com amplíssima margem de segurança; excesso é excretado pela urina e não há toxicidade estabelecida (sem UL definido).",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Vitamin B12 deficiency - 2013",
+     "Vitamin B12 (Cobalamin) - Health Professional Fact Sheet - 2024"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Metilfolato + Vitamina B12 — Sinergia: Metilfolato + Vitamina B12. Vitamina B12 (cobalamina/metilcobalamina) — cofatores na remetilação da homocisteína",
+     "Vitamina B12 + Vitamina B6 — Sinergia: Vitamina B12 + Vitamina B6. Vitamina B6 (reducao da homocisteina)",
+     "Ferro quelado + Vitamina B12 — Sinergia: Vitamina B12 + Ferro quelado. Ferro (correcao de anemias mistas)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Pré Gestação",
+    "SOP - Resistência Insulínica",
+    "Endometriose Anti-inflamatória",
+    "Energia e Disposição",
+    "Reposição de Complexo B"
+   ],
    "substancia_id": "vitamina-b12",
    "substancia_nome": "Vitamina B12",
    "selos": [],
@@ -13135,21 +13742,39 @@
      "Cromo (metabolismo glicídico)",
      "Magnésio e zinco (cofatores enzimáticos)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Convertida em NAD+ e NADP+, coenzimas centrais em centenas de reacoes de oxido-reducao do metabolismo de carboidratos, lipidios e proteinas, na producao de ATP, na sintese de esteroides e no reparo de DNA. Em doses farmacologicas, o acido nicotinico tambem atua sobre receptores GPR109A reduzindo a lipolise e modulando o perfil lipidico.",
     "pesquisas": [
      "Precursora das coenzimas NAD+ e NADP+, essenciais ao metabolismo energético celular.",
      "Sua deficiência grave causa a pelagra (dermatite, diarreia, demência).",
      "Em doses farmacológicas (ácido nicotínico): melhora do perfil lipídico (redução de LDL/triglicerídeos, aumento de HDL).",
      "Limite superior tolerável (UL) do ácido nicotínico em adultos é de cerca de 35 mg/dia (forma livre) para evitar flushing.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Niacin - Fact Sheet for Health Professionals - 2023",
+     "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline - 1998",
+     "Niacin in the Central Nervous System: An Update of Biological Aspects and Clinical Applications - 2019"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Picolinato de cromo + Vitamina B3 — Sinergia: Vitamina B3 + Picolinato de cromo. Cromo (metabolismo glicidico)",
+     "Triptofano + Vitamina B3 — Sinergia: Vitamina B3 + Triptofano. Triptofano (precursor endogeno de niacina)",
+     "Vitamina B2 + Vitamina B3 — Sinergia: Vitamina B2 + Vitamina B3. Vitamina B3 (niacina)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Curta; meia-vida plasmatica de aproximadamente 20-45 minutos para a niacina/nicotinamida (vitamina hidrossoluvel, excrecao renal rapida dos metabolitos)” (resumo 253 (Vitamina B3), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; vitamina hidrossolúvel com excreção renal rápida.” (Versão 1 (Vitamina B3)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Pré-Treino Musculação",
+    "Queda Capilar na Gestação",
+    "Queda Capilar Fase Reprodutiva",
+    "Pré Gestação",
+    "Queda Capilar Gestação/Lactação",
+    "SOP - Resistência Insulínica",
+    "Endometriose Anti-inflamatória",
+    "Reforço Mitocondrial e Energia",
+    "Reposição de Complexo B",
+    "Resistência e Espessura Capilar"
+   ],
    "substancia_id": "vitamina-b3",
    "substancia_nome": "Vitamina B3",
    "selos": [
@@ -13195,20 +13820,39 @@
      "Zinco",
      "L-cisteína / aminoácidos sulfurados (saúde capilar)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Incorpora-se à coenzima A, cofator central do metabolismo de carboidratos, lipídios e proteínas, participando do ciclo de Krebs, da síntese e oxidação de ácidos graxos, da síntese de colesterol, hormônios esteroides e acetilcolina. Também integra a ACP na síntese de ácidos graxos.",
     "pesquisas": [
      "Precursora obrigatória da coenzima A (CoA) e da proteína carreadora de acila (ACP).",
      "Ingestão adequada (AI cerca de 5 mg/dia para adultos); a dose de 30 mg está bem acima da AI, mas é considerada segura, e não há UL estabelecido por baixa toxicidade.",
      "Uso comum em fórmulas de queda capilar, pelo apoio à saúde capilar e à síntese de queratina.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Pantothenic Acid - Fact Sheet for Health Professionals - 2021",
+     "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline - 1998",
+     "Pantothenic acid in health and disease - 1991"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Vitamina B5 + Vitamina C — Sinergia: Vitamina B5 + Vitamina C. Vitamina C",
+     "Biotina + Vitamina B5 — Sinergia: Vitamina B5 + Biotina. Biotina (vitamina B7)",
+     "Vitamina B5 + Zinco quelado — Sinergia: Vitamina B5 + Zinco quelado. Zinco"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Curta; depuração renal rápida da forma livre (algumas horas). O coenzima A intracelular tem turnover mais lento. Não há acúmulo tóxico relevante por ser hidrossolúvel.” (resumo 253 (Vitamina B5), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; vitamina hidrossolúvel com excreção renal rápida, sem acúmulo significativo.” (Versão 1 (Vitamina B5)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Queda Capilar na Gestação",
+    "Queda Capilar Fase Reprodutiva",
+    "Pós Criolipólise",
+    "Fortalecimento de Unhas",
+    "Pré Gestação",
+    "Queda Capilar Gestação/Lactação",
+    "SOP - Resistência Insulínica",
+    "Endometriose Anti-inflamatória",
+    "Reposição para Estresse e Esgotamento",
+    "Reposição de Complexo B",
+    "Resistência e Espessura Capilar"
+   ],
    "substancia_id": "vitamina-b5",
    "substancia_nome": "Vitamina B5",
    "selos": [
@@ -13253,17 +13897,69 @@
      "Ácido fólico (B9) e Vitamina B12 (metabolismo da homocisteína)",
      "Triptofano / 5-HTP (B6 é cofator da conversão à serotonina)"
     ],
-    "mecanismo": "",
+    "mecanismo": "O piridoxal-5-fosfato atua como coenzima em mais de 100 reacoes, principalmente transaminacoes e descarboxilacoes de aminoacidos. E essencial a sintese de neurotransmissores (serotonina, dopamina, GABA), ao metabolismo da homocisteina e a sintese de heme. Sua acao sobre a sintese de GABA e serotonina fundamenta o uso em ansiedade, sono e sintomas pre-menstruais.",
     "pesquisas": [
      "UL estabelecido de 100 mg/dia (EUA); na UE a EFSA revisou para limites mais baixos.",
      "Neurotoxicidade associada a doses altas e crônicas, classicamente acima de cerca de 200 mg/dia por períodos prolongados.",
      "Forma coenzimática ativa: piridoxal-5-fosfato (P5P).",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Vitamin B6 - Health Professional Fact Sheet, NIH Office of Dietary Supplements - 2023",
+     "Pyridoxine (vitamin B6) neuropathy: a review of the literature - 2020",
+     "Efficacy of vitamin B6 in the treatment of premenstrual syndrome: systematic review - 1999"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Vitamina B2 + Vitamina B6 — Sinergia: Vitamina B2 + Vitamina B6. Vitamina B6",
+     "Griffonia simplicifolia + Vitamina B6 — Sinergia: Griffonia simplicifolia + Vitamina B6. Vitamina B6 (piridoxina) - cofator da descarboxilacao do 5-HTP em serotonina",
+     "5-HTP + Vitamina B6 — Sinergia: 5-HTP + Vitamina B6. Vitamina B6 (piridoxal-5-fosfato, cofator da descarboxilase)",
+     "Mucuna pruriens + Vitamina B6 — Sinergia: Mucuna pruriens + Vitamina B6. Vitamina B6 (cofator da descarboxilase da L-dopa / metabolismo dopaminérgico)",
+     "Magnésio + Vitamina B6 — Sinergia: Magnésio + Vitamina B6. Vitamina B6 (melhora a captação intracelular de magnésio)",
+     "Riboflavina + Vitamina B6 — Sinergia: Riboflavina + Vitamina B6. Vitamina B6 (ativacao da B6 a piridoxal-5-fosfato e dependente de FMN)",
+     "Leucina + Vitamina B6 — Sinergia: Leucina + Vitamina B6. Vitamina B6 (cofator do metabolismo de aminoacidos)",
+     "Triptofano + Vitamina B6 — Sinergia: Triptofano + Vitamina B6. Vitamina B6 (cofator da conversao em serotonina)",
+     "Potássio citrato + Vitamina B6 — Sinergia: Potássio citrato + Vitamina B6. Vitamina B6 (em protocolos de oxalato)",
+     "Vitamina B12 + Vitamina B6 — Sinergia: Vitamina B12 + Vitamina B6. Vitamina B6 (reducao da homocisteina)",
+     "Magnésio treonato + Vitamina B6 — Sinergia: Magnésio treonato + Vitamina B6. Vitamina B6 (cofator do metabolismo do magnésio e da síntese de neurotransmissores)",
+     "Magnésio Quelato + Vitamina B6 — Sinergia: Magnésio Quelato + Vitamina B6. Vitamina B6 (piridoxina) - sinergia consagrada na TPM",
+     "Lisina + Vitamina B6 — Sinergia: Lisina + Vitamina B6. Vitamina B6 (metabolismo de aminoacidos)",
+     "Magnésio dimalato + Vitamina B6 — Sinergia: Vitamina B6 + Magnésio dimalato. Magnesio (sinergia bem documentada em TPM e funcao neuromuscular)",
+     "Magnésio glicina + Vitamina B6 — Sinergia: Magnésio glicina + Vitamina B6. Vitamina B6 (favorece o transporte intracelular e a acao neurologica do magnesio)",
+     "Magnésio quelado + Vitamina B6 — Sinergia: Magnésio quelado + Vitamina B6. Vitamina B6 (melhora retencao intracelular e efeito no humor)",
+     "Metilcobalamina + Vitamina B6 — Sinergia: Metilcobalamina + Vitamina B6. Vitamina B6 (piridoxina) na redução da homocisteína",
+     "Vitamina B6 + Zinco quelado — Sinergia: Zinco quelado + Vitamina B6. Vitamina B6 (sinergia em metabolismo hormonal e de neurotransmissores)",
+     "Metilfolato + Vitamina B6 — Sinergia: Metilfolato + Vitamina B6. Vitamina B6 (piridoxina) — metabolismo da homocisteína",
+     "Magnésio Citrato + Vitamina B6 — Sinergia: Magnésio Citrato + Vitamina B6. Vitamina B6 (piridoxina) - melhora retencao intracelular de magnesio",
+     "BCAA + Vitamina B6 — Sinergia: BCAA + Vitamina B6. Vitamina B6 (cofator do metabolismo de aminoacidos)",
+     "Melatonina + Vitamina B6 — Sinergia: Melatonina + Vitamina B6. Vitamina B6 (cofator na sintese de serotonina/melatonina)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Pré-Treino Musculação",
+    "Ansiedade Leve",
+    "Controle de Apetite e Doces",
+    "Queda Capilar na Gestação",
+    "Queda Capilar Fase Reprodutiva",
+    "TPM / Compulsão Alimentar",
+    "SOP - Metabolismo de Glicose",
+    "Pré Gestação",
+    "Queda Capilar Gestação/Lactação",
+    "SOP - Resistência Insulínica",
+    "Endometriose Anti-inflamatória",
+    "Redução de Apetite Serotoninérgica",
+    "Pós-Treino Basquete",
+    "Fadiga e Baixa Energia",
+    "Reposição para Estresse e Esgotamento",
+    "Reposição para Queda Capilar",
+    "Libido Masculina",
+    "Resistência dos Fios",
+    "Antiqueda Dose de Ataque",
+    "Climatério - Fogachos",
+    "Moduladores de Insulina",
+    "Reposição de Complexo B",
+    "Serenzo - Ansiedade e Estresse",
+    "Pré-Treino Fisiculturismo",
+    "Resistência e Espessura Capilar"
+   ],
    "substancia_id": "vitamina-b6",
    "substancia_nome": "Vitamina B6",
    "selos": [],
@@ -13307,17 +14003,108 @@
      "Zinco (sinergia em suporte imunológico e cicatrização)",
      "Colágeno (otimiza a hidroxilação para síntese de colágeno)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua como doador de eletrons (agente redutor), neutralizando especies reativas de oxigenio e regenerando a vitamina E. E cofator essencial das hidroxilases envolvidas na sintese de colageno (prolil e lisil-hidroxilase), na sintese de carnitina e de noradrenalina, e favorece a absorcao intestinal de ferro nao-heme ao reduzi-lo de Fe3+ a Fe2+.",
     "pesquisas": [
      "Antioxidante hidrossolúvel essencial e cofator da síntese de colágeno e da imunidade.",
      "Evidência: Aprovado ANVISA.",
      "A dose de 500 mg supera a IDR (45-90 mg) e visa efeito antioxidante e suporte imunológico/colágeno.",
-     "Meia-vida variável e dose-dependente, com pool corporal total de aproximadamente 8 a 40 dias."
+     "Meia-vida variável e dose-dependente, com pool corporal total de aproximadamente 8 a 40 dias.",
+     "Vitamin C - Health Professional Fact Sheet, NIH Office of Dietary Supplements - 2021",
+     "Vitamin C in Disease Prevention and Cure: An Overview - 2013",
+     "Vitamin C and Immune Function (review) - 2017"
     ],
-    "interacoes": "",
+    "interacoes": [
+     "Equisetum Arvense + Vitamina C — Sinergia: Equisetum Arvense + Vitamina C. Vitamina C (síntese de colágeno)",
+     "Vitamina C + Zinco quelado — Sinergia: Vitamina C + Zinco quelado. Zinco (sinergia em suporte imunologico e cicatrizacao)",
+     "Colágeno Hidrolisado + Vitamina C — Sinergia: Vitamina C + Colágeno Hidrolisado. Colageno (otimiza a hidroxilacao para sintese de colageno)",
+     "Exsynutriment + Vitamina C — Sinergia: Exsynutriment + Vitamina C. Vitamina C (cofator da sintese de colageno)",
+     "Vitamina C + Ácido hialurônico — Sinergia: Ácido hialurônico + Vitamina C. Vitamina C (cofator da síntese de colágeno)",
+     "Cistina + Vitamina C — Sinergia: Cistina + Vitamina C. Vitamina C (antioxidante e colágeno)",
+     "Vitamina C + Wellmune — Sinergia: Wellmune + Vitamina C. Vitamina C",
+     "Red Orange Complex + Vitamina C — Sinergia: Red Orange Complex + Vitamina C. Vitamina C (sinergia antioxidante, ja presente no proprio extrato)",
+     "Cranberry + Vitamina C — Sinergia: Cranberry + Vitamina C. Vitamina C",
+     "Pinus Pinaster + Vitamina C — Sinergia: Pinus Pinaster + Vitamina C. Vitamina C (regeneração antioxidante e síntese de colágeno)",
+     "Chá verde extrato seco + Vitamina C — Sinergia: Chá verde extrato seco + Vitamina C. Vitamina C (sinergia antioxidante)",
+     "N-Acetil-Cisteína + Vitamina C — Sinergia: N-Acetil-Cisteína + Vitamina C. Vitamina C",
+     "Lipowheat + Vitamina C — Sinergia: Lipowheat + Vitamina C. Vitamina C (apoio à síntese de colágeno)",
+     "D-Manose + Vitamina C — Sinergia: D-Manose + Vitamina C. Vitamina C (acidificacao urinaria)",
+     "Bilberry + Vitamina C — Sinergia: Bilberry + Vitamina C. Vitamina C (estabilizacao de colageno e sinergia antioxidante)",
+     "L-Arginina + Vitamina C — Sinergia: L-Arginina + Vitamina C. Vitamina C (protecao da via do NO/estresse oxidativo)",
+     "Selenometionina + Vitamina C — Sinergia: Selenometionina + Vitamina C. Vitamina C",
+     "Selênio + Vitamina C — Sinergia: Selênio + Vitamina C. Vitamina C",
+     "Chitosana + Vitamina C — Sinergia: Chitosana + Vitamina C. Vitamina C (citada por alguns autores como potencializadora do efeito hipocolesterolemiante)",
+     "Colágeno tipo II + Vitamina C — Sinergia: Colágeno tipo II + Vitamina C. Vitamina C (cofator da sintese de colageno)",
+     "Vitamina C + Vitamina E — Sinergia: Vitamina C + Vitamina E. Vitamina E (regeneracao mutua do sistema antioxidante)",
+     "Betacaroteno + Vitamina C — Sinergia: Betacaroteno + Vitamina C. Vitamina C",
+     "Cisteína + Vitamina C — Sinergia: Cisteína + Vitamina C. Vitamina C (regeneração da glutationa e síntese de colágeno)",
+     "Castanha da índia + Vitamina C — Sinergia: Castanha da índia + Vitamina C. Vitamina C (síntese de colágeno e integridade capilar)",
+     "Ferro Quelato + Vitamina C — Sinergia: Ferro Quelato + Vitamina C. Vitamina C (acido ascorbico) - aumenta absorcao",
+     "Vitamina B5 + Vitamina C — Sinergia: Vitamina B5 + Vitamina C. Vitamina C",
+     "Cartidyss + Vitamina C — Sinergia: Cartidyss + Vitamina C. Vitamina C (cofator essencial da sintese de colageno)",
+     "Quercetina + Vitamina C — Sinergia: Quercetina + Vitamina C. Vitamina C (regenera a quercetina oxidada e melhora absorcao)",
+     "Lisina + Vitamina C — Sinergia: Lisina + Vitamina C. Vitamina C (cofator da sintese de colageno)",
+     "Green Tea + Vitamina C — Sinergia: Green Tea + Vitamina C. Vitamina C (estabiliza e potencializa absorcao de catequinas)",
+     "Beta glucana + Vitamina C — Sinergia: Beta glucana + Vitamina C. Vitamina C",
+     "Cromo picolinato + Vitamina C — Sinergia: Cromo picolinato + Vitamina C. Vitamina C (favorece absorcao do cromo)",
+     "Nutricolin + Vitamina C — Sinergia: Nutricolin + Vitamina C. Vitamina C (cofator de colageno)",
+     "Ferro quelado + Vitamina C — Sinergia: Vitamina C + Ferro quelado. Ferro (aumenta absorcao do ferro nao-heme)",
+     "Licopeno + Vitamina C — Sinergia: Licopeno + Vitamina C. Vitamina C",
+     "N-acetil glucosamina + Vitamina C — Sinergia: N-acetil glucosamina + Vitamina C. Vitamina C (cofator na sintese de matriz)",
+     "Silício orgânico + Vitamina C — Sinergia: Silício orgânico + Vitamina C. Vitamina C (cofator da síntese de colágeno)",
+     "Echinacea purpurea + Vitamina C — Sinergia: Echinacea purpurea + Vitamina C. Vitamina C (ácido ascórbico)",
+     "Vitamina C + Zinco Quelato — Sinergia: Zinco Quelato + Vitamina C. Vitamina C (suporte imune e antioxidante)",
+     "Ferro bisglicinato + Vitamina C — Sinergia: Ferro bisglicinato + Vitamina C. Vitamina C (acido ascorbico) - aumenta a absorcao",
+     "MSM + Vitamina C — Sinergia: MSM + Vitamina C. Vitamina C (sintese de colageno e antioxidacao)",
+     "Própolis verde + Vitamina C — Sinergia: Própolis verde + Vitamina C. Vitamina C",
+     "Rutina + Vitamina C — Sinergia: Rutina + Vitamina C. Vitamina C (efeito clássico sobre integridade capilar)",
+     "Cistina L + Vitamina C — Sinergia: Cistina L + Vitamina C. Vitamina C (sinergia na sintese de colageno/antioxidante)",
+     "Hamamélis + Vitamina C — Sinergia: Hamamélis + Vitamina C. Vitamina C (sintese de colageno/parede vascular)",
+     "Selênio Quelado + Vitamina C — Sinergia: Selênio Quelado + Vitamina C. Vitamina C",
+     "Vitamina C + Vitis vinifera — Sinergia: Vitis vinifera + Vitamina C. Vitamina C (estabilização de polifenóis/colágeno)",
+     "Camellia sinensis + Vitamina C — Sinergia: Camellia sinensis + Vitamina C. Vitamina C (estabiliza catequinas e amplia ação antioxidante)",
+     "Aesculus hippocastanum + Vitamina C — Sinergia: Aesculus hippocastanum + Vitamina C. Vitamina C (síntese de colágeno vascular)",
+     "Coenzima Q10 + Vitamina C — Sinergia: Coenzima Q10 + Vitamina C. Vitamina C (recicla a vitamina E, complementando o sistema redox)"
+    ],
     "reconstituicao": "Fácil"
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Clareamento de Manchas",
+    "Estresse e Cortisol Alto",
+    "Celulite/Circulação I",
+    "Reposição para Pele e Colágeno",
+    "Pós Criolipólise",
+    "Sachê Anti-Idade",
+    "Herpes Recorrente",
+    "Diminuição da Retenção Hídrica",
+    "Booster Mitocondrial",
+    "Cápsulas Anti-Idade I",
+    "Circulação / Edema TPM",
+    "Pré Gestação",
+    "Hidratação Cutânea e Renovação",
+    "Anemia Ferropriva na Gestação",
+    "Prevenção de Flacidez Gestação",
+    "Prevenção de Estrias Gestação",
+    "Pós-Climatério Articular",
+    "Imunidade Fase Adulta",
+    "Anti-inflamatório Celular",
+    "Firmeza e Definição",
+    "Reposição para Imunidade",
+    "Reposição Básica de Vitaminas e Minerais",
+    "Pós-Viral",
+    "Reposição para Estresse e Esgotamento",
+    "Imunidade Recorrente",
+    "Hidratação e Sustentação da Pele",
+    "Climatério - Colágeno",
+    "Fortalecimento e Prevenção da Queda",
+    "Redução de Gordura e Diurético",
+    "Booster Anti-inflamatório",
+    "Antiqueda Cápsulas",
+    "Nutricosmético Anti-Idade",
+    "Suporte Antioxidante Hepático",
+    "Sachê Colágeno Completo",
+    "Diminuir Fibrose",
+    "Envelhecimento Cutâneo"
+   ],
    "substancia_id": "vitamina-c",
    "substancia_nome": "Vitamina C",
    "selos": [],
@@ -13423,21 +14210,65 @@
      "Boro e zinco (suporte ósseo)",
      "Ômega-3 (modulação imune/inflamatória)"
     ],
-    "mecanismo": "",
+    "mecanismo": "O calcitriol (1,25-di-hidroxivitamina D) liga-se ao receptor de vitamina D (VDR), um fator de transcricao nuclear, regulando a expressao de centenas de genes; aumenta a absorcao intestinal de calcio e fosforo, modula a remodelacao ossea via osteoblastos/osteoclastos e exerce efeitos imunomoduladores em celulas do sistema imune inato e adaptativo.",
     "pesquisas": [
      "A vitamina D3 (colecalciferol) é convertida no fígado em 25-hidroxivitamina D (forma de estoque, dosada no sangue) e no rim em calcitriol, sua forma ativa.",
      "Dose suplementar comum de manutenção: 1000 UI/dia (25 mcg/dia).",
      "Alvo geralmente 30 a 50 ng/mL para o nível sérico de 25-OH-D.",
      "Limite superior tolerado para adultos: 4000 UI/dia sem monitoramento.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Holick MF. Vitamin D Deficiency - 2007",
+     "Office of Dietary Supplements - Vitamin D: Fact Sheet for Health Professionals - 2023",
+     "Bouillon R, Marcocci C, Carmeliet G, et al. Skeletal and Extraskeletal Actions of Vitamin D: Current Evidence and Outstanding Questions - 2019"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Lactobacillus Reuteri + Vitamina D3 — Sinergia: Lactobacillus Reuteri + Vitamina D3. Vitamina D3 (sinergia imune em estudos)",
+     "Testofen + Vitamina D3 — Sinergia: Testofen + Vitamina D3. Vitamina D",
+     "Magnésio quelado + Vitamina D3 — Sinergia: Magnésio quelado + Vitamina D3. Vitamina D (magnesio e cofator do metabolismo da vitamina D)",
+     "Vitamina D3 + Wellmune — Sinergia: Wellmune + Vitamina D3. Vitamina D",
+     "Cálcio citrato + Vitamina D3 — Sinergia: Cálcio citrato + Vitamina D3. Vitamina D3 (colecalciferol)",
+     "Boro + Vitamina D3 — Sinergia: Boro + Vitamina D3. Vitamina D3 (potencializa metabolismo da vitamina D)",
+     "Beta glucana + Vitamina D3 — Sinergia: Beta glucana + Vitamina D3. Vitamina D",
+     "Magnésio treonato + Vitamina D3 — Sinergia: Magnésio treonato + Vitamina D3. Vitamina D (homeostase mineral)",
+     "Boro quelado + Vitamina D3 — Sinergia: Boro quelado + Vitamina D3. Vitamina D3",
+     "Cálcio quelado + Vitamina D3 — Sinergia: Vitamina D3 + Cálcio quelado. Calcio (absorcao e saude ossea)",
+     "Vitamina D3 + Vitamina K2 — Sinergia: Vitamina D3 + Vitamina K2. Vitamina K2 (direcionamento do calcio ao osso)",
+     "Magnésio glicina + Vitamina D3 — Sinergia: Magnésio glicina + Vitamina D3. Vitamina D (interdependencia metabolica; magnesio e cofator da ativacao da vit. D)",
+     "Lipowheat + Vitamina D3 — Sinergia: Lipowheat + Vitamina D3. Vitamina D3",
+     "Inositol + Vitamina D3 — Sinergia: Inositol + Vitamina D3. Vitamina D (suporte metabolico e ovulatorio na SOP)",
+     "Magnésio + Vitamina D3 — Sinergia: Magnésio + Vitamina D3. Vitamina D (cofator no metabolismo da vitamina D)",
+     "Vitamina D3 + Whey Protein isolado — Sinergia: Whey Protein isolado + Vitamina D3. Vitamina D",
+     "Lactobacillus Gasseri + Vitamina D3 — Sinergia: Lactobacillus Gasseri + Vitamina D3. Vitamina D (modulacao imune)",
+     "CurcuVail + Vitamina D3 — Sinergia: CurcuVail + Vitamina D3. Vitamina D",
+     "Magnésio dimalato + Vitamina D3 — Sinergia: Magnésio dimalato + Vitamina D3. Vitamina D (magnésio é cofator do metabolismo da vitamina D)",
+     "Echinacea purpurea + Vitamina D3 — Sinergia: Echinacea purpurea + Vitamina D3. Vitamina D",
+     "Magnésio Quelato + Vitamina D3 — Sinergia: Magnésio Quelato + Vitamina D3. Vitamina D (cofator do metabolismo do magnésio)",
+     "Vitamina A + Vitamina D3 — Sinergia: Vitamina A + Vitamina D3. Vitamina D (regulacao genica via receptores nucleares RXR comuns)",
+     "Vitamina D3 + Ômega 3 — Sinergia: Vitamina D3 + Ômega 3. Omega-3 (modulacao imune/inflamatoria)",
+     "Tribulus terrestris + Vitamina D3 — Sinergia: Tribulus terrestris + Vitamina D3. Vitamina D (suporte androgenico)",
+     "Vitamina D3 + Whey protein — Sinergia: Whey protein + Vitamina D3. Vitamina D (saúde muscular)",
+     "Lactobacillus fermentum + Vitamina D3 — Sinergia: Lactobacillus fermentum + Vitamina D3. Vitamina D (modulacao imune)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Vitamina D3 circulante: alguns dias; metabolito 25- hidroxivitamina D (25-OH-D): aproximadamente 2 a 3 semanas; calcitriol (1,25-OH2-D): cerca de 4 a 6 horas” (resumo 253 (Vitamina D3), exibido hoje na ficha); “Não estabelecida de forma clássica no material enviado; a forma de estoque 25-hidroxivitamina D tem meia-vida de cerca de 15 a 25 dias.” (Versão 1 (Vitamina D3)). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Climatério - Saúde Óssea",
+    "Prevenção de Sarcopenia",
+    "Imunidade Fase Adulta",
+    "Prevenção de Perda Muscular",
+    "Reposição para Imunidade",
+    "Reposição Básica de Vitaminas e Minerais",
+    "Reposição para Performance Muscular",
+    "Imunidade Recorrente",
+    "Imunidade do Idoso",
+    "Reposição para Veganos",
+    "Reposição para Gestantes",
+    "Longevidade Celular",
+    "Reposição para Saúde Óssea"
+   ],
    "substancia_id": "vitamina-d3",
    "substancia_nome": "Vitamina D3",
    "selos": [
@@ -13481,20 +14312,43 @@
      "Ômega-3 (proteção dos ácidos graxos poli-insaturados contra oxidação)",
      "Coenzima Q10 (rede antioxidante lipofílica)"
     ],
-    "mecanismo": "",
+    "mecanismo": "Atua como antioxidante doador de hidrogênio, neutralizando radicais livres peroxil e interrompendo a peroxidação lipídica das membranas celulares e lipoproteínas, protegendo ácidos graxos poli-insaturados e regenerando-se em conjunto com a vitamina C.",
     "pesquisas": [
      "Principal antioxidante lipofílico das membranas celulares.",
      "O alfa-tocoferol é a forma biologicamente mais ativa e a referência das doses em UI.",
      "Doses elevadas e prolongadas (>400 UI/dia) foram associadas em metanálises a possível aumento de mortalidade por todas as causas e a risco hemorrágico, especialmente com anticoagulantes.",
-     "Evidência: Aprovado ANVISA."
+     "Evidência: Aprovado ANVISA.",
+     "Vitamin E - Fact Sheet for Health Professionals - 2021",
+     "Meta-Analysis: High-Dosage Vitamin E Supplementation May Increase All-Cause Mortality - 2005",
+     "Vitamin E in human health and disease - 2019"
     ],
-    "interacoes": [],
+    "interacoes": [
+     "Coenzima Q10 + Vitamina E — Sinergia: Coenzima Q10 + Vitamina E. Vitamina E (regeneracao mutua e protecao antioxidante de membranas)",
+     "Cardo mariano + Vitamina E — Sinergia: Cardo mariano + Vitamina E. Vitamina E (esteatose hepatica)",
+     "Vitamina A + Vitamina E — Sinergia: Vitamina A + Vitamina E. Vitamina E (protecao antioxidante de carotenoides)",
+     "Vitamina E + Ômega 3 — Sinergia: Vitamina E + Ômega 3. Ômega-3 (proteção dos ácidos graxos poli-insaturados contra oxidação)",
+     "Extrato glicólico de chá verde + Vitamina E — Sinergia: Extrato glicólico de chá verde + Vitamina E. Vitamina E (tocoferol)",
+     "Betacaroteno + Vitamina E — Sinergia: Betacaroteno + Vitamina E. Vitamina E (tocoferois)",
+     "Vitamina C + Vitamina E — Sinergia: Vitamina C + Vitamina E. Vitamina E (regeneracao mutua do sistema antioxidante)",
+     "Selenometionina + Vitamina E — Sinergia: Selenometionina + Vitamina E. Vitamina E (alfa-tocoferol) - acao antioxidante complementar",
+     "Selênio Quelado + Vitamina E — Sinergia: Selênio Quelado + Vitamina E. Vitamina E (sinergia antioxidante clássica)",
+     "Selênio + Vitamina E — Sinergia: Vitamina E + Selênio. Selênio (cofator da glutationa peroxidase, ação antioxidante complementar)",
+     "Vitamina C revestida + Vitamina E — Sinergia: Vitamina C revestida + Vitamina E. Vitamina E (regeneracao mutua do sistema antioxidante)"
+    ],
     "reconstituicao": "Fácil",
     "pendencias": [
      "Meia-vida diverge nas fontes: “Aproximadamente 48 a 60 horas (alfa-tocoferol plasmático)” (resumo 253 (Vitamina E)); “Não estabelecida de forma clássica no material enviado; vitamina lipossolúvel com retenção tecidual prolongada.” (Versão 1 (Vitamina E), exibido hoje na ficha). Decidir qual versão vale — nenhuma foi escolhida na mesclagem."
     ]
    },
-   "protocolos_mencionados": [],
+   "protocolos_mencionados": [
+    "Booster Mitocondrial",
+    "Anti-inflamatório Celular",
+    "Esteatose Hepática",
+    "Dislipidemia",
+    "Próstata e Longevidade",
+    "Booster Anti-inflamatório",
+    "Suporte Antioxidante Hepático"
+   ],
    "substancia_id": "vitamina-e",
    "substancia_nome": "Vitamina E",
    "selos": [
@@ -13916,7 +14770,9 @@
     "Zinco Quelato",
     "Zinco aminoácido quelato",
     "Zinco quelado",
-    "fornecedores: Albion/Balchem TRAACS, Zinco Quelato Glicina"
+    "fornecedores: Albion/Balchem TRAACS, Zinco Quelato Glicina",
+    "Zinco glicinato",
+    "Zinc glycinate"
    ],
    "via": "oral",
    "categoria": "Mineral",
@@ -13926,27 +14782,41 @@
    "completude": "completa",
    "ficha": {
     "descricao_curta": "Mineral essencial quelado de alta biodisponibilidade, cofator de mais de 300 enzimas, central na saúde capilar.",
-    "o_que_e": "Zinco quelato é o mineral essencial zinco ligado a um aminoácido (tipicamente glicina - bisglicinato - ou metionina), forma quelada que confere maior estabilidade e biodisponibilidade e menor competição com outros minerais. O zinco é um oligoelemento indispensável para a síntese proteica, divisão celular e função imune, amplamente usado em fórmulas de queda capilar.",
+    "o_que_e": "Zinco quelato é o mineral essencial zinco ligado a um aminoácido (tipicamente glicina - bisglicinato - ou metionina), forma quelada que confere maior estabilidade e biodisponibilidade e menor competição com outros minerais. O zinco é um oligoelemento indispensável para a síntese proteica, divisão celular e função imune, amplamente usado em fórmulas de queda capilar. O zinco quelado e o oligoelemento zinco ligado a aminoacidos (tipicamente bisglicinato/glicinato) formando um complexo quelato que melhora a absorcao intestinal e a tolerabilidade gastrica em relacao a formas inorganicas. A dose de 15 mg (zinco elementar) atende e supera a IDR (7-11 mg) com bom perfil de seguranca para uso continuo.",
     "beneficios": [
      "Suporte ao crescimento capilar e redução da queda (especialmente em deficiência)",
      "Cofator da síntese de queratina e da divisão celular folicular",
      "Função imune e cicatrização",
      "Ação antioxidante e suporte à pele e unhas",
-     "Alta biodisponibilidade e boa tolerância gástrica na forma quelada"
+     "Alta biodisponibilidade e boa tolerância gástrica na forma quelada",
+     "Suporte a funcao imunologica",
+     "Cofator do metabolismo hormonal (insulina, hormonios sexuais e tireoidianos)",
+     "Acao antioxidante (cofator da SOD)",
+     "Suporte a cicatrizacao e saude da pele/cabelo/unhas",
+     "Suporte ao metabolismo (relevante em protocolos de emagrecimento)",
+     "Alta biodisponibilidade e melhor tolerancia gastrica vs formas inorganicas"
     ],
-    "observacoes": "Dose da fórmula: 20 mg de zinco elementar/dia - dentro de faixa segura para uso contínuo (UL para adultos = 40 mg/dia). Tomar preferencialmente longe das refeições ricas em fitatos/cálcio para maximizar absorção, mas com alimento se houver desconforto gástrico. Uso crônico de zinco acima de ~25-50 mg/dia pode induzir deficiência de cobre - por isso a coadministração com cobre (como na fórmula 20 mg Zn : 0,5 mg Cu) é racional. Excesso agudo causa náusea e disgeusia.",
-    "contraindicacoes": "Suplementação isolada e prolongada em altas doses sem cobre (risco de deficiência de cobre e anemia/neuropatia); Hipersensibilidade ao componente; Cautela em uso concomitante com antibióticos (quinolonas, tetraciclinas) e bisfosfonatos - reduz absorção destes (espaçar administração); Doença renal grave (cautela na suplementação mineral)",
+    "observacoes": "Dose da fórmula: 20 mg de zinco elementar/dia - dentro de faixa segura para uso contínuo (UL para adultos = 40 mg/dia). Tomar preferencialmente longe das refeições ricas em fitatos/cálcio para maximizar absorção, mas com alimento se houver desconforto gástrico. Uso crônico de zinco acima de ~25-50 mg/dia pode induzir deficiência de cobre - por isso a coadministração com cobre (como na fórmula 20 mg Zn : 0,5 mg Cu) é racional. Excesso agudo causa náusea e disgeusia. A forma bisglicinato apresenta biodisponibilidade superior as formas inorganicas (estudo demonstrou +43,4% vs gluconato) e menor irritacao gastrica. Tomar preferencialmente com alimento para reduzir nausea; evitar coadministracao com calcio/ferro em altas doses (competicao).",
+    "contraindicacoes": "Suplementação isolada e prolongada em altas doses sem cobre (risco de deficiência de cobre e anemia/neuropatia); Hipersensibilidade ao componente; Cautela em uso concomitante com antibióticos (quinolonas, tetraciclinas) e bisfosfonatos - reduz absorção destes (espaçar administração); Doença renal grave (cautela na suplementação mineral) Cautela em pacientes com sobrecarga de zinco ou doenca de Wilson (manejo do cobre) Nausea/desconforto gastrico se tomado em jejum",
     "sinergias": [
      "Cobre (equilíbrio do par Zn:Cu, prevenindo deficiência de cobre)",
      "Vitamina A e biotina na saúde capilar e cutânea",
      "Vitamina C (suporte imune e antioxidante)",
-     "Selênio e magnésio no suporte enzimático"
+     "Selênio e magnésio no suporte enzimático",
+     "Vitamina B6 (sinergia em metabolismo hormonal e de neurotransmissores)",
+     "Vitamina C (suporte imunologico conjunto)",
+     "Magnesio (cofatores complementares, comum em formulas femininas)",
+     "Cobre (equilibrio - repor em uso cronico para evitar deficiencia)",
+     "Vitamina A (mobilizacao hepatica depende de zinco)"
     ],
-    "mecanismo": "Atua como cofator estrutural e catalítico de mais de 300 metaloenzimas (incluindo as envolvidas na síntese de DNA/proteínas e na queratinização), sendo essencial para o ciclo folicular e a integridade do fio. Modula a 5-alfa-redutase e possui ação antioxidante e imunomoduladora; a forma quelada é absorvida via transportadores de aminoácidos, reduzindo a interferência de fitatos.",
+    "mecanismo": "Atua como cofator estrutural e catalítico de mais de 300 metaloenzimas (incluindo as envolvidas na síntese de DNA/proteínas e na queratinização), sendo essencial para o ciclo folicular e a integridade do fio. Modula a 5-alfa-redutase e possui ação antioxidante e imunomoduladora; a forma quelada é absorvida via transportadores de aminoácidos, reduzindo a interferência de fitatos. O zinco atua como cofator catalitico e estrutural de metaloenzimas (superoxido dismutase, anidrase carbonica, fosfatase alcalina) e de fatores de transcricao do tipo dedo de zinco. Participa da sintese e acao da insulina, do metabolismo de hormonios sexuais e tireoidianos, da imunidade e da cicatrizacao. A forma quelada (bisglicinato) e absorvida por vias de transporte de aminoacidos/dipeptideos, contornando inibidores como fitatos.",
     "pesquisas": [
      "Analysis of Serum Zinc and Copper Concentrations in Hair Loss - 2013",
      "The Role of Zinc in the Treatment of Hair Loss (revisão) - 2022",
-     "Zinc bisglycinate chelate absorption and bioavailability studies - 2014"
+     "Zinc bisglycinate chelate absorption and bioavailability studies - 2014",
+     "Comparative Absorption and Bioavailability of Various Chemical Forms of Zinc in Humans: A Narrative Review - 2024",
+     "A Bioavailability Study Comparing Two Oral Formulations of Zinc (zinc bis-glycinate vs zinc gluconate) - 2023",
+     "Zinc - Health Professional Fact Sheet, NIH Office of Dietary Supplements - 2022"
     ],
     "interacoes": [
      {
@@ -14132,7 +15002,37 @@
    },
    "protocolos_mencionados": [
     "Antiqueda Dose de Ataque",
-    "Resistência e Espessura Capilar"
+    "Resistência e Espessura Capilar",
+    "Pré-Treino Musculação",
+    "Alopecia Androgênica",
+    "Hipotireoidismo Funcional",
+    "Reposição para Pele e Colágeno",
+    "Queda Capilar Fase Reprodutiva",
+    "Climatério - Saúde Óssea",
+    "Sachê Anti-Idade",
+    "Herpes Recorrente",
+    "Fortalecimento de Unhas",
+    "Cápsulas Anti-Idade I",
+    "Modulação de Testosterona na Mulher",
+    "Alopecia Areata",
+    "Pré Gestação",
+    "Queda Capilar Gestação/Lactação",
+    "Imunidade Fase Adulta",
+    "Imunidade Esportiva",
+    "Reposição para Imunidade",
+    "Reposição Básica de Vitaminas e Minerais",
+    "Imunidade Recorrente",
+    "Imunidade do Idoso",
+    "Reposição para Queda Capilar",
+    "Fortalecimento e Prevenção da Queda",
+    "Reposição para Veganos",
+    "Testosterona e Energia",
+    "Resistência dos Fios",
+    "Antiqueda Cápsulas",
+    "Fertilidade Masculina",
+    "Controle da Acne",
+    "Manutenção da Microbiota",
+    "Detox para Pele e Acne"
    ],
    "substancia_id": "zinco-quelado",
    "substancia_nome": "Zinco quelado",
