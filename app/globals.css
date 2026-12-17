@@ -703,3 +703,20 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .anamnese-escala { display: flex; align-items: center; gap: 1rem; max-width: 420px; }
 .anamnese-escala input { flex: 1; accent-color: var(--verde); }
 .filtro textarea { width: 100%; padding: .8rem .9rem; border: 1px solid var(--borda); border-radius: 12px; background: #fff; font: inherit; font-weight: 400; outline: none; resize: vertical; }
+
+/* Link público de anamnese */
+.link-anamnese-gerado { margin: 1rem 0; display: grid; gap: .7rem; }
+.link-anamnese-item { flex-wrap: wrap; }
+.link-anamnese-revisao { flex-basis: 100%; border-top: 1px solid var(--borda); padding-top: .8rem; margin-top: .4rem; }
+.anamnese-publica-pagina { min-height: 100vh; background: var(--verde-fundo, #f2f7f3); padding: 1.2rem 1rem 2rem; }
+.anamnese-publica-cabecalho { max-width: 820px; margin: 0 auto 1rem; display: flex; flex-direction: column; color: var(--verde-escuro); }
+.anamnese-publica-cabecalho strong { font-family: var(--fonte-titulo), var(--fonte-texto), sans-serif; font-size: 1.6rem; }
+.anamnese-publica-cabecalho span { color: var(--texto-suave); font-size: .92rem; }
+.anamnese-publica-cartao { max-width: 820px; margin: 0 auto; }
+.anamnese-publica-cartao h2 { color: var(--verde-escuro); margin-top: 0; display: flex; align-items: center; gap: .5rem; }
+.anamnese-publica-sucesso { color: var(--verde); }
+.anamnese-publica-navegacao { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.anamnese-publica-rodape { max-width: 820px; margin: 1rem auto 0; color: var(--texto-suave); font-size: .9rem; text-align: center; }
+@media (max-width: 640px) {
+  .anamnese-publica-navegacao .botao-primario, .anamnese-publica-navegacao .botao-secundario { flex: 1 1 140px; justify-content: center; }
+}

@@ -101,6 +101,13 @@ Tudo nas contas da proprietária do sistema.
   com RLS (`pacientes`/`analises`/`analise_resultados`, schema em
   `docs/sql/fase-b-nova-analise.sql`, registro em
   `docs/fase-b-nova-analise.md`). PDF/compartilhar é etapa futura.
+- **Link público de anamnese**: na ficha do paciente, a profissional
+  gera um link único (validade de 7 dias, uso único, só o hash do
+  token fica no banco), copia ou compartilha por WhatsApp/e-mail, e
+  o paciente preenche as 66 perguntas sem login em `/anamnese/[token]`.
+  As respostas voltam pendentes de revisão: nada entra na ficha sem
+  ela aplicar. Registro em `docs/anamnese-link-publico.md`, schema em
+  `docs/sql/anamnese-links.sql`.
 - **Dashboard** (`/dashboard`) protegido: sem login, a pessoa é
   devolvida para a tela de login. Com login, vê o menu lateral
   (Dashboard, Pacientes, Nova Análise, Bibliotecas, Estoque,
@@ -133,6 +140,8 @@ app/
   pacientes/          Pacientes + ficha com anamnese e histórico (Fase B)
   nova-analise/       Nova Análise em 3 passos + conferência (Fase B)
   analises/[id]/      relatório editável da análise (Fase B)
+  anamnese/[token]/   página pública do link de anamnese (sem login)
+  api/anamnese/       API pública do link, validada no servidor
   bibliotecas/        Biblioteca de Ativos + ficha completa
   bibliotecas/ativos/[id]/  ficha de cada ativo
   bibliotecas/protocolos/    Biblioteca de Protocolos

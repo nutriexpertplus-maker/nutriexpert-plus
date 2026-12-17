@@ -6,10 +6,10 @@ import {
   SECOES_ANAMNESE,
   limparRespostasAnamnese,
   progressoAnamnese,
-  textoResposta,
-  type PerguntaAnamnese,
   type RespostaAnamnese,
 } from "@/lib/anamnese";
+import { resumoDerivadoDasRespostas } from "@/lib/anamnese-link";
+import PerguntasAnamnese from "@/components/PerguntasAnamnese";
 import {
   anamneseCompleta,
   prepararPaciente,
@@ -49,15 +49,6 @@ export default function AnamneseCompletaPaciente({
     setRespostas((atual) => ({ ...atual, [id]: valor }));
   }
 
-  function alternarMultipla(pergunta: PerguntaAnamnese, opcao: string) {
-    const atual = Array.isArray(respostas[pergunta.id])
-      ? (respostas[pergunta.id] as string[])
-      : [];
-    definir(
-      pergunta.id,
-      atual.includes(opcao) ? atual.filter((item) => item !== opcao) : [...atual, opcao],
-    );
-  }
 
   async function salvar() {
     setSalvando(true);
@@ -65,27 +56,17 @@ export default function AnamneseCompletaPaciente({
     try {
       const limpas = limparRespostasAnamnese(respostas);
       const resumoAtual = anamneseCompleta(paciente.anamnese);
-      const texto = (id: string) => textoResposta(limpas[id]);
+      const derivado = resumoDerivadoDasRespostas(limpas);
       const anamnese = {
         ...resumoAtual,
-        queixas_principais: texto("queixa_principal") || resumoAtual.queixas_principais,
-        objetivo: texto("prioridade_expectativa") || resumoAtual.objetivo,
-        historia_clinica:
-          [texto("diagnosticos"), texto("cirurgias_internacoes"), texto("saude_mental")]
-            .filter(Boolean)
-            .join("\n") || resumoAtual.historia_clinica,
-        medicamentos_em_uso: texto("medicamentos_em_uso") || resumoAtual.medicamentos_em_uso,
-        suplementos_em_uso: texto("suplementos_em_uso") || resumoAtual.suplementos_em_uso,
-        alergias: texto("alergias") || resumoAtual.alergias,
+        queixas_principais: derivado.queixas_principais || resumoAtual.queixas_principais,
+        objetivo: derivado.objetivo || resumoAtual.objetivo,
+        historia_clinica: derivado.historia_clinica || resumoAtual.historia_clinica,
+        medicamentos_em_uso: derivado.medicamentos_em_uso || resumoAtual.medicamentos_em_uso,
+        suplementos_em_uso: derivado.suplementos_em_uso || resumoAtual.suplementos_em_uso,
+        alergias: derivado.alergias || resumoAtual.alergias,
         habitos_sono_intestino:
-          [
-            texto("funcionamento_intestinal"),
-            texto("detalhe_intestino"),
-            texto("qualidade_sono"),
-            texto("atividade_fisica"),
-          ]
-            .filter(Boolean)
-            .join("\n") || resumoAtual.habitos_sono_intestino,
+          derivado.habitos_sono_intestino || resumoAtual.habitos_sono_intestino,
         completa: {
           versao: 1,
           respostas: limpas,
@@ -110,71 +91,6 @@ export default function AnamneseCompletaPaciente({
     } finally {
       setSalvando(false);
     }
-  }
-
-  function renderPergunta(pergunta: PerguntaAnamnese) {
-    const resposta = respostas[pergunta.id];
-    if (pergunta.tipo === "texto_longo") {
-      return (
-        <textarea
-          rows={3}
-          value={typeof resposta === "string" ? resposta : ""}
-          onChange={(e) => definir(pergunta.id, e.target.value)}
-          placeholder={pergunta.dica}
-        />
-      );
-    }
-    if (pergunta.tipo === "texto") {
-      return (
-        <input
-          type="text"
-          value={typeof resposta === "string" ? resposta : ""}
-          onChange={(e) => definir(pergunta.id, e.target.value)}
-          placeholder={pergunta.dica}
-        />
-      );
-    }
-    if (pergunta.tipo === "escala") {
-      const valor = typeof resposta === "string" ? resposta : "";
-      return (
-        <span className="anamnese-escala">
-          <input
-            type="range"
-            min="0"
-            max="10"
-            step="1"
-            value={valor || "0"}
-            onChange={(e) => definir(pergunta.id, e.target.value)}
-            aria-label={pergunta.rotulo}
-          />
-          <strong>{valor === "" ? "—" : valor}</strong>
-        </span>
-      );
-    }
-    const opcoes = pergunta.tipo === "sim_nao" ? ["Sim", "Não"] : pergunta.opcoes ?? [];
-    const selecionadas = Array.isArray(resposta) ? resposta : resposta ? [resposta] : [];
-    return (
-      <span className="anamnese-opcoes">
-        {opcoes.map((opcao) => {
-          const ativa = selecionadas.includes(opcao);
-          return (
-            <button
-              key={opcao}
-              type="button"
-              className={ativa ? "anamnese-chip anamnese-chip-ativo" : "anamnese-chip"}
-              aria-pressed={ativa}
-              onClick={() =>
-                pergunta.tipo === "multipla_escolha"
-                  ? alternarMultipla(pergunta, opcao)
-                  : definir(pergunta.id, ativa ? "" : opcao)
-              }
-            >
-              {opcao}
-            </button>
-          );
-        })}
-      </span>
-    );
   }
 
   return (
@@ -218,14 +134,7 @@ export default function AnamneseCompletaPaciente({
 
       <h4 className="anamnese-secao-titulo">{secao.titulo}</h4>
       <p className="form-dica">{secao.descricao}</p>
-      <div className="form-grade">
-        {secao.perguntas.map((pergunta) => (
-          <label key={pergunta.id} className="filtro form-largo">
-            <span>{pergunta.rotulo}</span>
-            {renderPergunta(pergunta)}
-          </label>
-        ))}
-      </div>
+      <PerguntasAnamnese secao={secao} respostas={respostas} aoDefinir={definir} />
 
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">

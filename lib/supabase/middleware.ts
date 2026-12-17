@@ -5,6 +5,8 @@ import { NextResponse, type NextRequest } from "next/server";
 const ROTAS_PROTEGIDAS = [
   "/dashboard",
   "/pacientes",
+  "/nova-analise",
+  "/analises",
   "/bibliotecas",
   "/estoque",
   "/configuracoes",
@@ -17,6 +19,17 @@ const ROTAS_PROTEGIDAS = [
  * abrir /login, vai direto para /dashboard.
  */
 export async function updateSession(request: NextRequest) {
+  // Única rota pública além do login: o link de anamnese que o
+  // paciente preenche sem conta (/anamnese/* e sua API). Quem
+  // autoriza é o token do link, validado no servidor.
+  const caminhoPublico = request.nextUrl.pathname;
+  if (
+    caminhoPublico.startsWith("/anamnese/") ||
+    caminhoPublico.startsWith("/api/anamnese/")
+  ) {
+    return NextResponse.next({ request });
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(
