@@ -1,5 +1,10 @@
-import ModuloEmConstrucao from "@/components/ModuloEmConstrucao";
+import PaginaInterna from "@/components/PaginaInterna";
+import Pacientes from "@/components/Pacientes";
 
 export default function Page() {
-  return <ModuloEmConstrucao titulo="Pacientes" />;
+  return (
+    <PaginaInterna>
+      <Pacientes />
+    </PaginaInterna>
+  );
 }

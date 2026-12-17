@@ -1,0 +1,397 @@
+import { lerValor, type Marcador } from "@/lib/marcadores";
+import { normalizar } from "@/lib/texto";
+
+/**
+ * Fase B da Nova Análise: tipos e lógica pura de pacientes, anamnese
+ * resumida, lançamento manual e leitura do relatório.
+ *
+ * Regras de honestidade:
+ * - faixa funcional só existe onde a proprietária definiu com fonte
+ *   (hoje, Vitamina D); nos demais marcadores a leitura diz
+ *   "faixa funcional pendente" e nunca inventa um ideal;
+ * - quartil é leitura posicional dentro da faixa-base, rotulada
+ *   como tal — não substitui a faixa funcional;
+ * - ativos/protocolos relacionados são sugestão para avaliação
+ *   clínica, nunca prescrição automática nem dose.
+ */
+
+export type Anamnese = {
+  queixas_principais: string;
+  historia_clinica: string;
+  medicamentos_em_uso: string;
+  suplementos_em_uso: string;
+  alergias: string;
+  habitos_sono_intestino: string;
+  objetivo: string;
+};
+
+export const ANAMNESE_VAZIA: Anamnese = {
+  queixas_principais: "",
+  historia_clinica: "",
+  medicamentos_em_uso: "",
+  suplementos_em_uso: "",
+  alergias: "",
+  habitos_sono_intestino: "",
+  objetivo: "",
+};
+
+export const CAMPOS_ANAMNESE: { chave: keyof Anamnese; rotulo: string; dica: string }[] = [
+  { chave: "queixas_principais", rotulo: "Queixas principais", dica: "Ex.: cansaço, queda de cabelo, intestino preso" },
+  { chave: "historia_clinica", rotulo: "História clínica", dica: "Diagnósticos, cirurgias, histórico relevante" },
+  { chave: "medicamentos_em_uso", rotulo: "Medicamentos em uso", dica: "Nome e dose, se souber" },
+  { chave: "suplementos_em_uso", rotulo: "Suplementos em uso", dica: "O que já toma hoje" },
+  { chave: "alergias", rotulo: "Alergias", dica: "Medicamentos, alimentos, outros" },
+  { chave: "habitos_sono_intestino", rotulo: "Hábitos, sono e intestino", dica: "Sono, atividade física, funcionamento intestinal" },
+  { chave: "objetivo", rotulo: "Objetivo", dica: "O que a pessoa busca com o acompanhamento" },
+];
+
+export type Paciente = {
+  id: string;
+  user_id: string;
+  nome: string;
+  data_nascimento: string | null;
+  sexo: string | null;
+  telefone: string | null;
+  email: string | null;
+  observacoes: string | null;
+  anamnese: Partial<Anamnese> | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type DadosPaciente = {
+  nome: string;
+  data_nascimento: string | null;
+  sexo: string | null;
+  telefone: string | null;
+  email: string | null;
+  observacoes: string | null;
+  anamnese: Anamnese;
+};
+
+export type Analise = {
+  id: string;
+  user_id: string;
+  paciente_id: string;
+  data_coleta: string | null;
+  laboratorio: string | null;
+  servicos: string[];
+  status: string;
+  relatorio_texto: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ResultadoAnalise = {
+  id: string;
+  user_id: string;
+  analise_id: string;
+  marcador_id: string;
+  valor: number | null;
+  valor_texto: string | null;
+  unidade: string | null;
+  created_at: string;
+};
+
+/** Resultado ainda não salvo, durante o lançamento/conferência. */
+export type ResultadoLancado = {
+  marcador_id: string;
+  valor: number | null;
+  valor_texto: string | null;
+  unidade: string;
+};
+
+export const SERVICOS_ANALISE = [
+  {
+    id: "exame",
+    titulo: "Análise de Exame Laboratorial",
+    texto: "Lançar os resultados e ler com olhar funcional, cruzando com a anamnese.",
+  },
+  {
+    id: "plano",
+    titulo: "Plano Alimentar + Suplementação Oral",
+    texto: "Plano alimentar com suplementação oral, a partir do exame e da história clínica.",
+  },
+  {
+    id: "injetavel",
+    titulo: "Suplementação Injetável",
+    texto: "Protocolos injetáveis organizados por paciente.",
+  },
+  {
+    id: "peptideos",
+    titulo: "Peptídeos",
+    texto: "Protocolos com peptídeos e monitoramento.",
+  },
+] as const;
+
+export function rotuloServico(id: string): string {
+  return SERVICOS_ANALISE.find((s) => s.id === id)?.titulo ?? id;
+}
+
+export function anamneseCompleta(anamnese: Partial<Anamnese> | null | undefined): Anamnese {
+  return { ...ANAMNESE_VAZIA, ...(anamnese ?? {}) };
+}
+
+/** Linhas preenchidas da anamnese, para resumo na tela e no relatório. */
+export function resumoAnamnese(
+  anamnese: Partial<Anamnese> | null | undefined,
+): { rotulo: string; texto: string }[] {
+  const completa = anamneseCompleta(anamnese);
+  return CAMPOS_ANAMNESE.filter((campo) => completa[campo.chave].trim()).map((campo) => ({
+    rotulo: campo.rotulo,
+    texto: completa[campo.chave].trim(),
+  }));
+}
+
+export function validarPaciente(dados: DadosPaciente): string | null {
+  if (!dados.nome.trim()) return "Informe o nome da pessoa.";
+  if (dados.email?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email.trim())) {
+    return "Confira o e-mail: ele parece incompleto.";
+  }
+  if (dados.data_nascimento) {
+    const data = new Date(`${dados.data_nascimento}T00:00:00`);
+    if (Number.isNaN(data.getTime())) return "Confira a data de nascimento.";
+    if (data.getTime() > Date.now()) return "A data de nascimento não pode estar no futuro.";
+  }
+  return null;
+}
+
+export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
+  const aparar = (valor: string | null) => {
+    const texto = valor?.trim();
+    return texto ? texto : null;
+  };
+  return {
+    nome: dados.nome.trim(),
+    data_nascimento: dados.data_nascimento || null,
+    sexo: aparar(dados.sexo),
+    telefone: aparar(dados.telefone),
+    email: aparar(dados.email),
+    observacoes: aparar(dados.observacoes),
+    anamnese: Object.fromEntries(
+      Object.entries(anamneseCompleta(dados.anamnese)).map(([chave, valor]) => [
+        chave,
+        valor.trim(),
+      ]),
+    ) as Anamnese,
+  };
+}
+
+/**
+ * Converte o valor digitado em número, aceitando vírgula decimal e
+ * ponto de milhar ("5.000" = 5000; "4,5" e "4.5" = 4.5).
+ */
+export function analisarNumero(texto: string): number | null {
+  const bruto = texto.trim().replace(/\s/g, "");
+  if (!bruto) return null;
+  const limpo = /^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(bruto)
+    ? bruto.replace(/\./g, "").replace(",", ".")
+    : bruto.replace(",", ".");
+  const numero = Number(limpo);
+  return Number.isFinite(numero) ? numero : null;
+}
+
+export function formatarNumero(numero: number): string {
+  return numero.toLocaleString("pt-BR", { maximumFractionDigits: 4 });
+}
+
+export function formatarData(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const data = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso);
+  if (Number.isNaN(data.getTime())) return iso;
+  return data.toLocaleDateString("pt-BR");
+}
+
+export function idadeEmAnos(dataNascimento: string | null | undefined): number | null {
+  if (!dataNascimento) return null;
+  const nascimento = new Date(`${dataNascimento}T00:00:00`);
+  if (Number.isNaN(nascimento.getTime())) return null;
+  const hoje = new Date();
+  let idade = hoje.getFullYear() - nascimento.getFullYear();
+  const aniversario = new Date(hoje.getFullYear(), nascimento.getMonth(), nascimento.getDate());
+  if (hoje < aniversario) idade -= 1;
+  return idade >= 0 ? idade : null;
+}
+
+/**
+ * Aviso de valor possivelmente absurdo ou unidade trocada: compara
+ * com a faixa-base conhecida (laboratorial, funcional ou referência
+ * impressa) e avisa quando o valor está ordens de grandeza fora.
+ * É só um alerta para conferir — nunca bloqueia o lançamento.
+ */
+export function avisoValorAbsurdo(marcador: Marcador, valor: number): string | null {
+  if (valor < 0) {
+    return "Valor negativo: confira se não foi erro de digitação.";
+  }
+  const ref = marcador.referencia_relatorio;
+  const teto =
+    marcador.faixa_laboratorial?.max ??
+    marcador.faixa_funcional?.max ??
+    ref.max ??
+    ref.valor;
+  const piso =
+    marcador.faixa_laboratorial?.min ?? marcador.faixa_funcional?.min ?? ref.min;
+  if (teto !== undefined && teto > 0 && valor > teto * 20) {
+    return `Valor muito acima do esperado para ${marcador.nome} em ${marcador.unidade_padrao}: confira a unidade do laudo e a digitação.`;
+  }
+  if (piso !== undefined && piso > 0 && valor > 0 && valor < piso / 50) {
+    return `Valor muito abaixo do esperado para ${marcador.nome} em ${marcador.unidade_padrao}: confira a unidade do laudo e a digitação.`;
+  }
+  if (valor === 0) {
+    return "Valor zero: confira se o laudo traz mesmo 0 ou se é resultado qualitativo.";
+  }
+  return null;
+}
+
+export type SituacaoResultado =
+  | "dentro_funcional"
+  | "fora_funcional"
+  | "fora_laboratorial"
+  | "faixa_pendente"
+  | "qualitativo";
+
+export type LeituraResultado = {
+  situacao: SituacaoResultado;
+  titulo: string;
+  texto: string;
+  quartil: number | null;
+  rotuloQuartil: string | null;
+};
+
+/**
+ * Leitura de um resultado lançado, sem diagnóstico. Com faixa
+ * funcional definida, compara laboratorial × funcional; sem ela,
+ * diz "faixa funcional pendente" e usa a referência impressa só
+ * como posição (quartil), rotulada.
+ */
+export function lerResultado(
+  marcador: Marcador,
+  resultado: { valor: number | null; valor_texto: string | null; unidade: string | null },
+): LeituraResultado {
+  if (marcador.tipo_resultado !== "quantitativo" || resultado.valor === null) {
+    const esperado =
+      marcador.referencia_relatorio.esperado ?? marcador.referencia_relatorio.texto;
+    const lancado = resultado.valor_texto?.trim() || "—";
+    const confere = normalizar(lancado) === normalizar(esperado);
+    return {
+      situacao: "qualitativo",
+      titulo: confere
+        ? "Resultado igual ao esperado no relatório"
+        : "Resultado diferente do esperado no relatório",
+      texto: `Resultado lançado: ${lancado}. Esperado na referência impressa: ${esperado} (a confirmar contra o laudo). Faixa funcional pendente de definição com fonte.`,
+      quartil: null,
+      rotuloQuartil: null,
+    };
+  }
+
+  const valor = resultado.valor;
+  const unidade = resultado.unidade || marcador.unidade_padrao;
+  const leitura = lerValor(marcador, valor);
+  const funcional = marcador.faixa_funcional;
+  const laboratorial = marcador.faixa_laboratorial;
+
+  if (funcional && laboratorial) {
+    const dentroFuncional = valor >= funcional.min && valor <= funcional.max;
+    const dentroLab = valor >= laboratorial.min && valor <= laboratorial.max;
+    return {
+      situacao: dentroFuncional
+        ? "dentro_funcional"
+        : dentroLab
+          ? "fora_funcional"
+          : "fora_laboratorial",
+      titulo: leitura?.titulo ?? "",
+      texto: `${formatarNumero(valor)} ${unidade}. Faixa laboratorial ${formatarNumero(laboratorial.min)}–${formatarNumero(laboratorial.max)} ${laboratorial.unidade}; faixa funcional ${formatarNumero(funcional.min)}–${formatarNumero(funcional.max)} ${funcional.unidade} (fonte: ${funcional.fonte}).`,
+      quartil: leitura?.quartil ?? null,
+      rotuloQuartil: leitura
+        ? `Quartil posicional dentro da faixa laboratorial (leitura de posição, não substitui a faixa funcional).`
+        : null,
+    };
+  }
+
+  return {
+    situacao: "faixa_pendente",
+    titulo: "Faixa funcional pendente",
+    texto: `${formatarNumero(valor)} ${unidade}. Referência impressa no relatório: ${marcador.referencia_relatorio.texto} (a confirmar contra o laudo). Faixa funcional pendente: aguarda definição clínica com fonte — nenhuma leitura de ideal é inventada.`,
+    quartil: leitura?.quartil ?? null,
+    rotuloQuartil: leitura?.quartil
+      ? "Quartil posicional dentro da referência impressa (leitura de posição, não é faixa funcional)."
+      : null,
+  };
+}
+
+export type ItemRelatorio = {
+  marcador: Marcador;
+  resultado: ResultadoLancado;
+  leitura: LeituraResultado;
+};
+
+/**
+ * Texto inicial do relatório, gerado para a proprietária editar:
+ * cruza anamnese (queixas × marcadores fora da faixa funcional ou
+ * pendentes) e lista os resultados por grupo, sem prescrição.
+ */
+export function gerarTextoRelatorio(params: {
+  paciente: Paciente;
+  servicos: string[];
+  dataColeta: string | null;
+  laboratorio: string | null;
+  itens: ItemRelatorio[];
+}): string {
+  const { paciente, servicos, dataColeta, laboratorio, itens } = params;
+  const linhas: string[] = [];
+  linhas.push(`Análise laboratorial — ${paciente.nome}`);
+  const contexto = [
+    dataColeta ? `Coleta em ${formatarData(dataColeta)}` : null,
+    laboratorio ? `Laboratório: ${laboratorio}` : null,
+    servicos.length
+      ? `Serviços: ${servicos.map(rotuloServico).join("; ")}`
+      : null,
+  ].filter(Boolean);
+  if (contexto.length) linhas.push(contexto.join(" · "));
+  linhas.push("");
+
+  const anamnese = resumoAnamnese(paciente.anamnese);
+  if (anamnese.length) {
+    linhas.push("História clínica (anamnese resumida):");
+    for (const linha of anamnese) linhas.push(`- ${linha.rotulo}: ${linha.texto}`);
+    linhas.push("");
+  }
+
+  const foraFuncional = itens.filter((item) => item.leitura.situacao === "fora_funcional");
+  const foraLab = itens.filter((item) => item.leitura.situacao === "fora_laboratorial");
+  const pendentes = itens.filter((item) => item.leitura.situacao === "faixa_pendente");
+  const dentro = itens.filter((item) => item.leitura.situacao === "dentro_funcional");
+  linhas.push("Resumo da leitura:");
+  linhas.push(
+    `- ${itens.length} marcador(es) lançado(s): ${dentro.length} dentro da faixa funcional definida, ${foraFuncional.length} dentro do laboratório mas fora da faixa funcional, ${foraLab.length} fora da faixa laboratorial e ${pendentes.length} com faixa funcional pendente de definição.`,
+  );
+  const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
+  if (queixas && (foraFuncional.length || foraLab.length || pendentes.length)) {
+    const nomes = [...foraLab, ...foraFuncional, ...pendentes]
+      .map((item) => item.marcador.nome)
+      .join(", ");
+    linhas.push(
+      `- Cruzando com as queixas (${queixas}), vale olhar com atenção: ${nomes}. A correlação clínica é da profissional; o sistema só organiza os dados.`,
+    );
+  }
+  linhas.push("");
+  linhas.push("Marcador a marcador:");
+  let grupoAtual = "";
+  const ordenados = [...itens].sort((a, b) =>
+    a.marcador.grupo === b.marcador.grupo
+      ? a.marcador.nome.localeCompare(b.marcador.nome, "pt-BR")
+      : a.marcador.grupo.localeCompare(b.marcador.grupo, "pt-BR"),
+  );
+  for (const item of ordenados) {
+    if (item.marcador.grupo !== grupoAtual) {
+      grupoAtual = item.marcador.grupo;
+      linhas.push(`\n${grupoAtual}:`);
+    }
+    linhas.push(`- ${item.marcador.nome}: ${item.leitura.texto}`);
+  }
+  linhas.push("");
+  linhas.push(
+    "Observações: leitura com olhar funcional (Saúde Integrativa e quartis como leitura posicional), sem substituir a avaliação clínica. Ativos e protocolos relacionados na tela são sugestões para avaliação, não prescrição automática.",
+  );
+  return linhas.join("\n");
+}

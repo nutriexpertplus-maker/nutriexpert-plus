@@ -3,12 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, GraduationCap, LayoutDashboard, Leaf, LogOut, Menu, Package, Settings, Users, X } from "lucide-react";
+import { BookOpen, FlaskConical, GraduationCap, LayoutDashboard, Leaf, LogOut, Menu, Package, Settings, Users, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 const ITENS = [
   { rotulo: "Dashboard", href: "/dashboard", Icone: LayoutDashboard },
   { rotulo: "Pacientes", href: "/pacientes", Icone: Users },
+  { rotulo: "Nova Análise", href: "/nova-analise", Icone: FlaskConical },
   {
     rotulo: "Bibliotecas",
     href: "/bibliotecas",

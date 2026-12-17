@@ -7,18 +7,18 @@ Tudo nas contas da proprietária do sistema.
 
 > Seus exames, com o seu olhar funcional
 
-## O que existe hoje — Módulo 1 + Etapas 2 a 8 da migração
+## O que existe hoje — Módulo 1 + Etapas 2 a 10 e Fases A, A2 e B
 
 - **Identidade visual da Versão 1**: verde NutriExpert
   (`#1A7A4C`, `#0E3D28`, menta `#EAF6EF`, fundo `#F2F7F3`), fontes
   Plus Jakarta Sans + Sora, menu lateral verde com ícones (Lucide) e
   menu recolhível no celular. O CSS continua manual, sem Tailwind:
   decisão para manter o build estável sem reescrever todas as telas.
-- **Dashboard** com busca, 4 cartões em zero (honestos), apresentação
-  do fluxo Nova Análise / Protocolo em 3 passos (Serviços, Paciente,
-  Exame) com os 4 serviços selecionáveis — a análise funcional entra
-  em etapa posterior, nada é gerado ou salvo ainda — e atalhos para
-  Pacientes e Biblioteca.
+- **Dashboard** com contadores reais de pacientes/análises (Supabase
+  da usuária logada), pacientes recentes, histórico de análises e a
+  entrada da **Nova Análise / Protocolo** em 3 passos (Serviços,
+  Paciente, Exame) com os 4 serviços selecionáveis, levando ao fluxo
+  real em `/nova-analise`.
 - **Biblioteca de Ativos** (`/bibliotecas`): abas Suplementação Oral
   (233), Injetáveis (56), Peptídeos (65) e Uso Tópico (3); busca por nome, apelidos e componentes; filtros
   rotulados por categoria e evidência; contador de resultados; cards
@@ -89,13 +89,24 @@ Tudo nas contas da proprietária do sistema.
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada
   entra com o seu próprio e-mail e senha.
+- **Pacientes e Nova Análise (Fase B)**: cadastro de pacientes com
+  anamnese resumida estruturada (queixas, história clínica,
+  medicamentos, suplementos, alergias, hábitos/sono/intestino,
+  objetivo), ficha com histórico, Nova Análise em Serviços →
+  Paciente → Exame → Conferência item a item, lançamento manual dos
+  92 marcadores com barrinha na hora e relatório editável cruzando
+  exame e anamnese, com sugestões clicáveis para avaliação clínica
+  (sem prescrição automática). Dados só no Supabase da proprietária,
+  com RLS (`pacientes`/`analises`/`analise_resultados`, schema em
+  `docs/sql/fase-b-nova-analise.sql`, registro em
+  `docs/fase-b-nova-analise.md`). PDF/compartilhar é etapa futura.
 - **Dashboard** (`/dashboard`) protegido: sem login, a pessoa é
   devolvida para a tela de login. Com login, vê o menu lateral
-  (Dashboard, Pacientes, Bibliotecas, Estoque, Configurações,
-  Tutorial e Sair), a busca e os cartões de resumo começando em zero.
-- **Páginas dos próximos módulos** (Pacientes, Estoque,
-  Configurações e Tutorial) mostram um aviso honesto de
-  "módulo em construção" — ainda sem funcionalidades nem dados falsos.
+  (Dashboard, Pacientes, Nova Análise, Bibliotecas, Estoque,
+  Configurações, Tutorial e Sair) e os contadores reais.
+- **Páginas dos próximos módulos** (Estoque, Configurações e
+  Tutorial) mostram um aviso honesto de "módulo em construção" —
+  ainda sem funcionalidades nem dados falsos.
 - **Botão Sair** funcionando: encerra a sessão e volta ao login.
 
 Os próximos módulos serão adicionados um de cada vez, com testes,
@@ -118,7 +129,9 @@ app/
   page.tsx            raiz: leva ao Dashboard (ou ao login)
   login/page.tsx      tela de login
   dashboard/page.tsx  Dashboard protegido
-  pacientes/          página "em construção" (próxima etapa)
+  pacientes/          Pacientes + ficha com anamnese e histórico (Fase B)
+  nova-analise/       Nova Análise em 3 passos + conferência (Fase B)
+  analises/[id]/      relatório editável da análise (Fase B)
   bibliotecas/        Biblioteca de Ativos + ficha completa
   bibliotecas/ativos/[id]/  ficha de cada ativo
   bibliotecas/protocolos/    Biblioteca de Protocolos
@@ -128,7 +141,10 @@ app/
   tutorial/           página "em construção" (próxima etapa)
 components/
   MenuLateral.tsx     menu verde com ícones + botão Sair
-  NovaAnalise.tsx     apresentação do fluxo em 3 passos
+  NovaAnalise.tsx     entrada da Nova Análise no Dashboard (Fase B)
+  FluxoNovaAnalise.tsx fluxo Serviços/Paciente/Exame/Conferência
+  Pacientes.tsx       lista e cadastro de pacientes com anamnese
+  RelatorioAnalise.tsx relatório cruzando exame e anamnese
   BibliotecaAtivos.tsx  abas, busca, filtros e cards dos ativos
   BibliotecaProtocolos.tsx  busca, filtros e cards dos protocolos
   AbasBibliotecas.tsx  alternância Ativos/Protocolos

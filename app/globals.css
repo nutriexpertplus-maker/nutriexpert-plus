@@ -662,3 +662,31 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 }
 
 .carregar-mais { text-align: center; margin: 1.2rem 0; }
+
+/* Fase B — Pacientes, Nova Análise e relatório */
+.aviso-erro { background: var(--erro-fundo); border: 1px solid #fecaca; color: var(--erro-texto); }
+.aviso-integrativa, .aviso-atencao { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; margin: 1rem 0; }
+.aviso-integrativa p, .aviso-atencao p { margin: 0; line-height: 1.55; }
+.card-ativo { display: flex; flex-direction: column; gap: .7rem; }
+.card-titulo { margin: 0; font-size: 1.15rem; color: var(--verde-escuro); }
+.card-titulo a:hover { text-decoration: underline; }
+.card-texto { margin: 0; color: var(--texto-suave); font-size: .94rem; line-height: 1.5; }
+.historico-lista { list-style: none; padding-left: 0; }
+.historico-lista li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--borda); }
+.historico-lista li:last-child { border-bottom: none; }
+.lista-escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
+.escolha-paciente { text-align: left; background: #fff; border: 2px solid var(--borda); border-radius: 16px; padding: 1rem; cursor: pointer; display: flex; flex-direction: column; gap: .3rem; color: var(--texto); font: inherit; }
+.escolha-paciente span { color: var(--texto-suave); font-size: .9rem; }
+.escolha-paciente.selecionado { border-color: var(--verde); background: var(--menta); box-shadow: 0 0 0 3px rgba(26,122,76,.15); }
+.lancamento { position: relative; margin-bottom: 1rem; }
+.lancamento-busca { max-width: 560px; }
+.sugestoes-marcador { position: static; margin-top: .5rem; max-width: 560px; }
+.lancamento-valor { background: var(--verde-fundo); border: 1px solid #d9ecdf; border-radius: 16px; padding: 1.1rem; margin-top: 1rem; }
+.lancamento-linha { display: flex; gap: 1rem; align-items: end; flex-wrap: wrap; margin-bottom: .8rem; }
+.lancamento-linha .filtro { flex: 1 1 220px; max-width: 320px; }
+.resultado-relatorio { border-top: 1px solid var(--borda); padding: 1rem 0; }
+.resultado-relatorio:first-of-type { border-top: none; padding-top: .2rem; }
+@media (max-width: 760px) {
+  .form-grade { grid-template-columns: 1fr; }
+  .historico-lista li { align-items: flex-start; flex-direction: column; }
+}

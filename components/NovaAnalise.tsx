@@ -1,30 +1,38 @@
 "use client";
 
 import { useState } from "react";
-import { FlaskConical, Pill, Salad, Syringe, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, FlaskConical, Salad, Sparkles, Syringe } from "lucide-react";
+import { SERVICOS_ANALISE, rotuloServico } from "@/lib/fase-b";
 
-const SERVICOS = [
-  { id: "exame", titulo: "Análise de Exame Laboratorial", texto: "Envie um exame para leitura com olhar funcional.", Icone: FlaskConical },
-  { id: "plano", titulo: "Plano Alimentar + Suplementação Oral", texto: "Plano alimentar com suplementação oral.", Icone: Salad },
-  { id: "injetavel", titulo: "Suplementação Injetável", texto: "Protocolos injetáveis organizados por paciente.", Icone: Syringe },
-  { id: "peptideos", titulo: "Peptídeos", texto: "Protocolos com peptídeos e monitoramento.", Icone: Sparkles },
-];
+const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
+  exame: FlaskConical,
+  plano: Salad,
+  injetavel: Syringe,
+  peptideos: Sparkles,
+};
 
 /**
- * Apresentação do fluxo Nova Análise / Protocolo em 3 passos (Versão 1).
- * A análise funcional entra em etapa posterior; aqui nada é gerado nem salvo.
+ * Entrada da Nova Análise no Dashboard (Fase B): escolher os serviços
+ * e seguir para o fluxo real em /nova-analise (Paciente → Exame →
+ * Conferência → Relatório), cruzando exame com anamnese.
  */
 export default function NovaAnalise() {
-  const [selecionados, setSelecionados] = useState<string[]>([]);
+  const [selecionados, setSelecionados] = useState<string[]>(["exame"]);
   function alternar(id: string) {
-    setSelecionados((atual) => atual.includes(id) ? atual.filter((s) => s !== id) : [...atual, id]);
+    setSelecionados((atual) =>
+      atual.includes(id) ? atual.filter((s) => s !== id) : [...atual, id],
+    );
   }
   return (
     <section className="painel" aria-labelledby="nova-analise-titulo">
       <div className="painel-cabecalho">
         <div>
           <h2 id="nova-analise-titulo">Nova Análise / Protocolo</h2>
-          <p>Envie um exame ou solicite um plano alimentar / suplementação.</p>
+          <p>
+            Selecione o que deseja gerar ou analisar. A análise cruza o exame com a
+            anamnese e a história clínica da pessoa.
+          </p>
         </div>
         <ol className="passos" aria-label="Etapas">
           <li className="passo ativo"><span>1</span> Serviços</li>
@@ -33,24 +41,55 @@ export default function NovaAnalise() {
         </ol>
       </div>
       <div className="servicos">
-        {SERVICOS.map(({ id, titulo, texto, Icone }) => {
-          const ativo = selecionados.includes(id);
+        {SERVICOS_ANALISE.map((servico) => {
+          const Icone = ICONES_SERVICO[servico.id] ?? FlaskConical;
+          const ativo = selecionados.includes(servico.id);
           return (
-            <button key={id} type="button" className={`servico${ativo ? " selecionado" : ""}`} aria-pressed={ativo} onClick={() => alternar(id)}>
+            <button
+              key={servico.id}
+              type="button"
+              className={`servico${ativo ? " selecionado" : ""}`}
+              aria-pressed={ativo}
+              onClick={() => alternar(servico.id)}
+            >
               <Icone size={26} aria-hidden />
-              <strong>{titulo}</strong>
-              <span>{texto}</span>
+              <strong>{servico.titulo}</strong>
+              <span>{servico.texto}</span>
+              {ativo && (
+                <span className="selo">
+                  <Check size={14} aria-hidden /> Selecionado
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-      <div className="painel-rodape">
-        <span>{selecionados.length === 0 ? "Selecione ao menos um serviço para continuar." : `${selecionados.length} serviço(s) selecionado(s).`}</span>
-        <button type="button" className="botao-primario" disabled>
-          <Pill size={17} aria-hidden /> Continuar — módulo em construção
-        </button>
+      <div className="aviso aviso-integrativa" role="note">
+        <p>
+          <strong>Aviso sobre a análise laboratorial:</strong> a leitura é feita com base
+          na Saúde Integrativa, utilizando os quartis como ferramenta de leitura
+          posicional — e não só as referências laboratoriais tradicionais.
+        </p>
       </div>
-      <p className="nota-honesta">Esta é a apresentação do fluxo. A análise de verdade, com paciente e exame, entra em uma próxima etapa — nada é gerado ou salvo aqui ainda.</p>
+      <div className="painel-rodape">
+        <span>
+          {selecionados.length === 0
+            ? "Selecione ao menos um serviço para continuar."
+            : `Tipo de envio: ${selecionados.map(rotuloServico).join("; ")}`}
+        </span>
+        {selecionados.length === 0 ? (
+          <button type="button" className="botao-primario" disabled>
+            Próximo <ArrowRight size={17} aria-hidden />
+          </button>
+        ) : (
+          <Link
+            className="botao-primario"
+            href={`/nova-analise?servicos=${selecionados.join(",")}`}
+          >
+            Próximo <ArrowRight size={17} aria-hidden />
+          </Link>
+        )}
+      </div>
     </section>
   );
 }
