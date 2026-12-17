@@ -90,7 +90,8 @@ Tudo nas contas da proprietária do sistema.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada
   entra com o seu próprio e-mail e senha.
 - **Pacientes e Nova Análise (Fase B)**: cadastro de pacientes com
-  anamnese resumida estruturada (queixas, história clínica,
+  anamnese resumida estruturada e anamnese completa por seções
+  (66 perguntas em 10 seções, com progresso; queixas, história clínica,
   medicamentos, suplementos, alergias, hábitos/sono/intestino,
   objetivo), ficha com histórico, Nova Análise em Serviços →
   Paciente → Exame → Conferência item a item, lançamento manual dos

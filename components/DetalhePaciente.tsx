@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, FileSearch, Pencil, Plus, Trash2 } from "lucide-react";
 import FormularioPaciente from "@/components/FormularioPaciente";
+import AnamneseCompletaPaciente from "@/components/AnamneseCompletaPaciente";
 import {
   formatarData,
   idadeEmAnos,
@@ -148,6 +149,8 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
           </dl>
         )}
       </section>
+
+      <AnamneseCompletaPaciente paciente={paciente} aoSalvar={setPaciente} />
 
       <section className="ficha-secao" aria-labelledby="historico-titulo">
         <h3 id="historico-titulo">

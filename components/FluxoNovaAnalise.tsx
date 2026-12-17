@@ -25,6 +25,7 @@ import {
   gerarTextoRelatorio,
   lerResultado,
   resumoAnamnese,
+  secoesAnamnesePreenchidas,
   rotuloServico,
   type Paciente,
   type ResultadoLancado,
@@ -353,13 +354,22 @@ export default function FluxoNovaAnalise({
           {paciente && (
             <section className="ficha-secao" aria-labelledby="anamnese-resumo-titulo">
               <h3 id="anamnese-resumo-titulo">Anamnese resumida de {paciente.nome}</h3>
-              {anamnesePaciente.length === 0 ? (
+              {anamnesePaciente.length === 0 && secoesAnamnesePreenchidas(paciente.anamnese).length === 0 ? (
                 <p>
                   Anamnese ainda não registrada. Você pode seguir e preencher depois na
                   ficha do paciente — o relatório cruza o exame com a história clínica
                   quando ela estiver registrada.
                 </p>
               ) : (
+                <>
+                {secoesAnamnesePreenchidas(paciente.anamnese).length > 0 && (
+                  <p className="form-dica">
+                    Anamnese completa com respostas em:{" "}
+                    {secoesAnamnesePreenchidas(paciente.anamnese)
+                      .map((secao) => `${secao.titulo} (${secao.respondidas}/${secao.total})`)
+                      .join(" · ")}
+                  </p>
+                )}
                 <dl className="ficha-resumo">
                   {anamnesePaciente.map((linha) => (
                     <div key={linha.rotulo}>
@@ -368,6 +378,7 @@ export default function FluxoNovaAnalise({
                     </div>
                   ))}
                 </dl>
+                </>
               )}
             </section>
           )}

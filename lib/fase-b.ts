@@ -1,5 +1,6 @@
 import { lerValor, type Marcador } from "@/lib/marcadores";
 import { normalizar } from "@/lib/texto";
+import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
 
 /**
  * Fase B da Nova Análise: tipos e lógica pura de pacientes, anamnese
@@ -23,6 +24,8 @@ export type Anamnese = {
   alergias: string;
   habitos_sono_intestino: string;
   objetivo: string;
+  /** Questionário completo por seções; convive com os campos resumidos. */
+  completa?: AnamneseCompletaDados;
 };
 
 export const ANAMNESE_VAZIA: Anamnese = {
@@ -35,7 +38,9 @@ export const ANAMNESE_VAZIA: Anamnese = {
   objetivo: "",
 };
 
-export const CAMPOS_ANAMNESE: { chave: keyof Anamnese; rotulo: string; dica: string }[] = [
+export type ChaveAnamneseResumida = Exclude<keyof Anamnese, "completa">;
+
+export const CAMPOS_ANAMNESE: { chave: ChaveAnamneseResumida; rotulo: string; dica: string }[] = [
   { chave: "queixas_principais", rotulo: "Queixas principais", dica: "Ex.: cansaço, queda de cabelo, intestino preso" },
   { chave: "historia_clinica", rotulo: "História clínica", dica: "Diagnósticos, cirurgias, histórico relevante" },
   { chave: "medicamentos_em_uso", rotulo: "Medicamentos em uso", dica: "Nome e dose, se souber" },
@@ -132,6 +137,13 @@ export function anamneseCompleta(anamnese: Partial<Anamnese> | null | undefined)
   return { ...ANAMNESE_VAZIA, ...(anamnese ?? {}) };
 }
 
+/** Seções da anamnese completa com ao menos uma resposta, para resumos. */
+export function secoesAnamnesePreenchidas(
+  anamnese: Partial<Anamnese> | null | undefined,
+): { titulo: string; respondidas: number; total: number }[] {
+  return progressoAnamnese(anamnese?.completa).secoes.filter((secao) => secao.respondidas > 0);
+}
+
 /** Linhas preenchidas da anamnese, para resumo na tela e no relatório. */
 export function resumoAnamnese(
   anamnese: Partial<Anamnese> | null | undefined,
@@ -168,12 +180,15 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
     telefone: aparar(dados.telefone),
     email: aparar(dados.email),
     observacoes: aparar(dados.observacoes),
-    anamnese: Object.fromEntries(
-      Object.entries(anamneseCompleta(dados.anamnese)).map(([chave, valor]) => [
-        chave,
-        valor.trim(),
-      ]),
-    ) as Anamnese,
+    anamnese: {
+      ...Object.fromEntries(
+        CAMPOS_ANAMNESE.map((campo) => [
+          campo.chave,
+          anamneseCompleta(dados.anamnese)[campo.chave].trim(),
+        ]),
+      ),
+      ...(dados.anamnese.completa ? { completa: dados.anamnese.completa } : {}),
+    } as Anamnese,
   };
 }
 

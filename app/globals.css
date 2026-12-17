@@ -690,3 +690,16 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .form-grade { grid-template-columns: 1fr; }
   .historico-lista li { align-items: flex-start; flex-direction: column; }
 }
+
+/* Anamnese completa por seções */
+.anamnese-progresso { height: 10px; background: var(--menta); border-radius: 999px; overflow: hidden; margin: .8rem 0 1.1rem; }
+.anamnese-progresso span { display: block; height: 100%; background: var(--verde); border-radius: 999px; transition: width .25s ease; }
+.anamnese-abas { margin-bottom: .8rem; }
+.anamnese-secao-titulo { margin: .4rem 0 .2rem; color: var(--verde-escuro); font-size: 1.05rem; }
+.anamnese-opcoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.anamnese-chip { border: 1px solid var(--borda); background: #fff; color: var(--texto); border-radius: 999px; padding: .55rem .9rem; font: inherit; font-weight: 600; cursor: pointer; }
+.anamnese-chip:hover { border-color: var(--verde); }
+.anamnese-chip-ativo { background: var(--verde); border-color: var(--verde); color: #fff; }
+.anamnese-escala { display: flex; align-items: center; gap: 1rem; max-width: 420px; }
+.anamnese-escala input { flex: 1; accent-color: var(--verde); }
+.filtro textarea { width: 100%; padding: .8rem .9rem; border: 1px solid var(--borda); border-radius: 12px; background: #fff; font: inherit; font-weight: 400; outline: none; resize: vertical; }
