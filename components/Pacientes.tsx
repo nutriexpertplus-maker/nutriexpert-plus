@@ -22,6 +22,8 @@ export default function Pacientes() {
   const [pacientes, setPacientes] = useState<Paciente[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
+  const [filtroSexo, setFiltroSexo] = useState("");
+  const [filtroAnamnese, setFiltroAnamnese] = useState("");
   const [formulario, setFormulario] = useState<{ paciente: Paciente | null } | null>(null);
   const [excluindo, setExcluindo] = useState<Paciente | null>(null);
   const [ocupado, setOcupado] = useState(false);
@@ -42,13 +44,25 @@ export default function Pacientes() {
 
   const filtrados = useMemo(() => {
     const termo = normalizar(busca);
-    if (!termo) return pacientes ?? [];
-    return (pacientes ?? []).filter((paciente) =>
-      normalizar(
-        `${paciente.nome} ${paciente.email ?? ""} ${paciente.telefone ?? ""}`,
-      ).includes(termo),
-    );
-  }, [pacientes, busca]);
+    return (pacientes ?? []).filter((paciente) => {
+      if (
+        termo &&
+        !normalizar(
+          `${paciente.nome} ${paciente.email ?? ""} ${paciente.telefone ?? ""} ${paciente.anamnese?.cadastro?.cidade ?? ""}`,
+        ).includes(termo)
+      ) {
+        return false;
+      }
+      if (filtroSexo && paciente.sexo !== filtroSexo) return false;
+      const temAnamnese = resumoAnamnese(paciente.anamnese).length > 0;
+      if (filtroAnamnese === "com" && !temAnamnese) return false;
+      if (filtroAnamnese === "sem" && temAnamnese) return false;
+      return true;
+    });
+  }, [pacientes, busca, filtroSexo, filtroAnamnese]);
+  const comAnamnese = (pacientes ?? []).filter(
+    (paciente) => resumoAnamnese(paciente.anamnese).length > 0,
+  ).length;
 
   async function confirmarExclusao() {
     if (!excluindo) return;
@@ -83,14 +97,41 @@ export default function Pacientes() {
         </button>
       </div>
 
-      <input
-        className="busca"
-        type="search"
-        placeholder="Buscar paciente por nome, e-mail ou telefone..."
-        aria-label="Buscar paciente"
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-      />
+      <div className="filtros">
+        <label className="filtro">
+          <span>Buscar</span>
+          <input
+            type="search"
+            placeholder="Nome, e-mail, telefone ou cidade..."
+            aria-label="Buscar paciente"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
+        </label>
+        <label className="filtro">
+          <span>Sexo</span>
+          <select value={filtroSexo} onChange={(e) => setFiltroSexo(e.target.value)}>
+            <option value="">Todos</option>
+            <option value="feminino">Feminino</option>
+            <option value="masculino">Masculino</option>
+            <option value="outro">Outro</option>
+          </select>
+        </label>
+        <label className="filtro">
+          <span>Anamnese</span>
+          <select value={filtroAnamnese} onChange={(e) => setFiltroAnamnese(e.target.value)}>
+            <option value="">Todas</option>
+            <option value="com">Com anamnese</option>
+            <option value="sem">Sem anamnese ainda</option>
+          </select>
+        </label>
+      </div>
+      {pacientes !== null && (
+        <p className="contador-resultados">
+          {pacientes.length} paciente(s) cadastrado(s) · {comAnamnese} com anamnese ·{" "}
+          {filtrados.length} na lista atual
+        </p>
+      )}
 
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">
@@ -146,9 +187,14 @@ export default function Pacientes() {
                     </p>
                   )}
                   <div className="card-acoes">
-                    <Link className="link-acao" href={`/pacientes/${paciente.id}`}>
-                      Abrir ficha e histórico
-                    </Link>
+                    <span className="card-acoes-botoes">
+                      <Link className="link-acao" href={`/pacientes/${paciente.id}`}>
+                        Abrir ficha
+                      </Link>
+                      <Link className="link-acao" href={`/nova-analise?paciente=${paciente.id}`}>
+                        Nova Análise
+                      </Link>
+                    </span>
                     <span className="card-acoes-botoes">
                       <button
                         type="button"

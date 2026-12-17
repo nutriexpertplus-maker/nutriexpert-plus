@@ -130,6 +130,36 @@ export default function FormularioPaciente({
               placeholder="nome@exemplo.com"
             />
           </label>
+          {(
+            [
+              ["cpf", "CPF", "000.000.000-00"],
+              ["altura_cm", "Altura (cm)", "Ex.: 165"],
+              ["peso_kg", "Peso (kg)", "Ex.: 70,5"],
+              ["cep", "CEP", "00000-000"],
+              ["endereco", "Endereço", "Rua, número, bairro"],
+              ["cidade", "Cidade", "Cidade"],
+              ["estado", "Estado (UF)", "UF"],
+              ["profissao", "Profissão", "Profissão"],
+            ] as const
+          ).map(([chave, rotulo, dica]) => (
+            <label key={chave} className="filtro">
+              <span>{rotulo}</span>
+              <input
+                type="text"
+                value={dados.anamnese.cadastro?.[chave] ?? ""}
+                placeholder={dica}
+                onChange={(e) =>
+                  setDados((atual) => ({
+                    ...atual,
+                    anamnese: {
+                      ...atual.anamnese,
+                      cadastro: { ...(atual.anamnese.cadastro ?? {}), [chave]: e.target.value },
+                    },
+                  }))
+                }
+              />
+            </label>
+          ))}
           <label className="filtro form-largo">
             <span>Observações</span>
             <textarea

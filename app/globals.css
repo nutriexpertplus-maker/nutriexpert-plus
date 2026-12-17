@@ -720,3 +720,33 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 @media (max-width: 640px) {
   .anamnese-publica-navegacao .botao-primario, .anamnese-publica-navegacao .botao-secundario { flex: 1 1 140px; justify-content: center; }
 }
+
+/* Área completa do paciente: abas, prontuário, prescrições, solicitação e comparativo */
+.paciente-informacoes h3 { margin-bottom: .8rem; }
+.paciente-info-grade { display: grid; grid-template-columns: auto 1fr auto; gap: 1.2rem; align-items: center; }
+.paciente-avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--menta); color: var(--verde-escuro); font-weight: 800; font-size: 1.25rem; }
+.paciente-abas { background: var(--verde-fundo); border: 1px solid var(--borda); border-radius: 16px; padding: .45rem; }
+.paciente-abas .aba { border-color: transparent; background: transparent; }
+.paciente-abas .aba.ativa { background: #fff; color: var(--verde-escuro); border-color: var(--borda); box-shadow: 0 2px 8px rgba(14,61,40,.08); }
+.paciente-abas .aba.ativa .aba-contador { background: var(--menta); color: var(--verde-escuro); }
+.paciente-contadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.paciente-contador { text-align: left; background: #fff; border: 1px solid var(--borda); border-radius: 18px; padding: 1.1rem; cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: .2rem; box-shadow: 0 4px 18px rgba(14,61,40,.05); }
+.paciente-contador:hover { border-color: var(--verde); }
+.paciente-contador strong { font-size: 1.8rem; color: var(--verde-escuro); }
+.paciente-contador span { color: var(--texto-suave); font-weight: 650; }
+.paciente-tabela-wrap { overflow-x: auto; }
+.paciente-tabela { width: 100%; border-collapse: collapse; min-width: 640px; }
+.paciente-tabela th { text-align: left; color: var(--texto-suave); font-size: .88rem; padding: .7rem .6rem; border-bottom: 2px solid var(--borda); }
+.paciente-tabela td { padding: .75rem .6rem; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+.paciente-formulario { border-top: 1px solid var(--borda); margin-top: 1.2rem; padding-top: 1.2rem; }
+.paciente-formulario h4 { color: var(--verde-escuro); margin: 1.1rem 0 .7rem; }
+.paciente-antropometria { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.paciente-paineis { margin-bottom: 1.4rem; }
+.paciente-exames-marcados { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.paciente-exame-chip { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; }
+.paciente-texto-longo { white-space: pre-wrap; font: inherit; line-height: 1.6; background: var(--verde-fundo); border: 1px solid var(--borda); border-radius: 14px; padding: 1rem; }
+@media (max-width: 760px) {
+  .paciente-info-grade { grid-template-columns: auto 1fr; }
+  .paciente-abas { flex-wrap: nowrap; overflow-x: auto; }
+  .paciente-abas .aba { flex: none; }
+}

@@ -197,3 +197,42 @@ export async function carregarResumoDashboard(): Promise<ResumoDashboard> {
   const [pacientes, analises] = await Promise.all([listarPacientes(), listarAnalises()]);
   return { pacientes, analises };
 }
+
+/** Resultados de várias análises, para o comparativo do paciente. */
+export async function listarResultadosDeAnalises(
+  analiseIds: string[],
+): Promise<ResultadoAnalise[]> {
+  if (analiseIds.length === 0) return [];
+  const { supabase } = await usuarioAtual();
+  const { data, error } = await supabase
+    .from("analise_resultados")
+    .select(COLUNAS_RESULTADO)
+    .in("analise_id", analiseIds)
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as ResultadoAnalise[];
+}
+
+/**
+ * Salva extensões da área do paciente (cadastro complementar,
+ * prontuário, prescrições manuais, solicitações) dentro de
+ * pacientes.anamnese, relendo o registro antes para não apagar
+ * anamnese resumida/completa nem outra extensão salva no meio.
+ */
+export async function salvarExtensoesPaciente(
+  pacienteId: string,
+  extensoes: Partial<import("@/lib/paciente-area").ExtensoesPaciente>,
+): Promise<Paciente> {
+  const atual = await buscarPaciente(pacienteId);
+  if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+  const { supabase } = await usuarioAtual();
+  const anamnese = { ...(atual.anamnese ?? {}), ...extensoes };
+  const { data, error } = await supabase
+    .from("pacientes")
+    .update({ anamnese, updated_at: new Date().toISOString() })
+    .eq("id", pacienteId)
+    .select(COLUNAS_PACIENTE)
+    .single();
+  if (error) throw new Error(error.message);
+  return data as Paciente;
+}

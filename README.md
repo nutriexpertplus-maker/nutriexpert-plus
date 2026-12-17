@@ -108,6 +108,15 @@ Tudo nas contas da proprietária do sistema.
   As respostas voltam pendentes de revisão: nada entra na ficha sem
   ela aplicar. Registro em `docs/anamnese-link-publico.md`, schema em
   `docs/sql/anamnese-links.sql`.
+- **Área completa do paciente**: ficha em abas (Visão geral com
+  contadores e linha do tempo, Exames, Anamnese, Prontuário com
+  evoluções e antropometria calculada, Prescrições manuais,
+  Solicitar Exames com 13 painéis prontos editáveis e Comparativo
+  entre coletas), cadastro complementar e lista com filtros.
+  Evoluções/prescrições/solicitações vivem em `pacientes.anamnese`
+  (jsonb) até ela aprovar as tabelas próprias propostas em
+  `docs/sql/pacientes-area-completa.sql`. Registro em
+  `docs/pacientes-area-completa.md`.
 - **Dashboard** (`/dashboard`) protegido: sem login, a pessoa é
   devolvida para a tela de login. Com login, vê o menu lateral
   (Dashboard, Pacientes, Nova Análise, Bibliotecas, Estoque,

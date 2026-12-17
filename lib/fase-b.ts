@@ -1,6 +1,7 @@
 import { lerValor, type Marcador } from "@/lib/marcadores";
 import { normalizar } from "@/lib/texto";
 import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
+import type { ExtensoesPaciente } from "@/lib/paciente-area";
 
 /**
  * Fase B da Nova Análise: tipos e lógica pura de pacientes, anamnese
@@ -26,6 +27,11 @@ export type Anamnese = {
   objetivo: string;
   /** Questionário completo por seções; convive com os campos resumidos. */
   completa?: AnamneseCompletaDados;
+  /** Área do paciente: cadastro complementar, prontuário, prescrições e solicitações (jsonb). */
+  cadastro?: ExtensoesPaciente["cadastro"];
+  prontuario_evolucoes?: ExtensoesPaciente["prontuario_evolucoes"];
+  prescricoes_manuais?: ExtensoesPaciente["prescricoes_manuais"];
+  solicitacoes_exames?: ExtensoesPaciente["solicitacoes_exames"];
 };
 
 export const ANAMNESE_VAZIA: Anamnese = {
@@ -38,7 +44,10 @@ export const ANAMNESE_VAZIA: Anamnese = {
   objetivo: "",
 };
 
-export type ChaveAnamneseResumida = Exclude<keyof Anamnese, "completa">;
+export type ChaveAnamneseResumida = Exclude<
+  keyof Anamnese,
+  "completa" | "cadastro" | "prontuario_evolucoes" | "prescricoes_manuais" | "solicitacoes_exames"
+>;
 
 export const CAMPOS_ANAMNESE: { chave: ChaveAnamneseResumida; rotulo: string; dica: string }[] = [
   { chave: "queixas_principais", rotulo: "Queixas principais", dica: "Ex.: cansaço, queda de cabelo, intestino preso" },
@@ -188,6 +197,16 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
         ]),
       ),
       ...(dados.anamnese.completa ? { completa: dados.anamnese.completa } : {}),
+      ...(dados.anamnese.cadastro ? { cadastro: dados.anamnese.cadastro } : {}),
+      ...(dados.anamnese.prontuario_evolucoes
+        ? { prontuario_evolucoes: dados.anamnese.prontuario_evolucoes }
+        : {}),
+      ...(dados.anamnese.prescricoes_manuais
+        ? { prescricoes_manuais: dados.anamnese.prescricoes_manuais }
+        : {}),
+      ...(dados.anamnese.solicitacoes_exames
+        ? { solicitacoes_exames: dados.anamnese.solicitacoes_exames }
+        : {}),
     } as Anamnese,
   };
 }
