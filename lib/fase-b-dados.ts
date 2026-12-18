@@ -6,6 +6,7 @@ import type {
   ResultadoAnalise,
   ResultadoLancado,
 } from "@/lib/fase-b";
+import { montarContextoCiclo, type SituacaoCiclo } from "@/lib/ciclo";
 
 /**
  * Acesso às tabelas pacientes, analises e analise_resultados no
@@ -131,6 +132,8 @@ export async function criarAnaliseComResultados(params: {
   servicos: string[];
   relatorioTexto: string;
   resultados: ResultadoLancado[];
+  /** DUM/menopausa/não se aplica da análise (obrigatório p/ mulher). */
+  contextoCiclo?: { situacao: SituacaoCiclo; dum: string } | null;
 }): Promise<Analise> {
   const { supabase, user } = await usuarioAtual();
   const { data: analise, error: erroAnalise } = await supabase
@@ -162,6 +165,42 @@ export async function criarAnaliseComResultados(params: {
     if (erroResultados) {
       await supabase.from("analises").delete().eq("id", (analise as Analise).id);
       throw new Error(erroResultados.message);
+    }
+  }
+
+  if (params.contextoCiclo) {
+    // A tabela analises não tem coluna jsonb: o contexto do ciclo
+    // (DUM, dia, fase ou menopausa) fica no jsonb já existente
+    // pacientes.anamnese.ciclos_analises, ligado pelo id da análise.
+    // Relê a paciente antes para não apagar anamnese nem extensões.
+    try {
+      const atual = await buscarPaciente(params.pacienteId);
+      if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+      const contexto = montarContextoCiclo({
+        analiseId: (analise as Analise).id,
+        situacao: params.contextoCiclo.situacao,
+        dum: params.contextoCiclo.dum,
+        dataColeta: params.dataColeta ?? "",
+      });
+      const anteriores = (atual.anamnese?.ciclos_analises ?? []).filter(
+        (ciclo) => ciclo.analise_id !== contexto.analise_id,
+      );
+      const { error: erroCiclo } = await supabase
+        .from("pacientes")
+        .update({
+          anamnese: {
+            ...(atual.anamnese ?? {}),
+            ciclos_analises: [...anteriores, contexto],
+          },
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", params.pacienteId);
+      if (erroCiclo) throw new Error(erroCiclo.message);
+    } catch (e) {
+      await supabase.from("analises").delete().eq("id", (analise as Analise).id);
+      throw e instanceof Error
+        ? new Error(`Não foi possível gravar a DUM/menopausa da análise: ${e.message}`)
+        : e;
     }
   }
   return analise as Analise;

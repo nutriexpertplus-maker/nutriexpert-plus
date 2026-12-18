@@ -109,6 +109,17 @@ Tudo nas contas da proprietária do sistema.
   com RLS (`pacientes`/`analises`/`analise_resultados`, schema em
   `docs/sql/fase-b-nova-analise.sql`, registro em
   `docs/fase-b-nova-analise.md`). PDF/compartilhar é etapa futura.
+- **Ciclo menstrual na análise**: para paciente do sexo feminino,
+  informar a data da última menstruação (DUM) ou marcar "já fez
+  menopausa" é obrigatório para concluir a Nova Análise (com "não se
+  aplica" registrado para casos como histerectomia). O sistema cruza
+  DUM × data da coleta, mostra dia e fase do ciclo (menstrual 1–5,
+  folicular 6–13, ovulatória ≈14, lútea 15–28, pela ilustração de
+  referência dela) numa linha de fases própria e lê os hormônios
+  femininos com a fase ao lado, sem faixa funcional por fase
+  inventada. Contexto gravado em `pacientes.anamnese.ciclos_analises`
+  (jsonb existente, sem SQL novo). Registro em
+  `docs/ciclo-menstrual-analise.md`.
 - **Link público de anamnese**: na ficha do paciente, a profissional
   gera um link único (validade de 7 dias, uso único, só o hash do
   token fica no banco), copia ou compartilha por WhatsApp/e-mail, e

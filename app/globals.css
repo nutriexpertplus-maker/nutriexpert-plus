@@ -750,3 +750,28 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .paciente-abas { flex-wrap: nowrap; overflow-x: auto; }
   .paciente-abas .aba { flex: none; }
 }
+
+/* Ciclo menstrual na análise (DUM/menopausa obrigatórios p/ mulher) */
+.ciclo-secao { margin-bottom: 1rem; }
+.ciclo-opcoes { display: flex; flex-direction: column; gap: .7rem; margin-bottom: .8rem; }
+.ciclo-opcao { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; line-height: 1.45; }
+.ciclo-opcao input { margin-top: .25rem; width: 1.05rem; height: 1.05rem; accent-color: var(--verde); flex: none; }
+.ciclo-dum { max-width: 320px; margin-left: 1.65rem; }
+.ciclo-visual { margin: .4rem 0 .8rem; }
+.ciclo-resumo { margin: 0 0 .6rem; font-weight: 650; color: var(--verde-escuro); line-height: 1.5; }
+.ciclo-linha { position: relative; display: flex; border-radius: 12px; overflow: visible; border: 1px solid var(--borda); }
+.ciclo-fase { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .55rem .2rem; text-align: center; min-width: 0; }
+.ciclo-fase strong { font-size: .85rem; color: var(--verde-escuro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ciclo-fase small { font-size: .75rem; color: var(--texto-suave); white-space: nowrap; }
+.ciclo-fase-menstrual { background: #fde8ef; border-radius: 12px 0 0 12px; }
+.ciclo-fase-folicular { background: var(--menta); }
+.ciclo-fase-ovulatoria { background: #fef3c7; }
+.ciclo-fase-lutea { background: #e0f2e7; border-radius: 0 12px 12px 0; }
+.ciclo-fase.ativa { box-shadow: inset 0 0 0 2px var(--verde); }
+.ciclo-marcador { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; background: var(--verde-escuro); border-radius: 2px; box-shadow: 0 0 0 2px #fff; }
+.ciclo-legenda { margin: .45rem 0 0; color: var(--texto-suave); font-size: .88rem; }
+.ciclo-contexto-hormonio { background: var(--verde-fundo); border: 1px solid #d9ecdf; border-radius: 12px; padding: .7rem .9rem; line-height: 1.55; }
+@media (max-width: 640px) {
+  .ciclo-fase strong { font-size: .72rem; }
+  .ciclo-fase small { font-size: .66rem; }
+}

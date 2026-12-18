@@ -4,6 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, FileDown, Save } from "lucide-react";
 import BarraLeitura from "@/components/BarraLeitura";
+import LinhaCiclo from "@/components/LinhaCiclo";
+import {
+  contextoCicloDaAnalise,
+  contextoHormonioNaAnalise,
+  ehHormonioFeminino,
+  saudeMulherAnamnese,
+} from "@/lib/ciclo";
 import {
   formatarData,
   formatarNumero,
@@ -108,6 +115,10 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
     ["fora_laboratorial", "fora_funcional", "faixa_pendente"].includes(item.leitura.situacao),
   );
   const anamnese = paciente ? resumoAnamnese(paciente.anamnese) : [];
+  const contextoCiclo = paciente
+    ? contextoCicloDaAnalise(paciente.anamnese?.ciclos_analises, analise?.id ?? "")
+    : null;
+  const saudeMulher = paciente ? saudeMulherAnamnese(paciente.anamnese?.completa) : [];
   const queixas = anamnese.find((linha) => linha.rotulo === "Queixas principais");
 
   if (analise === undefined) return <p className="descricao">Carregando relatório...</p>;
@@ -222,6 +233,37 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         )}
       </section>
 
+      {(contextoCiclo ||
+        saudeMulher.length > 0 ||
+        itens.some((item) => ehHormonioFeminino(item.marcador.id))) && (
+        <section className="ficha-secao" aria-labelledby="ciclo-relatorio-titulo">
+          <h3 id="ciclo-relatorio-titulo">Ciclo menstrual e saúde da mulher</h3>
+          {contextoCiclo ? (
+            <LinhaCiclo contexto={contextoCiclo} />
+          ) : (
+            <p>
+              Esta análise não tem DUM/menopausa registrados (foi criada antes desta
+              exigência). Os hormônios femininos abaixo são lidos sem fase do ciclo.
+            </p>
+          )}
+          {saudeMulher.length > 0 && (
+            <dl className="ficha-resumo">
+              {saudeMulher.map((linha) => (
+                <div key={linha.rotulo}>
+                  <dt>{linha.rotulo}</dt>
+                  <dd>{linha.texto}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p className="form-dica">
+            Fases de referência do ciclo médio de 28 dias: menstrual 1–5, folicular 6–13,
+            ovulatória ≈14, lútea 15–28. Faixa funcional por fase ainda não foi definida —
+            a referência mostrada em cada hormônio é a do relatório/laudo, a confirmar.
+          </p>
+        </section>
+      )}
+
       {grupos.map(([grupo, itensDoGrupo]) => (
         <section className="ficha-secao" key={grupo} aria-label={`Marcadores de ${grupo}`}>
           <h3>{grupo}</h3>
@@ -254,6 +296,12 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
                   )}
                 </div>
                 <p>{leitura.texto}</p>
+                {contextoHormonioNaAnalise(marcador.id, contextoCiclo) && (
+                  <p className="ciclo-contexto-hormonio">
+                    <strong>Contexto do ciclo:</strong>{" "}
+                    {contextoHormonioNaAnalise(marcador.id, contextoCiclo)}
+                  </p>
+                )}
                 {leitura.rotuloQuartil && (
                   <p className="teste-valor-quartil">
                     {leitura.quartil !== null ? `Quartil ${leitura.quartil} de 4. ` : ""}

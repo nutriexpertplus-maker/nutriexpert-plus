@@ -43,6 +43,7 @@ import {
 } from "@/lib/fase-b-dados";
 import { listarLinksAnamnese } from "@/lib/anamnese-link-dados";
 import type { AnamneseLink } from "@/lib/anamnese-link";
+import { contextoCicloDaAnalise, resumoContextoCiclo } from "@/lib/ciclo";
 
 const ABAS = [
   { id: "geral", rotulo: "Visão geral", Icone: LayoutDashboard },
@@ -256,7 +257,26 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                           <span className="composicao-nota"> · {analise.laboratorio}</span>
                         ) : null}
                       </td>
-                      <td>{formatarData(analise.data_coleta ?? analise.created_at)}</td>
+                      <td>
+                        {formatarData(analise.data_coleta ?? analise.created_at)}
+                        {resumoContextoCiclo(
+                          contextoCicloDaAnalise(
+                            paciente.anamnese?.ciclos_analises,
+                            analise.id,
+                          ),
+                        ) && (
+                          <span className="composicao-nota">
+                            {" "}
+                            ·{" "}
+                            {resumoContextoCiclo(
+                              contextoCicloDaAnalise(
+                                paciente.anamnese?.ciclos_analises,
+                                analise.id,
+                              ),
+                            )}
+                          </span>
+                        )}
+                      </td>
                       <td>
                         <span className="selo">
                           {analise.status === "concluido" ? "Concluído" : "Rascunho"}

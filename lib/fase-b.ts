@@ -2,6 +2,12 @@ import { lerValor, type Marcador } from "@/lib/marcadores";
 import { normalizar } from "@/lib/texto";
 import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
 import type { ExtensoesPaciente } from "@/lib/paciente-area";
+import {
+  contextoHormonioNaAnalise,
+  resumoContextoCiclo,
+  saudeMulherAnamnese,
+  type ContextoCicloAnalise,
+} from "@/lib/ciclo";
 
 /**
  * Fase B da Nova Análise: tipos e lógica pura de pacientes, anamnese
@@ -32,6 +38,8 @@ export type Anamnese = {
   prontuario_evolucoes?: ExtensoesPaciente["prontuario_evolucoes"];
   prescricoes_manuais?: ExtensoesPaciente["prescricoes_manuais"];
   solicitacoes_exames?: ExtensoesPaciente["solicitacoes_exames"];
+  /** Contexto do ciclo (DUM/menopausa/fase) de cada análise, por analise_id. */
+  ciclos_analises?: ContextoCicloAnalise[];
 };
 
 export const ANAMNESE_VAZIA: Anamnese = {
@@ -46,7 +54,12 @@ export const ANAMNESE_VAZIA: Anamnese = {
 
 export type ChaveAnamneseResumida = Exclude<
   keyof Anamnese,
-  "completa" | "cadastro" | "prontuario_evolucoes" | "prescricoes_manuais" | "solicitacoes_exames"
+  | "completa"
+  | "cadastro"
+  | "prontuario_evolucoes"
+  | "prescricoes_manuais"
+  | "solicitacoes_exames"
+  | "ciclos_analises"
 >;
 
 export const CAMPOS_ANAMNESE: { chave: ChaveAnamneseResumida; rotulo: string; dica: string }[] = [
@@ -206,6 +219,9 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
         : {}),
       ...(dados.anamnese.solicitacoes_exames
         ? { solicitacoes_exames: dados.anamnese.solicitacoes_exames }
+        : {}),
+      ...(dados.anamnese.ciclos_analises
+        ? { ciclos_analises: dados.anamnese.ciclos_analises }
         : {}),
     } as Anamnese,
   };
@@ -370,8 +386,9 @@ export function gerarTextoRelatorio(params: {
   dataColeta: string | null;
   laboratorio: string | null;
   itens: ItemRelatorio[];
+  contextoCiclo?: ContextoCicloAnalise | null;
 }): string {
-  const { paciente, servicos, dataColeta, laboratorio, itens } = params;
+  const { paciente, servicos, dataColeta, laboratorio, itens, contextoCiclo } = params;
   const linhas: string[] = [];
   linhas.push(`Análise laboratorial — ${paciente.nome}`);
   const contexto = [
@@ -382,12 +399,21 @@ export function gerarTextoRelatorio(params: {
       : null,
   ].filter(Boolean);
   if (contexto.length) linhas.push(contexto.join(" · "));
+  const resumoCiclo = resumoContextoCiclo(contextoCiclo ?? null);
+  if (resumoCiclo) linhas.push(resumoCiclo);
   linhas.push("");
 
   const anamnese = resumoAnamnese(paciente.anamnese);
   if (anamnese.length) {
     linhas.push("História clínica (anamnese resumida):");
     for (const linha of anamnese) linhas.push(`- ${linha.rotulo}: ${linha.texto}`);
+    linhas.push("");
+  }
+
+  const saudeMulher = saudeMulherAnamnese(paciente.anamnese?.completa);
+  if (saudeMulher.length) {
+    linhas.push("Saúde da mulher (anamnese completa):");
+    for (const linha of saudeMulher) linhas.push(`- ${linha.rotulo}: ${linha.texto}`);
     linhas.push("");
   }
 
@@ -422,6 +448,11 @@ export function gerarTextoRelatorio(params: {
       linhas.push(`\n${grupoAtual}:`);
     }
     linhas.push(`- ${item.marcador.nome}: ${item.leitura.texto}`);
+    const contextoHormonio = contextoHormonioNaAnalise(
+      item.marcador.id,
+      contextoCiclo ?? null,
+    );
+    if (contextoHormonio) linhas.push(`  Contexto do ciclo: ${contextoHormonio}`);
   }
   linhas.push("");
   linhas.push(

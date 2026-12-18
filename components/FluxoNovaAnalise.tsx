@@ -16,6 +16,15 @@ import {
   Trash2,
 } from "lucide-react";
 import BarraLeitura from "@/components/BarraLeitura";
+import LinhaCiclo from "@/components/LinhaCiclo";
+import {
+  calcularCiclo,
+  ehSexoFeminino,
+  ehSexoMasculino,
+  montarContextoCiclo,
+  validarContextoCiclo,
+  type SituacaoCiclo,
+} from "@/lib/ciclo";
 import FormularioPaciente from "@/components/FormularioPaciente";
 import {
   SERVICOS_ANALISE,
@@ -66,6 +75,8 @@ export default function FluxoNovaAnalise({
   const [buscaPaciente, setBuscaPaciente] = useState("");
   const [cadastrando, setCadastrando] = useState(false);
   const [dataColeta, setDataColeta] = useState("");
+  const [situacaoCiclo, setSituacaoCiclo] = useState<SituacaoCiclo | "">("");
+  const [dum, setDum] = useState("");
   const [laboratorio, setLaboratorio] = useState("");
   const [buscaMarcador, setBuscaMarcador] = useState("");
   const [marcadorEscolhido, setMarcadorEscolhido] = useState<Marcador | null>(null);
@@ -123,6 +134,15 @@ export default function FluxoNovaAnalise({
       ? avisoValorAbsurdo(marcadorEscolhido, valorNumero)
       : null;
 
+  function selecionarPaciente(p: Paciente) {
+    setPacienteId(p.id);
+    setDum("");
+    // Se a anamnese completa já diz menopausa, a caixinha nasce
+    // marcada — ela pode trocar antes de concluir.
+    const situacaoAnamnese = p.anamnese?.completa?.respostas?.situacao_ciclo;
+    setSituacaoCiclo(situacaoAnamnese === "Menopausa" ? "menopausa" : "");
+  }
+
   function alternarServico(id: string) {
     setServicos((atual) =>
       atual.includes(id) ? atual.filter((s) => s !== id) : [...atual, id],
@@ -179,8 +199,34 @@ export default function FluxoNovaAnalise({
     setErro(null);
   }
 
+  const exigeCiclo = Boolean(paciente) && !ehSexoMasculino(paciente?.sexo);
+  const erroCiclo = paciente
+    ? validarContextoCiclo({
+        sexo: paciente.sexo,
+        situacao: situacaoCiclo,
+        dum,
+        dataColeta,
+      })
+    : null;
+  const calculoCiclo =
+    situacaoCiclo === "dum" && dum && dataColeta ? calcularCiclo(dum, dataColeta) : null;
+  const contextoCicloPrevia =
+    exigeCiclo && situacaoCiclo && !erroCiclo
+      ? montarContextoCiclo({
+          analiseId: "previsao",
+          situacao: situacaoCiclo,
+          dum,
+          dataColeta,
+        })
+      : null;
+
   async function gerarRelatorio() {
     if (!paciente) return;
+    if (erroCiclo) {
+      setErro(erroCiclo);
+      setEtapa(3);
+      return;
+    }
     setGerando(true);
     setErro(null);
     try {
@@ -198,6 +244,7 @@ export default function FluxoNovaAnalise({
         dataColeta: dataColeta || null,
         laboratorio: laboratorio.trim() || null,
         itens,
+        contextoCiclo: contextoCicloPrevia,
       });
       const analise = await criarAnaliseComResultados({
         pacienteId: paciente.id,
@@ -206,6 +253,8 @@ export default function FluxoNovaAnalise({
         servicos,
         relatorioTexto: texto,
         resultados,
+        contextoCiclo:
+          exigeCiclo && situacaoCiclo ? { situacao: situacaoCiclo, dum } : null,
       });
       router.push(`/analises/${analise.id}`);
     } catch (e) {
@@ -338,7 +387,7 @@ export default function FluxoNovaAnalise({
                   role="option"
                   aria-selected={p.id === pacienteId}
                   className={`escolha-paciente${p.id === pacienteId ? " selecionado" : ""}`}
-                  onClick={() => setPacienteId(p.id)}
+                  onClick={() => selecionarPaciente(p)}
                 >
                   <strong>{p.nome}</strong>
                   <span>
@@ -425,6 +474,82 @@ export default function FluxoNovaAnalise({
               />
             </label>
           </div>
+
+          {exigeCiclo && (
+            <section className="ficha-secao ciclo-secao" aria-labelledby="ciclo-titulo">
+              <h3 id="ciclo-titulo">
+                Ciclo menstrual — obrigatório
+                {ehSexoFeminino(paciente.sexo) ? "" : " (sexo não informado no cadastro)"}
+              </h3>
+              <p className="form-dica">
+                Para ler os hormônios femininos na fase certa do ciclo, informe a data da
+                última menstruação (DUM) — cruzada com a data da coleta, ela diz o dia e a
+                fase (menstrual 1–5, folicular 6–13, ovulatória ≈14, lútea 15–28) — ou
+                marque que ela já fez menopausa.
+              </p>
+              <div className="ciclo-opcoes" role="radiogroup" aria-label="Situação do ciclo">
+                <label className="ciclo-opcao">
+                  <input
+                    type="radio"
+                    name="situacao-ciclo"
+                    checked={situacaoCiclo === "dum"}
+                    onChange={() => setSituacaoCiclo("dum")}
+                  />
+                  <span>
+                    <strong>Informar a DUM</strong> — data da última menstruação
+                  </span>
+                </label>
+                {situacaoCiclo === "dum" && (
+                  <label className="filtro ciclo-dum">
+                    <span>Data da última menstruação (DUM) *</span>
+                    <input
+                      type="date"
+                      value={dum}
+                      max={dataColeta || undefined}
+                      onChange={(e) => setDum(e.target.value)}
+                      required
+                    />
+                  </label>
+                )}
+                <label className="ciclo-opcao">
+                  <input
+                    type="checkbox"
+                    checked={situacaoCiclo === "menopausa"}
+                    onChange={(e) => setSituacaoCiclo(e.target.checked ? "menopausa" : "")}
+                  />
+                  <span>
+                    <strong>Já fez menopausa</strong> — hormônios lidos sem fase do ciclo
+                  </span>
+                </label>
+                <label className="ciclo-opcao">
+                  <input
+                    type="radio"
+                    name="situacao-ciclo"
+                    checked={situacaoCiclo === "nao_aplica"}
+                    onChange={() => setSituacaoCiclo("nao_aplica")}
+                  />
+                  <span>
+                    <strong>Não se aplica</strong> — só para casos como histerectomia; fica
+                    registrado na análise
+                  </span>
+                </label>
+              </div>
+              {calculoCiclo && !erroCiclo && (
+                <p className="form-dica">
+                  Coleta no <strong>dia {calculoCiclo.diaCiclo} do ciclo</strong>
+                  {calculoCiclo.fase
+                    ? `, fase ${calculoCiclo.fase.rotulo.toLowerCase()} (${calculoCiclo.fase.dias.toLowerCase()}).`
+                    : ", acima dos 28 dias do ciclo médio — sem fase atribuída."}
+                </p>
+              )}
+              {contextoCicloPrevia && <LinhaCiclo contexto={contextoCicloPrevia} />}
+              {erroCiclo && (
+                <div className="aviso aviso-atencao" role="alert">
+                  <p>{erroCiclo}</p>
+                </div>
+              )}
+            </section>
+          )}
 
           <div className="lancamento">
             <label className="filtro lancamento-busca">
@@ -560,7 +685,8 @@ export default function FluxoNovaAnalise({
             <button
               type="button"
               className="botao-primario"
-              disabled={resultados.length === 0}
+              disabled={resultados.length === 0 || Boolean(erroCiclo)}
+              title={erroCiclo ?? undefined}
               onClick={() => setEtapa(4)}
             >
               Conferir antes de gerar <ArrowRight size={17} aria-hidden />
@@ -582,6 +708,19 @@ export default function FluxoNovaAnalise({
           <p className="descricao">
             Serviços: {servicos.map(rotuloServico).join("; ") || "nenhum marcado"}.
           </p>
+          {contextoCicloPrevia && (
+            <section className="ficha-secao ciclo-secao" aria-label="Ciclo menstrual da análise">
+              <h3>Ciclo menstrual</h3>
+              <LinhaCiclo contexto={contextoCicloPrevia} />
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={() => setEtapa(3)}
+              >
+                Corrigir DUM / menopausa
+              </button>
+            </section>
+          )}
           <ul className="ficha-lista historico-lista">
             {resultados.map((resultado) => {
               const marcador = buscarMarcador(resultado.marcador_id);
@@ -636,7 +775,7 @@ export default function FluxoNovaAnalise({
             setPacientes((atual) =>
               [...(atual ?? []), salvo].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
             );
-            setPacienteId(salvo.id);
+            selecionarPaciente(salvo);
           }}
         />
       )}
