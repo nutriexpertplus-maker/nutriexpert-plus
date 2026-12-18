@@ -41,6 +41,7 @@ import {
 } from "@/lib/fase-b";
 import { criarAnaliseComResultados, listarPacientes } from "@/lib/fase-b-dados";
 import { MARCADORES, buscarMarcador, type Marcador } from "@/lib/marcadores";
+import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
 
 const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
@@ -234,7 +235,7 @@ export default function FluxoNovaAnalise({
         .map((resultado) => {
           const marcador = buscarMarcador(resultado.marcador_id);
           return marcador
-            ? { marcador, resultado, leitura: lerResultado(marcador, resultado) }
+            ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCicloPrevia) }
             : null;
         })
         .filter((item) => item !== null);
@@ -631,7 +632,7 @@ export default function FluxoNovaAnalise({
                   </div>
                 )}
                 {valorNumero !== null && (
-                  <BarraLeitura marcador={marcadorEscolhido} valor={valorNumero} />
+                  <BarraLeitura marcador={marcadorEscolhido} valor={valorNumero} contextoCiclo={contextoCicloPrevia} />
                 )}
               </div>
             )}
@@ -650,7 +651,7 @@ export default function FluxoNovaAnalise({
               {resultados.map((resultado) => {
                 const marcador = buscarMarcador(resultado.marcador_id);
                 if (!marcador) return null;
-                const leitura = lerResultado(marcador, resultado);
+                const leitura = lerResultado(marcador, resultado, contextoCicloPrevia);
                 return (
                   <li key={resultado.marcador_id}>
                     <span>
@@ -659,6 +660,9 @@ export default function FluxoNovaAnalise({
                         ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
                         : resultado.valor_texto}{" "}
                       <span className="composicao-nota">· {leitura.titulo}</span>
+                      {leitura.rotuloQuartil && (
+                        <span className="composicao-nota"> · {leitura.rotuloQuartil}</span>
+                      )}
                     </span>
                     <button
                       type="button"
@@ -725,7 +729,7 @@ export default function FluxoNovaAnalise({
             {resultados.map((resultado) => {
               const marcador = buscarMarcador(resultado.marcador_id);
               if (!marcador) return null;
-              const leitura = lerResultado(marcador, resultado);
+              const leitura = lerResultado(marcador, resultado, contextoCicloPrevia);
               return (
                 <li key={resultado.marcador_id}>
                   <span>
@@ -746,6 +750,22 @@ export default function FluxoNovaAnalise({
               );
             })}
           </ul>
+          {(() => {
+            const razoes = calcularRazoes(
+              resultados,
+              (id) => buscarMarcador(id)?.unidade_padrao ?? "",
+            );
+            return razoes.length > 0 ? (
+              <section className="ficha-secao" aria-label="Razões calculadas">
+                <h3>Razões calculadas da mesma coleta</h3>
+                <ul className="ficha-lista">
+                  {razoes.map((razao) => (
+                    <li key={razao.definicao.id}>{razao.texto}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null;
+          })()}
           <div className="painel-rodape">
             <button type="button" className="botao-secundario" onClick={() => setEtapa(3)}>
               <ArrowLeft size={16} aria-hidden /> Voltar: Exame

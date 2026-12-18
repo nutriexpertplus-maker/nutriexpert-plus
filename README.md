@@ -120,6 +120,17 @@ Tudo nas contas da proprietária do sistema.
   inventada. Contexto gravado em `pacientes.anamnese.ciclos_analises`
   (jsonb existente, sem SQL novo). Registro em
   `docs/ciclo-menstrual-analise.md`.
+- **Quartis direcionais e razões calculadas**: cada um dos 92
+  marcadores ganhou direção de quartil sugerida (superior/inferior/
+  meio/depende da fase do ciclo/não usar), marcada como sugestão
+  aguardando revisão da proprietária e editável nos dados sem
+  migração. A leitura diz em que quartil o valor está e para que
+  lado olhar — sem virar faixa funcional inventada; a faixa dela
+  (Vitamina D 50–70) continua mandando. Razões da mesma coleta
+  (triglicerídeos/HDL, neutrófilo/linfócito, TGO/TGP) aparecem na
+  conferência e no relatório com os valores de origem e meta a
+  definir por ela. Registro e lista completa para revisão em
+  `docs/quartis-direcionais-razoes.md`.
 - **Link público de anamnese**: na ficha do paciente, a profissional
   gera um link único (validade de 7 dias, uso único, só o hash do
   token fica no banco), copia ou compartilha por WhatsApp/e-mail, e

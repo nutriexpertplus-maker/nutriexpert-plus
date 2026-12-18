@@ -27,7 +27,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "hcm",
@@ -55,7 +58,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "hematocrito",
@@ -82,7 +88,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "hemoglobina",
@@ -109,7 +118,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "hemacias",
@@ -137,7 +149,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "rdw",
@@ -163,7 +178,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "vcm",
@@ -191,7 +209,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "bastoes",
@@ -218,7 +239,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "basofilos",
@@ -241,7 +265,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "blastos",
@@ -264,7 +291,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "eosinofilos",
@@ -288,7 +318,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "leucocitos",
@@ -315,7 +348,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "linfocitos",
@@ -339,7 +375,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "metamielocitos",
@@ -362,7 +401,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "mielocitos",
@@ -385,7 +427,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "monocitos",
@@ -409,7 +454,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "segmentados",
@@ -435,7 +483,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "atividade-da-protrombina",
@@ -461,7 +512,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "inr",
@@ -487,7 +541,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "padrao-do-dia-tap",
@@ -513,7 +570,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "plaquetas",
@@ -541,7 +601,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "No relatório a unidade veio em mil/mm³ e a referência em número absoluto; conferir a unidade do laudo ao lançar."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "ptt",
@@ -569,7 +632,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "tap",
@@ -597,7 +663,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "colesterol-ldl",
@@ -629,7 +698,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "colesterol-nao-hdl",
@@ -656,7 +728,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "colesterol-total",
@@ -687,7 +762,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "colesterol-vldl",
@@ -715,7 +793,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "hdl-colesterol",
@@ -743,7 +824,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "homocisteina",
@@ -774,7 +858,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "triglicerideos",
@@ -805,7 +892,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "glicose",
@@ -838,7 +928,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "glicose-estimada-media",
@@ -866,7 +959,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "hemoglobina-glicada-a1c",
@@ -900,7 +996,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "insulina-basal",
@@ -933,7 +1032,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "peptideo-c",
@@ -961,7 +1063,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "acido-urico",
@@ -988,7 +1093,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "bilirrubina-direta",
@@ -1013,7 +1121,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "bilirrubina-indireta",
@@ -1038,7 +1149,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "bilirrubina-total",
@@ -1063,7 +1177,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "fosfatase-alcalina",
@@ -1092,7 +1209,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "gama-gt",
@@ -1124,7 +1244,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "tgo-ast",
@@ -1158,7 +1281,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "tgp-alt",
@@ -1192,7 +1318,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "albumina",
@@ -1216,7 +1345,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "globulinas",
@@ -1240,7 +1372,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "proteinas-totais",
@@ -1264,7 +1399,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "relacao-a-g",
@@ -1290,7 +1428,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "creatinina",
@@ -1313,7 +1454,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "ureia-soro",
@@ -1340,7 +1484,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "cloretos-soro",
@@ -1368,7 +1515,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "calcio-soro",
@@ -1395,7 +1545,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "magnesio",
@@ -1421,7 +1574,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "potassio-sangue",
@@ -1449,7 +1605,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "sodio",
@@ -1477,7 +1636,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "No relatório a referência veio em mmol/L; conferir a unidade do laudo ao lançar."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "zinco",
@@ -1504,7 +1666,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "ferritina-serica",
@@ -1535,7 +1700,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "ferro-serico",
@@ -1566,7 +1734,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "vitamina-b12",
@@ -1598,7 +1769,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "vitamina-c",
@@ -1629,7 +1803,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "vitamina-d3-25-hidroxi",
@@ -1672,7 +1849,10 @@
       ],
       "pendencias": [
         "Divergência registrada: o relatório anexado traz “ideal” 60–80 ng/mL, diferente da faixa funcional 50–70 definida pela proprietária — decidir depois, sem escolha nossa."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "acido-folico",
@@ -1703,7 +1883,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "superior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "anti-tpo",
@@ -1730,7 +1913,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "anticorpo-antitireoglobulina",
@@ -1757,7 +1943,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "t3-total",
@@ -1783,7 +1972,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "t4-livre",
@@ -1810,7 +2002,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "trab",
@@ -1837,7 +2032,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "tsh-ultrassensivel",
@@ -1868,7 +2066,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "androstenediona",
@@ -1893,7 +2094,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "cortisol-basal",
@@ -1924,7 +2128,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "dhea-s",
@@ -1953,7 +2160,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "di-hidrotestosterona-dht",
@@ -1981,7 +2191,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "estradiol",
@@ -2006,7 +2219,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "estrona",
@@ -2031,7 +2247,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "fsh",
@@ -2058,7 +2277,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "lh",
@@ -2085,7 +2307,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "progesterona",
@@ -2110,7 +2335,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "prolactina",
@@ -2135,7 +2363,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "shbg",
@@ -2161,7 +2392,10 @@
       "pendencias": [
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório."
-      ]
+      ],
+      "direcao_quartil": "meio",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "testosterona",
@@ -2186,7 +2420,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "depende_contexto",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "anticorpos-iga-anti-helicobacter-pylori",
@@ -2217,7 +2454,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "anticorpos-igm-anti-candida-albicans",
@@ -2247,7 +2487,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "calprotectina-fecal",
@@ -2281,7 +2524,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "candida-albicans-iga-anticorpos-anti",
@@ -2311,7 +2557,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "candida-albicans-igg-anticorpos-anti",
@@ -2341,7 +2590,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "enolase-neuronal-especifica",
@@ -2371,7 +2623,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "fator-de-necrose-tumoral-tnf",
@@ -2402,7 +2657,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "helicobacter-pylori-igg",
@@ -2433,7 +2691,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "ige-total",
@@ -2463,7 +2724,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "inferior",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "indican-pesquisa",
@@ -2497,7 +2761,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "pesquisa-de-fungos",
@@ -2529,7 +2796,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "sangue-oculto-pesquisa",
@@ -2560,7 +2830,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     },
     {
       "id": "titulo-igm-anti-candida-albicans",
@@ -2590,7 +2863,10 @@
         "Faixa funcional aguardando definição clínica com fonte.",
         "Faixa laboratorial a confirmar no laudo do laboratório.",
         "Fora do sumário do volume 1 do livro de referência; faixa funcional precisa de outra fonte indicada pela proprietária."
-      ]
+      ],
+      "direcao_quartil": "nao_usar",
+      "direcao_quartil_status": "sugestao_aguardando_revisao",
+      "direcao_quartil_origem": "Sugestão aplicada em 17/12/2026 a pedido da proprietária (“eu reviso depois”) — aguardando revisão dela, marcador a marcador."
     }
   ]
 }

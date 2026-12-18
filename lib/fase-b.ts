@@ -1,4 +1,5 @@
-import { lerValor, type Marcador } from "@/lib/marcadores";
+import { buscarMarcador, lerValor, type Marcador } from "@/lib/marcadores";
+import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
 import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
 import type { ExtensoesPaciente } from "@/lib/paciente-area";
@@ -317,6 +318,7 @@ export type LeituraResultado = {
 export function lerResultado(
   marcador: Marcador,
   resultado: { valor: number | null; valor_texto: string | null; unidade: string | null },
+  contextoCiclo?: ContextoCicloAnalise | null,
 ): LeituraResultado {
   if (marcador.tipo_resultado !== "quantitativo" || resultado.valor === null) {
     const esperado =
@@ -336,7 +338,7 @@ export function lerResultado(
 
   const valor = resultado.valor;
   const unidade = resultado.unidade || marcador.unidade_padrao;
-  const leitura = lerValor(marcador, valor);
+  const leitura = lerValor(marcador, valor, contextoCiclo ?? null);
   const funcional = marcador.faixa_funcional;
   const laboratorial = marcador.faixa_laboratorial;
 
@@ -352,9 +354,7 @@ export function lerResultado(
       titulo: leitura?.titulo ?? "",
       texto: `${formatarNumero(valor)} ${unidade}. Faixa laboratorial ${formatarNumero(laboratorial.min)}–${formatarNumero(laboratorial.max)} ${laboratorial.unidade}; faixa funcional ${formatarNumero(funcional.min)}–${formatarNumero(funcional.max)} ${funcional.unidade} (fonte: ${funcional.fonte}).`,
       quartil: leitura?.quartil ?? null,
-      rotuloQuartil: leitura
-        ? `Quartil posicional dentro da faixa laboratorial (leitura de posição, não substitui a faixa funcional).`
-        : null,
+      rotuloQuartil: leitura?.textoDirecional ?? null,
     };
   }
 
@@ -363,9 +363,7 @@ export function lerResultado(
     titulo: "Faixa funcional pendente",
     texto: `${formatarNumero(valor)} ${unidade}. Referência impressa no relatório: ${marcador.referencia_relatorio.texto} (a confirmar contra o laudo). Faixa funcional pendente: aguarda definição clínica com fonte — nenhuma leitura de ideal é inventada.`,
     quartil: leitura?.quartil ?? null,
-    rotuloQuartil: leitura?.quartil
-      ? "Quartil posicional dentro da referência impressa (leitura de posição, não é faixa funcional)."
-      : null,
+    rotuloQuartil: leitura?.textoDirecional ?? null,
   };
 }
 
@@ -448,11 +446,23 @@ export function gerarTextoRelatorio(params: {
       linhas.push(`\n${grupoAtual}:`);
     }
     linhas.push(`- ${item.marcador.nome}: ${item.leitura.texto}`);
+    if (item.leitura.rotuloQuartil) {
+      linhas.push(`  Quartil direcional: ${item.leitura.rotuloQuartil}`);
+    }
     const contextoHormonio = contextoHormonioNaAnalise(
       item.marcador.id,
       contextoCiclo ?? null,
     );
     if (contextoHormonio) linhas.push(`  Contexto do ciclo: ${contextoHormonio}`);
+  }
+  const razoes = calcularRazoes(
+    itens.map((item) => item.resultado),
+    (marcadorId) => buscarMarcador(marcadorId)?.unidade_padrao ?? "",
+  );
+  if (razoes.length) {
+    linhas.push("");
+    linhas.push("Razões calculadas da mesma coleta:");
+    for (const razao of razoes) linhas.push(`- ${razao.texto}`);
   }
   linhas.push("");
   linhas.push(

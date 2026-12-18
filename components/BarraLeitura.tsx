@@ -1,6 +1,7 @@
 "use client";
 
 import { lerValor, type Marcador } from "@/lib/marcadores";
+import type { ContextoCicloLeitura } from "@/lib/quartis";
 
 /**
  * Barrinha por quartis de um valor lançado/testado, igual à
@@ -11,11 +12,13 @@ import { lerValor, type Marcador } from "@/lib/marcadores";
 export default function BarraLeitura({
   marcador,
   valor,
+  contextoCiclo,
 }: {
   marcador: Marcador;
   valor: number;
+  contextoCiclo?: ContextoCicloLeitura;
 }) {
-  const leitura = lerValor(marcador, valor);
+  const leitura = lerValor(marcador, valor, contextoCiclo);
   if (!leitura) return null;
   const amplitude = leitura.escalaMax - leitura.escalaMin;
   return (
@@ -52,6 +55,9 @@ export default function BarraLeitura({
         <p className="teste-valor-quartil">
           Quartil {leitura.quartil} de 4 — leitura posicional; {leitura.rotuloFaixaBase.toLowerCase()}.
         </p>
+      )}
+      {leitura.textoDirecional && (
+        <p className="teste-valor-quartil">{leitura.textoDirecional}</p>
       )}
     </div>
   );

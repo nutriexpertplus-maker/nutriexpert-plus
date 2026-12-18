@@ -1,4 +1,9 @@
 import dados from "@/data/marcadores.json";
+import {
+  leituraDirecional,
+  type ContextoCicloLeitura,
+  type DirecaoQuartil,
+} from "@/lib/quartis";
 
 /**
  * Banco de marcadores laboratoriais (Fase A da análise de exames).
@@ -43,6 +48,14 @@ export type Marcador = {
   ativos_relacionados: string[];
   categorias_protocolos_relacionadas: string[];
   pendencias: string[];
+  /**
+   * Direção de quartil sugerida (superior/inferior/meio/depende do
+   * contexto/não usar), aguardando revisão da proprietária —
+   * editável nos dados, sem migração. Não é faixa funcional.
+   */
+  direcao_quartil?: DirecaoQuartil;
+  direcao_quartil_status?: string;
+  direcao_quartil_origem?: string;
 };
 
 export const MARCADORES = (dados as { marcadores: Marcador[] }).marcadores;
@@ -69,6 +82,8 @@ export type LeituraValor = {
   /** Quartil dentro da faixa-base (1–4), quando o valor está nela. */
   quartil: number | null;
   rotuloFaixaBase: string;
+  /** Leitura direcional do quartil (sugestão aguardando revisão). */
+  textoDirecional: string | null;
 };
 
 function formatar(numero: number): string {
@@ -87,7 +102,11 @@ function quartilNaFaixa(valor: number, min: number, max: number): number | null 
  * faixa funcional, com quartil. Sem definição, a barra usa só a
  * referência impressa no relatório, rotulada como tal.
  */
-export function lerValor(marcador: Marcador, valor: number): LeituraValor | null {
+export function lerValor(
+  marcador: Marcador,
+  valor: number,
+  contextoCiclo?: ContextoCicloLeitura,
+): LeituraValor | null {
   const unidade = marcador.unidade_padrao;
   const lab = marcador.faixa_laboratorial;
   const funcional = marcador.faixa_funcional;
@@ -124,6 +143,7 @@ export function lerValor(marcador: Marcador, valor: number): LeituraValor | null
       titulo,
       texto,
       quartil,
+      textoDirecional: leituraDirecional(marcador, quartil, contextoCiclo),
       rotuloFaixaBase: `Quartil dentro da faixa laboratorial ${formatar(lab.min)}–${formatar(lab.max)} ${unidade}`,
     };
   }
@@ -150,6 +170,11 @@ export function lerValor(marcador: Marcador, valor: number): LeituraValor | null
           : "Acima da referência impressa no relatório",
       texto: `O valor testado (${formatar(valor)} ${unidade}) comparado à referência impressa no relatório (${ref.texto}). Essa referência ainda não é a faixa laboratorial confirmada nem a faixa funcional — as duas aguardam definição.`,
       quartil: quartilNaFaixa(valor, ref.min, ref.max),
+      textoDirecional: leituraDirecional(
+        marcador,
+        quartilNaFaixa(valor, ref.min, ref.max),
+        contextoCiclo,
+      ),
       rotuloFaixaBase: `Quartil dentro da referência impressa (${ref.texto})`,
     };
   }
@@ -179,6 +204,7 @@ export function lerValor(marcador: Marcador, valor: number): LeituraValor | null
         : "Fora do limite impresso no relatório",
       texto: `O valor testado (${formatar(valor)} ${unidade}) comparado ao limite impresso no relatório (${ref.texto}). Esse limite ainda não é a faixa laboratorial confirmada nem a faixa funcional — as duas aguardam definição.`,
       quartil: null,
+      textoDirecional: leituraDirecional(marcador, null, contextoCiclo),
       rotuloFaixaBase: `Limite impresso no relatório: ${ref.texto}`,
     };
   }
@@ -202,6 +228,7 @@ export function lerValor(marcador: Marcador, valor: number): LeituraValor | null
             : "Acima do valor de referência impresso",
       texto: `O relatório traz um único valor de referência (${ref.texto}), sem faixa. Faixa laboratorial e faixa funcional aguardam definição.`,
       quartil: null,
+      textoDirecional: leituraDirecional(marcador, null, contextoCiclo),
       rotuloFaixaBase: `Valor de referência impresso: ${ref.texto}`,
     };
   }

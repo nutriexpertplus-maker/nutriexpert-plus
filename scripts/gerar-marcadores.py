@@ -341,6 +341,24 @@ def gerar() -> dict:
             ]
         marcadores.append(registro)
 
+    # Direção de quartil (sugestão aguardando revisão dela, aplicada
+    # por scripts/aplicar-direcao-quartis.py) é preservada do arquivo
+    # atual, para regenerar o banco não apagar a decisão registrada.
+    if SAIDA.exists():
+        atuais = {
+            m["id"]: m
+            for m in json.loads(SAIDA.read_text(encoding="utf-8"))["marcadores"]
+        }
+        for registro in marcadores:
+            atual = atuais.get(registro["id"], {})
+            for campo in (
+                "direcao_quartil",
+                "direcao_quartil_status",
+                "direcao_quartil_origem",
+            ):
+                if campo in atual:
+                    registro[campo] = atual[campo]
+
     marcadores.sort(
         key=lambda m: (ORDEM_GRUPOS.index(m["grupo"]), m["nome"].lower())
     )

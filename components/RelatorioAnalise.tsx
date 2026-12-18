@@ -28,6 +28,7 @@ import {
   listarResultados,
 } from "@/lib/fase-b-dados";
 import { buscarMarcador } from "@/lib/marcadores";
+import { calcularRazoes } from "@/lib/quartis";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 
 /**
@@ -72,13 +73,17 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
     };
   }, [analiseId]);
 
+  const contextoCiclo = paciente
+    ? contextoCicloDaAnalise(paciente.anamnese?.ciclos_analises, analise?.id ?? "")
+    : null;
+
   const itens = useMemo(
     () =>
       resultados
         .map((resultado) => {
           const marcador = buscarMarcador(resultado.marcador_id);
           return marcador
-            ? { marcador, resultado, leitura: lerResultado(marcador, resultado) }
+            ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo) }
             : null;
         })
         .filter((item) => item !== null)
@@ -87,7 +92,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
             ? a.marcador.nome.localeCompare(b.marcador.nome, "pt-BR")
             : a.marcador.grupo.localeCompare(b.marcador.grupo, "pt-BR"),
         ),
-    [resultados],
+    [resultados, contextoCiclo],
   );
 
   const grupos = useMemo(() => {
@@ -115,9 +120,6 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
     ["fora_laboratorial", "fora_funcional", "faixa_pendente"].includes(item.leitura.situacao),
   );
   const anamnese = paciente ? resumoAnamnese(paciente.anamnese) : [];
-  const contextoCiclo = paciente
-    ? contextoCicloDaAnalise(paciente.anamnese?.ciclos_analises, analise?.id ?? "")
-    : null;
   const saudeMulher = paciente ? saudeMulherAnamnese(paciente.anamnese?.completa) : [];
   const queixas = anamnese.find((linha) => linha.rotulo === "Queixas principais");
 
@@ -309,7 +311,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
                   </p>
                 )}
                 {resultado.valor !== null && marcador.tipo_resultado === "quantitativo" && (
-                  <BarraLeitura marcador={marcador} valor={resultado.valor} />
+                  <BarraLeitura marcador={marcador} valor={resultado.valor} contextoCiclo={contextoCiclo} />
                 )}
                 {(ativos.length > 0 || marcador.categorias_protocolos_relacionadas.length > 0) && (
                   <p className="card-texto">
@@ -340,6 +342,23 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           })}
         </section>
       ))}
+
+      {(() => {
+        const razoes = calcularRazoes(
+          resultados,
+          (id) => buscarMarcador(id)?.unidade_padrao ?? "",
+        );
+        return razoes.length > 0 ? (
+          <section className="ficha-secao" aria-labelledby="razoes-relatorio-titulo">
+            <h3 id="razoes-relatorio-titulo">Razões calculadas da mesma coleta</h3>
+            <ul className="ficha-lista">
+              {razoes.map((razao) => (
+                <li key={razao.definicao.id}>{razao.texto}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null;
+      })()}
 
       <section className="ficha-secao" aria-labelledby="texto-relatorio-titulo">
         <h3 id="texto-relatorio-titulo">Texto do relatório (editável por você)</h3>

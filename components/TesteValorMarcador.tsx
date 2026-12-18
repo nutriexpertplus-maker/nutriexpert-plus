@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { lerValor, type Marcador } from "@/lib/marcadores";
+import { seloDirecao } from "@/lib/quartis";
 
 /**
  * "Testar um valor" na ficha do marcador: barrinha por quartis igual
@@ -52,6 +53,9 @@ export default function TesteValorMarcador({ marcador }: { marcador: Marcador })
           aria-describedby="teste-valor-leitura"
         />
       </label>
+      {seloDirecao(marcador) && (
+        <p className="teste-valor-quartil">{seloDirecao(marcador)} — direção é leitura de posição, não faixa funcional.</p>
+      )}
       {texto.trim() && valor === null && (
         <p className="teste-valor-erro">Digite um número válido, usando vírgula para decimal (ex.: 4,5).</p>
       )}
@@ -86,6 +90,9 @@ export default function TesteValorMarcador({ marcador }: { marcador: Marcador })
             <p className="teste-valor-quartil">
               Quartil {leitura.quartil} de 4 — {leitura.rotuloFaixaBase.toLowerCase()}.
             </p>
+          )}
+          {leitura.textoDirecional && (
+            <p className="teste-valor-quartil">{leitura.textoDirecional}</p>
           )}
         </div>
       )}

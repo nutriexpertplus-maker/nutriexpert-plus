@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import PaginaInterna from "@/components/PaginaInterna";
 import TesteValorMarcador from "@/components/TesteValorMarcador";
 import { buscarMarcador } from "@/lib/marcadores";
+import { ROTULO_DIRECAO } from "@/lib/quartis";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 
 export default async function FichaMarcadorPage({
@@ -40,6 +41,11 @@ export default async function FichaMarcadorPage({
             </span>
           ) : (
             <span className="selo selo-incompleta">Faixa funcional pendente</span>
+          )}
+          {marcador.direcao_quartil && marcador.direcao_quartil !== "nao_usar" && (
+            <span className="selo">
+              Quartil: {ROTULO_DIRECAO[marcador.direcao_quartil]} (sugestão, revisar)
+            </span>
           )}
         </div>
       </div>
@@ -81,6 +87,18 @@ export default async function FichaMarcadorPage({
             )}
           </dd>
         </div>
+        {marcador.direcao_quartil && (
+          <div>
+            <dt>Direção do quartil (sugestão)</dt>
+            <dd>
+              {ROTULO_DIRECAO[marcador.direcao_quartil]}
+              <span className="referencia-nota">
+                {" "}— direção sugerida, aguardando a sua revisão; é leitura de
+                posição, não faixa funcional.
+              </span>
+            </dd>
+          </div>
+        )}
       </dl>
 
       {marcador.faixa_funcional && (
