@@ -1,8 +1,233 @@
 {
-  "descricao": "Fichas completas orais e injetáveis enviadas pela proprietária em 17/12/2026 (Fichas_completas_-_ativos_orais_e_injet_veis.docx): 30 orais das 33 magras (faltam Ácido ascórbico, Ácido R-Alfa Lipóico e Actrisave) e 24 injetáveis (todas as 24 que restavam). Peptídeos não vieram. Aplicada por scripts/importar-fichas-completas-orais-injetaveis.py com união sem duplicar; divergências reais ficam pendentes.",
+  "descricao": "Fichas completas orais e injetáveis enviadas pela proprietária em 17/12/2026 (Fichas_completas_-_ativos_orais_e_injet_veis-29ff107d.docx): 33 orais (todas as 33 magras, incluindo Ácido ascórbico, Ácido R-Alfa Lipóico e Actrisave acrescentados na revisão) e 24 injetáveis (todas as 24 que restavam). As 54 fichas da primeira versão conferem idênticas. Peptídeos não vieram. Aplicada por scripts/importar-fichas-completas-orais-injetaveis.py com união sem duplicar; divergências reais ficam pendentes.",
   "gerado_por": "scripts/importar-fichas-completas-orais-injetaveis.py --extrair",
-  "linhas_vazias_no_word": 16,
+  "linhas_vazias_no_word": 1,
   "fichas": [
+    {
+      "nome_fonte": "Ácido ascórbico",
+      "descricao_curta": "Vitamina C: antioxidante hidrossolúvel essencial, cofator da síntese de colágeno e suporte imune.",
+      "apelidos": [
+        "Vitamina C",
+        "Ácido L-ascórbico",
+        "Ascorbic acid",
+        "L-ascorbic acid",
+        "Ascorbato"
+      ],
+      "beneficios": [
+        "Antioxidante hidrossolúvel potente",
+        "Essencial para síntese e estabilização do colágeno",
+        "Suporte à função imune",
+        "Aumenta a absorção de ferro não-heme",
+        "Regeneração da vitamina E e proteção celular"
+      ],
+      "pesquisas": [
+        "Vitamin C and Immune Function - 2017",
+        "The Roles of Vitamin C in Skin Health (collagen synthesis) - 2017",
+        "Vitamin C — Fact Sheet for Health Professionals - 2021"
+      ],
+      "interacoes": [
+        "N-Acetil Cisteína + Ácido ascórbico — Sinergia: N-Acetil Cisteína + Ácido ascórbico. Ácido ascórbico (vitamina C) — regeneração de antioxidantes",
+        "Colágeno Hidrolisado + Ácido ascórbico — Sinergia: Ácido ascórbico + Colágeno Hidrolisado. Colágeno hidrolisado (Collys) — síntese de colágeno",
+        "Collys + Ácido ascórbico — Sinergia: Collys + Ácido ascórbico. Ácido ascórbico (vitamina C) — cofator da síntese de colágeno"
+      ],
+      "sinergias": [
+        "Colágeno hidrolisado (Collys) — síntese de colágeno",
+        "Ferro não-heme (melhora absorção)",
+        "Vitamina E e selênio (rede antioxidante)",
+        "Zinco e equinácea (suporte imune)",
+        "Bioflavonoides"
+      ],
+      "protocolos_mencionados": [
+        {
+          "titulo": "Tratamento de Candidíase",
+          "objetivo": "Tratamento de candidíase com imunomodulação",
+          "frequencia_uso": "Cápsula"
+        }
+      ],
+      "dose_por_indicacao": [],
+      "linha_tempo_resultados": [],
+      "frases": {
+        "o_que_e": [
+          "O ácido ascórbico (vitamina C) é uma vitamina hidrossolúvel essencial que o organismo humano não sintetiza.",
+          "É um potente antioxidante e cofator enzimático indispensável para a síntese de colágeno, carnitina e neurotransmissores.",
+          "É consagrada e regulamentada pela ANVISA/farmacopeias.",
+          "Em protocolos para Cândida, contribui para a função imune e atividade antioxidante; a dose de 300 mg corresponde a uma suplementação acima da IDR (~45-90 mg) com finalidade antioxidante/imune."
+        ],
+        "observacoes": [
+          "Dose de 300 mg/dia é segura e bem tolerada (limite superior tolerável do adulto ~2000 mg/dia).",
+          "Doses altas podem causar desconforto gastrointestinal e diarreia osmótica; em predispostos, risco de cálculos renais de oxalato.",
+          "Aumenta a absorção de ferro não-heme.",
+          "Uso oral, reconstituição fácil.",
+          "Na gestação é segura nas doses usuais e a vitamina C é rotineiramente usada; megadoses devem ser evitadas.",
+          "Pode interferir em alguns testes laboratoriais (glicemia capilar, sangue oculto nas fezes)."
+        ],
+        "mecanismo": [
+          "Doa elétrons neutralizando espécies reativas de oxigênio (antioxidante) e regenera a vitamina E.",
+          "Atua como cofator das hidroxilases (prolil- e lisil-hidroxilase) na síntese de colágeno e de hidroxilases dependentes de ferro/2-oxoglutarato.",
+          "Apoia funções de neutrófilos e linfócitos, favorecendo a resposta imune."
+        ],
+        "contraindicacoes": [
+          "Hemocromatose e sobrecarga de ferro (favorece absorção de ferro)",
+          "História de nefrolitíase por oxalato (cautela com doses altas)",
+          "Deficiência de G6PD (cautela com megadoses — risco de hemólise)",
+          "Insuficiência renal grave (cautela com altas doses)"
+        ]
+      },
+      "dose_tipica": "300mg",
+      "meia_vida": "—",
+      "evidencia": "Aprovado ANVISA",
+      "categoria": "Vitamina",
+      "classificacao": "Vitamina",
+      "referencias_placeholder": false,
+      "interacoes_nenhuma_documentada": false,
+      "via": "oral"
+    },
+    {
+      "nome_fonte": "Ácido R-Alfa Lipóico",
+      "descricao_curta": "Antioxidante mitocondrial universal na forma R, mais potente e biodisponivel.",
+      "apelidos": [
+        "R-ALA",
+        "acido (R)-(+)-tioctico",
+        "R-(+)-lipoic acid",
+        "acido tioctico isomero R",
+        "Na-R-ALA (sal sodico estabilizado)",
+        "K-RALA"
+      ],
+      "beneficios": [
+        "Melhora a sensibilidade a insulina e o metabolismo da glicose",
+        "Potente acao antioxidante e regeneracao de outros antioxidantes",
+        "Suporte mitocondrial e producao de energia celular",
+        "Beneficio em neuropatia diabetica (reducao de sintomas)",
+        "Auxilia no contexto de SOP e resistencia insulinica em mulheres"
+      ],
+      "pesquisas": [
+        "Insights on the Use of α-Lipoic Acid for Therapeutic Purposes - 2019",
+        "Plasma Kinetics, Metabolism, and Urinary Excretion of Alpha-Lipoic Acid following oral administration in healthy volunteers - 2003",
+        "Alpha-lipoic acid as a dietary supplement: molecular mechanisms and therapeutic potential - 2009",
+        "Treatment of symptomatic diabetic polyneuropathy with the antioxidant alpha-lipoic acid (SYDNEY 2 trial) - 2006"
+      ],
+      "interacoes": [
+        "Biotina + Ácido R-Alfa Lipóico — Sinergia: Ácido R-Alfa Lipóico + Biotina. Biotina (metabolismo da glicose)"
+      ],
+      "sinergias": [
+        "Cromo picolinato e vanadio (efeito aditivo na sensibilidade insulinica)",
+        "L-carnitina/acetil-L-carnitina (funcao mitocondrial)",
+        "Coenzima Q10, vitaminas C e E (rede antioxidante)",
+        "Biotina (metabolismo da glicose)",
+        "Mio-inositol (sensibilidade insulinica em SOP)"
+      ],
+      "protocolos_mencionados": [
+        {
+          "titulo": "SOP - Resistência Insulínica",
+          "objetivo": "Redução da resistência insulínica e modulação da microbiota",
+          "frequencia_uso": "Cápsula"
+        }
+      ],
+      "dose_por_indicacao": [],
+      "linha_tempo_resultados": [],
+      "frases": {
+        "o_que_e": [
+          "O acido alfa-lipoico e um composto organossulfurado, cofator de enzimas mitocondriais e potente antioxidante.",
+          "O isomero R (R-ALA) e a forma biologicamente ativa e natural, com maior atividade e biodisponibilidade que a forma racemica (R/S).",
+          "E lipossoluvel e hidrossoluvel, atuando em ambos os compartimentos celulares."
+        ],
+        "observacoes": [
+          "Doses usuais de 100-600 mg/dia; a forma R e mais potente, permitindo doses menores.",
+          "Recomenda-se ingestao com estomago vazio (30-60 min antes das refeicoes) para melhor absorcao, pois alimentos reduzem a biodisponibilidade.",
+          "Na dose de 100 mg em formulas de Ciclos da Mulher, contribui para resistencia insulinica (relevante em SOP/sindrome metabolica) e estresse oxidativo.",
+          "Forma sodica/estabilizada (Na-R-ALA) tem absorcao superior.",
+          "Pode causar leve queda glicemica."
+        ],
+        "mecanismo": [
+          "Atua como cofator do complexo piruvato-desidrogenase, melhorando o metabolismo energetico mitocondrial.",
+          "Como antioxidante, neutraliza radicais livres e regenera outros antioxidantes (vitaminas C e E, glutationa, CoQ10).",
+          "Melhora a sensibilidade a insulina ao estimular a captacao de glicose via translocacao de GLUT4 e ativacao da via AMPK/PI3K."
+        ],
+        "contraindicacoes": [
+          "Cautela em diabeticos e usuarios de hipoglicemiantes/insulina (risco de hipoglicemia - ajustar dose)",
+          "Deficiencia de tiamina (B1) - pode agravar",
+          "suplementar B1 em alcoolistas",
+          "Cautela em disturbios da tireoide (pode interferir em hormonios tireoidianos)",
+          "Raros relatos de sindrome insulina-autoimune (hipoglicemia) - mais descrita em populacoes asiaticas",
+          "Dados limitados na gestacao e lactacao"
+        ]
+      },
+      "dose_tipica": "100mg",
+      "meia_vida": "Curta, aproximadamente 30 minutos (meia-vida plasmatica); biodisponibilidade oral em torno de 30% por alto metabolismo de primeira passagem",
+      "evidencia": "Em estudos clínicos",
+      "categoria": "Nutracêutico",
+      "classificacao": "Nutraceutico",
+      "referencias_placeholder": false,
+      "interacoes_nenhuma_documentada": false,
+      "via": "oral"
+    },
+    {
+      "nome_fonte": "Actrisave",
+      "descricao_curta": "Extrato patenteado de arroz preto + flor de figo-da-india (Opuntia) para pele e equilibrio androgenico/seborreico.",
+      "apelidos": [
+        "Actrisave (Bionap Srl)",
+        "Oryza sativa L. (arroz preto / black rice / riso Venere)",
+        "Opuntia ficus-indica L. (figo-da-india / palma / prickly pear) - flores",
+        "Associacao patenteada arroz preto + flor de Opuntia"
+      ],
+      "beneficios": [
+        "Suporte a homogeneidade de cor e textura da pele",
+        "Reducao da oleosidade/sebo e da tendencia a imperfeicoes (pele acneica)",
+        "Acao antioxidante",
+        "Suporte a saude capilar (alopecia de padrao androgenico)",
+        "Origem sustentavel (cadeia zero-waste)"
+      ],
+      "pesquisas": [
+        "Actrisave - ficha tecnica do fabricante (extrato patenteado de Oryza sativa + flores de Opuntia ficus-indica, dose 250 mg/dia) - 2024",
+        "ACTRISAVE - Natural support for skin and male hair - 2023"
+      ],
+      "interacoes": [],
+      "sinergias": [
+        "Zinco e selenio (controle de oleosidade e antioxidante)",
+        "Saw palmetto / Serenoa repens e demais inibidores de 5-alfa-redutase (queda androgenica)",
+        "Vitamina C e demais polifenois antioxidantes",
+        "Biotina, L-cistina e colageno (saude capilar)"
+      ],
+      "protocolos_mencionados": [
+        {
+          "titulo": "Queda Capilar Fase Reprodutiva",
+          "objetivo": "Redução da queda de cabelo na fase reprodutiva",
+          "frequencia_uso": "Cápsula"
+        }
+      ],
+      "dose_por_indicacao": [],
+      "linha_tempo_resultados": [],
+      "frases": {
+        "o_que_e": [
+          "Actrisave e um extrato em po padronizado e patenteado pela Bionap (Italia), obtido da associacao de arroz preto (Oryza sativa L.), rico em antocianinas, com as flores de figo-da-india/palma forrageira (Opuntia ficus-indica L.), ricas em flavonoides.",
+          "E posicionado como 'beauty from within' para pele acneica/com tendencia a oleosidade e para a saude capilar masculina.",
+          "A presenca em formulas de 'Ciclos da Mulher' justifica-se pela acao sobre a pele oleosa, acne e queda capilar de padrao hormonal/androgenico que tambem acometem a mulher."
+        ],
+        "observacoes": [
+          "Dose tipica/sugerida pelo fabricante: 250 mg/dia, compativel com a dose informada na formula.",
+          "Uso oral em capsula.",
+          "Beneficios sustentados por estudos clinicos do fornecedor (Bionap); evidencia independente ainda limitada.",
+          "Resultados em pele/cabelo costumam exigir uso continuo por 8-12 semanas.",
+          "Boa tolerabilidade relatada."
+        ],
+        "mecanismo": [
+          "A combinacao de antocianinas do arroz preto e flavonoides da flor de Opuntia exerce efeito antioxidante e protetor sinergico sobre os sebocitos (reduzindo producao de sebo/peroxidacao lipidica) e sobre as celulas da papila dermica do foliculo piloso, com sinalizacao anti-inflamatoria e modulacao da via androgenica local (efeito anti-5-alfa-redutase atribuido aos polifenois)."
+        ],
+        "contraindicacoes": [
+          "Hipersensibilidade a Oryza sativa, Opuntia ficus-indica ou componentes da formula",
+          "Dados insuficientes na gestacao e lactacao - evitar por precaucao",
+          "Cautela em diabeticos sob hipoglicemiantes (Opuntia pode ter efeito hipoglicemiante aditivo)"
+        ]
+      },
+      "dose_tipica": "250mg",
+      "meia_vida": "Nao estabelecida",
+      "evidencia": "Em estudos clínicos",
+      "categoria": "Ativo patenteado",
+      "classificacao": "Ativo patenteado",
+      "referencias_placeholder": false,
+      "interacoes_nenhuma_documentada": true,
+      "via": "oral"
+    },
     {
       "nome_fonte": "BCAA",
       "descricao_curta": "Aminoacidos essenciais de cadeia ramificada; leucina como gatilho da sintese proteica.",

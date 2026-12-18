@@ -3,11 +3,13 @@
 proprietária em 17/12/2026
 (Fichas_completas_-_ativos_orais_e_injet_veis.docx).
 
-Inventário do Word: 1 tabela de 70 linhas, 16 vazias no início e
-54 fichas — 30 orais (das 33 magras; faltam Ácido ascórbico, Ácido
-R-Alfa Lipóico e Actrisave) e 24 injetáveis (todas as 24 que
-restavam: 23 magras + Vitamina B6 incompleta). Peptídeos não vieram
-(a proprietária avisou que por enquanto não tem).
+Inventário do Word revisado enviado depois no mesmo dia: 1 tabela de
+58 linhas, 1 vazia e 57 fichas — as 33 orais magras (incluindo Ácido
+ascórbico, Ácido R-Alfa Lipóico e Actrisave, acrescentados pela
+proprietária) e 24 injetáveis (todas as 24 que restavam: 23 magras +
+Vitamina B6 incompleta). As 54 fichas da primeira versão conferem
+idênticas; nada além dos 3 orais foi acrescentado ou alterado.
+Peptídeos não vieram (a proprietária avisou que por enquanto não tem).
 
 - `--extrair [docx]`: lê o Word e grava a fonte versionada
   data/fontes/fichas-completas-orais-injetaveis.json;
@@ -35,10 +37,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "data/fontes/fichas-completas-orais-injetaveis.json"
 BASE = RAIZ / "data/ativos.json"
 DOCX_PADRAO = (Path.home() / "workspace/user/files"
-               / "Fichas_completas_-_ativos_orais_e_injet_veis.docx")
+               / "Fichas_completas_-_ativos_orais_e_injet_veis-29ff107d.docx")
 SELO = "conferencia_pendente"
 DATA_FONTE = "17/12/2026"
-NOME_FONTE = "Fichas_completas_-_ativos_orais_e_injet_veis.docx"
+NOME_FONTE = "Fichas_completas_-_ativos_orais_e_injet_veis-29ff107d.docx"
 
 # Título no Word -> id da apresentação injetável na base.
 MAPA_INJETAVEL = {
@@ -353,9 +355,11 @@ def extrair(docx_path: Path) -> None:
     saida = {
         "descricao": (
             f"Fichas completas orais e injetáveis enviadas pela proprietária em "
-            f"{DATA_FONTE} ({NOME_FONTE}): {len(orais)} orais das 33 magras "
-            f"(faltam Ácido ascórbico, Ácido R-Alfa Lipóico e Actrisave) e "
-            f"{len(injetaveis)} injetáveis (todas as 24 que restavam). "
+            f"{DATA_FONTE} ({NOME_FONTE}): {len(orais)} orais (todas as 33 "
+            f"magras, incluindo Ácido ascórbico, Ácido R-Alfa Lipóico e "
+            f"Actrisave acrescentados na revisão) e {len(injetaveis)} "
+            f"injetáveis (todas as 24 que restavam). As 54 fichas da "
+            f"primeira versão conferem idênticas. "
             f"Peptídeos não vieram. Aplicada por "
             f"scripts/importar-fichas-completas-orais-injetaveis.py com união "
             f"sem duplicar; divergências reais ficam pendentes."
@@ -545,11 +549,12 @@ def aplicar() -> None:
 
     meta = dados.setdefault("meta", {})
     meta["fichas_completas_orais_injetaveis_2026_12_17"] = {
-        "fonte": f"{NOME_FONTE} (30 orais das 33 magras + 24 injetáveis), "
+        "fonte": f"{NOME_FONTE} (33 orais magras + 24 injetáveis; revisão "
+                 "com Ácido ascórbico, Ácido R-Alfa Lipóico e Actrisave), "
                  "fonte versionada em data/fontes/fichas-completas-orais-injetaveis.json",
         "script": "scripts/importar-fichas-completas-orais-injetaveis.py",
         "fichas_importadas": len(relatorio),
-        "nota": "Orais completaram e perderam o selo; B6 injetável completou "
+        "nota": "As 33 orais completaram e perderam o selo; B6 injetável completou "
                 "(mecanismo/pesquisas/sinergias); 23 injetáveis magras vieram "
                 "no mesmo formato da Etapa 6, com referências placeholder, e "
                 "continuam magras. Peptídeos não vieram (proprietária avisou "

@@ -83,3 +83,27 @@ Relatório completo, por aba e com o que falta em cada ficha, em
 - **Tópico: nenhuma**.
 
 Total ainda magra/incompleta: **32** (antes 63).
+
+## Revisão com os 3 orais acrescentados — 17/12/2026, à noite
+
+A proprietária reenviou o Word como
+`Fichas_completas_-_ativos_orais_e_injet_veis-29ff107d.docx`,
+acrescentando Ácido ascórbico, Ácido R-Alfa Lipóico e Actrisave.
+
+- **Conferência:** 1 tabela de 58 linhas, 1 vazia e **57 fichas**
+  (33 orais + 24 injetáveis). Comparado ao Word anterior, só os
+  3 orais são novos; as outras 54 fichas conferem idênticas, sem
+  alteração de conteúdo.
+- **Os 3 vieram completos** pelo mesmo critério das demais orais:
+  benefícios, observações, contraindicações, sinergias, mecanismo
+  de ação e pesquisas/referências preenchidos. Ácido ascórbico
+  trouxe 3 interações, Ácido R-Alfa Lipóico 1 e Actrisave declarou
+  nenhuma interação documentada. Dose típica, meia-vida, categoria
+  e evidência conferem com a base — **nenhuma divergência nova**.
+- **Gravado:** mesmo script reproduzível e idempotente, fonte
+  versionada regenerada com as 57 fichas; segunda rodada sem
+  acréscimo e arquivo idêntico. As 3 perderam o selo de incompleta:
+  **Oral 233 de 233 completas**.
+- **Ainda incompletas: 29** — Oral 0 · Injetáveis 23 magras ·
+  Peptídeos 6 · Tópico 0. Lista e planilha regeneradas em
+  `docs/fichas-incompletas-restantes.md` e `.xlsx`.

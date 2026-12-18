@@ -2,19 +2,16 @@
 
 Gerado por `scripts/gerar-relatorio-fichas-incompletas.py` a partir de
 `data/ativos.json`, após a importação das fichas completas de 17/12/2026
-(`Fichas_completas_-_ativos_orais_e_injet_veis.docx`: 30 orais e 24
-injetáveis; peptídeos não vieram — a proprietária avisou que por
+e da revisão com os 3 orais acrescentados pela proprietária
+(`Fichas_completas_-_ativos_orais_e_injet_veis-29ff107d.docx`: 33
+orais e 24 injetáveis; peptídeos não vieram — ela avisou que por
 enquanto não tem). Registro em `docs/fichas-completas-orais-injetaveis.md`.
 
-**Total ainda magra/incompleta: 32** — Oral 3 · Injetáveis 23 · Peptídeos 6 · Tópico 0. Das orais, faltam Ácido ascórbico, Ácido R-Alfa Lipóico e Actrisave; as injetáveis abaixo vieram no mesmo formato já importado na Etapa 6, com referências ainda placeholder.
+**Total ainda magra/incompleta: 29** — Oral 0 · Injetáveis 23 · Peptídeos 6 · Tópico 0. As 233 orais estão completas; as injetáveis abaixo vieram no mesmo formato já importado na Etapa 6, com referências ainda placeholder.
 
-## Oral — 3 de 233
+## Oral — 0 de 233
 
-| Ativo | Estado | O que falta |
-|---|---|---|
-| Ácido ascórbico | magra | benefícios, observações, contraindicações, sinergias, mecanismo de ação, pesquisas/referências, interações conhecidas |
-| Ácido R-Alfa Lipóico | magra | benefícios, observações, contraindicações, sinergias, mecanismo de ação, pesquisas/referências, interações conhecidas |
-| Actrisave | magra | benefícios, observações, contraindicações, sinergias, mecanismo de ação, pesquisas/referências, interações conhecidas |
+Nenhuma ficha incompleta nesta aba.
 
 ## Injetáveis — 23 de 56
 
@@ -64,10 +61,10 @@ Nenhuma ficha incompleta nesta aba.
 Não são as magras/incompletas acima; são lacunas pontuais para
 complementar quando houver material:
 
-### Oral (230 completas)
+### Oral (233 completas)
 
 - Sem mecanismo de ação (30): Alcachofra, Apigenina, Artemísia (Artemisia absinthium), Bergamota, Beta glucana, Boldo, Boro quelado, Cálcio citrato, Camomila, Camomila extrato seco, Cravo-da-índia (Syzygium aromaticum), Deglicirrizinado de alcaçuz, DHA vegetal, Dreonow C, Inulina, Iodo, Lisina, Magnésio Citrato, Melatonina, Mucosave, Noz-preta (Juglans nigra), Óleo de orégano (carvacrol), Potássio citrato, Própolis verde, Psyllium, Semente de abóbora (Cucurbita pepo), Semente de mamão (Carica papaya), Tirosina, Triptofano, Zinco carnosina
-- Sem interações conhecidas (35): Artemísia (Artemisia absinthium), Bifidobacterium bifidum, Bifidobacterium breve, Bifidobacterium longum, Cactin, CAVAQ, Cimicifuga racemosa, Citrus Aurantium, Cravo-da-índia (Syzygium aromaticum), Crisina, DHA vegetal, Dreonow C, Inulina, Lactobacillus casei, Lactobacillus johnsonii, Lactobacillus paracasei, Lactobacillus plantarum, Lactococcus lactis, Morosil, Noz-preta (Juglans nigra), Okralin, Óleo de orégano (carvacrol), Oli-Ola, Passiflora corulea (crisina), Psyllium, Raspberry, Red Orange, Saffrin, Semente de abóbora (Cucurbita pepo), Semente de mamão (Carica papaya), Streptococcus thermophillus, Verisol, Vinitrox, Vitamina B2, Zinco carnosina
+- Sem interações conhecidas (36): Actrisave, Artemísia (Artemisia absinthium), Bifidobacterium bifidum, Bifidobacterium breve, Bifidobacterium longum, Cactin, CAVAQ, Cimicifuga racemosa, Citrus Aurantium, Cravo-da-índia (Syzygium aromaticum), Crisina, DHA vegetal, Dreonow C, Inulina, Lactobacillus casei, Lactobacillus johnsonii, Lactobacillus paracasei, Lactobacillus plantarum, Lactococcus lactis, Morosil, Noz-preta (Juglans nigra), Okralin, Óleo de orégano (carvacrol), Oli-Ola, Passiflora corulea (crisina), Psyllium, Raspberry, Red Orange, Saffrin, Semente de abóbora (Cucurbita pepo), Semente de mamão (Carica papaya), Streptococcus thermophillus, Verisol, Vinitrox, Vitamina B2, Zinco carnosina
 - Sem pesquisas/referências (2): DHA vegetal, Magnésio Citrato
 
 ### Injetáveis (33 completas)
