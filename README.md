@@ -33,8 +33,11 @@ Tudo nas contas da proprietária do sistema.
   Supabase são etapas posteriores). Complementação de 17/12/2026:
   56 fichas orais com partes ausentes (mecanismo/interações)
   importadas por `scripts/importar-complementacao-fichas-orais.py`,
-  registro em `docs/complementacao-fichas-orais.md` e lista das
-  incompletas restantes em `docs/fichas-incompletas-restantes.md`.
+  registro em `docs/complementacao-fichas-orais.md`. Fichas completas
+  de 17/12/2026: 30 orais e 24 injetáveis importadas por
+  `scripts/importar-fichas-completas-orais-injetaveis.py`, registro em
+  `docs/fichas-completas-orais-injetaveis.md` e lista das incompletas
+  restantes (32) em `docs/fichas-incompletas-restantes.md`.
 - **Ficha completa** (`/bibliotecas/ativos/[id]`): cabeçalho com
   categoria, apresentação, dose destacada e evidência; navegação
   entre apresentações da mesma substância e formas relacionadas;

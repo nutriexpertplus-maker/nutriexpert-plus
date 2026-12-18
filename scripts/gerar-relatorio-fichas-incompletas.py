@@ -58,15 +58,18 @@ def main() -> None:
         "# Fichas incompletas restantes — para enviar complementação",
         "",
         "Gerado por `scripts/gerar-relatorio-fichas-incompletas.py` a partir de",
-        "`data/ativos.json`, após a importação da complementação de 17/12/2026",
-        "(`Partes_das_fichas_incompletas.docx`, 56 fichas orais já marcadas",
-        "completas, com partes ausentes sobretudo de mecanismo e interações).",
+        "`data/ativos.json`, após a importação das fichas completas de 17/12/2026",
+        "(`Fichas_completas_-_ativos_orais_e_injet_veis.docx`: 30 orais e 24",
+        "injetáveis; peptídeos não vieram — a proprietária avisou que por",
+        "enquanto não tem). Registro em `docs/fichas-completas-orais-injetaveis.md`.",
         "",
         f"**Total ainda magra/incompleta: {len(incompletas)}** — "
         + " · ".join(
             f"{ROTULO_VIA[via]} {sum(n for (v, _), n in contagem.items() if v == via and _ != 'completa')}"
             for via in ROTULO_VIA)
-        + ". Nenhuma das fichas abaixo veio no Word de 17/12/2026.",
+        + ". Das orais, faltam Ácido ascórbico, Ácido R-Alfa Lipóico e "
+          "Actrisave; as injetáveis abaixo vieram no mesmo formato já "
+          "importado na Etapa 6, com referências ainda placeholder.",
         "",
     ]
     registros = []
