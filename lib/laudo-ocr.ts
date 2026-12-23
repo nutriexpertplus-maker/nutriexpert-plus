@@ -1,0 +1,244 @@
+/**
+ * OCR local do laudo — foto (JPG/PNG/WebP) e PDF escaneado.
+ *
+ * Privacidade por desenho:
+ * - o OCR (tesseract.js, Apache-2.0, português) roda no navegador
+ *   dela, em Web Worker; a foto/PDF não é enviado a terceiros nem
+ *   a IA externa;
+ * - motor, worker e modelo de português são servidos do próprio
+ *   domínio (/ocr), sem CDN: o navegador só conversa com o
+ *   NutriExpert;
+ * - as bibliotecas só são baixadas quando ela anexa foto ou PDF
+ *   escaneado (import dinâmico), para não pesar nas outras telas;
+ * - o texto lido alimenta o MESMO parser e a MESMA conferência
+ *   item a item do PDF com texto: nada entra sem ela aceitar.
+ */
+
+export type OrigemLaudo = "pdf_texto" | "pdf_escaneado" | "foto";
+
+export type PalavraOcr = { texto: string; confianca: number };
+
+export type ResultadoOcr = {
+  texto: string;
+  paginas: number;
+  /** Confiança média do OCR (0–100), quando a biblioteca fornece. */
+  confianca_media: number | null;
+  palavras: PalavraOcr[];
+};
+
+/** Abaixo disto a leitura é tratada como baixa confiança na tela. */
+export const LIMITE_CONFIANCA_BAIXA = 70;
+
+export function detectarTipoArquivo(arquivo: {
+  name: string;
+  type: string;
+}): "pdf" | "imagem" | "outro" {
+  const nome = arquivo.name.toLowerCase();
+  if (arquivo.type === "application/pdf" || nome.endsWith(".pdf")) return "pdf";
+  if (
+    ["image/jpeg", "image/png", "image/webp"].includes(arquivo.type) ||
+    /\.(jpe?g|png|webp)$/.test(nome)
+  ) {
+    return "imagem";
+  }
+  return "outro";
+}
+
+/**
+ * Correções conservadoras de erros comuns de OCR, só onde o padrão
+ * é inequívoco (unidades e separadores). Nunca mexe em número de
+ * resultado: valor lido errado continua visível na conferência,
+ * ao lado do trecho, para ela corrigir ou recusar.
+ */
+export function normalizarTextoOcr(texto: string): string {
+  return texto
+    .replace(/\b(mg|ng|pg|ug|µg|mcg|g)\/d1\b/gi, "$1/dL")
+    .replace(/\b(mg|ng|pg|ug|µg|mcg)\/rnL\b/gi, "$1/mL")
+    .replace(/\b(mg|ng|pg)\/rnl\b/gi, "$1/mL")
+    .replace(/\bmUl\/L\b/g, "mUI/L")
+    .replace(/\bµUl\/mL\b/g, "µUI/mL")
+    .replace(/\buUl\/mL\b/g, "uUI/mL")
+    .replace(/\/mm3\b/g, "/mm³")
+    .replace(/[|]/g, " ")
+    .replace(/[ \t]+/g, " ");
+}
+
+function normalizarPalavra(palavra: string): string {
+  return palavra
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Confiança média das palavras do OCR que aparecem no trecho do
+ * item. Sem palavra casada, devolve null — a tela não inventa
+ * confiança.
+ */
+export function confiancaDoTrecho(
+  palavras: PalavraOcr[],
+  trecho: string,
+): number | null {
+  if (!palavras.length) return null;
+  const doTrecho = new Set(
+    trecho.split(/\s+/).map(normalizarPalavra).filter(Boolean),
+  );
+  const casadas = palavras.filter((p) => doTrecho.has(normalizarPalavra(p.texto)));
+  if (!casadas.length) return null;
+  const soma = casadas.reduce((total, p) => total + p.confianca, 0);
+  return Math.round(soma / casadas.length);
+}
+
+export type ControleOcr = { cancelado: boolean };
+
+export type ProgressoOcr = {
+  /** Página atual (1-based) e total, quando conhecido. */
+  pagina: number;
+  totalPaginas: number;
+  /** 0–100 dentro da página/etapa atual. */
+  percentual: number;
+  etapa: string;
+};
+
+type AoProgredir = (progresso: ProgressoOcr) => void;
+
+const MAX_PAGINAS_PDF = 20;
+
+async function criarWorkerOcr(aoProgredir: AoProgredir, pagina: () => [number, number]) {
+  const Tesseract = (await import("tesseract.js")).default;
+  return Tesseract.createWorker("por", undefined, {
+    workerPath: "/ocr/worker.min.js",
+    corePath: "/ocr",
+    langPath: "/ocr/lang",
+    logger: (mensagem) => {
+      const [atual, total] = pagina();
+      aoProgredir({
+        pagina: atual,
+        totalPaginas: total,
+        percentual: Math.round((mensagem.progress ?? 0) * 100),
+        etapa:
+          mensagem.status === "recognizing text"
+            ? "Lendo o texto"
+            : "Preparando a leitura",
+      });
+    },
+  });
+}
+
+function palavrasDaPagina(dados: {
+  blocks?: { paragraphs: { lines: { words: { text: string; confidence: number }[] }[] }[] }[] | null;
+}): PalavraOcr[] {
+  const palavras: PalavraOcr[] = [];
+  for (const bloco of dados.blocks ?? []) {
+    for (const paragrafo of bloco.paragraphs ?? []) {
+      for (const linha of paragrafo.lines ?? []) {
+        for (const palavra of linha.words ?? []) {
+          if (palavra.text?.trim()) {
+            palavras.push({ texto: palavra.text, confianca: palavra.confidence });
+          }
+        }
+      }
+    }
+  }
+  return palavras;
+}
+
+/** Prepara a foto num canvas: amplia foto pequena, limita a enorme. */
+async function canvasDaImagem(arquivo: File): Promise<HTMLCanvasElement> {
+  const bitmap = await createImageBitmap(arquivo);
+  const larguraAlvo = Math.min(3000, Math.max(1800, bitmap.width));
+  const escala = larguraAlvo / bitmap.width;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * escala);
+  canvas.height = Math.round(bitmap.height * escala);
+  const contexto = canvas.getContext("2d");
+  if (!contexto) throw new Error("Não foi possível preparar a foto para leitura.");
+  contexto.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas;
+}
+
+/** OCR de uma foto do laudo, no navegador. */
+export async function ocrFoto(
+  arquivo: File,
+  aoProgredir: AoProgredir,
+  controle: ControleOcr,
+): Promise<ResultadoOcr> {
+  const canvas = await canvasDaImagem(arquivo);
+  const worker = await criarWorkerOcr(aoProgredir, () => [1, 1]);
+  try {
+    if (controle.cancelado) throw new Error("Leitura cancelada.");
+    const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
+    if (controle.cancelado) throw new Error("Leitura cancelada.");
+    return {
+      texto: normalizarTextoOcr(data.text ?? ""),
+      paginas: 1,
+      confianca_media:
+        typeof data.confidence === "number" ? Math.round(data.confidence) : null,
+      palavras: palavrasDaPagina(data),
+    };
+  } finally {
+    await worker.terminate().catch(() => undefined);
+  }
+}
+
+/**
+ * OCR de PDF escaneado: cada página é desenhada como imagem no
+ * navegador (pdf.js, Apache-2.0) e lida página a página, com
+ * progresso e cancelamento entre páginas.
+ */
+export async function ocrPdfEscaneado(
+  arquivo: File,
+  aoProgredir: AoProgredir,
+  controle: ControleOcr,
+): Promise<ResultadoOcr> {
+  const pdfjs = await import("pdfjs-dist");
+  // Worker servido do próprio domínio (copiado no prebuild).
+  pdfjs.GlobalWorkerOptions.workerSrc = "/ocr/pdf.worker.min.mjs";
+  const dados = new Uint8Array(await arquivo.arrayBuffer());
+  const tarefa = pdfjs.getDocument({ data: dados });
+  const documento = await tarefa.promise;
+  const total = Math.min(documento.numPages, MAX_PAGINAS_PDF);
+  let paginaAtual = 1;
+  const worker = await criarWorkerOcr(aoProgredir, () => [paginaAtual, total]);
+  const textos: string[] = [];
+  const palavras: PalavraOcr[] = [];
+  const confiancas: number[] = [];
+  try {
+    for (let numero = 1; numero <= total; numero++) {
+      if (controle.cancelado) throw new Error("Leitura cancelada.");
+      paginaAtual = numero;
+      aoProgredir({
+        pagina: numero,
+        totalPaginas: total,
+        percentual: 0,
+        etapa: "Preparando a página",
+      });
+      const pagina = await documento.getPage(numero);
+      const viewport = pagina.getViewport({ scale: 2.5 });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const contexto = canvas.getContext("2d");
+      if (!contexto) throw new Error("Não foi possível preparar a página para leitura.");
+      await pagina.render({ canvas, canvasContext: contexto, viewport }).promise;
+      if (controle.cancelado) throw new Error("Leitura cancelada.");
+      const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
+      textos.push(data.text ?? "");
+      palavras.push(...palavrasDaPagina(data));
+      if (typeof data.confidence === "number") confiancas.push(data.confidence);
+    }
+  } finally {
+    await worker.terminate().catch(() => undefined);
+    await tarefa.destroy().catch(() => undefined);
+  }
+  return {
+    texto: normalizarTextoOcr(textos.join("\n")),
+    paginas: total,
+    confianca_media: confiancas.length
+      ? Math.round(confiancas.reduce((a, b) => a + b, 0) / confiancas.length)
+      : null,
+    palavras,
+  };
+}

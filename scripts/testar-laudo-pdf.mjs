@@ -12,7 +12,7 @@ mkdirSync(`${destino}/data`, { recursive: true });
 cpSync(`${raiz}data/marcadores.json`, `${destino}/data/marcadores.json`);
 
 const ts = createRequire(import.meta.url)("typescript");
-for (const nome of ["texto", "quartis", "marcadores", "anamnese", "paciente-area", "ciclo", "fase-b", "laudo-pdf"]) {
+for (const nome of ["texto", "quartis", "marcadores", "anamnese", "paciente-area", "ciclo", "fase-b", "laudo-ocr", "laudo-pdf"]) {
   const fonte = readFileSync(`${raiz}lib/${nome}.ts`, "utf8");
   const saida = ts.transpileModule(fonte, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
@@ -76,5 +76,59 @@ conferir("valor absurdo avisado",
 const semData = analisarTextoLaudo("Hemoglobina 13,2 g/dL");
 conferir("sem data fica null (tela pede preenchimento)", semData.data_coleta === null);
 
+// OCR local: texto simulado de foto, com erros comuns de leitura.
+const {
+  detectarTipoArquivo,
+  normalizarTextoOcr,
+  confiancaDoTrecho,
+  LIMITE_CONFIANCA_BAIXA,
+} = createRequire(import.meta.url)(`${destino}/lib/laudo-ocr.js`);
+
+conferir("foto JPG detectada", detectarTipoArquivo({ name: "laudo.jpg", type: "image/jpeg" }) === "imagem");
+conferir("foto PNG detectada pela extensão", detectarTipoArquivo({ name: "laudo.PNG", type: "" }) === "imagem");
+conferir("PDF detectado", detectarTipoArquivo({ name: "laudo.pdf", type: "application/pdf" }) === "pdf");
+conferir("outro arquivo recusado", detectarTipoArquivo({ name: "laudo.docx", type: "" }) === "outro");
+
+const textoFoto = normalizarTextoOcr(`
+Laboratório: Laboratório Fictício de Análises
+Data da coleta: 10/06/2026
+Hemoglobina 13,2 g/d1 12,0 - 15,5
+Ferritina 85 ng/rnL 15 - 150
+Vitamina D 38 ng/mL 30 - 100
+Plaquetas 250.000 /mm3 150.000 - 450.000
+TSH 2,4 mUl/L 0,4 - 4,5
+Exame Inventado XPTO 7,7 mg/dL 1 - 10
+`);
+const foto = analisarTextoLaudo(textoFoto);
+const fotoPorId = Object.fromEntries(foto.itens.map((i) => [i.marcador_id, i]));
+conferir("OCR: g/d1 corrigido para g/dL", fotoPorId["hemoglobina"]?.unidade === "g/dL", fotoPorId["hemoglobina"]?.unidade);
+conferir("OCR: ng/rnL corrigido para ng/mL", fotoPorId["ferritina-serica"]?.unidade === "ng/mL", fotoPorId["ferritina-serica"]?.unidade);
+conferir("OCR: mUl/L corrigido para mUI/L", fotoPorId["tsh-ultrassensivel"]?.unidade === "mUI/L", fotoPorId["tsh-ultrassensivel"]?.unidade);
+conferir("OCR: valores lidos sem alteração", fotoPorId["hemoglobina"]?.valor === 13.2 && fotoPorId["vitamina-d3-25-hidroxi"]?.valor === 38);
+conferir("OCR: desconhecido listado, sem chute",
+  foto.nao_reconhecidos.some((l) => l.includes("XPTO")));
+
+const palavras = [
+  { texto: "Hemoglobina", confianca: 96 },
+  { texto: "13,2", confianca: 92 },
+  { texto: "Ferritina", confianca: 55 },
+  { texto: "85", confianca: 48 },
+];
+const confHemoglobina = confiancaDoTrecho(palavras, fotoPorId["hemoglobina"].trecho);
+const confFerritina = confiancaDoTrecho(palavras, fotoPorId["ferritina-serica"].trecho);
+conferir("OCR: confiança alta calculada", confHemoglobina >= LIMITE_CONFIANCA_BAIXA, String(confHemoglobina));
+conferir("OCR: confiança baixa calculada", confFerritina < LIMITE_CONFIANCA_BAIXA, String(confFerritina));
+conferir("OCR: sem palavra casada, confiança null",
+  confiancaDoTrecho(palavras, "Trecho que não existe") === null);
+
+const itemBaixa = { ...fotoPorId["ferritina-serica"], confianca: confFerritina };
+conferir("OCR: baixa confiança avisada na conferência",
+  avisosItemExtraido(itemBaixa, itemBaixa.valor, itemBaixa.unidade, [])
+    .some((a) => a.includes("baixa confiança")));
+const itemAlta = { ...fotoPorId["hemoglobina"], confianca: confHemoglobina };
+conferir("OCR: confiança alta sem aviso de leitura",
+  !avisosItemExtraido(itemAlta, itemAlta.valor, itemAlta.unidade, [])
+    .some((a) => a.includes("baixa confiança")));
+
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
-console.log("Todos os testes do parser do laudo passaram.");
+console.log("Todos os testes do parser do laudo e do OCR local passaram.");

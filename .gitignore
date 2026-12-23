@@ -26,3 +26,7 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# OCR local: worker/motor copiados de node_modules no predev/prebuild
+/public/ocr/*.js
+/public/ocr/*.mjs

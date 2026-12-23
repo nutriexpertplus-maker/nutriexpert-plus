@@ -89,6 +89,9 @@ export default function FluxoNovaAnalise({
   const [laudoMeta, setLaudoMeta] = useState<{
     arquivo_nome: string;
     arquivo_tamanho_bytes: number;
+    origem: "pdf_texto" | "pdf_escaneado" | "foto";
+    paginas: number;
+    confianca_media: number | null;
     data_coleta_extraida: string | null;
     laboratorio_extraido: string | null;
     nao_reconhecidos: string[];
@@ -272,7 +275,11 @@ export default function FluxoNovaAnalise({
                 ...laudoMeta,
                 itens: auditoriaItens,
                 observacao:
-                  "PDF lido no navegador e conferido item a item; arquivo original não guardado nesta fase.",
+                  laudoMeta.origem === "foto"
+                    ? "Foto do laudo lida por OCR neste navegador e conferida item a item; arquivo original não guardado nesta fase."
+                    : laudoMeta.origem === "pdf_escaneado"
+                      ? "PDF escaneado lido por OCR neste navegador, página a página, e conferido item a item; arquivo original não guardado nesta fase."
+                      : "PDF lido no navegador e conferido item a item; arquivo original não guardado nesta fase.",
               }
             : null,
       });

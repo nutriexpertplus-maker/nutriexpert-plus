@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, FileUp, X } from "lucide-react";
 import { analisarNumero, formatarNumero, type ResultadoLancado } from "@/lib/fase-b";
 import {
@@ -11,6 +11,15 @@ import {
   type ItemExtraidoLaudo,
   type LaudoExtraido,
 } from "@/lib/laudo-pdf";
+import {
+  confiancaDoTrecho,
+  detectarTipoArquivo,
+  ocrFoto,
+  ocrPdfEscaneado,
+  type ControleOcr,
+  type OrigemLaudo,
+  type ProgressoOcr,
+} from "@/lib/laudo-ocr";
 import { buscarMarcador } from "@/lib/marcadores";
 
 type Decisao = "pendente" | "aceito" | "recusado";
@@ -23,12 +32,12 @@ type ItemConferencia = {
 };
 
 /**
- * Upload do PDF do laudo com conferência obrigatória item a item
- * (Fase 2 do relatório comparativo).
+ * Upload do laudo (PDF com texto, PDF escaneado ou foto) com
+ * conferência obrigatória item a item.
  *
- * - A extração roda neste navegador: o arquivo não vai para
- *   terceiros nem para IA externa, e não fica guardado — só nesta
- *   sessão de conferência (declarado na tela).
+ * - A extração e o OCR rodam neste navegador: o arquivo não vai
+ *   para terceiros nem para IA externa, e não fica guardado — só
+ *   nesta sessão de conferência (declarado na tela).
  * - Cada item aparece ao lado da linha do laudo, editável; só entra
  *   na análise o que ela aceitar, um a um.
  * - Não reconhecidos ficam listados para lançamento manual.
@@ -49,6 +58,9 @@ export default function UploadLaudo({
   aoCarregarLaudo: (meta: {
     arquivo_nome: string;
     arquivo_tamanho_bytes: number;
+    origem: OrigemLaudo;
+    paginas: number;
+    confianca_media: number | null;
     data_coleta_extraida: string | null;
     laboratorio_extraido: string | null;
     nao_reconhecidos: string[];
@@ -59,24 +71,75 @@ export default function UploadLaudo({
   const [arquivoNome, setArquivoNome] = useState<string | null>(null);
   const [laudo, setLaudo] = useState<LaudoExtraido | null>(null);
   const [itens, setItens] = useState<ItemConferencia[]>([]);
+  const [origem, setOrigem] = useState<OrigemLaudo | null>(null);
+  const [confiancaMedia, setConfiancaMedia] = useState<number | null>(null);
+  const [progresso, setProgresso] = useState<ProgressoOcr | null>(null);
+  const controleOcr = useRef<ControleOcr>({ cancelado: false });
 
   async function aoEscolherArquivo(arquivo: File | undefined) {
     if (!arquivo) return;
+    const tipo = detectarTipoArquivo(arquivo);
     setLendo(true);
     setErro(null);
     setLaudo(null);
     setItens([]);
+    setOrigem(null);
+    setConfiancaMedia(null);
+    setProgresso(null);
+    controleOcr.current = { cancelado: false };
     try {
-      const texto = await extrairTextoPdf(arquivo);
+      if (tipo === "outro") {
+        setArquivoNome(arquivo.name);
+        setErro(
+          "Este arquivo não é PDF nem foto (JPG, PNG ou WebP). Anexe o PDF do laudo ou uma foto legível dele, ou lance manualmente abaixo.",
+        );
+        return;
+      }
+      let texto: string;
+      let origemLida: OrigemLaudo;
+      let paginas = 1;
+      let confianca: number | null = null;
+      let palavras: { texto: string; confianca: number }[] = [];
+      if (tipo === "imagem") {
+        const ocr = await ocrFoto(arquivo, setProgresso, controleOcr.current);
+        texto = ocr.texto;
+        origemLida = "foto";
+        paginas = ocr.paginas;
+        confianca = ocr.confianca_media;
+        palavras = ocr.palavras;
+      } else {
+        texto = await extrairTextoPdf(arquivo);
+        origemLida = "pdf_texto";
+        if (texto.replace(/\s/g, "").length < 40) {
+          // PDF escaneado/foto dentro do PDF: OCR página a página.
+          const ocr = await ocrPdfEscaneado(
+            arquivo,
+            setProgresso,
+            controleOcr.current,
+          );
+          texto = ocr.texto;
+          origemLida = "pdf_escaneado";
+          paginas = ocr.paginas;
+          confianca = ocr.confianca_media;
+          palavras = ocr.palavras;
+        }
+      }
       if (texto.replace(/\s/g, "").length < 40) {
         setArquivoNome(arquivo.name);
         setErro(
-          "Não encontrei texto legível neste PDF — ele parece escaneado ou foto. Nesta fase lemos PDF com texto selecionável; lance os resultados manualmente abaixo, sem perder nada.",
+          "Não consegui ler texto legível neste arquivo — a foto pode estar torta, borrada ou com sombra. Tente outra foto, com boa luz, página inteira enquadrada e sem sombra, ou lance os resultados manualmente abaixo, sem perder nada.",
         );
         return;
       }
       const extraido = analisarTextoLaudo(texto);
+      if (palavras.length) {
+        for (const item of extraido.itens) {
+          item.confianca = confiancaDoTrecho(palavras, item.trecho);
+        }
+      }
       setArquivoNome(arquivo.name);
+      setOrigem(origemLida);
+      setConfiancaMedia(confianca);
       setLaudo(extraido);
       setItens(
         extraido.itens.map((item) => ({
@@ -91,6 +154,9 @@ export default function UploadLaudo({
       aoCarregarLaudo({
         arquivo_nome: arquivo.name,
         arquivo_tamanho_bytes: arquivo.size,
+        origem: origemLida,
+        paginas,
+        confianca_media: confianca,
         data_coleta_extraida: extraido.data_coleta,
         laboratorio_extraido: extraido.laboratorio,
         nao_reconhecidos: extraido.nao_reconhecidos,
@@ -99,10 +165,11 @@ export default function UploadLaudo({
       setErro(
         e instanceof Error
           ? e.message
-          : "Não foi possível ler este PDF. Confira o arquivo ou lance manualmente.",
+          : "Não foi possível ler este arquivo. Confira o arquivo ou lance manualmente.",
       );
     } finally {
       setLendo(false);
+      setProgresso(null);
     }
   }
 
@@ -163,26 +230,57 @@ export default function UploadLaudo({
 
   return (
     <section className="ficha-secao laudo-secao" aria-labelledby="laudo-titulo">
-      <h3 id="laudo-titulo">Anexar PDF do laudo — conferência item a item</h3>
+      <h3 id="laudo-titulo">Anexar laudo em PDF ou foto — conferência item a item</h3>
       <p className="form-dica">
         A leitura acontece <strong>neste navegador</strong>: o arquivo não é enviado a
         terceiros nem a IA externa e <strong>não fica guardado</strong> — vale só para
-        esta conferência. Cada item extraído aparece ao lado da linha do laudo;{" "}
-        <strong>nada entra na análise sem você aceitar, um a um</strong>. PDF escaneado
-        ou foto ainda não é lido: nesse caso, lance manualmente.
+        esta conferência. Vale <strong>PDF, PDF escaneado e foto</strong> (JPG, PNG ou
+        WebP) do laudo. Cada item extraído aparece ao lado da linha lida;{" "}
+        <strong>nada entra na análise sem você aceitar, um a um</strong>. Para a foto
+        ler bem: boa luz, página inteira enquadrada, sem sombra e sem inclinar.
       </p>
       <label className="botao-secundario laudo-botao">
         <FileUp size={16} aria-hidden />
-        {lendo ? "Lendo o PDF..." : "Escolher PDF do laudo"}
+        {lendo ? "Lendo o laudo..." : "Escolher PDF ou foto do laudo"}
         <input
           type="file"
-          accept="application/pdf,.pdf"
+          accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
           hidden
           disabled={lendo}
           onChange={(e) => void aoEscolherArquivo(e.target.files?.[0])}
         />
       </label>
       {arquivoNome && <p className="form-dica">Arquivo: {arquivoNome}</p>}
+      {lendo && progresso && (
+        <div className="laudo-progresso" role="status" aria-live="polite">
+          <p className="form-dica">
+            {progresso.etapa}
+            {progresso.totalPaginas > 1
+              ? ` — página ${progresso.pagina} de ${progresso.totalPaginas}`
+              : ""}{" "}
+            ({progresso.percentual}%). A leitura da foto acontece neste aparelho e pode
+            levar alguns segundos por página.
+          </p>
+          <div
+            className="laudo-progresso-barra"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progresso.percentual}
+          >
+            <span style={{ width: `${progresso.percentual}%` }} />
+          </div>
+          <button
+            type="button"
+            className="botao-secundario"
+            onClick={() => {
+              controleOcr.current.cancelado = true;
+            }}
+          >
+            <X size={16} aria-hidden /> Cancelar leitura
+          </button>
+        </div>
+      )}
       {erro && (
         <div className="aviso aviso-atencao" role="alert">
           <p>{erro}</p>
@@ -198,6 +296,11 @@ export default function UploadLaudo({
               ? ` Data da coleta lida no laudo: ${laudo.data_coleta.split("-").reverse().join("/")}${dataColetaAtual && dataColetaAtual !== laudo.data_coleta ? " — diferente da data preenchida acima, confira qual vale" : ""}.`
               : " Data da coleta não encontrada no laudo: preencha no campo acima."}
             {laudo.laboratorio ? ` Laboratório lido: ${laudo.laboratorio}.` : ""}
+            {origem === "foto"
+              ? ` Lido da foto neste navegador${confiancaMedia !== null ? `, confiança média da leitura ${confiancaMedia}%` : ""} — confira cada valor na foto, principalmente os avisados como baixa confiança.`
+              : origem === "pdf_escaneado"
+                ? ` PDF escaneado lido página a página neste navegador${confiancaMedia !== null ? `, confiança média da leitura ${confiancaMedia}%` : ""} — confira cada valor, principalmente os avisados como baixa confiança.`
+                : ""}
           </p>
 
           <ul className="laudo-itens">

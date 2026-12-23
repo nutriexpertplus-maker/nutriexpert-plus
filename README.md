@@ -153,16 +153,21 @@ Tudo nas contas da proprietária do sistema.
   comparabilidade e alertas prioritários por critério visível.
   Sem IA e sem SQL novo. Registro em
   `docs/comparativo-entre-coletas.md`.
-- **Upload do PDF do laudo com conferência** (Fase 2 do relatório
-  comparativo, aprovada em 23/12/2026): na etapa Exame da Nova
-  Análise, o PDF com texto é lido no navegador dela (sem IA externa,
-  sem enviar a terceiros, arquivo não guardado), os marcadores dos
+- **Upload do laudo em PDF ou foto com conferência** (Fase 2 do
+  relatório comparativo, aprovada em 23/12/2026; foto e PDF
+  escaneado por OCR local pedidos por ela no mesmo dia, depois de
+  testar um escaneado que não era lido): na etapa Exame da Nova
+  Análise, o PDF com texto é lido direto e foto/PDF escaneado por
+  OCR no navegador dela (tesseract.js em português + pdf.js,
+  Apache-2.0, servidos do próprio domínio em `/ocr`, sem IA
+  externa, sem enviar a terceiros, arquivo não guardado, progresso
+  e cancelamento, aviso de baixa confiança por item), os marcadores dos
   92 são reconhecidos por nome/sinônimos e cada item só entra se ela
   aceitar um a um, ao lado da linha do laudo, com avisos de unidade
   divergente, valor absurdo, referência diferente e duplicidade;
   não reconhecidos ficam listados para lançamento manual e a
   auditoria extraído × confirmado é gravada junto da análise.
-  Guardar o PDF no Storage privado está proposto em
+  Guardar o arquivo no Storage privado está proposto em
   `docs/sql/laudo-pdf-storage.sql`, sem executar. Registro em
   `docs/laudo-pdf-conferencia.md`.
 - **Relatório modelo editável com PDF** (Fase 3 do relatório

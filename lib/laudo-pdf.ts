@@ -1,6 +1,7 @@
 import { analisarNumero, avisoValorAbsurdo } from "@/lib/fase-b";
 import { MARCADORES, buscarMarcador, type Marcador } from "@/lib/marcadores";
 import { normalizar } from "@/lib/texto";
+import { LIMITE_CONFIANCA_BAIXA, type OrigemLaudo } from "@/lib/laudo-ocr";
 
 /**
  * Fase 2 do relatório comparativo: leitura do PDF do laudo com
@@ -12,9 +13,12 @@ import { normalizar } from "@/lib/texto";
  * - nada extraído entra na análise sem ela aceitar item a item;
  * - marcador não reconhecido nunca é chutado: vai para a lista de
  *   não reconhecidos, para lançamento manual;
- * - o PDF original não é guardado nesta fase (fica só na sessão de
- *   conferência); guardar no Supabase Storage privado é proposta
- *   registrada nos docs, aguardando aprovação dela.
+ * - foto e PDF escaneado são lidos por OCR local no navegador
+ *   (lib/laudo-ocr.ts), alimentando o mesmo parser e a mesma
+ *   conferência, com aviso de baixa confiança por item;
+ * - o arquivo original não é guardado nesta fase (fica só na
+ *   sessão de conferência); guardar no Supabase Storage privado é
+ *   proposta registrada nos docs, aguardando aprovação dela.
  */
 
 export type ItemExtraidoLaudo = {
@@ -30,6 +34,8 @@ export type ItemExtraidoLaudo = {
   unidade: string;
   /** Referência impressa no laudo, quando legível na mesma linha. */
   referencia_laudo: string | null;
+  /** Confiança do OCR neste item (0–100); null/ausente fora do OCR. */
+  confianca?: number | null;
 };
 
 export type LaudoExtraido = {
@@ -55,6 +61,12 @@ export type AuditoriaLaudoAnalise = {
   analise_id: string;
   arquivo_nome: string;
   arquivo_tamanho_bytes: number;
+  /** Como o texto foi obtido; ausente em auditorias antigas (PDF). */
+  origem?: OrigemLaudo;
+  /** Páginas lidas no OCR (foto = 1). */
+  paginas?: number;
+  /** Confiança média do OCR (0–100), quando houver. */
+  confianca_media?: number | null;
   confirmado_em: string;
   data_coleta_extraida: string | null;
   laboratorio_extraido: string | null;
@@ -105,7 +117,9 @@ const RE_QUALITATIVO =
 
 function unidadeNaLinha(resto: string): string | null {
   const restoNorm = normalizar(resto);
-  for (const unidade of UNIDADES_CONHECIDAS) {
+  // Da mais longa para a curta: mUI/L antes de UI/L, ng/mL antes de g/L.
+  const ordenadas = [...UNIDADES_CONHECIDAS].sort((a, b) => b.length - a.length);
+  for (const unidade of ordenadas) {
     if (restoNorm.includes(normalizar(unidade))) return unidade;
   }
   return null;
@@ -241,6 +255,15 @@ export function avisosItemExtraido(
   const marcador = buscarMarcador(item.marcador_id);
   if (!marcador) return [];
   const avisos: string[] = [];
+  if (
+    item.confianca !== null &&
+    item.confianca !== undefined &&
+    item.confianca < LIMITE_CONFIANCA_BAIXA
+  ) {
+    avisos.push(
+      `Leitura da foto com baixa confiança (${item.confianca}%): confira este valor dígito a dígito na foto antes de aceitar — foto torta, borrada ou com sombra pode trocar números.`,
+    );
+  }
   if (marcadoresJaLancados.includes(item.marcador_id)) {
     avisos.push(
       `${marcador.nome} já está lançado nesta análise: aceitar aqui não grava por cima — remova o lançamento anterior se quiser trocar pelo do laudo.`,
