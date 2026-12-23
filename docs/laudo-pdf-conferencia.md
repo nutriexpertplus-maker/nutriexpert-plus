@@ -27,17 +27,32 @@ Construído localmente, sem push/deploy neste passo.
    cache pelo navegador), para não pesar nas outras telas.
    Correções conservadoras de erros comuns de OCR só em unidades
    inequívocas (g/d1 → g/dL, ng/rnL → ng/mL, mUl/L → mUI/L);
-   número de resultado nunca é "corrigido" sozinho.
-3. O parser genérico reconhece marcadores dos 92 por nome/sinônimos,
-   com valor (vírgula decimal e ponto de milhar), unidade e
-   referência impressa quando estão na mesma linha; data da coleta e
+   número de resultado nunca é "corrigido" sozinho. A imagem passa
+   por pré-processamento local (escala maior, tons de cinza,
+   contraste pelos percentis da página e binarização leve; PDF
+   escaneado renderizado em escala 3,2) e o OCR roda em modo de
+   bloco uniforme preservando espaços entre colunas.
+3. O parser só aceita **linha de resultado**: marcador no início da
+   linha/estrutura, valor logo depois e unidade compatível colada
+   ao valor — ou conversão conhecida, declarada na conferência
+   (ex.: ferritina em µg/dL convertida para ng/mL). Menção em nota
+   interpretativa, texto corrido, linha de referência/intervalo/
+   trimestre/metodologia, faixa sem resultado, sigla curta sem
+   contexto (Ht/Hb sem hemograma por perto) e unidade
+   incompatível (ex.: hematócrito em ng/dL) são **descartadas com
+   motivo visível**, nunca viram item aceitável. Havendo várias
+   menções do mesmo marcador, fica a linha de resultado mais
+   completa e as outras aparecem como descartadas. Valor fora da
+   sanidade ampla entra só com alerta forte de conferência.
+   Estrutura em duas linhas (nome numa linha, valor/unidade na
+   seguinte) e colunas espaçadas são aceitas. Data da coleta e
    laboratório são sugeridos nos campos (sem sobrescrever o que ela
    já preencheu; divergência de data é avisada).
 4. Cada item aparece **ao lado da linha do laudo**, com valor e
    unidade editáveis e botões **Aceitar e lançar / Recusar**.
    Nada entra na análise sem ela aceitar, um a um.
-5. Avisos por item: unidade divergente da padrão (sem conversão
-   automática), valor absurdo, referência do laudo diferente da
+5. Avisos por item: conversão de unidade declarada com o valor
+   original, valor absurdo, referência do laudo diferente da
    cadastrada (vale a do laudo na coleta; a cadastrada não muda
    sozinha), duplicidade com marcador já lançado (aceitar bloqueado
    até remover o anterior — nunca grava por cima) e, no OCR,
@@ -46,7 +61,9 @@ Construído localmente, sem push/deploy neste passo.
    orienta foto boa: boa luz, página inteira enquadrada, sem
    sombra e sem inclinar.
 6. Linhas com cara de resultado que não casam com os 92 vão para
-   **Não reconhecidos**, listadas para lançamento manual. Nada é
+   **Não reconhecidos**, e as menções descartadas aparecem em
+   **Menções descartadas** com o motivo de cada uma — tudo listado
+   para lançamento manual se ela julgar que era resultado. Nada é
    chutado.
 7. DUM/menopausa continua obrigatório para mulher, como já era; a
    conferência final item a item e o relatório seguem iguais.
@@ -70,26 +87,35 @@ Construído localmente, sem push/deploy neste passo.
 
 ## Limites honestos
 
-- Parser genérico por linha: laudo com valor e referência em linhas
-  separadas, colunas muito quebradas ou fonte com codificação
+- Parser estrutural por linha: laudo com colunas muito quebradas,
+  ordem referência-antes-do-resultado ou fonte com codificação
   exótica pode reconhecer menos itens — o que não casa aparece em
-  Não reconhecidos ou simplesmente não aparece; a conferência e o
-  lançamento manual continuam sendo a rede de segurança. Ajuste por
-  laboratório entra quando ela testar com laudos reais dela.
+  Não reconhecidos/Menções descartadas ou simplesmente não
+  aparece; a conferência e o lançamento manual continuam sendo a
+  rede de segurança. A rigidez é proposital depois do teste real
+  dela em 23/12/2026, em que nota interpretativa e linha de
+  referência viraram falsos itens: preferimos perder um item para
+  o lançamento manual a apresentar número errado como resultado.
+  Ajuste por laboratório entra com os laudos reais dela.
 - OCR lê foto boa; foto torta, borrada, com sombra ou reflexo
   reconhece menos e pode trocar dígitos — por isso confiança por
   item, conferência obrigatória e lançamento manual continuam.
   PDF escaneado acima de 20 páginas lê as 20 primeiras.
-- Unidade divergente não é convertida automaticamente.
+- Unidade incompatível não entra; conversão só a conhecida e
+  declarada, com valor original visível.
 
 ## Testes
 
 `node scripts/testar-laudo-pdf.mjs` — laudos fictícios em texto e
 texto simulado de OCR de foto (erros comuns de unidade, confiança
 alta/baixa por trecho, tipo de arquivo): hemograma, lipídios,
-hormônio, vírgula decimal, ponto de milhar, unidade divergente,
-referência diferente, duplicado, valor absurdo, item desconhecido
-e data ausente. OCR real conferido localmente com imagem fictícia
+hormônio, vírgula decimal, ponto de milhar, conversão declarada,
+referência diferente, duplicado, valor absurdo, item desconhecido,
+data ausente, falsos positivos simulados do teste real dela (nota
+interpretativa e linha de trimestre/referência não viram item),
+laudo fictício completo estilo laboratório brasileiro com notas e
+referências por fase, sigla sem contexto, unidade incompatível,
+duplicidade preferindo a linha de resultado e colunas espaçadas. OCR real conferido localmente com imagem fictícia
 gerada (confiança 92%, texto exato). `tsc --noEmit` limpo, build de
 produção aprovado, rotas protegidas redirecionando sem sessão,
 nenhum dado real de paciente em teste, nenhum segredo no diff.

@@ -18,7 +18,10 @@ import {
 import BarraLeitura from "@/components/BarraLeitura";
 import LinhaCiclo from "@/components/LinhaCiclo";
 import UploadLaudo from "@/components/UploadLaudo";
-import type { ItemAuditoriaLaudo } from "@/lib/laudo-pdf";
+import type {
+  ItemAuditoriaLaudo,
+  MencaoDescartadaLaudo,
+} from "@/lib/laudo-pdf";
 import {
   calcularCiclo,
   ehSexoFeminino,
@@ -95,6 +98,7 @@ export default function FluxoNovaAnalise({
     data_coleta_extraida: string | null;
     laboratorio_extraido: string | null;
     nao_reconhecidos: string[];
+    descartados: MencaoDescartadaLaudo[];
   } | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);

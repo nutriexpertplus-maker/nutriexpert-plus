@@ -162,10 +162,14 @@ Tudo nas contas da proprietária do sistema.
   Apache-2.0, servidos do próprio domínio em `/ocr`, sem IA
   externa, sem enviar a terceiros, arquivo não guardado, progresso
   e cancelamento, aviso de baixa confiança por item), os marcadores dos
-  92 são reconhecidos por nome/sinônimos e cada item só entra se ela
-  aceitar um a um, ao lado da linha do laudo, com avisos de unidade
-  divergente, valor absurdo, referência diferente e duplicidade;
-  não reconhecidos ficam listados para lançamento manual e a
+  92 só são reconhecidos em linha de resultado (marcador no início,
+  valor logo depois e unidade compatível ou conversão conhecida
+  declarada; nota, referência/trimestre, sigla sem contexto e
+  unidade incompatível são descartados com motivo visível) e cada
+  item só entra se ela aceitar um a um, ao lado da linha do laudo,
+  com avisos de conversão, valor absurdo, referência diferente e
+  duplicidade; não reconhecidos e descartados ficam listados para
+  lançamento manual e a
   auditoria extraído × confirmado é gravada junto da análise.
   Guardar o arquivo no Storage privado está proposto em
   `docs/sql/laudo-pdf-storage.sql`, sem executar. Registro em

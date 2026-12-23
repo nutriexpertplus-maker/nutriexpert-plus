@@ -52,8 +52,8 @@ export function detectarTipoArquivo(arquivo: {
  */
 export function normalizarTextoOcr(texto: string): string {
   return texto
-    .replace(/\b(mg|ng|pg|ug|µg|mcg|g)\/d1\b/gi, "$1/dL")
-    .replace(/\b(mg|ng|pg|ug|µg|mcg)\/rnL\b/gi, "$1/mL")
+    .replace(/\b(mg|ng|pg|ug|µg|mcg|g)\/(?:d1|di|dI)\b/gi, "$1/dL")
+    .replace(/\b(mg|ng|pg|ug|µg|mcg)\/(?:rnL|mi|mI|rni)\b/gi, "$1/mL")
     .replace(/\b(mg|ng|pg)\/rnl\b/gi, "$1/mL")
     .replace(/\bmUl\/L\b/g, "mUI/L")
     .replace(/\bµUl\/mL\b/g, "µUI/mL")
@@ -107,7 +107,7 @@ const MAX_PAGINAS_PDF = 20;
 
 async function criarWorkerOcr(aoProgredir: AoProgredir, pagina: () => [number, number]) {
   const Tesseract = (await import("tesseract.js")).default;
-  return Tesseract.createWorker("por", undefined, {
+  const worker = await Tesseract.createWorker("por", undefined, {
     workerPath: "/ocr/worker.min.js",
     corePath: "/ocr",
     langPath: "/ocr/lang",
@@ -124,6 +124,15 @@ async function criarWorkerOcr(aoProgredir: AoProgredir, pagina: () => [number, n
       });
     },
   });
+  // Bloco uniforme + espaços entre colunas preservados: laudo é
+  // tabela (nome, valor, unidade, referência), não texto corrido.
+  await worker
+    .setParameters({
+      tessedit_pageseg_mode: Tesseract.PSM.SINGLE_BLOCK,
+      preserve_interword_spaces: "1",
+    })
+    .catch(() => undefined);
+  return worker;
 }
 
 function palavrasDaPagina(dados: {
@@ -144,18 +153,65 @@ function palavrasDaPagina(dados: {
   return palavras;
 }
 
+/**
+ * Pré-processamento leve para o OCR: tons de cinza, contraste
+ * esticado pelos percentis da própria página e binarização suave
+ * (empurra o muito escuro/claro, sem apagar o meio-tom de foto
+ * com sombra). Roda no canvas, no aparelho dela.
+ */
+function preprocessarCanvas(canvas: HTMLCanvasElement) {
+  const contexto = canvas.getContext("2d");
+  if (!contexto) return;
+  const imagem = contexto.getImageData(0, 0, canvas.width, canvas.height);
+  const dados = imagem.data;
+  const histograma = new Array<number>(256).fill(0);
+  const cinzas = new Uint8ClampedArray(canvas.width * canvas.height);
+  for (let i = 0, j = 0; i < dados.length; i += 4, j++) {
+    const cinza = Math.round(
+      0.299 * dados[i] + 0.587 * dados[i + 1] + 0.114 * dados[i + 2],
+    );
+    cinzas[j] = cinza;
+    histograma[cinza]++;
+  }
+  const total = cinzas.length;
+  let acumulado = 0;
+  let piso = 0;
+  let teto = 255;
+  for (let tom = 0; tom < 256; tom++) {
+    acumulado += histograma[tom];
+    if (acumulado <= total * 0.02) piso = tom;
+    if (acumulado <= total * 0.98) teto = tom;
+  }
+  const amplitude = Math.max(40, teto - piso);
+  for (let i = 0, j = 0; i < dados.length; i += 4, j++) {
+    let valor = ((cinzas[j] - piso) / amplitude) * 255;
+    valor = Math.min(255, Math.max(0, valor));
+    // Binarização leve: só os extremos viram preto/branco puro.
+    if (valor < 70) valor = Math.round(valor * 0.55);
+    else if (valor > 185) valor = Math.round(255 - (255 - valor) * 0.55);
+    dados[i] = valor;
+    dados[i + 1] = valor;
+    dados[i + 2] = valor;
+    dados[i + 3] = 255;
+  }
+  contexto.putImageData(imagem, 0, 0);
+}
+
 /** Prepara a foto num canvas: amplia foto pequena, limita a enorme. */
 async function canvasDaImagem(arquivo: File): Promise<HTMLCanvasElement> {
   const bitmap = await createImageBitmap(arquivo);
-  const larguraAlvo = Math.min(3000, Math.max(1800, bitmap.width));
-  const escala = larguraAlvo / bitmap.width;
+  const larguraAlvo = Math.min(3600, Math.max(2400, bitmap.width));
+  const escala = Math.min(3, larguraAlvo / bitmap.width);
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * escala);
   canvas.height = Math.round(bitmap.height * escala);
   const contexto = canvas.getContext("2d");
   if (!contexto) throw new Error("Não foi possível preparar a foto para leitura.");
+  contexto.imageSmoothingEnabled = true;
+  contexto.imageSmoothingQuality = "high";
   contexto.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
+  preprocessarCanvas(canvas);
   return canvas;
 }
 
@@ -216,13 +272,14 @@ export async function ocrPdfEscaneado(
         etapa: "Preparando a página",
       });
       const pagina = await documento.getPage(numero);
-      const viewport = pagina.getViewport({ scale: 2.5 });
+      const viewport = pagina.getViewport({ scale: 3.2 });
       const canvas = document.createElement("canvas");
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
       const contexto = canvas.getContext("2d");
       if (!contexto) throw new Error("Não foi possível preparar a página para leitura.");
       await pagina.render({ canvas, canvasContext: contexto, viewport }).promise;
+      preprocessarCanvas(canvas);
       if (controle.cancelado) throw new Error("Leitura cancelada.");
       const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
       textos.push(data.text ?? "");

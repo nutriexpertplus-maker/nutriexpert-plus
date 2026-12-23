@@ -10,6 +10,7 @@ import {
   type ItemAuditoriaLaudo,
   type ItemExtraidoLaudo,
   type LaudoExtraido,
+  type MencaoDescartadaLaudo,
 } from "@/lib/laudo-pdf";
 import {
   confiancaDoTrecho,
@@ -64,6 +65,7 @@ export default function UploadLaudo({
     data_coleta_extraida: string | null;
     laboratorio_extraido: string | null;
     nao_reconhecidos: string[];
+    descartados: MencaoDescartadaLaudo[];
   }) => void;
 }) {
   const [lendo, setLendo] = useState(false);
@@ -160,6 +162,7 @@ export default function UploadLaudo({
         data_coleta_extraida: extraido.data_coleta,
         laboratorio_extraido: extraido.laboratorio,
         nao_reconhecidos: extraido.nao_reconhecidos,
+        descartados: extraido.descartados,
       });
     } catch (e) {
       setErro(
@@ -214,6 +217,7 @@ export default function UploadLaudo({
       confirmado,
       decisao: aceitar ? (corrigido ? "aceito_corrigido" : "aceito") : "recusado",
       referencia_laudo: item.referencia_laudo,
+      observacoes: item.observacoes,
     });
     if (aceitar && confirmado) {
       aoAceitar({
@@ -412,6 +416,24 @@ export default function UploadLaudo({
               );
             })}
           </ul>
+
+          {laudo.descartados.length > 0 && (
+            <div className="laudo-nao-reconhecidos">
+              <h4>Menções descartadas ({laudo.descartados.length}) — não são resultado</h4>
+              <p className="form-dica">
+                Notas, faixas de referência, duplicidades e menções sem estrutura de
+                resultado não viraram item. Confira o motivo de cada uma; se alguma for
+                resultado de verdade, lance manualmente pela busca abaixo.
+              </p>
+              <ul className="ficha-lista">
+                {laudo.descartados.map((descartado, indice) => (
+                  <li key={`${indice}-${descartado.trecho}`}>
+                    <code>{descartado.trecho}</code> — {descartado.motivo}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {laudo.nao_reconhecidos.length > 0 && (
             <div className="laudo-nao-reconhecidos">
