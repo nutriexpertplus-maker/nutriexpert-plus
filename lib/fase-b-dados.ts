@@ -376,3 +376,30 @@ export async function salvarPlanoAlimentar(
   if (error) throw new Error(error.message);
   return data as Paciente;
 }
+
+/**
+ * Salva (ou limpa, com null) o rascunho da Nova Análise em
+ * pacientes.anamnese.rascunho_nova_analise — jsonb já existente,
+ * sem SQL novo. Relê antes para não apagar anamnese, ciclo,
+ * auditoria, relatório modelo nem plano alimentar. É o que permite
+ * continuar a conferência em outro aparelho, logada na mesma conta.
+ */
+export async function salvarRascunhoNovaAnalise(
+  pacienteId: string,
+  rascunho: import("@/lib/rascunho-analise").RascunhoNovaAnalise | null,
+): Promise<void> {
+  const atual = await buscarPaciente(pacienteId);
+  if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+  const { supabase } = await usuarioAtual();
+  const anamnese: Record<string, unknown> = { ...(atual.anamnese ?? {}) };
+  if (rascunho) {
+    anamnese.rascunho_nova_analise = rascunho;
+  } else {
+    delete anamnese.rascunho_nova_analise;
+  }
+  const { error } = await supabase
+    .from("pacientes")
+    .update({ anamnese, updated_at: new Date().toISOString() })
+    .eq("id", pacienteId);
+  if (error) throw new Error(error.message);
+}

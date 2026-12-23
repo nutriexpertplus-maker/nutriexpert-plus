@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -52,7 +52,26 @@ import {
   type Paciente,
   type ResultadoLancado,
 } from "@/lib/fase-b";
-import { criarAnaliseComResultados, excluirAnalise, listarPacientes } from "@/lib/fase-b-dados";
+import {
+  criarAnaliseComResultados,
+  excluirAnalise,
+  listarPacientes,
+  salvarRascunhoNovaAnalise,
+} from "@/lib/fase-b-dados";
+import {
+  carregarRascunhosDoNavegador,
+  descartarRascunho,
+  gravarRascunhosNoNavegador,
+  guardarRascunhoNaLista,
+  interpretarRascunho,
+  limparRascunhoAposGeracao,
+  mesclarRascunhos,
+  novoIdRascunho,
+  rascunhoTemConteudo,
+  resumoRascunho,
+  type ArmazenamentoRascunho,
+  type RascunhoNovaAnalise,
+} from "@/lib/rascunho-analise";
 import { MARCADORES, buscarMarcador, type Marcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
@@ -65,6 +84,24 @@ const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
 };
 
 type Etapa = 1 | 2 | 3 | 4;
+
+/** localStorage do navegador dela, no formato do módulo de rascunho. */
+const armazenamentoNavegador: ArmazenamentoRascunho = {
+  ler: (chave) => window.localStorage.getItem(chave),
+  gravar: (chave, valor) => window.localStorage.setItem(chave, valor),
+  remover: (chave) => window.localStorage.removeItem(chave),
+};
+
+function horaDoRascunho(iso: string): string {
+  const data = new Date(iso);
+  if (Number.isNaN(data.getTime())) return "";
+  return data.toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
 
 /**
  * Nova Análise em 3 passos (Serviços, Paciente, Exame) + conferência
@@ -224,17 +261,55 @@ export default function FluxoNovaAnalise({
   const [valorTexto, setValorTexto] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
+  // Rascunho persistente: o trabalho em andamento salva sozinho e
+  // pode continuar depois de recarregar/fechar (correção 23/12/2026).
+  const rascunhoIdRef = useRef(novoIdRascunho());
+  const [rascunhosDisponiveis, setRascunhosDisponiveis] = useState<
+    RascunhoNovaAnalise[]
+  >([]);
+  const [decisaoRascunhoPendente, setDecisaoRascunhoPendente] = useState(false);
+  const [rascunhosVerificados, setRascunhosVerificados] = useState(false);
+  const decisaoRascunhoTomadaRef = useRef(false);
+  const rascunhosDescartadosRef = useRef<Set<string>>(new Set());
+  const rascunhoEncerradoRef = useRef(false);
+  const pacienteRascunhoSupabaseRef = useRef<string | null>(null);
+  const [rascunhoSalvoEm, setRascunhoSalvoEm] = useState<string | null>(null);
+  const [rascunhoNoSupabase, setRascunhoNoSupabase] = useState(false);
 
   useEffect(() => {
+    // Rascunhos deste navegador aparecem na hora; os do Supabase
+    // (outro aparelho) entram quando a lista de pacientes chega.
+    const doNavegador = carregarRascunhosDoNavegador(armazenamentoNavegador);
+    if (doNavegador.length && !decisaoRascunhoTomadaRef.current) {
+      setRascunhosDisponiveis(doNavegador);
+      setDecisaoRascunhoPendente(true);
+    }
     let ativo = true;
     listarPacientes()
       .then((lista) => {
-        if (ativo) setPacientes(lista);
+        if (!ativo) return;
+        setPacientes(lista);
+        const doSupabase = lista
+          .map((pacienteDaLista) =>
+            interpretarRascunho(pacienteDaLista.anamnese?.rascunho_nova_analise),
+          )
+          .filter(
+            (rascunho) =>
+              rascunho !== null &&
+              !rascunhosDescartadosRef.current.has(rascunho.id) &&
+              rascunhoTemConteudo(rascunho),
+          );
+        if (doSupabase.length && !decisaoRascunhoTomadaRef.current) {
+          setRascunhosDisponiveis((atual) => mesclarRascunhos(atual, doSupabase));
+          setDecisaoRascunhoPendente(true);
+        }
+        setRascunhosVerificados(true);
       })
       .catch((e) => {
         if (!ativo) return;
         setErro(e instanceof Error ? e.message : "Não foi possível carregar os pacientes.");
         setPacientes([]);
+        setRascunhosVerificados(true);
       });
     return () => {
       ativo = false;
@@ -245,6 +320,214 @@ export default function FluxoNovaAnalise({
     () => (pacientes ?? []).find((p) => p.id === pacienteId) ?? null,
     [pacientes, pacienteId],
   );
+
+
+  /** Fotografia completa do trabalho em andamento, para o rascunho. */
+  function montarRascunhoAtual(): RascunhoNovaAnalise {
+    return {
+      versao: 1,
+      id: rascunhoIdRef.current,
+      pacienteId: pacienteId || null,
+      pacienteNome:
+        paciente?.nome ??
+        rascunhosDisponiveis.find((atual) => atual.id === rascunhoIdRef.current)
+          ?.pacienteNome ??
+        null,
+      etapa,
+      servicos,
+      coletaAtivaId,
+      coletas,
+      buscaMarcador,
+      marcadorEscolhidoId: marcadorEscolhido?.id ?? null,
+      valorTexto,
+      atualizado_em: new Date().toISOString(),
+    };
+  }
+  const montarRascunhoRef = useRef(montarRascunhoAtual);
+  montarRascunhoRef.current = montarRascunhoAtual;
+
+  // Salvamento automático contínuo: navegador rápido, Supabase em
+  // seguida quando há paciente. Pausa enquanto ela decide sobre um
+  // rascunho antigo (para não sobrescrever) e enquanto gera.
+  useEffect(() => {
+    if (
+      !rascunhosVerificados ||
+      decisaoRascunhoPendente ||
+      gerando ||
+      rascunhoEncerradoRef.current
+    )
+      return;
+    const rascunho = montarRascunhoRef.current();
+    if (!rascunhoTemConteudo(rascunho)) {
+      // Esvaziou tudo: o rascunho deste trabalho sai, sem fantasma.
+      const restantes = carregarRascunhosDoNavegador(armazenamentoNavegador).filter(
+        (atual) => atual.id !== rascunho.id,
+      );
+      gravarRascunhosNoNavegador(armazenamentoNavegador, restantes);
+      setRascunhoSalvoEm(null);
+      setRascunhoNoSupabase(false);
+      const pacienteAnterior = pacienteRascunhoSupabaseRef.current;
+      if (pacienteAnterior) {
+        pacienteRascunhoSupabaseRef.current = null;
+        void salvarRascunhoNovaAnalise(pacienteAnterior, null).catch(
+          () => undefined,
+        );
+      }
+      return;
+    }
+    const timerNavegador = window.setTimeout(() => {
+      gravarRascunhosNoNavegador(
+        armazenamentoNavegador,
+        guardarRascunhoNaLista(
+          carregarRascunhosDoNavegador(armazenamentoNavegador),
+          rascunho,
+        ),
+      );
+      setRascunhoSalvoEm(rascunho.atualizado_em);
+    }, 400);
+    let timerSupabase: number | undefined;
+    if (rascunho.pacienteId) {
+      const pacienteDoRascunho = rascunho.pacienteId;
+      timerSupabase = window.setTimeout(() => {
+        void (async () => {
+          try {
+            const anterior = pacienteRascunhoSupabaseRef.current;
+            if (anterior && anterior !== pacienteDoRascunho) {
+              // Trocou de paciente no meio: limpa o rascunho do anterior.
+              await salvarRascunhoNovaAnalise(anterior, null).catch(
+                () => undefined,
+              );
+            }
+            await salvarRascunhoNovaAnalise(pacienteDoRascunho, rascunho);
+            pacienteRascunhoSupabaseRef.current = pacienteDoRascunho;
+            setRascunhoNoSupabase(true);
+          } catch {
+            // Fica salvo neste navegador; a próxima alteração tenta de novo.
+            setRascunhoNoSupabase(false);
+          }
+        })();
+      }, 1600);
+    } else {
+      setRascunhoNoSupabase(false);
+    }
+    return () => {
+      window.clearTimeout(timerNavegador);
+      if (timerSupabase) window.clearTimeout(timerSupabase);
+    };
+  }, [
+    rascunhosVerificados,
+    decisaoRascunhoPendente,
+    gerando,
+    etapa,
+    servicos,
+    pacienteId,
+    paciente,
+    coletas,
+    coletaAtivaId,
+    buscaMarcador,
+    marcadorEscolhido,
+    valorTexto,
+  ]);
+
+  // Fechar/recarregar no meio da digitação: grava na hora no navegador.
+  useEffect(() => {
+    function aoSair() {
+      if (rascunhoEncerradoRef.current) return;
+      const rascunho = montarRascunhoRef.current();
+      if (!rascunhoTemConteudo(rascunho)) return;
+      gravarRascunhosNoNavegador(
+        armazenamentoNavegador,
+        guardarRascunhoNaLista(
+          carregarRascunhosDoNavegador(armazenamentoNavegador),
+          rascunho,
+        ),
+      );
+    }
+    window.addEventListener("beforeunload", aoSair);
+    return () => window.removeEventListener("beforeunload", aoSair);
+  }, []);
+
+  function continuarRascunho(rascunho: RascunhoNovaAnalise) {
+    decisaoRascunhoTomadaRef.current = true;
+    rascunhoIdRef.current = rascunho.id;
+    setServicos(
+      rascunho.servicos.filter((id) => SERVICOS_ANALISE.some((s) => s.id === id)),
+    );
+    setPacienteId(rascunho.pacienteId ?? "");
+    setColetas(rascunho.coletas);
+    setColetaAtivaId(
+      rascunho.coletas.some((coleta) => coleta.id === rascunho.coletaAtivaId)
+        ? rascunho.coletaAtivaId
+        : (rascunho.coletas[0]?.id ?? ""),
+    );
+    setBuscaMarcador(rascunho.buscaMarcador);
+    setMarcadorEscolhido(
+      rascunho.marcadorEscolhidoId
+        ? (buscarMarcador(rascunho.marcadorEscolhidoId) ?? null)
+        : null,
+    );
+    setValorTexto(rascunho.valorTexto);
+    const pacienteExiste =
+      !rascunho.pacienteId ||
+      pacientes === null ||
+      pacientes.some((p) => p.id === rascunho.pacienteId);
+    setEtapa(pacienteExiste ? rascunho.etapa : 2);
+    if (!pacienteExiste) {
+      setErro(
+        "O paciente deste rascunho não foi encontrado nos cadastros: escolha o paciente para continuar — as coletas e decisões foram mantidas.",
+      );
+    } else {
+      setErro(null);
+    }
+    setRascunhoSalvoEm(rascunho.atualizado_em);
+    setDecisaoRascunhoPendente(false);
+  }
+
+  async function apagarRascunhos(rascunhos: RascunhoNovaAnalise[]) {
+    for (const rascunho of rascunhos) {
+      rascunhosDescartadosRef.current.add(rascunho.id);
+      if (rascunho.pacienteId) {
+        await salvarRascunhoNovaAnalise(rascunho.pacienteId, null).catch(
+          () => undefined,
+        );
+      }
+    }
+    gravarRascunhosNoNavegador(
+      armazenamentoNavegador,
+      carregarRascunhosDoNavegador(armazenamentoNavegador).filter(
+        (atual) => !rascunhos.some((rascunho) => rascunho.id === atual.id),
+      ),
+    );
+  }
+
+  function descartarUmRascunho(rascunho: RascunhoNovaAnalise) {
+    const resumo = resumoRascunho(rascunho);
+    const confirmado = window.confirm(
+      `Descartar o rascunho${rascunho.pacienteNome ? ` de ${rascunho.pacienteNome}` : ""} (${resumo.coletas} coleta(s), ${resumo.resultados} resultado(s) lançado(s))? Isso apaga o trabalho salvo e não tem volta.`,
+    );
+    const restantes = descartarRascunho(rascunhosDisponiveis, rascunho.id, confirmado);
+    if (!confirmado) return;
+    void apagarRascunhos([rascunho]);
+    setRascunhosDisponiveis(restantes);
+    if (restantes.length === 0) {
+      decisaoRascunhoTomadaRef.current = true;
+      setDecisaoRascunhoPendente(false);
+    }
+  }
+
+  function comecarNovaAnalise() {
+    const confirmado = window.confirm(
+      "Começar uma nova análise apaga o(s) rascunho(s) salvo(s) acima, com as coletas e decisões guardadas. Quer apagar e começar do zero?",
+    );
+    if (!confirmado) return;
+    void apagarRascunhos(rascunhosDisponiveis);
+    decisaoRascunhoTomadaRef.current = true;
+    rascunhoIdRef.current = novoIdRascunho();
+    setRascunhosDisponiveis([]);
+    setDecisaoRascunhoPendente(false);
+    setRascunhoSalvoEm(null);
+    setRascunhoNoSupabase(false);
+  }
 
   const pacientesFiltrados = useMemo(() => {
     const termo = normalizar(buscaPaciente);
@@ -566,7 +849,23 @@ export default function FluxoNovaAnalise({
         criadas.push(analise.id);
         ultimaAnaliseId = analise.id;
       }
-      if (ultimaAnaliseId) router.push(`/analises/${ultimaAnaliseId}`);
+      if (ultimaAnaliseId) {
+        // Gerou com sucesso: o rascunho deste trabalho é limpo
+        // (navegador e Supabase). Se gerar falhar, ele fica
+        // preservado para tentar de novo sem refazer a conferência.
+        rascunhoEncerradoRef.current = true;
+        gravarRascunhosNoNavegador(
+          armazenamentoNavegador,
+          limparRascunhoAposGeracao(
+            carregarRascunhosDoNavegador(armazenamentoNavegador),
+            rascunhoIdRef.current,
+            true,
+          ),
+        );
+        await salvarRascunhoNovaAnalise(paciente.id, null).catch(() => undefined);
+        pacienteRascunhoSupabaseRef.current = null;
+        router.push(`/analises/${ultimaAnaliseId}`);
+      }
     } catch (e) {
       // Não deixa lote pela metade: apaga as análises já criadas.
       for (const id of criadas) {
@@ -609,6 +908,72 @@ export default function FluxoNovaAnalise({
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">
           <p>{erro}</p>
+        </div>
+      )}
+
+      {rascunhoSalvoEm && !decisaoRascunhoPendente && (
+        <p className="nota-honesta" role="status">
+          <strong>Rascunho salvo às {horaDoRascunho(rascunhoSalvoEm)}</strong>
+          {rascunhoNoSupabase
+            ? " — neste navegador e no seu Supabase."
+            : pacienteId
+              ? " — neste navegador (o Supabase é tentado de novo na próxima alteração)."
+              : " — neste navegador; escolha o paciente para salvar também no seu Supabase."}{" "}
+          Pode recarregar ou fechar e continuar depois, de onde parou. O arquivo
+          original do laudo não fica guardado; os itens já lidos e as suas
+          decisões, sim.
+        </p>
+      )}
+
+      {decisaoRascunhoPendente && rascunhosDisponiveis.length > 0 && (
+        <div className="aviso aviso-atencao" role="alert">
+          <p>
+            <strong>Você tem trabalho salvo de uma Nova Análise anterior.</strong>{" "}
+            Nada foi apagado: continue exatamente de onde parou ou comece uma
+            nova — apagar só acontece se você confirmar. O arquivo original do
+            laudo não ficou guardado; os itens já lidos e as suas decisões, sim.
+          </p>
+          <ul className="ficha-lista">
+            {rascunhosDisponiveis.map((rascunho) => {
+              const resumo = resumoRascunho(rascunho);
+              return (
+                <li key={rascunho.id}>
+                  <strong>
+                    {rascunho.pacienteNome ?? "Paciente ainda não escolhido"}
+                  </strong>{" "}
+                  · rascunho salvo às {horaDoRascunho(rascunho.atualizado_em)} ·{" "}
+                  {resumo.coletas} coleta(s) · {resumo.resultados} resultado(s)
+                  lançado(s)
+                  {resumo.pendentes
+                    ? ` · ${resumo.pendentes} item(ns) aguardando decisão`
+                    : ""}{" "}
+                  <span className="card-acoes-botoes">
+                    <button
+                      type="button"
+                      className="botao-primario"
+                      onClick={() => continuarRascunho(rascunho)}
+                    >
+                      Continuar de onde parei
+                    </button>
+                    <button
+                      type="button"
+                      className="botao-secundario"
+                      onClick={() => descartarUmRascunho(rascunho)}
+                    >
+                      Descartar rascunho
+                    </button>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <button
+            type="button"
+            className="botao-secundario"
+            onClick={comecarNovaAnalise}
+          >
+            Começar nova análise
+          </button>
         </div>
       )}
 

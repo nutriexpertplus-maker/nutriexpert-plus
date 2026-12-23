@@ -185,6 +185,18 @@ Tudo nas contas da proprietária do sistema.
   Guardar o arquivo no Storage privado está proposto em
   `docs/sql/laudo-pdf-storage.sql`, sem executar. Registro em
   `docs/laudo-pdf-conferencia.md`.
+- **Rascunho persistente da Nova Análise** (correção de 23/12/2026,
+  depois de ela aceitar 5 coletas, recarregar e nada estar salvo):
+  o estado completo (serviços, paciente, coletas, itens
+  aceitos/recusados/editados, DUM/menopausa, lançamento manual)
+  salva sozinho no navegador dela e, com paciente selecionado,
+  também no Supabase dela em
+  `pacientes.anamnese.rascunho_nova_analise`, sem SQL novo, com
+  indicador "Rascunho salvo às HH:MM". Ao voltar, oferece continuar
+  exatamente de onde parou ou começar nova, sem apagar sem
+  confirmação; gerar com sucesso limpa o rascunho, falhar preserva.
+  Arquivo original continua não guardado. Registro em
+  `docs/rascunho-nova-analise.md`.
 - **Relatório modelo editável com PDF** (Fase 3 do relatório
   comparativo, aprovada em 23/12/2026): na tela da análise, modelo
   no formato dos relatórios de exemplo dela gerado por regras sobre
