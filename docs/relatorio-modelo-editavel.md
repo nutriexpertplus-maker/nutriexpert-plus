@@ -14,21 +14,21 @@ Na tela da análise (`/analises/[id]`), abaixo do relatório da coleta:
 1. **Cabeçalho** — nome/frase/contato configuráveis, paciente,
    contexto (idade/sexo/menopausa quando registrados), período
    analisado (esta coleta e as anteriores), serviços e emissão.
-2. **Alertas prioritários** — cada alerta cita o **critério visível**
+2. **Resumo clínico e principais alertas** — abre com o resumo do período (nº de coletas e de marcadores confirmados; ausência numa coleta é "—", nunca valor inventado) e depois os alertas — cada alerta cita o **critério visível**
    que o gerou: piora na direção desejável com última coleta fora da
    faixa/quartil oposto, valor fora da faixa laboratorial, fora da
    faixa funcional definida por ela, ou problema de comparabilidade
    (laboratório/unidade diferentes, salto). Sem critério, sem frase.
-3. **Tabela evolutiva marcador × datas por sistema** — todos os
+3. **Evolução laboratorial comparativa marcador × datas por sistema** — todos os
    marcadores confirmados do período (repetidos e de uma coleta só),
    referência rotulada (funcional só onde ela definiu com fonte;
    impressa "a confirmar"), posição/quartil em cada data, fase do
    ciclo nos cabeçalhos, tendência melhorou/piorou/estável e razões
    calculadas por data sem meta inventada. **Números travados**:
    a tabela vem dos dados e não é editável.
-4. **Análise integrada** — anamnese resumida e saúde da mulher
+4. **Análise integrada: exames e anamnese** — anamnese resumida e saúde da mulher
    cruzadas com queixas, contagem de tendências e razões.
-5. **Pontos para alinhar com a equipe médica** — fora da faixa
+5. **Pontos prioritários para conduta e encaminhamento** — fora da faixa
    laboratorial, tendência em piora e medicamentos em uso, sem
    sugerir ajuste de prescrição.
 6. **Sugestões de suplementação para avaliação dela** — ativos e
@@ -107,3 +107,11 @@ nenhum segredo no diff.
 - Direções de quartil seguem sugestão aguardando revisão; faixas
   funcionais seguem 91 de 92 pendentes de decisão com fonte.
 - IA opcional (Fase 4) continua decisão separada, não construída.
+
+Atualização 23/12/2026: títulos e ordem aproximados da inspiração do
+relatório que ela trouxe (resumo clínico e principais alertas, evolução
+laboratorial comparativa, análise integrada, pontos prioritários,
+suplementação, plano, reavaliação e assinatura), em síntese própria,
+sem copiar texto e sem inventar alvo ou dose. A estrutura já cobria a
+inspiração; o ajuste foi nomeação, numeração das seções e o resumo de
+abertura do período.

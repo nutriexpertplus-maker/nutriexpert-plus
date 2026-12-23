@@ -17,11 +17,13 @@ import {
 } from "lucide-react";
 import BarraLeitura from "@/components/BarraLeitura";
 import LinhaCiclo from "@/components/LinhaCiclo";
-import UploadLaudo from "@/components/UploadLaudo";
-import type {
-  ItemAuditoriaLaudo,
-  MencaoDescartadaLaudo,
-} from "@/lib/laudo-pdf";
+import UploadLaudo, { ConferenciaLaudo, type AnexoAnalisado } from "@/components/UploadLaudo";
+import {
+  agruparColetasPorData,
+  dataDoNomeArquivo,
+  novaColetaManual,
+  type ColetaTrabalho,
+} from "@/lib/laudo-lote";
 import {
   calcularCiclo,
   ehSexoFeminino,
@@ -44,7 +46,7 @@ import {
   type Paciente,
   type ResultadoLancado,
 } from "@/lib/fase-b";
-import { criarAnaliseComResultados, listarPacientes } from "@/lib/fase-b-dados";
+import { criarAnaliseComResultados, excluirAnalise, listarPacientes } from "@/lib/fase-b-dados";
 import { MARCADORES, buscarMarcador, type Marcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
@@ -80,26 +82,13 @@ export default function FluxoNovaAnalise({
   const [pacienteId, setPacienteId] = useState(pacienteInicialId ?? "");
   const [buscaPaciente, setBuscaPaciente] = useState("");
   const [cadastrando, setCadastrando] = useState(false);
-  const [dataColeta, setDataColeta] = useState("");
-  const [situacaoCiclo, setSituacaoCiclo] = useState<SituacaoCiclo | "">("");
-  const [dum, setDum] = useState("");
-  const [laboratorio, setLaboratorio] = useState("");
+  const [coletas, setColetas] = useState<ColetaTrabalho[]>([
+    novaColetaManual("manual-1"),
+  ]);
+  const [coletaAtivaId, setColetaAtivaId] = useState("manual-1");
   const [buscaMarcador, setBuscaMarcador] = useState("");
   const [marcadorEscolhido, setMarcadorEscolhido] = useState<Marcador | null>(null);
   const [valorTexto, setValorTexto] = useState("");
-  const [resultados, setResultados] = useState<ResultadoLancado[]>([]);
-  const [auditoriaItens, setAuditoriaItens] = useState<ItemAuditoriaLaudo[]>([]);
-  const [laudoMeta, setLaudoMeta] = useState<{
-    arquivo_nome: string;
-    arquivo_tamanho_bytes: number;
-    origem: "pdf_texto" | "pdf_escaneado" | "foto";
-    paginas: number;
-    confianca_media: number | null;
-    data_coleta_extraida: string | null;
-    laboratorio_extraido: string | null;
-    nao_reconhecidos: string[];
-    descartados: MencaoDescartadaLaudo[];
-  } | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
 
@@ -154,11 +143,56 @@ export default function FluxoNovaAnalise({
 
   function selecionarPaciente(p: Paciente) {
     setPacienteId(p.id);
-    setDum("");
     // Se a anamnese completa já diz menopausa, a caixinha nasce
-    // marcada — ela pode trocar antes de concluir.
+    // marcada em cada coleta — ela pode trocar antes de concluir.
     const situacaoAnamnese = p.anamnese?.completa?.respostas?.situacao_ciclo;
-    setSituacaoCiclo(situacaoAnamnese === "Menopausa" ? "menopausa" : "");
+    if (situacaoAnamnese === "Menopausa") {
+      setColetas((atual) =>
+        atual.map((c) =>
+          c.situacaoCiclo ? c : { ...c, situacaoCiclo: "menopausa" as SituacaoCiclo },
+        ),
+      );
+    }
+  }
+
+  function atualizarColeta(id: string, mudanca: Partial<ColetaTrabalho>) {
+    setColetas((atual) =>
+      atual.map((c) => (c.id === id ? { ...c, ...mudanca } : c)),
+    );
+  }
+
+  function adicionarAnexos(anexos: AnexoAnalisado[]) {
+    const situacaoPadrao: SituacaoCiclo | "" =
+      paciente?.anamnese?.completa?.respostas?.situacao_ciclo === "Menopausa"
+        ? "menopausa"
+        : "";
+    const novas: ColetaTrabalho[] = anexos.map((anexo, indice) => ({
+      id: `anexo-${Date.now()}-${indice}`,
+      titulo: anexo.arquivoNome,
+      origem: "anexo",
+      dataColeta:
+        anexo.laudo.data_coleta ?? dataDoNomeArquivo(anexo.arquivoNome) ?? "",
+      laboratorio: anexo.laudo.laboratorio ?? "",
+      situacaoCiclo: situacaoPadrao,
+      dum: "",
+      resultados: [],
+      conferencia: anexo.conferencia,
+      auditoriaItens: [],
+      laudos: [anexo.meta],
+    }));
+    setColetas((atual) => {
+      const manualVazia = atual.filter(
+        (c) =>
+          c.origem === "manual" &&
+          c.resultados.length === 0 &&
+          !c.dataColeta &&
+          !c.laboratorio,
+      );
+      const restantes = atual.filter((c) => !manualVazia.includes(c));
+      return [...restantes, ...novas];
+    });
+    if (novas[0]) setColetaAtivaId(novas[0].id);
+    setErro(null);
   }
 
   function alternarServico(id: string) {
@@ -174,121 +208,178 @@ export default function FluxoNovaAnalise({
     setErro(null);
   }
 
+  const coletaAtiva =
+    coletas.find((c) => c.id === coletaAtivaId) ?? coletas[0] ?? null;
+  const totalResultados = coletas.reduce((total, c) => total + c.resultados.length, 0);
+  const pendentesConferencia = coletas.reduce(
+    (total, c) => total + c.conferencia.filter((i) => i.decisao === "pendente").length,
+    0,
+  );
+  const exigeCiclo = Boolean(paciente) && !ehSexoMasculino(paciente?.sexo);
+
+  function erroCicloDaColeta(coleta: ColetaTrabalho): string | null {
+    if (!paciente || coleta.resultados.length === 0) return null;
+    return validarContextoCiclo({
+      sexo: paciente.sexo,
+      situacao: coleta.situacaoCiclo,
+      dum: coleta.dum,
+      dataColeta: coleta.dataColeta,
+    });
+  }
+
+  function contextoPreviaDaColeta(coleta: ColetaTrabalho) {
+    if (!exigeCiclo || !coleta.situacaoCiclo || erroCicloDaColeta(coleta)) return null;
+    return montarContextoCiclo({
+      analiseId: "previsao",
+      situacao: coleta.situacaoCiclo,
+      dum: coleta.dum,
+      dataColeta: coleta.dataColeta,
+    });
+  }
+
+  const coletasComErroCiclo = coletas.filter((c) => erroCicloDaColeta(c));
+  const agrupadas = agruparColetasPorData(coletas);
+  const conflitos = agrupadas.flatMap((g) => g.conflitos);
+  const coletasSemData = coletas.filter(
+    (c) => c.resultados.length > 0 && !c.dataColeta,
+  );
+
   function adicionarResultado() {
-    if (!marcadorEscolhido) return;
-    if (resultados.some((r) => r.marcador_id === marcadorEscolhido.id)) {
+    if (!marcadorEscolhido || !coletaAtiva) return;
+    if (coletaAtiva.resultados.some((r) => r.marcador_id === marcadorEscolhido.id)) {
       setErro(
-        `${marcadorEscolhido.nome} já foi lançado nesta análise. Remova o lançamento anterior na lista para trocar o valor.`,
+        `${marcadorEscolhido.nome} já foi lançado nesta coleta. Remova o lançamento anterior na lista para trocar o valor.`,
       );
       return;
     }
+    let resultado: ResultadoLancado;
     if (marcadorEscolhido.tipo_resultado === "quantitativo") {
       if (valorNumero === null) {
         setErro("Digite o valor do resultado, usando vírgula para decimal (ex.: 4,5).");
         return;
       }
-      setResultados((atual) => [
-        ...atual,
-        {
-          marcador_id: marcadorEscolhido.id,
-          valor: valorNumero,
-          valor_texto: null,
-          unidade: marcadorEscolhido.unidade_padrao,
-        },
-      ]);
+      resultado = {
+        marcador_id: marcadorEscolhido.id,
+        valor: valorNumero,
+        valor_texto: null,
+        unidade: marcadorEscolhido.unidade_padrao,
+      };
     } else {
       if (!valorTexto.trim()) {
         setErro("Digite o resultado qualitativo como está no laudo (ex.: Negativo).");
         return;
       }
-      setResultados((atual) => [
-        ...atual,
-        {
-          marcador_id: marcadorEscolhido.id,
-          valor: null,
-          valor_texto: valorTexto.trim(),
-          unidade: marcadorEscolhido.unidade_padrao,
-        },
-      ]);
+      resultado = {
+        marcador_id: marcadorEscolhido.id,
+        valor: null,
+        valor_texto: valorTexto.trim(),
+        unidade: marcadorEscolhido.unidade_padrao,
+      };
     }
+    atualizarColeta(coletaAtiva.id, {
+      resultados: [...coletaAtiva.resultados, resultado],
+    });
     setMarcadorEscolhido(null);
     setBuscaMarcador("");
     setValorTexto("");
     setErro(null);
   }
 
-  const exigeCiclo = Boolean(paciente) && !ehSexoMasculino(paciente?.sexo);
-  const erroCiclo = paciente
-    ? validarContextoCiclo({
-        sexo: paciente.sexo,
-        situacao: situacaoCiclo,
-        dum,
-        dataColeta,
-      })
-    : null;
-  const calculoCiclo =
-    situacaoCiclo === "dum" && dum && dataColeta ? calcularCiclo(dum, dataColeta) : null;
-  const contextoCicloPrevia =
-    exigeCiclo && situacaoCiclo && !erroCiclo
-      ? montarContextoCiclo({
-          analiseId: "previsao",
-          situacao: situacaoCiclo,
-          dum,
-          dataColeta,
-        })
-      : null;
-
   async function gerarRelatorio() {
     if (!paciente) return;
-    if (erroCiclo) {
-      setErro(erroCiclo);
+    if (coletasComErroCiclo.length) {
+      setErro(
+        `Confira o ciclo menstrual em: ${coletasComErroCiclo.map((c) => c.titulo).join("; ")}.`,
+      );
+      setEtapa(3);
+      return;
+    }
+    if (conflitos.length) {
+      setErro(conflitos.join(" "));
+      setEtapa(3);
+      return;
+    }
+    if (pendentesConferencia > 0) {
+      setErro(
+        `Ainda há ${pendentesConferencia} item(ns) de anexo aguardando sua decisão. Aceite ou recuse cada um antes de gerar.`,
+      );
       setEtapa(3);
       return;
     }
     setGerando(true);
     setErro(null);
+    const criadas: string[] = [];
     try {
-      const itens = resultados
-        .map((resultado) => {
-          const marcador = buscarMarcador(resultado.marcador_id);
-          return marcador
-            ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCicloPrevia) }
+      let ultimaAnaliseId: string | null = null;
+      for (const grupo of agrupadas) {
+        const contextoPrevia =
+          exigeCiclo && grupo.situacaoCiclo
+            ? montarContextoCiclo({
+                analiseId: "previsao",
+                situacao: grupo.situacaoCiclo,
+                dum: grupo.dum,
+                dataColeta: grupo.dataColeta ?? "",
+              })
             : null;
-        })
-        .filter((item) => item !== null);
-      const texto = gerarTextoRelatorio({
-        paciente,
-        servicos,
-        dataColeta: dataColeta || null,
-        laboratorio: laboratorio.trim() || null,
-        itens,
-        contextoCiclo: contextoCicloPrevia,
-      });
-      const analise = await criarAnaliseComResultados({
-        pacienteId: paciente.id,
-        dataColeta: dataColeta || null,
-        laboratorio: laboratorio.trim() || null,
-        servicos,
-        relatorioTexto: texto,
-        resultados,
-        contextoCiclo:
-          exigeCiclo && situacaoCiclo ? { situacao: situacaoCiclo, dum } : null,
-        auditoriaLaudo:
-          laudoMeta && auditoriaItens.length
-            ? {
-                ...laudoMeta,
-                itens: auditoriaItens,
-                observacao:
-                  laudoMeta.origem === "foto"
-                    ? "Foto do laudo lida por OCR neste navegador e conferida item a item; arquivo original não guardado nesta fase."
-                    : laudoMeta.origem === "pdf_escaneado"
-                      ? "PDF escaneado lido por OCR neste navegador, página a página, e conferido item a item; arquivo original não guardado nesta fase."
-                      : "PDF lido no navegador e conferido item a item; arquivo original não guardado nesta fase.",
-              }
-            : null,
-      });
-      router.push(`/analises/${analise.id}`);
+        const itens = grupo.resultados
+          .map((resultado) => {
+            const marcador = buscarMarcador(resultado.marcador_id);
+            return marcador
+              ? {
+                  marcador,
+                  resultado,
+                  leitura: lerResultado(marcador, resultado, contextoPrevia),
+                }
+              : null;
+          })
+          .filter((item) => item !== null);
+        const texto = gerarTextoRelatorio({
+          paciente,
+          servicos,
+          dataColeta: grupo.dataColeta,
+          laboratorio: grupo.laboratorio,
+          itens,
+          contextoCiclo: contextoPrevia,
+        });
+        const analise = await criarAnaliseComResultados({
+          pacienteId: paciente.id,
+          dataColeta: grupo.dataColeta,
+          laboratorio: grupo.laboratorio,
+          servicos,
+          relatorioTexto: texto,
+          resultados: grupo.resultados,
+          contextoCiclo:
+            exigeCiclo && grupo.situacaoCiclo
+              ? { situacao: grupo.situacaoCiclo, dum: grupo.dum }
+              : null,
+          auditoriasLaudo: grupo.laudos.map((meta) => ({
+            arquivo_nome: meta.arquivo_nome,
+            arquivo_tamanho_bytes: meta.arquivo_tamanho_bytes,
+            origem: meta.origem,
+            paginas: meta.paginas,
+            confianca_media: meta.confianca_media,
+            data_coleta_extraida: meta.data_coleta_extraida,
+            laboratorio_extraido: meta.laboratorio_extraido,
+            nao_reconhecidos: meta.nao_reconhecidos,
+            descartados: meta.descartados,
+            itens: grupo.auditoriaItens,
+            observacao:
+              meta.origem === "foto"
+                ? "Foto do laudo lida por OCR neste navegador e conferida item a item; arquivo original não guardado nesta fase."
+                : meta.origem === "pdf_escaneado"
+                  ? "PDF escaneado lido por OCR neste navegador, página a página, e conferido item a item; arquivo original não guardado nesta fase."
+                  : "PDF lido no navegador e conferido item a item; arquivo original não guardado nesta fase.",
+          })),
+        });
+        criadas.push(analise.id);
+        ultimaAnaliseId = analise.id;
+      }
+      if (ultimaAnaliseId) router.push(`/analises/${ultimaAnaliseId}`);
     } catch (e) {
+      // Não deixa lote pela metade: apaga as análises já criadas.
+      for (const id of criadas) {
+        await excluirAnalise(id).catch(() => undefined);
+      }
       setErro(
         e instanceof Error
           ? `Não foi possível gerar o relatório: ${e.message}`
@@ -306,8 +397,8 @@ export default function FluxoNovaAnalise({
         <div>
           <h1 id="nova-analise-fluxo-titulo">Nova Análise / Protocolo</h1>
           <p>
-            Serviços, paciente com anamnese e exame lançado marcador a marcador — com
-            conferência item a item antes de gerar o relatório.
+            Serviços, paciente com anamnese e exames de várias datas — anexe tudo,
+            confira item a item e só então gere o relatório comparativo.
           </p>
         </div>
         <ol className="passos" aria-label="Etapas">
@@ -481,130 +572,357 @@ export default function FluxoNovaAnalise({
 
       {etapa === 3 && paciente && (
         <>
-          <h2>Exame de {paciente.nome}</h2>
+          <h2>Exames de {paciente.nome}</h2>
           <p className="descricao">
-            Lance só o resultado de cada marcador. A barrinha mostra na hora onde o valor
-            cai; marcador sem faixa funcional definida aparece como pendente, sem inventar.
+            Anexe todos os exames, de datas diferentes, e só analise depois de terminar de
+            anexar. Cada exame vira uma coleta com data e laboratório editáveis, ciclo
+            menstrual próprio e conferência item a item. Também dá para lançar à mão, na
+            coleta selecionada.
           </p>
-          <div className="form-grade">
-            <label className="filtro">
-              <span>Data da coleta</span>
-              <input
-                type="date"
-                value={dataColeta}
-                onChange={(e) => setDataColeta(e.target.value)}
-              />
-            </label>
-            <label className="filtro">
-              <span>Laboratório</span>
-              <input
-                type="text"
-                value={laboratorio}
-                onChange={(e) => setLaboratorio(e.target.value)}
-                placeholder="Nome do laboratório do laudo"
-              />
-            </label>
-          </div>
 
-          {exigeCiclo && (
-            <section className="ficha-secao ciclo-secao" aria-labelledby="ciclo-titulo">
-              <h3 id="ciclo-titulo">
-                Ciclo menstrual — obrigatório
-                {ehSexoFeminino(paciente.sexo) ? "" : " (sexo não informado no cadastro)"}
-              </h3>
-              <p className="form-dica">
-                Para ler os hormônios femininos na fase certa do ciclo, informe a data da
-                última menstruação (DUM) — cruzada com a data da coleta, ela diz o dia e a
-                fase (menstrual 1–5, folicular 6–13, ovulatória ≈14, lútea 15–28) — ou
-                marque que ela já fez menopausa.
-              </p>
-              <div className="ciclo-opcoes" role="radiogroup" aria-label="Situação do ciclo">
-                <label className="ciclo-opcao">
-                  <input
-                    type="radio"
-                    name="situacao-ciclo"
-                    checked={situacaoCiclo === "dum"}
-                    onChange={() => setSituacaoCiclo("dum")}
-                  />
-                  <span>
-                    <strong>Informar a DUM</strong> — data da última menstruação
+          <UploadLaudo aoAnalisarAnexos={adicionarAnexos} />
+
+          {coletas.map((coleta, indiceColeta) => {
+            const erroCiclo = erroCicloDaColeta(coleta);
+            const contextoPrevia = contextoPreviaDaColeta(coleta);
+            const calculo =
+              coleta.situacaoCiclo === "dum" && coleta.dum && coleta.dataColeta
+                ? calcularCiclo(coleta.dum, coleta.dataColeta)
+                : null;
+            const pendentes = coleta.conferencia.filter(
+              (i) => i.decisao === "pendente",
+            ).length;
+            return (
+              <section
+                key={coleta.id}
+                className="ficha-secao coleta-secao"
+                aria-labelledby={`coleta-titulo-${coleta.id}`}
+              >
+                <div className="meus-cabecalho">
+                  <div>
+                    <h3 id={`coleta-titulo-${coleta.id}`}>
+                      Coleta {indiceColeta + 1} — {coleta.titulo}
+                    </h3>
+                    <p className="form-dica">
+                      {coleta.origem === "anexo"
+                        ? `${coleta.laudos.map((l) => `${l.itens_reconhecidos} item(ns) reconhecido(s)`).join(" · ")}${pendentes ? ` · ${pendentes} aguardando decisão` : ""} · ${coleta.resultados.length} lançado(s)`
+                        : `${coleta.resultados.length} resultado(s) lançado(s) à mão`}
+                    </p>
+                  </div>
+                  <span className="card-acoes-botoes">
+                    <button
+                      type="button"
+                      className="botao-secundario"
+                      aria-pressed={coletaAtiva?.id === coleta.id}
+                      onClick={() => setColetaAtivaId(coleta.id)}
+                    >
+                      {coletaAtiva?.id === coleta.id
+                        ? "Coleta selecionada p/ lançamento manual"
+                        : "Lançar manual nesta coleta"}
+                    </button>
+                    {coletas.length > 1 && (
+                      <button
+                        type="button"
+                        className="botao-icone botao-icone-perigo"
+                        aria-label={`Remover coleta ${coleta.titulo}`}
+                        onClick={() => {
+                          setColetas((atual) =>
+                            atual.filter((c) => c.id !== coleta.id),
+                          );
+                          if (coletaAtivaId === coleta.id) {
+                            setColetaAtivaId(
+                              coletas.find((c) => c.id !== coleta.id)?.id ?? "",
+                            );
+                          }
+                        }}
+                      >
+                        <Trash2 size={16} aria-hidden />
+                      </button>
+                    )}
                   </span>
-                </label>
-                {situacaoCiclo === "dum" && (
-                  <label className="filtro ciclo-dum">
-                    <span>Data da última menstruação (DUM) *</span>
+                </div>
+
+                <div className="form-grade">
+                  <label className="filtro">
+                    <span>Data da coleta *</span>
                     <input
                       type="date"
-                      value={dum}
-                      max={dataColeta || undefined}
-                      onChange={(e) => setDum(e.target.value)}
-                      required
+                      value={coleta.dataColeta}
+                      onChange={(e) =>
+                        atualizarColeta(coleta.id, { dataColeta: e.target.value })
+                      }
                     />
                   </label>
-                )}
-                <label className="ciclo-opcao">
-                  <input
-                    type="checkbox"
-                    checked={situacaoCiclo === "menopausa"}
-                    onChange={(e) => setSituacaoCiclo(e.target.checked ? "menopausa" : "")}
-                  />
-                  <span>
-                    <strong>Já fez menopausa</strong> — hormônios lidos sem fase do ciclo
-                  </span>
-                </label>
-                <label className="ciclo-opcao">
-                  <input
-                    type="radio"
-                    name="situacao-ciclo"
-                    checked={situacaoCiclo === "nao_aplica"}
-                    onChange={() => setSituacaoCiclo("nao_aplica")}
-                  />
-                  <span>
-                    <strong>Não se aplica</strong> — só para casos como histerectomia; fica
-                    registrado na análise
-                  </span>
-                </label>
-              </div>
-              {calculoCiclo && !erroCiclo && (
-                <p className="form-dica">
-                  Coleta no <strong>dia {calculoCiclo.diaCiclo} do ciclo</strong>
-                  {calculoCiclo.fase
-                    ? `, fase ${calculoCiclo.fase.rotulo.toLowerCase()} (${calculoCiclo.fase.dias.toLowerCase()}).`
-                    : ", acima dos 28 dias do ciclo médio — sem fase atribuída."}
-                </p>
-              )}
-              {contextoCicloPrevia && <LinhaCiclo contexto={contextoCicloPrevia} />}
-              {erroCiclo && (
-                <div className="aviso aviso-atencao" role="alert">
-                  <p>{erroCiclo}</p>
+                  <label className="filtro">
+                    <span>Laboratório</span>
+                    <input
+                      type="text"
+                      value={coleta.laboratorio}
+                      onChange={(e) =>
+                        atualizarColeta(coleta.id, { laboratorio: e.target.value })
+                      }
+                      placeholder="Nome do laboratório do laudo"
+                    />
+                  </label>
                 </div>
-              )}
-            </section>
-          )}
+                {!coleta.dataColeta && coleta.resultados.length > 0 && (
+                  <div className="aviso aviso-atencao" role="alert">
+                    <p>
+                      Data da coleta não detectada neste exame: preencha acima para ele
+                      entrar na comparação entre datas.
+                    </p>
+                  </div>
+                )}
 
-          <UploadLaudo
-            marcadoresJaLancados={resultados.map((r) => r.marcador_id)}
-            dataColetaAtual={dataColeta}
-            aoAceitar={(resultado) =>
-              setResultados((atual) =>
-                atual.some((r) => r.marcador_id === resultado.marcador_id)
-                  ? atual
-                  : [...atual, resultado],
-              )
-            }
-            aoRegistrarAuditoria={(item) =>
-              setAuditoriaItens((atual) => [
-                ...atual.filter((a) => a.marcador_id !== item.marcador_id),
-                item,
-              ])
-            }
-            aoSugerirColeta={(data, lab) => {
-              if (data && !dataColeta) setDataColeta(data);
-              if (lab && !laboratorio) setLaboratorio(lab);
-            }}
-            aoCarregarLaudo={setLaudoMeta}
-          />
+                {exigeCiclo && (
+                  <div className="ciclo-secao">
+                    <h4>
+                      Ciclo menstrual desta coleta — obrigatório
+                      {ehSexoFeminino(paciente.sexo)
+                        ? ""
+                        : " (sexo não informado no cadastro)"}
+                    </h4>
+                    <p className="form-dica">
+                      DUM cruzada com a data desta coleta diz o dia e a fase (menstrual
+                      1–5, folicular 6–13, ovulatória ≈14, lútea 15–28), ou marque
+                      menopausa. Anexar não é bloqueado; concluir sem a marcação, sim.
+                    </p>
+                    <div
+                      className="ciclo-opcoes"
+                      role="radiogroup"
+                      aria-label={`Situação do ciclo da coleta ${indiceColeta + 1}`}
+                    >
+                      <label className="ciclo-opcao">
+                        <input
+                          type="radio"
+                          name={`situacao-ciclo-${coleta.id}`}
+                          checked={coleta.situacaoCiclo === "dum"}
+                          onChange={() =>
+                            atualizarColeta(coleta.id, { situacaoCiclo: "dum" })
+                          }
+                        />
+                        <span>
+                          <strong>Informar a DUM</strong> — data da última menstruação
+                        </span>
+                      </label>
+                      {coleta.situacaoCiclo === "dum" && (
+                        <label className="filtro ciclo-dum">
+                          <span>Data da última menstruação (DUM) *</span>
+                          <input
+                            type="date"
+                            value={coleta.dum}
+                            max={coleta.dataColeta || undefined}
+                            onChange={(e) =>
+                              atualizarColeta(coleta.id, { dum: e.target.value })
+                            }
+                            required
+                          />
+                        </label>
+                      )}
+                      <label className="ciclo-opcao">
+                        <input
+                          type="checkbox"
+                          checked={coleta.situacaoCiclo === "menopausa"}
+                          onChange={(e) =>
+                            atualizarColeta(coleta.id, {
+                              situacaoCiclo: e.target.checked ? "menopausa" : "",
+                            })
+                          }
+                        />
+                        <span>
+                          <strong>Já fez menopausa</strong> — hormônios lidos sem fase
+                          do ciclo
+                        </span>
+                      </label>
+                      <label className="ciclo-opcao">
+                        <input
+                          type="radio"
+                          name={`situacao-ciclo-${coleta.id}`}
+                          checked={coleta.situacaoCiclo === "nao_aplica"}
+                          onChange={() =>
+                            atualizarColeta(coleta.id, {
+                              situacaoCiclo: "nao_aplica",
+                            })
+                          }
+                        />
+                        <span>
+                          <strong>Não se aplica</strong> — só para casos como
+                          histerectomia; fica registrado
+                        </span>
+                      </label>
+                    </div>
+                    {calculo && !erroCiclo && (
+                      <p className="form-dica">
+                        Coleta no <strong>dia {calculo.diaCiclo} do ciclo</strong>
+                        {calculo.fase
+                          ? `, fase ${calculo.fase.rotulo.toLowerCase()} (${calculo.fase.dias.toLowerCase()}).`
+                          : ", acima dos 28 dias do ciclo médio — sem fase atribuída."}
+                      </p>
+                    )}
+                    {contextoPrevia && <LinhaCiclo contexto={contextoPrevia} />}
+                    {erroCiclo && coleta.resultados.length > 0 && (
+                      <div className="aviso aviso-atencao" role="alert">
+                        <p>{erroCiclo}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
 
+                {coleta.conferencia.length > 0 && (
+                  <ConferenciaLaudo
+                    conferencia={coleta.conferencia}
+                    marcadoresJaLancados={coleta.resultados.map((r) => r.marcador_id)}
+                    aoAtualizar={(conferencia) =>
+                      atualizarColeta(coleta.id, { conferencia })
+                    }
+                    aoAceitar={(resultado) =>
+                      atualizarColeta(coleta.id, {
+                        resultados: coleta.resultados.some(
+                          (r) => r.marcador_id === resultado.marcador_id,
+                        )
+                          ? coleta.resultados
+                          : [...coleta.resultados, resultado],
+                      })
+                    }
+                    aoRegistrarAuditoria={(item) =>
+                      atualizarColeta(coleta.id, {
+                        auditoriaItens: [
+                          ...coleta.auditoriaItens.filter(
+                            (a) => a.marcador_id !== item.marcador_id,
+                          ),
+                          item,
+                        ],
+                      })
+                    }
+                  />
+                )}
+
+                {coleta.laudos.map((meta) => (
+                  <div key={meta.arquivo_nome}>
+                    {meta.descartados.length > 0 && (
+                      <div className="laudo-nao-reconhecidos">
+                        <h4>
+                          Menções descartadas ({meta.descartados.length}) — não são
+                          resultado
+                        </h4>
+                        <p className="form-dica">
+                          Notas, faixas de referência e duplicidades não viraram item.
+                          Se alguma for resultado de verdade, lance manualmente nesta
+                          coleta.
+                        </p>
+                        <ul className="ficha-lista">
+                          {meta.descartados.map((descartado, indice) => (
+                            <li key={`${indice}-${descartado.trecho}`}>
+                              <code>{descartado.trecho}</code> — {descartado.motivo}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {meta.nao_reconhecidos.length > 0 && (
+                      <div className="laudo-nao-reconhecidos">
+                        <h4>
+                          Não reconhecidos ({meta.nao_reconhecidos.length}) — lance
+                          manualmente
+                        </h4>
+                        <p className="form-dica">
+                          Linhas com cara de resultado que não casaram com os 92
+                          marcadores. Nada foi chutado.
+                        </p>
+                        <ul className="ficha-lista">
+                          {meta.nao_reconhecidos.map((linha, indice) => (
+                            <li key={`${indice}-${linha}`}>
+                              <code>{linha}</code>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                <h4>Resultados lançados nesta coleta ({coleta.resultados.length})</h4>
+                {coleta.resultados.length === 0 ? (
+                  <p className="descricao">
+                    Nenhum resultado lançado ainda nesta coleta.
+                  </p>
+                ) : (
+                  <ul className="ficha-lista historico-lista">
+                    {coleta.resultados.map((resultado) => {
+                      const marcador = buscarMarcador(resultado.marcador_id);
+                      if (!marcador) return null;
+                      const leitura = lerResultado(marcador, resultado, contextoPrevia);
+                      return (
+                        <li key={resultado.marcador_id}>
+                          <span>
+                            <strong>{marcador.nome}:</strong>{" "}
+                            {resultado.valor !== null
+                              ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
+                              : resultado.valor_texto}{" "}
+                            <span className="composicao-nota">· {leitura.titulo}</span>
+                            {leitura.rotuloQuartil && (
+                              <span className="composicao-nota">
+                                {" "}
+                                · {leitura.rotuloQuartil}
+                              </span>
+                            )}
+                          </span>
+                          <button
+                            type="button"
+                            className="botao-icone botao-icone-perigo"
+                            aria-label={`Remover ${marcador.nome} desta coleta`}
+                            onClick={() =>
+                              atualizarColeta(coleta.id, {
+                                resultados: coleta.resultados.filter(
+                                  (r) => r.marcador_id !== resultado.marcador_id,
+                                ),
+                              })
+                            }
+                          >
+                            <Trash2 size={16} aria-hidden />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
+
+          <div className="painel-rodape">
+            <span>
+              {coletas.length} coleta(s) · {totalResultados} resultado(s) lançado(s)
+              {pendentesConferencia
+                ? ` · ${pendentesConferencia} item(ns) aguardando decisão`
+                : ""}
+            </span>
+            <button
+              type="button"
+              className="botao-secundario"
+              onClick={() => {
+                const id = `manual-${Date.now()}`;
+                setColetas((atual) => [
+                  ...atual,
+                  novaColetaManual(
+                    id,
+                    paciente.anamnese?.completa?.respostas?.situacao_ciclo ===
+                      "Menopausa"
+                      ? "menopausa"
+                      : "",
+                  ),
+                ]);
+                setColetaAtivaId(id);
+              }}
+            >
+              <Plus size={16} aria-hidden /> Nova coleta manual
+            </button>
+          </div>
+
+          <h3 className="meus-secao-titulo">
+            Lançamento manual
+            {coletaAtiva ? ` — na coleta “${coletaAtiva.titulo}”` : ""}
+          </h3>
           <div className="lancamento">
             <label className="filtro lancamento-busca">
               <span>Buscar marcador (nome ou sinônimo)</span>
@@ -685,55 +1003,11 @@ export default function FluxoNovaAnalise({
                   </div>
                 )}
                 {valorNumero !== null && (
-                  <BarraLeitura marcador={marcadorEscolhido} valor={valorNumero} contextoCiclo={contextoCicloPrevia} />
+                  <BarraLeitura marcador={marcadorEscolhido} valor={valorNumero} contextoCiclo={coletaAtiva ? contextoPreviaDaColeta(coletaAtiva) : null} />
                 )}
               </div>
             )}
           </div>
-
-          <h3 className="meus-secao-titulo">
-            Resultados lançados ({resultados.length})
-          </h3>
-          {resultados.length === 0 ? (
-            <p className="descricao">
-              Nenhum resultado lançado ainda. Busque o primeiro marcador acima — por
-              exemplo, Vitamina D.
-            </p>
-          ) : (
-            <ul className="ficha-lista historico-lista">
-              {resultados.map((resultado) => {
-                const marcador = buscarMarcador(resultado.marcador_id);
-                if (!marcador) return null;
-                const leitura = lerResultado(marcador, resultado, contextoCicloPrevia);
-                return (
-                  <li key={resultado.marcador_id}>
-                    <span>
-                      <strong>{marcador.nome}:</strong>{" "}
-                      {resultado.valor !== null
-                        ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
-                        : resultado.valor_texto}{" "}
-                      <span className="composicao-nota">· {leitura.titulo}</span>
-                      {leitura.rotuloQuartil && (
-                        <span className="composicao-nota"> · {leitura.rotuloQuartil}</span>
-                      )}
-                    </span>
-                    <button
-                      type="button"
-                      className="botao-icone botao-icone-perigo"
-                      aria-label={`Remover ${marcador.nome}`}
-                      onClick={() =>
-                        setResultados((atual) =>
-                          atual.filter((r) => r.marcador_id !== resultado.marcador_id),
-                        )
-                      }
-                    >
-                      <Trash2 size={16} aria-hidden />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
 
           <div className="painel-rodape">
             <button type="button" className="botao-secundario" onClick={() => setEtapa(2)}>
@@ -742,13 +1016,35 @@ export default function FluxoNovaAnalise({
             <button
               type="button"
               className="botao-primario"
-              disabled={resultados.length === 0 || Boolean(erroCiclo)}
-              title={erroCiclo ?? undefined}
+              disabled={
+                totalResultados === 0 ||
+                coletasComErroCiclo.length > 0 ||
+                conflitos.length > 0 ||
+                pendentesConferencia > 0
+              }
+              title={
+                pendentesConferencia
+                  ? "Aceite ou recuse cada item dos anexos antes de conferir"
+                  : coletasComErroCiclo.length
+                    ? "Confira DUM/menopausa em cada coleta com resultado"
+                    : conflitos[0]
+              }
               onClick={() => setEtapa(4)}
             >
               Conferir antes de gerar <ArrowRight size={17} aria-hidden />
             </button>
           </div>
+          {pendentesConferencia > 0 && (
+            <p className="nota-honesta">
+              Faltam {pendentesConferencia} decisão(ões) nos itens dos anexos. Nada é
+              analisado antes de você aceitar ou recusar cada um.
+            </p>
+          )}
+          {conflitos.map((conflito) => (
+            <div key={conflito} className="aviso aviso-atencao" role="alert">
+              <p>{conflito}</p>
+            </div>
+          ))}
         </>
       )}
 
@@ -756,86 +1052,107 @@ export default function FluxoNovaAnalise({
         <>
           <h2>Conferência item a item</h2>
           <p className="descricao">
-            Confira cada resultado lançado para <strong>{paciente.nome}</strong>
-            {dataColeta ? `, coleta em ${dataColeta.split("-").reverse().join("/")}` : ""}
-            {laboratorio ? `, laboratório ${laboratorio}` : ""}. Nada é analisado nem
-            salvo sem a sua confirmação — é esta conferência que evita perder exame em
-            silêncio.
+            Confira cada coleta de <strong>{paciente.nome}</strong>: serão salvas{" "}
+            {agrupadas.length} análise(s), uma por data, alimentando o comparativo e o
+            relatório modelo. Nada é salvo sem a sua confirmação.
           </p>
           <p className="descricao">
             Serviços: {servicos.map(rotuloServico).join("; ") || "nenhum marcado"}.
           </p>
-          {contextoCicloPrevia && (
-            <section className="ficha-secao ciclo-secao" aria-label="Ciclo menstrual da análise">
-              <h3>Ciclo menstrual</h3>
-              <LinhaCiclo contexto={contextoCicloPrevia} />
-              <button
-                type="button"
-                className="botao-secundario"
-                onClick={() => setEtapa(3)}
-              >
-                Corrigir DUM / menopausa
-              </button>
-            </section>
+          {coletasSemData.length > 0 && (
+            <div className="aviso aviso-atencao" role="alert">
+              <p>
+                Coleta(s) sem data: {coletasSemData.map((c) => c.titulo).join("; ")}.
+                Sem data ela não entra na comparação entre datas — volte e preencha se
+                souber.
+              </p>
+            </div>
           )}
-          <ul className="ficha-lista historico-lista">
-            {resultados.map((resultado) => {
-              const marcador = buscarMarcador(resultado.marcador_id);
-              if (!marcador) return null;
-              const leitura = lerResultado(marcador, resultado, contextoCicloPrevia);
-              return (
-                <li key={resultado.marcador_id}>
-                  <span>
-                    <strong>{marcador.nome}</strong> ({marcador.grupo}):{" "}
-                    {resultado.valor !== null
-                      ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
-                      : resultado.valor_texto}
-                    <span className="composicao-nota"> · {leitura.titulo}</span>
-                  </span>
-                  <button
-                    type="button"
-                    className="botao-secundario"
-                    onClick={() => setEtapa(3)}
-                  >
-                    <Pill size={15} aria-hidden /> Editar no lançamento
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          {(() => {
+          {agrupadas.map((grupo) => {
+            const contextoPrevia =
+              exigeCiclo && grupo.situacaoCiclo
+                ? montarContextoCiclo({
+                    analiseId: "previsao",
+                    situacao: grupo.situacaoCiclo,
+                    dum: grupo.dum,
+                    dataColeta: grupo.dataColeta ?? "",
+                  })
+                : null;
             const razoes = calcularRazoes(
-              resultados,
+              grupo.resultados,
               (id) => buscarMarcador(id)?.unidade_padrao ?? "",
             );
-            return razoes.length > 0 ? (
-              <section className="ficha-secao" aria-label="Razões calculadas">
-                <h3>Razões calculadas da mesma coleta</h3>
-                <ul className="ficha-lista">
-                  {razoes.map((razao) => (
-                    <li key={razao.definicao.id}>{razao.texto}</li>
-                  ))}
+            return (
+              <section
+                key={`${grupo.dataColeta ?? "sem-data"}-${grupo.titulos.join("|")}`}
+                className="ficha-secao coleta-secao"
+              >
+                <h3>
+                  Coleta{" "}
+                  {grupo.dataColeta
+                    ? `em ${grupo.dataColeta.split("-").reverse().join("/")}`
+                    : "sem data"}
+                  {grupo.laboratorio ? ` · ${grupo.laboratorio}` : ""}
+                </h3>
+                <p className="form-dica">{grupo.titulos.join(" · ")}</p>
+                {contextoPrevia && <LinhaCiclo contexto={contextoPrevia} />}
+                <ul className="ficha-lista historico-lista">
+                  {grupo.resultados.map((resultado) => {
+                    const marcador = buscarMarcador(resultado.marcador_id);
+                    if (!marcador) return null;
+                    const leitura = lerResultado(marcador, resultado, contextoPrevia);
+                    return (
+                      <li key={resultado.marcador_id}>
+                        <span>
+                          <strong>{marcador.nome}</strong> ({marcador.grupo}):{" "}
+                          {resultado.valor !== null
+                            ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
+                            : resultado.valor_texto}
+                          <span className="composicao-nota"> · {leitura.titulo}</span>
+                        </span>
+                        <button
+                          type="button"
+                          className="botao-secundario"
+                          onClick={() => setEtapa(3)}
+                        >
+                          <Pill size={15} aria-hidden /> Editar no lançamento
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
+                {razoes.length > 0 && (
+                  <>
+                    <h4>Razões calculadas desta coleta</h4>
+                    <ul className="ficha-lista">
+                      {razoes.map((razao) => (
+                        <li key={razao.definicao.id}>{razao.texto}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </section>
-            ) : null;
-          })()}
+            );
+          })}
           <div className="painel-rodape">
             <button type="button" className="botao-secundario" onClick={() => setEtapa(3)}>
-              <ArrowLeft size={16} aria-hidden /> Voltar: Exame
+              <ArrowLeft size={16} aria-hidden /> Voltar: Exames
             </button>
             <button
               type="button"
               className="botao-primario"
-              disabled={gerando || resultados.length === 0}
+              disabled={gerando || totalResultados === 0}
               onClick={() => void gerarRelatorio()}
             >
-              {gerando ? "Gerando relatório..." : "Confirmar e gerar relatório"}
+              {gerando
+                ? "Salvando coletas e gerando relatório..."
+                : `Confirmar e gerar relatório (${agrupadas.length} coleta(s))`}
             </button>
           </div>
           <p className="nota-honesta">
             O relatório nasce como rascunho editável por você, cruzando os resultados com
-            a anamnese. Sugestões de ativos e protocolos são para a sua avaliação — nunca
-            prescrição automática.
+            a anamnese e comparando as datas. Sugestões de ativos e protocolos são para a
+            sua avaliação — nunca prescrição automática.
           </p>
         </>
       )}

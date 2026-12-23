@@ -135,8 +135,8 @@ export async function criarAnaliseComResultados(params: {
   resultados: ResultadoLancado[];
   /** DUM/menopausa/não se aplica da análise (obrigatório p/ mulher). */
   contextoCiclo?: { situacao: SituacaoCiclo; dum: string } | null;
-  /** Auditoria do PDF do laudo (extraído × confirmado), sem o id ainda. */
-  auditoriaLaudo?: Omit<AuditoriaLaudoAnalise, "analise_id" | "confirmado_em"> | null;
+  /** Auditorias dos anexos desta coleta (extraído × confirmado). */
+  auditoriasLaudo?: Omit<AuditoriaLaudoAnalise, "analise_id" | "confirmado_em">[];
 }): Promise<Analise> {
   const { supabase, user } = await usuarioAtual();
   const { data: analise, error: erroAnalise } = await supabase
@@ -171,7 +171,7 @@ export async function criarAnaliseComResultados(params: {
     }
   }
 
-  if (params.contextoCiclo || params.auditoriaLaudo) {
+  if (params.contextoCiclo || params.auditoriasLaudo?.length) {
     // A tabela analises não tem coluna jsonb: o contexto do ciclo
     // (DUM, dia, fase ou menopausa) e a auditoria do laudo
     // (extraído × confirmado) ficam no jsonb já existente
@@ -194,16 +194,19 @@ export async function criarAnaliseComResultados(params: {
         );
         anamnese.ciclos_analises = [...anteriores, contexto];
       }
-      if (params.auditoriaLaudo) {
-        const auditoria: AuditoriaLaudoAnalise = {
-          ...params.auditoriaLaudo,
-          analise_id: analiseId,
-          confirmado_em: new Date().toISOString(),
-        };
+      if (params.auditoriasLaudo?.length) {
+        const agora = new Date().toISOString();
+        const novas: AuditoriaLaudoAnalise[] = params.auditoriasLaudo.map(
+          (auditoria) => ({
+            ...auditoria,
+            analise_id: analiseId,
+            confirmado_em: agora,
+          }),
+        );
         const anteriores = (atual.anamnese?.auditorias_laudo ?? []).filter(
           (a) => a.analise_id !== analiseId,
         );
-        anamnese.auditorias_laudo = [...anteriores, auditoria];
+        anamnese.auditorias_laudo = [...anteriores, ...novas];
       }
       const { error: erroExtras } = await supabase
         .from("pacientes")

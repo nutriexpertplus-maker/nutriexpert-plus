@@ -12,7 +12,7 @@ mkdirSync(`${destino}/data`, { recursive: true });
 cpSync(`${raiz}data/marcadores.json`, `${destino}/data/marcadores.json`);
 
 const ts = createRequire(import.meta.url)("typescript");
-for (const nome of ["texto", "quartis", "marcadores", "anamnese", "paciente-area", "ciclo", "fase-b", "laudo-ocr", "laudo-pdf"]) {
+for (const nome of ["texto", "quartis", "marcadores", "anamnese", "paciente-area", "ciclo", "fase-b", "laudo-ocr", "laudo-pdf", "laudo-lote"]) {
   const fonte = readFileSync(`${raiz}lib/${nome}.ts`, "utf8");
   const saida = ts.transpileModule(fonte, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
@@ -235,6 +235,84 @@ conferir("descritor entre nome e valor não quebra a leitura",
     descritores.itens[0].valor === 38 &&
     descritores.itens[1].valor === 2.4,
   JSON.stringify(descritores.itens));
+
+
+// Bloco de exame dos laudos reais dela, simulado sem dado de paciente:
+// título, material/método e Resultado algumas linhas depois; perfil
+// lipídico com valor na coluna da esquerda; hemograma pontilhado com
+// unidade perdida no OCR; data de coleta com ano de dois dígitos.
+const bloco = analisarTextoLaudo(`
+CREATININA
+Material Sangue Valores de Referência:
+Método Cálculo
+Homem (Adulto) : De 0,7 a 1,3 mg/dL
+Mulher (Adulto) : De 0,5 a 1,1 mg/dL
+Resultado: 0,90 mg/dL Recém-Nascido : De 0,3 a 1,0 mg/dL
+Coleta: 10/06/26 08:00
+25-HIDROXIVITAMINA D
+(DATA DA COLETA : 10/06/2026) COLETA DE AMOSTRA NÃO REALIZADA PELO LABORATÓRIO
+MÉTODO: QUIMIOLUMINESCÊNCIA
+à RESULTADO: 38,0 ng/mL
+VALORES DE REFERÊNCIA:
+DEFICIENTE : INFERIOR A 20 ng/mL
+HEMOGLOBINA GLICOSILADA
+Material: Sangue Total
+Método: HPLC
+RESULTADO......cccc os HbAIC: 5,7 %
+GME ( Glicemia média estimada ) Resultado : 117 mg/dl
+PERFIL LIPÍDICO
+Colesterol total Valores de Referência:
+De 2 a 19 anos:
+188 mg/dL Desejável inferior a 190 mg/dL
+HDL - Colesterol Valores de Referência:
+Adultos acima de 20 anos: Superior a 40 mg/dL
+55 mg/dL Crianças e adolescentes.: Superior a 45 mg/dL
+ERITROGRAMA Homens Mulheres
+Hemácias.....ccocccssseoto 4,60 milh/mm³ 4,50 - 5,90 4,00 - 5,00
+Hemoglobina.......ccc... 13,4 g 14,0 - 18,0 12,0 - 15,5
+Hematócrito;.evseciestest. 40,1 $ 42 - 52 36 - 46
+Segmentados......vers.re? 58 3.944 40 - 75
+Plaquetas...............: 265.000 /mn³ 150.000 - 450.000
+`);
+const blocoPorId = Object.fromEntries(bloco.itens.map((i) => [i.marcador_id, i]));
+conferir("bloco: creatinina depois das referências", blocoPorId["creatinina"]?.valor === 0.9, JSON.stringify(Object.keys(blocoPorId)));
+conferir("bloco: vitamina D com lixo antes de RESULTADO", blocoPorId["vitamina-d3-25-hidroxi"]?.valor === 38);
+conferir("bloco: HbA1c pontilhado", blocoPorId["hemoglobina-glicada-a1c"]?.valor === 5.7);
+conferir("bloco: glicemia média estimada", blocoPorId["glicose-estimada-media"]?.valor === 117);
+conferir("lipídico: colesterol total na coluna da esquerda", blocoPorId["colesterol-total"]?.valor === 188);
+conferir("lipídico: HDL na coluna da esquerda", blocoPorId["hdl-colesterol"]?.valor === 55);
+conferir("hemograma pontilhado: hemácias milh/mm³", blocoPorId["hemacias"]?.valor === 4.6);
+conferir("hemograma pontilhado: hemoglobina unidade inferida declarada",
+  blocoPorId["hemoglobina"]?.valor === 13.4 &&
+    blocoPorId["hemoglobina"]?.observacoes?.some((o) => o.includes("assumida a padrão")));
+conferir("hemograma pontilhado: hematócrito $ vira % inferido", blocoPorId["hematocrito"]?.valor === 40.1 && blocoPorId["hematocrito"]?.unidade === "%");
+conferir("hemograma pontilhado: segmentados percentual", blocoPorId["segmentados"]?.valor === 58);
+conferir("hemograma pontilhado: plaquetas /mn³", blocoPorId["plaquetas"]?.valor === 265000);
+conferir("data de coleta com ano de dois dígitos", bloco.data_coleta === "2026-06-10", bloco.data_coleta);
+
+// Vários exames de uma vez: data do nome e agrupamento por data.
+const { dataDoNomeArquivo, agruparColetasPorData, novaColetaManual } =
+  createRequire(import.meta.url)(`${destino}/lib/laudo-lote.js`);
+conferir("data sugerida pelo nome do arquivo",
+  dataDoNomeArquivo("exame-04-04-2024.pdf") === "2024-04-04" &&
+    dataDoNomeArquivo("exame-2025-03-17.pdf") === "2025-03-17" &&
+    dataDoNomeArquivo("exame.pdf") === null);
+const coletaA = { ...novaColetaManual("a"), titulo: "a.pdf", dataColeta: "2026-06-10", laboratorio: "Lab A", situacaoCiclo: "menopausa",
+  resultados: [{ marcador_id: "glicose", valor: 92, valor_texto: null, unidade: "mg/dL" }] };
+const coletaB = { ...novaColetaManual("b"), titulo: "b.pdf", dataColeta: "2026-06-10", laboratorio: "Lab B", situacaoCiclo: "menopausa",
+  resultados: [{ marcador_id: "ferritina-serica", valor: 64, valor_texto: null, unidade: "ng/mL" }] };
+const coletaC = { ...novaColetaManual("c"), titulo: "c.pdf", dataColeta: "2025-06-10", situacaoCiclo: "menopausa",
+  resultados: [{ marcador_id: "glicose", valor: 101, valor_texto: null, unidade: "mg/dL" }] };
+const agrupadas = agruparColetasPorData([coletaA, coletaB, coletaC]);
+conferir("lote: uma análise por data, ordenadas",
+  agrupadas.length === 2 && agrupadas[0].dataColeta === "2025-06-10" &&
+    agrupadas[1].resultados.length === 2 && agrupadas[1].laboratorio === "Lab A · Lab B");
+const conflito = agruparColetasPorData([
+  coletaA,
+  { ...coletaB, resultados: [{ marcador_id: "glicose", valor: 140, valor_texto: null, unidade: "mg/dL" }] },
+]);
+conferir("lote: mesmo marcador com valor diferente na data vira conflito",
+  conflito[0].conflitos.length === 1 && conflito[0].resultados.length === 1);
 
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do parser do laudo e do OCR local passaram.");

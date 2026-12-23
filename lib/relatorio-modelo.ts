@@ -64,9 +64,9 @@ export function normalizarConfigDocumento(
 }
 
 export const SECOES_RELATORIO_MODELO = [
-  { id: "alertas", titulo: "Alertas prioritários" },
-  { id: "analise_integrada", titulo: "Análise integrada — exame × história clínica" },
-  { id: "pontos_medica", titulo: "Pontos para alinhar com a equipe médica" },
+  { id: "alertas", titulo: "Resumo clínico e principais alertas" },
+  { id: "analise_integrada", titulo: "Análise integrada: exames e anamnese" },
+  { id: "pontos_medica", titulo: "Pontos prioritários para conduta e encaminhamento" },
   { id: "sugestoes_suplementacao", titulo: "Sugestões de suplementação para sua avaliação" },
   { id: "plano_alimentar", titulo: "Plano alimentar" },
   { id: "reavaliacao", titulo: "Reavaliação" },
@@ -269,9 +269,11 @@ export function gerarRelatorioModelo(params: {
       `- Comparabilidade: ${alerta}\n  Critério: condição de coleta diferente ou salto que pede conferência antes de interpretar.`,
     );
   }
+  const totalMarcadoresPeriodo = new Set(resultados.map((r) => r.marcador_id)).size;
+  const resumoPeriodo = `Período com ${analises.length} coleta(s) e ${totalMarcadoresPeriodo} marcador(es) confirmado(s) nos 92 do banco. A tabela evolutiva compara as datas; ausência de marcador numa coleta aparece como "—", nunca como valor inventado.`;
   const textoAlertas = alertas.length
-    ? alertas.join("\n")
-    : "Nenhum alerta prioritário pelos critérios do sistema nesta coleta (fora de faixa definida/laboratorial, piora na direção desejável ou problema de comparabilidade). Isso não substitui sua leitura clínica do conjunto.";
+    ? [resumoPeriodo, "", ...alertas].join("\n")
+    : `${resumoPeriodo}\n\nNenhum alerta prioritário pelos critérios do sistema nesta coleta (fora de faixa definida/laboratorial, piora na direção desejável ou problema de comparabilidade). Isso não substitui sua leitura clínica do conjunto.`;
 
   // ---- Análise integrada cruzando anamnese ----
   const anamnese = resumoAnamnese(paciente.anamnese);

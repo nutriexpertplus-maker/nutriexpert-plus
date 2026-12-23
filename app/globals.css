@@ -869,3 +869,10 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 @media (max-width: 760px) {
   .plano-resultados li, .plano-substitutos li { align-items: flex-start; flex-direction: column; }
 }
+
+/* Vários exames de uma vez: fila de anexos e coletas por data */
+.laudo-fila { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: .6rem; }
+.laudo-fila-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 1px solid var(--borda); border-radius: 12px; padding: .7rem .9rem; background: #fff; overflow-wrap: anywhere; }
+.laudo-fila-erro { display: block; color: var(--erro-texto); margin-top: .25rem; }
+.coleta-secao { margin-bottom: 1rem; }
+.coleta-secao h4 { color: var(--verde-escuro); margin: 1rem 0 .5rem; }

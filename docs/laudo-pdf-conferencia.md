@@ -121,3 +121,87 @@ produção aprovado, rotas protegidas redirecionando sem sessão,
 nenhum dado real de paciente em teste, nenhum segredo no diff.
 Teste logado dela com um laudo real é o que confirma a leitura no
 laboratório dela.
+
+## Atualização 23/12/2026 — vários exames de uma vez e padrões dos laudos dela
+
+Pedido dela depois de enviar cinco exames da mesma paciente em datas
+diferentes e o relatório gerado pelo Gemini: ler como o Gemini leu,
+anexar vários exames de uma vez e só analisar depois de terminar de
+anexar. Construído localmente, **sem push/deploy neste passo**; nenhum
+valor nem dado pessoal dos exames foi gravado no repositório ou nos
+testes (só contagens de cobertura e linhas fictícias equivalentes).
+
+### Diagnóstico de cobertura (contagens, sem valores)
+
+Quatro dos cinco exames são PDF escaneado (imagem, sem texto
+selecionável) e um é PDF com texto. Com o parser anterior, sobre o
+texto/OCR bruto: 0, 1, 0 e 4 itens reconhecidos nos escaneados e 7 no
+PDF com texto. Depois das correções abaixo, com as duas passadas de OCR
+mescladas: 6, 14, 0 e 16 nos escaneados e 32 no PDF com texto. O exame
+com 0 é majoritariamente exame de urina/microalbuminúria, fora dos 92
+marcadores ou com título ambíguo no OCR — mapear para marcador sérico
+seria chute, então 0 ali é o comportamento honesto. O relatório do
+Gemini citou 28 marcadores únicos do banco ao longo do período; a
+leitura nova reconhece mais itens no total, mas título apagado no
+escaneado e dígito trocado pelo OCR ainda exigem a conferência item a
+item e o lançamento manual como rede de segurança. Não é promessa de
+igualar um leitor dedicado em todo laudo.
+
+### Padrões que o parser perdia e agora lê
+
+- **Bloco de exame**: título em caixa alta, linhas de
+  Material/Método/Setor/Coleta e referências no meio, e
+  `Resultado: valor unidade` várias linhas depois (inclusive lixo de
+  OCR antes do rótulo). Laboratório de apoio com marcador repetido ou
+  só `RESULTADO:` também entra.
+- **Perfil lipídico em colunas**: subtítulo com "Valores de
+  Referência" e o valor sozinho na coluna da esquerda, com a
+  referência à direita na mesma linha.
+- **Hemograma pontilhado**: líderes de pontos viram letras/lixo no OCR
+  entre nome e valor; unidade perdida ou deformada (`%` como `$`,
+  `g/dL` cortado, `milh/mm³`, `/mn³`) só é assumida com estrutura de
+  hemograma, valor plausível e referência em seguida — e a inferência
+  é **declarada no item** para ela conferir.
+- **Nomes e unidades**: hemoglobina glicosilada, glicose jejum,
+  HDL/LDL/VLDL - Colesterol, colesterol não-HDL, ferro sérico colado,
+  tiroxina livre, hormônio tireoestimulante ultrassensível, vitamina D
+  25-hidroxi, siglas pontilhadas (H.C.M/C.H.C.M/V.C.M/R.D.W) e variantes
+  de OCR; `microUI/mL` e deformações para µIU/mL.
+- **Data de coleta** com ano de dois dígitos; cadastro/emissão não
+  viram data de coleta. Sem data no laudo, a data do nome do arquivo é
+  só sugestão editável.
+- **PDF com texto** agora é reconstruído por coordenadas com pdf.js
+  (linhas e colunas), com o extrator antigo como reserva.
+- **OCR em duas passadas**: leitura suave e, se a confiança ficar
+  abaixo de 75%, segunda leitura binarizada da mesma página; os textos
+  se mesclam e o parser deduplica por marcador. Isso dobra o tempo de
+  leitura de escaneado fraco — progresso e cancelar continuam na tela.
+
+A regra anti-falso-positivo continua: nota interpretativa, referência,
+trimestre, metodologia e faixa sem resultado são descartados com
+motivo; unidade incompatível não entra; conversão só conhecida e
+declarada.
+
+### Fluxo vários de uma vez
+
+1. Na etapa Exame, ela anexa **vários arquivos** (PDF/foto), em uma ou
+   mais levas. Eles entram numa **fila** com nome, tamanho e data do
+   nome quando houver; cada um pode ser removido. Arquivo de tipo
+   inválido fica na fila com o erro, removível.
+2. Nada é lido até ela tocar **"Terminei de anexar — analisar"**. A
+   leitura roda no navegador, arquivo a arquivo, com progresso e
+   cancelar; arquivo que falhar fica na fila com o erro.
+3. Cada arquivo lido vira uma **coleta** com data detectada ou sugerida
+   pelo nome (editável), laboratório editável, DUM/menopausa próprios
+   quando aplicável (anexar não é bloqueado; concluir sem marcação,
+   sim) e conferência item a item própria. Coleta pode ser removida;
+   lançamento manual vai para a coleta selecionada, e dá para criar
+   coleta manual nova.
+4. Ao confirmar, salva **uma análise por data** (arquivos da mesma data
+   se juntam; mesmo marcador com valores diferentes na mesma data, ou
+   situação de ciclo divergente, vira conflito visível que bloqueia até
+   ela resolver — nunca grava por cima). Abre a análise mais recente,
+   alimentando comparativo e relatório modelo. Se uma data falhar no
+   meio do lote, as análises já criadas do lote são apagadas.
+5. Auditoria extraído × confirmado é gravada por arquivo, ligada à
+   análise da sua data. Arquivo original continua não guardado.

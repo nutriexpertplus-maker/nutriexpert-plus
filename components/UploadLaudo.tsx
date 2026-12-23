@@ -1,16 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, FileUp, X } from "lucide-react";
+import { Check, FileUp, Play, Trash2, X } from "lucide-react";
 import { analisarNumero, formatarNumero, type ResultadoLancado } from "@/lib/fase-b";
 import {
   analisarTextoLaudo,
   avisosItemExtraido,
   extrairTextoPdf,
   type ItemAuditoriaLaudo,
-  type ItemExtraidoLaudo,
   type LaudoExtraido,
-  type MencaoDescartadaLaudo,
 } from "@/lib/laudo-pdf";
 import {
   confiancaDoTrecho,
@@ -21,174 +19,324 @@ import {
   type OrigemLaudo,
   type ProgressoOcr,
 } from "@/lib/laudo-ocr";
+import {
+  dataDoNomeArquivo,
+  type ItemConferenciaLaudo,
+  type MetaLaudoAnexo,
+} from "@/lib/laudo-lote";
 import { buscarMarcador } from "@/lib/marcadores";
 
-type Decisao = "pendente" | "aceito" | "recusado";
-
-type ItemConferencia = {
-  item: ItemExtraidoLaudo;
-  valorTexto: string;
-  unidade: string;
-  decisao: Decisao;
+export type AnexoAnalisado = {
+  arquivoNome: string;
+  laudo: LaudoExtraido;
+  meta: MetaLaudoAnexo;
+  conferencia: ItemConferenciaLaudo[];
 };
 
+type ArquivoNaFila = { id: string; arquivo: File; erro: string | null };
+
+let sequenciaFila = 0;
+
 /**
- * Upload do laudo (PDF com texto, PDF escaneado ou foto) com
- * conferência obrigatória item a item.
- *
- * - A extração e o OCR rodam neste navegador: o arquivo não vai
- *   para terceiros nem para IA externa, e não fica guardado — só
- *   nesta sessão de conferência (declarado na tela).
- * - Cada item aparece ao lado da linha do laudo, editável; só entra
- *   na análise o que ela aceitar, um a um.
- * - Não reconhecidos ficam listados para lançamento manual.
+ * Anexar vários exames de uma vez: ela monta a fila (PDF, PDF
+ * escaneado e fotos, de datas diferentes), remove o que não quiser
+ * e só manda analisar depois de terminar de anexar. A leitura roda
+ * neste navegador, arquivo a arquivo; cada um vira uma coleta com
+ * conferência item a item na etapa Exame.
  */
 export default function UploadLaudo({
-  marcadoresJaLancados,
-  dataColetaAtual,
-  aoAceitar,
-  aoRegistrarAuditoria,
-  aoSugerirColeta,
-  aoCarregarLaudo,
+  aoAnalisarAnexos,
 }: {
-  marcadoresJaLancados: string[];
-  dataColetaAtual: string;
-  aoAceitar: (resultado: ResultadoLancado) => void;
-  aoRegistrarAuditoria: (item: ItemAuditoriaLaudo) => void;
-  aoSugerirColeta: (dataColeta: string | null, laboratorio: string | null) => void;
-  aoCarregarLaudo: (meta: {
-    arquivo_nome: string;
-    arquivo_tamanho_bytes: number;
-    origem: OrigemLaudo;
-    paginas: number;
-    confianca_media: number | null;
-    data_coleta_extraida: string | null;
-    laboratorio_extraido: string | null;
-    nao_reconhecidos: string[];
-    descartados: MencaoDescartadaLaudo[];
-  }) => void;
+  aoAnalisarAnexos: (anexos: AnexoAnalisado[]) => void;
 }) {
+  const [fila, setFila] = useState<ArquivoNaFila[]>([]);
   const [lendo, setLendo] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
-  const [arquivoNome, setArquivoNome] = useState<string | null>(null);
-  const [laudo, setLaudo] = useState<LaudoExtraido | null>(null);
-  const [itens, setItens] = useState<ItemConferencia[]>([]);
-  const [origem, setOrigem] = useState<OrigemLaudo | null>(null);
-  const [confiancaMedia, setConfiancaMedia] = useState<number | null>(null);
+  const [arquivoAtual, setArquivoAtual] = useState<string | null>(null);
   const [progresso, setProgresso] = useState<ProgressoOcr | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
   const controleOcr = useRef<ControleOcr>({ cancelado: false });
 
-  async function aoEscolherArquivo(arquivo: File | undefined) {
-    if (!arquivo) return;
+  function adicionarArquivos(arquivos: FileList | null) {
+    if (!arquivos?.length) return;
+    const novos = [...arquivos].map((arquivo) => ({
+      id: `fila-${++sequenciaFila}`,
+      arquivo,
+      erro:
+        detectarTipoArquivo(arquivo) === "outro"
+          ? "Não é PDF nem foto (JPG, PNG ou WebP) — remova ou troque o arquivo."
+          : null,
+    }));
+    setFila((atual) => [...atual, ...novos]);
+    setAviso(null);
+  }
+
+  async function lerArquivo(arquivo: File): Promise<AnexoAnalisado> {
     const tipo = detectarTipoArquivo(arquivo);
-    setLendo(true);
-    setErro(null);
-    setLaudo(null);
-    setItens([]);
-    setOrigem(null);
-    setConfiancaMedia(null);
-    setProgresso(null);
-    controleOcr.current = { cancelado: false };
-    try {
-      if (tipo === "outro") {
-        setArquivoNome(arquivo.name);
-        setErro(
-          "Este arquivo não é PDF nem foto (JPG, PNG ou WebP). Anexe o PDF do laudo ou uma foto legível dele, ou lance manualmente abaixo.",
-        );
-        return;
-      }
-      let texto: string;
-      let origemLida: OrigemLaudo;
-      let paginas = 1;
-      let confianca: number | null = null;
-      let palavras: { texto: string; confianca: number }[] = [];
-      if (tipo === "imagem") {
-        const ocr = await ocrFoto(arquivo, setProgresso, controleOcr.current);
+    let texto: string;
+    let origem: OrigemLaudo;
+    let paginas = 1;
+    let confianca: number | null = null;
+    let palavras: { texto: string; confianca: number }[] = [];
+    if (tipo === "imagem") {
+      const ocr = await ocrFoto(arquivo, setProgresso, controleOcr.current);
+      texto = ocr.texto;
+      origem = "foto";
+      paginas = ocr.paginas;
+      confianca = ocr.confianca_media;
+      palavras = ocr.palavras;
+    } else {
+      texto = await extrairTextoPdf(arquivo);
+      origem = "pdf_texto";
+      if (texto.replace(/\s/g, "").length < 40) {
+        const ocr = await ocrPdfEscaneado(arquivo, setProgresso, controleOcr.current);
         texto = ocr.texto;
-        origemLida = "foto";
+        origem = "pdf_escaneado";
         paginas = ocr.paginas;
         confianca = ocr.confianca_media;
         palavras = ocr.palavras;
-      } else {
-        texto = await extrairTextoPdf(arquivo);
-        origemLida = "pdf_texto";
-        if (texto.replace(/\s/g, "").length < 40) {
-          // PDF escaneado/foto dentro do PDF: OCR página a página.
-          const ocr = await ocrPdfEscaneado(
-            arquivo,
-            setProgresso,
-            controleOcr.current,
-          );
-          texto = ocr.texto;
-          origemLida = "pdf_escaneado";
-          paginas = ocr.paginas;
-          confianca = ocr.confianca_media;
-          palavras = ocr.palavras;
-        }
       }
-      if (texto.replace(/\s/g, "").length < 40) {
-        setArquivoNome(arquivo.name);
-        setErro(
-          "Não consegui ler texto legível neste arquivo — a foto pode estar torta, borrada ou com sombra. Tente outra foto, com boa luz, página inteira enquadrada e sem sombra, ou lance os resultados manualmente abaixo, sem perder nada.",
-        );
-        return;
-      }
-      const extraido = analisarTextoLaudo(texto);
-      if (palavras.length) {
-        for (const item of extraido.itens) {
-          item.confianca = confiancaDoTrecho(palavras, item.trecho);
-        }
-      }
-      setArquivoNome(arquivo.name);
-      setOrigem(origemLida);
-      setConfiancaMedia(confianca);
-      setLaudo(extraido);
-      setItens(
-        extraido.itens.map((item) => ({
-          item,
-          valorTexto:
-            item.valor !== null ? formatarNumero(item.valor) : (item.valor_texto ?? ""),
-          unidade: item.unidade,
-          decisao: "pendente" as Decisao,
-        })),
+    }
+    if (texto.replace(/\s/g, "").length < 40) {
+      throw new Error(
+        "Não consegui ler texto legível neste arquivo — a foto pode estar torta, borrada ou com sombra. Tente outra foto, com boa luz e página inteira enquadrada, ou lance manualmente.",
       );
-      aoSugerirColeta(extraido.data_coleta, extraido.laboratorio);
-      aoCarregarLaudo({
+    }
+    const laudo = analisarTextoLaudo(texto);
+    if (palavras.length) {
+      for (const item of laudo.itens) {
+        item.confianca = confiancaDoTrecho(palavras, item.trecho);
+      }
+    }
+    return {
+      arquivoNome: arquivo.name,
+      laudo,
+      meta: {
         arquivo_nome: arquivo.name,
         arquivo_tamanho_bytes: arquivo.size,
-        origem: origemLida,
+        origem,
         paginas,
         confianca_media: confianca,
-        data_coleta_extraida: extraido.data_coleta,
-        laboratorio_extraido: extraido.laboratorio,
-        nao_reconhecidos: extraido.nao_reconhecidos,
-        descartados: extraido.descartados,
-      });
-    } catch (e) {
-      setErro(
-        e instanceof Error
-          ? e.message
-          : "Não foi possível ler este arquivo. Confira o arquivo ou lance manualmente.",
-      );
+        data_coleta_extraida: laudo.data_coleta,
+        laboratorio_extraido: laudo.laboratorio,
+        nao_reconhecidos: laudo.nao_reconhecidos,
+        descartados: laudo.descartados,
+        itens_reconhecidos: laudo.itens.length,
+      },
+      conferencia: laudo.itens.map((item) => ({
+        item,
+        valorTexto:
+          item.valor !== null ? formatarNumero(item.valor) : (item.valor_texto ?? ""),
+        unidade: item.unidade,
+        decisao: "pendente" as const,
+        arquivoNome: arquivo.name,
+      })),
+    };
+  }
+
+  async function analisarAnexos() {
+    const validos = fila.filter((item) => !item.erro);
+    if (!validos.length) return;
+    setLendo(true);
+    setAviso(null);
+    controleOcr.current = { cancelado: false };
+    const analisados: AnexoAnalisado[] = [];
+    const falhas = new Map<string, string>();
+    try {
+      for (const item of validos) {
+        if (controleOcr.current.cancelado) break;
+        setArquivoAtual(item.arquivo.name);
+        setProgresso(null);
+        try {
+          analisados.push(await lerArquivo(item.arquivo));
+        } catch (e) {
+          if (controleOcr.current.cancelado) break;
+          falhas.set(
+            item.id,
+            e instanceof Error ? e.message : "Não foi possível ler este arquivo.",
+          );
+        }
+      }
     } finally {
       setLendo(false);
+      setArquivoAtual(null);
       setProgresso(null);
+    }
+    if (analisados.length) {
+      aoAnalisarAnexos(analisados);
+      const lidos = new Set(analisados.map((a) => a.arquivoNome));
+      setFila((atual) =>
+        atual
+          .filter((item) => !lidos.has(item.arquivo.name) || falhas.has(item.id))
+          .map((item) =>
+            falhas.has(item.id) ? { ...item, erro: falhas.get(item.id) ?? null } : item,
+          ),
+      );
+      setAviso(
+        `${analisados.length} exame(s) lido(s) e viraram coletas abaixo, cada uma com sua data para conferir. Nada foi analisado nem salvo ainda: confira item a item em cada coleta.`,
+      );
+    } else if (controleOcr.current.cancelado) {
+      setAviso("Leitura cancelada. Os arquivos continuam na fila para tentar de novo.");
+    } else {
+      setFila((atual) =>
+        atual.map((item) =>
+          falhas.has(item.id) ? { ...item, erro: falhas.get(item.id) ?? null } : item,
+        ),
+      );
     }
   }
 
-  function atualizar(id: string, mudanca: Partial<ItemConferencia>) {
-    setItens((atual) =>
-      atual.map((i) => (i.item.id === id ? { ...i, ...mudanca } : i)),
+  return (
+    <section className="ficha-secao laudo-secao" aria-labelledby="laudo-titulo">
+      <h3 id="laudo-titulo">Anexar exames — vários de uma vez</h3>
+      <p className="form-dica">
+        Anexe <strong>todos os exames que o paciente tiver</strong>, de datas diferentes —
+        PDF, PDF escaneado e foto (JPG, PNG ou WebP). Monte a fila com calma, remova o que
+        não quiser e só depois toque em <strong>Analisar anexos</strong>. A leitura acontece{" "}
+        <strong>neste navegador</strong>, sem enviar a terceiros nem a IA externa, e os
+        arquivos <strong>não ficam guardados</strong>. Cada exame vira uma coleta com data
+        detectada (editável) e conferência item a item —{" "}
+        <strong>nada entra sem você aceitar</strong>. Para a foto ler bem: boa luz, página
+        inteira enquadrada, sem sombra e sem inclinar.
+      </p>
+      <label className="botao-secundario laudo-botao">
+        <FileUp size={16} aria-hidden />
+        Escolher PDFs ou fotos dos exames
+        <input
+          type="file"
+          multiple
+          accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+          hidden
+          disabled={lendo}
+          onChange={(e) => {
+            adicionarArquivos(e.target.files);
+            e.target.value = "";
+          }}
+        />
+      </label>
+
+      {fila.length > 0 && (
+        <>
+          <ul className="laudo-fila">
+            {fila.map((item) => {
+              const dataNome = dataDoNomeArquivo(item.arquivo.name);
+              return (
+                <li key={item.id} className="laudo-fila-item">
+                  <span>
+                    <strong>{item.arquivo.name}</strong>{" "}
+                    <span className="composicao-nota">
+                      ({(item.arquivo.size / 1024 / 1024).toLocaleString("pt-BR", {
+                        maximumFractionDigits: 1,
+                      })}{" "}
+                      MB
+                      {dataNome
+                        ? ` · data no nome: ${dataNome.split("-").reverse().join("/")}`
+                        : ""}
+                      )
+                    </span>
+                    {item.erro && <span className="laudo-fila-erro">{item.erro}</span>}
+                  </span>
+                  <button
+                    type="button"
+                    className="botao-icone botao-icone-perigo"
+                    aria-label={`Remover ${item.arquivo.name} da fila`}
+                    disabled={lendo}
+                    onClick={() =>
+                      setFila((atual) => atual.filter((f) => f.id !== item.id))
+                    }
+                  >
+                    <Trash2 size={16} aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="painel-rodape">
+            <span>
+              {fila.length} arquivo(s) na fila. Pode anexar mais antes de analisar.
+            </span>
+            <button
+              type="button"
+              className="botao-primario"
+              disabled={lendo || fila.every((item) => item.erro)}
+              onClick={() => void analisarAnexos()}
+            >
+              <Play size={16} aria-hidden />
+              {lendo ? "Lendo os exames..." : "Terminei de anexar — analisar"}
+            </button>
+          </div>
+        </>
+      )}
+
+      {lendo && (
+        <div className="laudo-progresso" role="status" aria-live="polite">
+          <p className="form-dica">
+            Lendo {arquivoAtual}
+            {progresso
+              ? ` — ${progresso.etapa}${progresso.totalPaginas > 1 ? `, página ${progresso.pagina} de ${progresso.totalPaginas}` : ""} (${progresso.percentual}%)`
+              : ""}
+            . A leitura acontece neste aparelho e pode levar alguns segundos por página.
+          </p>
+          {progresso && (
+            <div
+              className="laudo-progresso-barra"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progresso.percentual}
+            >
+              <span style={{ width: `${progresso.percentual}%` }} />
+            </div>
+          )}
+          <button
+            type="button"
+            className="botao-secundario"
+            onClick={() => {
+              controleOcr.current.cancelado = true;
+            }}
+          >
+            <X size={16} aria-hidden /> Cancelar leitura
+          </button>
+        </div>
+      )}
+      {aviso && (
+        <div className="aviso" role="status">
+          <p>{aviso}</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Conferência item a item de uma coleta vinda de anexo: cada item ao
+ * lado da linha lida, editável; só entra o que ela aceitar, um a um.
+ */
+export function ConferenciaLaudo({
+  conferencia,
+  marcadoresJaLancados,
+  aoAtualizar,
+  aoAceitar,
+  aoRegistrarAuditoria,
+}: {
+  conferencia: ItemConferenciaLaudo[];
+  marcadoresJaLancados: string[];
+  aoAtualizar: (conferencia: ItemConferenciaLaudo[]) => void;
+  aoAceitar: (resultado: ResultadoLancado) => void;
+  aoRegistrarAuditoria: (item: ItemAuditoriaLaudo) => void;
+}) {
+  function atualizar(id: string, mudanca: Partial<ItemConferenciaLaudo>) {
+    aoAtualizar(
+      conferencia.map((c) => (c.item.id === id ? { ...c, ...mudanca } : c)),
     );
   }
 
-  function decidir(conferencia: ItemConferencia, aceitar: boolean) {
-    const { item } = conferencia;
+  function decidir(itemConferencia: ItemConferenciaLaudo, aceitar: boolean) {
+    const { item } = itemConferencia;
     const marcador = buscarMarcador(item.marcador_id);
     if (!marcador) return;
     const valorEditado =
       marcador.tipo_resultado === "quantitativo"
-        ? analisarNumero(conferencia.valorTexto)
+        ? analisarNumero(itemConferencia.valorTexto)
         : null;
     const confirmado = aceitar
       ? {
@@ -196,8 +344,8 @@ export default function UploadLaudo({
           valor_texto:
             marcador.tipo_resultado === "quantitativo"
               ? null
-              : conferencia.valorTexto.trim() || null,
-          unidade: conferencia.unidade.trim() || marcador.unidade_padrao,
+              : itemConferencia.valorTexto.trim() || null,
+          unidade: itemConferencia.unidade.trim() || marcador.unidade_padrao,
         }
       : null;
     const corrigido =
@@ -230,230 +378,125 @@ export default function UploadLaudo({
     atualizar(item.id, { decisao: aceitar ? "aceito" : "recusado" });
   }
 
-  const pendentes = itens.filter((i) => i.decisao === "pendente").length;
+  const pendentes = conferencia.filter((c) => c.decisao === "pendente").length;
 
   return (
-    <section className="ficha-secao laudo-secao" aria-labelledby="laudo-titulo">
-      <h3 id="laudo-titulo">Anexar laudo em PDF ou foto — conferência item a item</h3>
+    <>
       <p className="form-dica">
-        A leitura acontece <strong>neste navegador</strong>: o arquivo não é enviado a
-        terceiros nem a IA externa e <strong>não fica guardado</strong> — vale só para
-        esta conferência. Vale <strong>PDF, PDF escaneado e foto</strong> (JPG, PNG ou
-        WebP) do laudo. Cada item extraído aparece ao lado da linha lida;{" "}
-        <strong>nada entra na análise sem você aceitar, um a um</strong>. Para a foto
-        ler bem: boa luz, página inteira enquadrada, sem sombra e sem inclinar.
+        {conferencia.length} item(ns) reconhecido(s) nos 92 marcadores
+        {pendentes > 0
+          ? ` · ${pendentes} aguardando sua decisão`
+          : " · todos decididos"}
+        . Confira cada valor ao lado da linha lida, principalmente os avisados como baixa
+        confiança ou unidade inferida.
       </p>
-      <label className="botao-secundario laudo-botao">
-        <FileUp size={16} aria-hidden />
-        {lendo ? "Lendo o laudo..." : "Escolher PDF ou foto do laudo"}
-        <input
-          type="file"
-          accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-          hidden
-          disabled={lendo}
-          onChange={(e) => void aoEscolherArquivo(e.target.files?.[0])}
-        />
-      </label>
-      {arquivoNome && <p className="form-dica">Arquivo: {arquivoNome}</p>}
-      {lendo && progresso && (
-        <div className="laudo-progresso" role="status" aria-live="polite">
-          <p className="form-dica">
-            {progresso.etapa}
-            {progresso.totalPaginas > 1
-              ? ` — página ${progresso.pagina} de ${progresso.totalPaginas}`
-              : ""}{" "}
-            ({progresso.percentual}%). A leitura da foto acontece neste aparelho e pode
-            levar alguns segundos por página.
-          </p>
-          <div
-            className="laudo-progresso-barra"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progresso.percentual}
-          >
-            <span style={{ width: `${progresso.percentual}%` }} />
-          </div>
-          <button
-            type="button"
-            className="botao-secundario"
-            onClick={() => {
-              controleOcr.current.cancelado = true;
-            }}
-          >
-            <X size={16} aria-hidden /> Cancelar leitura
-          </button>
-        </div>
-      )}
-      {erro && (
-        <div className="aviso aviso-atencao" role="alert">
-          <p>{erro}</p>
-        </div>
-      )}
-
-      {laudo && (
-        <>
-          <p className="form-dica">
-            {laudo.itens.length} item(ns) reconhecido(s) nos 92 marcadores
-            {pendentes > 0 ? ` · ${pendentes} aguardando sua decisão` : " · todos decididos"}.
-            {laudo.data_coleta
-              ? ` Data da coleta lida no laudo: ${laudo.data_coleta.split("-").reverse().join("/")}${dataColetaAtual && dataColetaAtual !== laudo.data_coleta ? " — diferente da data preenchida acima, confira qual vale" : ""}.`
-              : " Data da coleta não encontrada no laudo: preencha no campo acima."}
-            {laudo.laboratorio ? ` Laboratório lido: ${laudo.laboratorio}.` : ""}
-            {origem === "foto"
-              ? ` Lido da foto neste navegador${confiancaMedia !== null ? `, confiança média da leitura ${confiancaMedia}%` : ""} — confira cada valor na foto, principalmente os avisados como baixa confiança.`
-              : origem === "pdf_escaneado"
-                ? ` PDF escaneado lido página a página neste navegador${confiancaMedia !== null ? `, confiança média da leitura ${confiancaMedia}%` : ""} — confira cada valor, principalmente os avisados como baixa confiança.`
-                : ""}
-          </p>
-
-          <ul className="laudo-itens">
-            {itens.map((conferencia) => {
-              const { item } = conferencia;
-              const marcador = buscarMarcador(item.marcador_id);
-              if (!marcador) return null;
-              const valorEditado =
-                marcador.tipo_resultado === "quantitativo"
-                  ? analisarNumero(conferencia.valorTexto)
-                  : null;
-              const avisos = avisosItemExtraido(
-                item,
-                valorEditado,
-                conferencia.unidade,
-                marcadoresJaLancados,
-              );
-              const duplicado = marcadoresJaLancados.includes(item.marcador_id);
-              const valorInvalido =
-                marcador.tipo_resultado === "quantitativo" && valorEditado === null;
-              return (
-                <li
-                  key={item.id}
-                  className={`laudo-item laudo-item-${conferencia.decisao}`}
-                >
-                  <div className="laudo-item-cabecalho">
-                    <strong>{marcador.nome}</strong>
-                    <span className="composicao-nota">
-                      {marcador.grupo} · lido como “{item.nome_extraido}”
-                      {item.referencia_laudo
-                        ? ` · referência no laudo: ${item.referencia_laudo}`
-                        : ""}
-                    </span>
-                    {conferencia.decisao === "aceito" && (
-                      <span className="selo">
-                        <Check size={14} aria-hidden /> Aceito e lançado
-                      </span>
-                    )}
-                    {conferencia.decisao === "recusado" && (
-                      <span className="selo selo-neutro">Recusado</span>
-                    )}
-                  </div>
-                  <p className="laudo-trecho">
-                    Linha do laudo: <code>{item.trecho}</code>
-                  </p>
-                  <div className="lancamento-linha">
-                    <label className="filtro">
-                      <span>
-                        {marcador.tipo_resultado === "quantitativo"
-                          ? "Valor conferido"
-                          : "Resultado conferido"}
-                      </span>
-                      <input
-                        type="text"
-                        inputMode={
-                          marcador.tipo_resultado === "quantitativo" ? "decimal" : "text"
-                        }
-                        value={conferencia.valorTexto}
-                        disabled={conferencia.decisao !== "pendente"}
-                        onChange={(e) =>
-                          atualizar(item.id, { valorTexto: e.target.value })
-                        }
-                      />
-                    </label>
-                    <label className="filtro">
-                      <span>Unidade</span>
-                      <input
-                        type="text"
-                        value={conferencia.unidade}
-                        disabled={conferencia.decisao !== "pendente"}
-                        onChange={(e) =>
-                          atualizar(item.id, { unidade: e.target.value })
-                        }
-                      />
-                    </label>
-                    {conferencia.decisao === "pendente" && (
-                      <>
-                        <button
-                          type="button"
-                          className="botao-primario"
-                          disabled={duplicado || valorInvalido}
-                          title={
-                            duplicado
-                              ? "Já lançado nesta análise: remova o anterior para trocar"
-                              : valorInvalido
-                                ? "Confira o valor antes de aceitar"
-                                : undefined
-                          }
-                          onClick={() => decidir(conferencia, true)}
-                        >
-                          <Check size={16} aria-hidden /> Aceitar e lançar
-                        </button>
-                        <button
-                          type="button"
-                          className="botao-secundario"
-                          onClick={() => decidir(conferencia, false)}
-                        >
-                          <X size={16} aria-hidden /> Recusar
-                        </button>
-                      </>
-                    )}
-                  </div>
-                  {avisos.map((aviso) => (
-                    <div key={aviso} className="aviso aviso-atencao" role="alert">
-                      <p>{aviso}</p>
-                    </div>
-                  ))}
-                </li>
-              );
-            })}
-          </ul>
-
-          {laudo.descartados.length > 0 && (
-            <div className="laudo-nao-reconhecidos">
-              <h4>Menções descartadas ({laudo.descartados.length}) — não são resultado</h4>
-              <p className="form-dica">
-                Notas, faixas de referência, duplicidades e menções sem estrutura de
-                resultado não viraram item. Confira o motivo de cada uma; se alguma for
-                resultado de verdade, lance manualmente pela busca abaixo.
+      <ul className="laudo-itens">
+        {conferencia.map((itemConferencia) => {
+          const { item } = itemConferencia;
+          const marcador = buscarMarcador(item.marcador_id);
+          if (!marcador) return null;
+          const valorEditado =
+            marcador.tipo_resultado === "quantitativo"
+              ? analisarNumero(itemConferencia.valorTexto)
+              : null;
+          const avisos = avisosItemExtraido(
+            item,
+            valorEditado,
+            itemConferencia.unidade,
+            marcadoresJaLancados,
+          );
+          const duplicado = marcadoresJaLancados.includes(item.marcador_id);
+          const valorInvalido =
+            marcador.tipo_resultado === "quantitativo" && valorEditado === null;
+          return (
+            <li
+              key={item.id}
+              className={`laudo-item laudo-item-${itemConferencia.decisao}`}
+            >
+              <div className="laudo-item-cabecalho">
+                <strong>{marcador.nome}</strong>
+                <span className="composicao-nota">
+                  {marcador.grupo} · lido como “{item.nome_extraido}”
+                  {item.referencia_laudo
+                    ? ` · referência no laudo: ${item.referencia_laudo}`
+                    : ""}
+                </span>
+                {itemConferencia.decisao === "aceito" && (
+                  <span className="selo">
+                    <Check size={14} aria-hidden /> Aceito e lançado
+                  </span>
+                )}
+                {itemConferencia.decisao === "recusado" && (
+                  <span className="selo selo-neutro">Recusado</span>
+                )}
+              </div>
+              <p className="laudo-trecho">
+                Linha do laudo: <code>{item.trecho}</code>
               </p>
-              <ul className="ficha-lista">
-                {laudo.descartados.map((descartado, indice) => (
-                  <li key={`${indice}-${descartado.trecho}`}>
-                    <code>{descartado.trecho}</code> — {descartado.motivo}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {laudo.nao_reconhecidos.length > 0 && (
-            <div className="laudo-nao-reconhecidos">
-              <h4>Não reconhecidos ({laudo.nao_reconhecidos.length}) — lance manualmente</h4>
-              <p className="form-dica">
-                Estas linhas têm cara de resultado, mas não casaram com os 92 marcadores.
-                Nada foi chutado: confira no laudo e lance pela busca abaixo se fizer
-                parte da análise.
-              </p>
-              <ul className="ficha-lista">
-                {laudo.nao_reconhecidos.map((linha, indice) => (
-                  <li key={`${indice}-${linha}`}>
-                    <code>{linha}</code>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </>
-      )}
-    </section>
+              <div className="lancamento-linha">
+                <label className="filtro">
+                  <span>
+                    {marcador.tipo_resultado === "quantitativo"
+                      ? "Valor conferido"
+                      : "Resultado conferido"}
+                  </span>
+                  <input
+                    type="text"
+                    inputMode={
+                      marcador.tipo_resultado === "quantitativo" ? "decimal" : "text"
+                    }
+                    value={itemConferencia.valorTexto}
+                    disabled={itemConferencia.decisao !== "pendente"}
+                    onChange={(e) =>
+                      atualizar(item.id, { valorTexto: e.target.value })
+                    }
+                  />
+                </label>
+                <label className="filtro">
+                  <span>Unidade</span>
+                  <input
+                    type="text"
+                    value={itemConferencia.unidade}
+                    disabled={itemConferencia.decisao !== "pendente"}
+                    onChange={(e) => atualizar(item.id, { unidade: e.target.value })}
+                  />
+                </label>
+                {itemConferencia.decisao === "pendente" && (
+                  <>
+                    <button
+                      type="button"
+                      className="botao-primario"
+                      disabled={duplicado || valorInvalido}
+                      title={
+                        duplicado
+                          ? "Já lançado nesta coleta: remova o anterior para trocar"
+                          : valorInvalido
+                            ? "Confira o valor antes de aceitar"
+                            : undefined
+                      }
+                      onClick={() => decidir(itemConferencia, true)}
+                    >
+                      <Check size={16} aria-hidden /> Aceitar e lançar
+                    </button>
+                    <button
+                      type="button"
+                      className="botao-secundario"
+                      onClick={() => decidir(itemConferencia, false)}
+                    >
+                      <X size={16} aria-hidden /> Recusar
+                    </button>
+                  </>
+                )}
+              </div>
+              {avisos.map((aviso) => (
+                <div key={aviso} className="aviso aviso-atencao" role="alert">
+                  <p>{aviso}</p>
+                </div>
+              ))}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

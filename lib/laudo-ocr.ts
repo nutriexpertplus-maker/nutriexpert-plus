@@ -159,7 +159,7 @@ function palavrasDaPagina(dados: {
  * (empurra o muito escuro/claro, sem apagar o meio-tom de foto
  * com sombra). Roda no canvas, no aparelho dela.
  */
-function preprocessarCanvas(canvas: HTMLCanvasElement) {
+function preprocessarCanvas(canvas: HTMLCanvasElement, limiar = false) {
   const contexto = canvas.getContext("2d");
   if (!contexto) return;
   const imagem = contexto.getImageData(0, 0, canvas.width, canvas.height);
@@ -186,9 +186,17 @@ function preprocessarCanvas(canvas: HTMLCanvasElement) {
   for (let i = 0, j = 0; i < dados.length; i += 4, j++) {
     let valor = ((cinzas[j] - piso) / amplitude) * 255;
     valor = Math.min(255, Math.max(0, valor));
-    // Binarização leve: só os extremos viram preto/branco puro.
-    if (valor < 70) valor = Math.round(valor * 0.55);
-    else if (valor > 185) valor = Math.round(255 - (255 - valor) * 0.55);
+    if (limiar) {
+      // Segunda leitura binarizada: nos laudos escaneados dela, ela
+      // recupera linhas do hemograma e títulos que a leitura suave
+      // perde (e vice-versa) — os textos são juntados e o parser
+      // fica com a linha de resultado mais completa de cada marcador.
+      valor = valor < 170 ? 0 : 255;
+    } else {
+      // Binarização leve: só os extremos viram preto/branco puro.
+      if (valor < 70) valor = Math.round(valor * 0.55);
+      else if (valor > 185) valor = Math.round(255 - (255 - valor) * 0.55);
+    }
     dados[i] = valor;
     dados[i + 1] = valor;
     dados[i + 2] = valor;
@@ -211,8 +219,62 @@ async function canvasDaImagem(arquivo: File): Promise<HTMLCanvasElement> {
   contexto.imageSmoothingQuality = "high";
   contexto.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  preprocessarCanvas(canvas);
   return canvas;
+}
+
+function clonarCanvas(origem: HTMLCanvasElement): HTMLCanvasElement {
+  const copia = document.createElement("canvas");
+  copia.width = origem.width;
+  copia.height = origem.height;
+  copia.getContext("2d")?.drawImage(origem, 0, 0);
+  return copia;
+}
+
+type WorkerOcr = Awaited<ReturnType<typeof criarWorkerOcr>>;
+
+/**
+ * Lê a página/foto duas vezes quando a primeira leitura vem fraca
+ * (confiança < 75, comum em laudo escaneado): leitura suave +
+ * leitura binarizada, textos juntados. O parser deduplica por
+ * marcador e a conferência item a item continua obrigatória.
+ */
+async function reconhecerCanvas(
+  worker: WorkerOcr,
+  canvasBruto: HTMLCanvasElement,
+  controle: ControleOcr,
+): Promise<{ texto: string; confianca: number | null; palavras: PalavraOcr[] }> {
+  const suave = clonarCanvas(canvasBruto);
+  preprocessarCanvas(suave);
+  const primeira = await worker.recognize(suave, {}, { text: true, blocks: true });
+  const confianca1 =
+    typeof primeira.data.confidence === "number" ? primeira.data.confidence : null;
+  if (controle.cancelado) throw new Error("Leitura cancelada.");
+  if (confianca1 !== null && confianca1 >= 75) {
+    return {
+      texto: primeira.data.text ?? "",
+      confianca: Math.round(confianca1),
+      palavras: palavrasDaPagina(primeira.data),
+    };
+  }
+  const binarizada = clonarCanvas(canvasBruto);
+  preprocessarCanvas(binarizada, true);
+  const segunda = await worker.recognize(binarizada, {}, { text: true, blocks: true });
+  if (controle.cancelado) throw new Error("Leitura cancelada.");
+  const confianca2 =
+    typeof segunda.data.confidence === "number" ? segunda.data.confidence : null;
+  const confiancas = [confianca1, confianca2].filter(
+    (c): c is number => c !== null,
+  );
+  return {
+    texto: [primeira.data.text ?? "", segunda.data.text ?? ""].join("\n"),
+    confianca: confiancas.length
+      ? Math.round(confiancas.reduce((a, b) => a + b, 0) / confiancas.length)
+      : null,
+    palavras: [
+      ...palavrasDaPagina(primeira.data),
+      ...palavrasDaPagina(segunda.data),
+    ],
+  };
 }
 
 /** OCR de uma foto do laudo, no navegador. */
@@ -225,14 +287,12 @@ export async function ocrFoto(
   const worker = await criarWorkerOcr(aoProgredir, () => [1, 1]);
   try {
     if (controle.cancelado) throw new Error("Leitura cancelada.");
-    const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
-    if (controle.cancelado) throw new Error("Leitura cancelada.");
+    const leitura = await reconhecerCanvas(worker, canvas, controle);
     return {
-      texto: normalizarTextoOcr(data.text ?? ""),
+      texto: normalizarTextoOcr(leitura.texto),
       paginas: 1,
-      confianca_media:
-        typeof data.confidence === "number" ? Math.round(data.confidence) : null,
-      palavras: palavrasDaPagina(data),
+      confianca_media: leitura.confianca,
+      palavras: leitura.palavras,
     };
   } finally {
     await worker.terminate().catch(() => undefined);
@@ -279,12 +339,11 @@ export async function ocrPdfEscaneado(
       const contexto = canvas.getContext("2d");
       if (!contexto) throw new Error("Não foi possível preparar a página para leitura.");
       await pagina.render({ canvas, canvasContext: contexto, viewport }).promise;
-      preprocessarCanvas(canvas);
       if (controle.cancelado) throw new Error("Leitura cancelada.");
-      const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
-      textos.push(data.text ?? "");
-      palavras.push(...palavrasDaPagina(data));
-      if (typeof data.confidence === "number") confiancas.push(data.confidence);
+      const leitura = await reconhecerCanvas(worker, canvas, controle);
+      textos.push(leitura.texto);
+      palavras.push(...leitura.palavras);
+      if (leitura.confianca !== null) confiancas.push(leitura.confianca);
     }
   } finally {
     await worker.terminate().catch(() => undefined);

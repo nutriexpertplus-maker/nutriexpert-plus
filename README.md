@@ -153,11 +153,17 @@ Tudo nas contas da proprietária do sistema.
   comparabilidade e alertas prioritários por critério visível.
   Sem IA e sem SQL novo. Registro em
   `docs/comparativo-entre-coletas.md`.
-- **Upload do laudo em PDF ou foto com conferência** (Fase 2 do
+- **Upload de vários laudos em PDF ou foto com conferência** (Fase 2 do
   relatório comparativo, aprovada em 23/12/2026; foto e PDF
   escaneado por OCR local pedidos por ela no mesmo dia, depois de
   testar um escaneado que não era lido): na etapa Exame da Nova
-  Análise, o PDF com texto é lido direto e foto/PDF escaneado por
+  Análise, ela anexa vários exames de datas diferentes numa fila
+  removível e só analisa ao tocar "Terminei de anexar — analisar";
+  cada arquivo vira uma coleta com data/laboratório editáveis,
+  DUM/menopausa próprios e conferência própria, salvando uma
+  análise por data para o comparativo e o relatório modelo. O PDF
+  com texto é lido direto (reconstruído por colunas com pdf.js) e
+  foto/PDF escaneado por
   OCR no navegador dela (tesseract.js em português + pdf.js,
   Apache-2.0, servidos do próprio domínio em `/ocr`, sem IA
   externa, sem enviar a terceiros, arquivo não guardado, progresso
@@ -177,10 +183,11 @@ Tudo nas contas da proprietária do sistema.
 - **Relatório modelo editável com PDF** (Fase 3 do relatório
   comparativo, aprovada em 23/12/2026): na tela da análise, modelo
   no formato dos relatórios de exemplo dela gerado por regras sobre
-  números confirmados — cabeçalho configurável, alertas prioritários
-  com critério visível, tabela evolutiva marcador × datas por
-  sistema com números travados, análise integrada cruzando anamnese,
-  pontos para a equipe médica, sugestões de suplementação sem dose
+  números confirmados — cabeçalho configurável, resumo clínico e principais alertas
+  com critério visível, evolução laboratorial comparativa
+  marcador × datas por sistema com números travados, análise
+  integrada cruzando anamnese, pontos prioritários para conduta e
+  encaminhamento, sugestões de suplementação sem dose
   automática, plano alimentar e reavaliação editáveis e assinatura.
   Texto editável por seção, regeneração preservando edições dela
   (do zero só com confirmação), salvamento versionado em

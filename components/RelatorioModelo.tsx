@@ -324,12 +324,12 @@ export default function RelatorioModelo(props: Props) {
         </section>
 
         <section>
-          <h3>Alertas prioritários</h3>
+          <h3>1. Resumo clínico e principais alertas</h3>
           {paragrafos(secoes.alertas)}
         </section>
 
         <section>
-          <h3>Tabela evolutiva por sistema</h3>
+          <h3>2. Evolução laboratorial comparativa por sistema</h3>
           <p className="relatorio-impressao-nota">
             Números vindos dos lançamentos confirmados; coleta sem o marcador aparece “—”.
             Referência impressa está rotulada “a confirmar”; faixa funcional só onde foi
@@ -412,9 +412,9 @@ export default function RelatorioModelo(props: Props) {
           )}
         </section>
 
-        {SECOES_RELATORIO_MODELO.filter((s) => s.id !== "alertas").map((secao) => (
+        {SECOES_RELATORIO_MODELO.filter((s) => s.id !== "alertas").map((secao, indice) => (
           <section key={secao.id}>
-            <h3>{secao.titulo}</h3>
+            <h3>{indice + 3}. {secao.titulo}</h3>
             {paragrafos(secoes[secao.id as SecaoRelatorioModelo])}
           </section>
         ))}

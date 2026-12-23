@@ -100,6 +100,10 @@ const UNIDADES: Record<string, string> = {
   "milhoes/mm3": "milhões/mm³",
   "milhoes/mm³": "milhões/mm³",
   "milhoes/ul": "milhões/mm³",
+  "milh/mm3": "milhões/mm³",
+  "milh/mm³": "milhões/mm³",
+  "milhoes/mm": "milhões/mm³",
+  "milh/mm": "milhões/mm³",
   "x10^6/ul": "milhões/mm³",
   "10^6/ul": "milhões/mm³",
   "mil/mm3": "mil/mm³",
@@ -112,6 +116,11 @@ const UNIDADES: Record<string, string> = {
   "/mm3": "/mm³",
   "/mm³": "/mm³",
   "/ul": "/mm³",
+  "/mn3": "/mm³",
+  "/mn³": "/mm³",
+  "mm3": "/mm³",
+  "mm³": "/mm³",
+  "/mm": "/mm³",
   "g/dl": "g/dL",
   "mg/dl": "mg/dL",
   "ug/dl": "µg/dL",
@@ -133,6 +142,10 @@ const UNIDADES: Record<string, string> = {
   "µui/ml": "µUI/mL",
   "uui/ml": "µUI/mL",
   "mui/ml": "mUI/mL",
+  "microui/ml": "µIU/mL",
+  "microiu/ml": "µIU/mL",
+  "pui/ml": "µIU/mL",
+  "uiu/ml": "µIU/mL",
   "ui/ml": "UI/mL",
   "iu/ml": "UI/mL",
   "ku/l": "kU/L",
@@ -167,8 +180,60 @@ function escaparRegex(texto: string): string {
 }
 
 /** Aliases de cada marcador (nome + sinônimos), do mais longo ao curto. */
+const ALIASES_EXTRAS_LAUDO: Record<string, string[]> = {
+  hemacias: ["Hemácias", "Eemácias", "Bemácias"],
+  hemoglobina: ["Hemoglobina"],
+  hematocrito: ["Hematócrito", "Bematócrito"],
+  hcm: ["H.C.M", "HCM"],
+  chcm: ["C.H.C.M", "CHCM", "C.H.CeM"],
+  vcm: ["V.C.M", "VCM"],
+  rdw: ["R.D.W", "RDW", "RDM"],
+  bastoes: ["Bastonetes", "Bastões"],
+  segmentados: ["Segmentados"],
+  linfocitos: ["Linfócitos típicos", "Linfócitos"],
+  glicose: ["Glicose jejum", "Glicose de jejum"],
+  "hemoglobina-glicada-a1c": [
+    "Hemoglobina glicosilada",
+    "Hemoglobina glicada",
+    "HbA1C",
+    "HbAIC",
+    "HBAIC",
+  ],
+  "glicose-estimada-media": [
+    "Glicemia média estimada",
+    "GME",
+    "CME",
+  ],
+  "colesterol-total": ["Colesterol total"],
+  "hdl-colesterol": ["HDL - Colesterol", "HDL-Colesterol"],
+  "colesterol-ldl": ["LDL - Colesterol", "LDL-Colesterol"],
+  "colesterol-vldl": ["VLDL - Colesterol", "VLDL-Colesterol"],
+  "colesterol-nao-hdl": ["Colesterol Não - HDL", "Colesterol não-HDL"],
+  "ferro-serico": ["Ferroserico", "Ferro sérico"],
+  "vitamina-b12": ["Vitamina B12", "Vitamina B#"],
+  "vitamina-d3-25-hidroxi": [
+    "25-Hidroxivitamina D",
+    "#-Hidroxivitamina D",
+    "-Hidroxivitamina D",
+    "Hidroxivitamina D",
+    "Vitamina D - 25 Hidroxi",
+    "Vitamina D 25 Hidroxi",
+  ],
+  "t4-livre": ["Tiroxina Livre", "T4 Livre", "T# Livre"],
+  "t3-total": ["T3 - Triiodotironina", "Triiodotironina"],
+  "tsh-ultrassensivel": [
+    "Hormônio Tireoestimulante Ultrassensível",
+    "TSH Ultra Sensível",
+    "TSH Ultrassensível",
+  ],
+};
+
 function aliasesDoMarcador(marcador: Marcador): string[] {
-  const nomes = [marcador.nome, ...marcador.sinonimos];
+  const nomes = [
+    marcador.nome,
+    ...marcador.sinonimos,
+    ...(ALIASES_EXTRAS_LAUDO[marcador.id] ?? []),
+  ];
   // Nome com parêntese explicativa também casa sem ela (ex.: HCM).
   const semParenteses = marcador.nome.replace(/\s*\([^)]*\)\s*/g, " ").trim();
   if (semParenteses && semParenteses !== marcador.nome) nomes.push(semParenteses);
@@ -363,13 +428,18 @@ function referenciaAposResultado(resto: string, fator: number): string | null {
 }
 
 function dataColetaNoTexto(texto: string): string | null {
-  const padroes = [
-    /(?:data\s+(?:da\s+)?coleta|coletado\s+em|coleta|colhido\s+em|data\s+do\s+exame)\D{0,20}?(\d{2})\/(\d{2})\/(\d{4})/i,
-    /(?:data\s+(?:da\s+)?coleta|coletado\s+em|coleta|colhido\s+em|data\s+do\s+exame)\D{0,20}?(\d{4})-(\d{2})-(\d{2})/i,
-  ];
-  const br = texto.match(padroes[0]);
-  if (br) return `${br[3]}-${br[2]}-${br[1]}`;
-  const iso = texto.match(padroes[1]);
+  const rotulo =
+    "(?:data\\s+(?:da\\s+)?coleta|coletado\\s+em|coleta|colhido\\s+em|data\\s+do\\s+exame)";
+  const br = texto.match(
+    new RegExp(`${rotulo}[^0-9]{0,24}?(\\d{2})\\/(\\d{2})\\/(\\d{4}|\\d{2})(?!\\d)`, "i"),
+  );
+  if (br) {
+    const ano = br[3].length === 2 ? `20${br[3]}` : br[3];
+    return `${ano}-${br[2]}-${br[1]}`;
+  }
+  const iso = texto.match(
+    new RegExp(`${rotulo}[^0-9]{0,24}?(\\d{4})-(\\d{2})-(\\d{2})`, "i"),
+  );
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
   return null;
 }
@@ -380,7 +450,8 @@ function laboratorioNoTexto(texto: string): string | null {
     .find((l) => /^\s*laborat[óo]rio\s*[:\-]/i.test(l));
   if (!linha) return null;
   const nome = linha.replace(/^\s*laborat[óo]rio\s*[:\-]\s*/i, "").trim();
-  return nome ? nome.slice(0, 80) : null;
+  if (nome) return nome.slice(0, 80);
+  return null;
 }
 
 type CandidatoLaudo = {
@@ -396,7 +467,7 @@ const RE_TERMO_NAO_RESULTADO =
 const SIGLAS_HEMOGRAMA = new Set(["ht", "hb", "hct", "hgb"]);
 
 function prefixoEhResultado(prefixo: string): boolean {
-  const limpo = prefixo.trim();
+  const limpo = prefixo.trim().replace(/^[\s;,:|•·\-_=~]+/, "");
   if (RE_PREFIXO_RESULTADO.test(limpo)) return true;
   // Código do exame antes do nome (ex.: "LAB-123 Vitamina D ...").
   return /^[a-z0-9]{2,}[-/][a-z0-9/-]+\s*$/.test(limpo);
@@ -508,7 +579,7 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
     const ocorrencias: Ocorrencia[] = [];
     for (const indexado of INDICE_ALIASES) {
       const re = new RegExp(
-        `(?:^|[^a-z0-9])(${escaparRegex(indexado.aliasNorm)})(?=$|[^a-z0-9])`,
+        `(?:^|[^a-z0-9#])(${escaparRegex(indexado.aliasNorm)})(?=$|[^a-z0-9#])`,
         "g",
       );
       let achado: RegExpExecArray | null;
@@ -550,6 +621,15 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
         /^(?:resultado|valor|dosagem|concentracao|nivel)\s*[:\-]?\s*/,
         "",
       );
+      // Pontilhado de laudo ("Hemoglobina....... 13,2 g/dL"), que o
+      // OCR costuma ler como letras soltas entre o nome e o valor.
+      const temPontilhado = /\.{2,}|:{2,}/.test(linhaNorm.slice(fim));
+      if (temPontilhado || contextoHemograma(linhasNormOriginais, indice)) {
+        resto = resto.replace(
+          /^[\s.:;|•·\-_=~?!«»'\"()\[\]]+(?:[a-z][a-z0-9]{0,23}[\s.:;|•·\-_=~?!«»'\"()\[\]]+){0,4}(?=[<>=≤≥]?\s*-?\d)/,
+          "",
+        );
+      }
       const temNumeroOuUnidade =
         /\d/.test(resto) || RE_QUALITATIVO.test(resto) || unidadeAposValor(resto) !== null;
 
@@ -669,6 +749,36 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
           restoAposUnidade = depoisValor;
         }
       }
+      let unidadeInferida = false;
+      if (!unidadeLida && !semUnidade) {
+        // Hemograma pontilhado: o OCR frequentemente perde a unidade
+        // ("%" vira "$", "g/dL" vira "g", "fL" vira letras).
+        // Só infere a unidade padrão com pontilhado/contexto de
+        // hemograma, valor plausível e referência logo depois —
+        // e a inferência vai declarada para ela conferir.
+        const depoisLimpo = depoisValor.trimStart();
+        const pareceReferenciaDepois =
+          /^(?:[$%]|g\b|[a-z]{1,3}\b)?\s*(?:\(?\s*-?\d+(?:[.,]\d+)?\s*(?:a|-|–|—)\s*-?\d|#\s*-\s*#)/.test(
+            depoisLimpo,
+          ) ||
+          /^[$%]/.test(depoisLimpo) ||
+          // Hemograma pontilhado com colunas de referência depois:
+          // unidade perdida no OCR, mas a estrutura da linha é clara.
+          (temPontilhado &&
+            contextoHemograma(linhasNormOriginais, indice) &&
+            /^(?:[$%]|g\b|[a-z]{1,3}\b|-?\d)/.test(depoisLimpo));
+        const plausivel =
+          valorPlausivelSigla(marcador, valorBruto) &&
+          !avisoValorAbsurdo(marcador, valorBruto);
+        if (
+          (temPontilhado || contextoHemograma(linhasNormOriginais, indice)) &&
+          pareceReferenciaDepois &&
+          plausivel
+        ) {
+          unidadeLida = { unidade: marcador.unidade_padrao, consumido: 0 };
+          unidadeInferida = true;
+        }
+      }
       if (!unidadeLida && !semUnidade) {
         descartar(
           linha,
@@ -734,6 +844,11 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
       }
 
       const observacoes: string[] = [];
+      if (unidadeInferida) {
+        observacoes.push(
+          `Unidade não lida com clareza nesta linha: assumida a padrão do marcador (${marcador.unidade_padrao}) só para conferência — confira na foto/laudo antes de aceitar.`,
+        );
+      }
       if (sinal) {
         observacoes.push(
           `Resultado impresso com sinal "${sinal}" no laudo: confira o limite antes de aceitar.`,
@@ -781,6 +896,180 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
           observacoes: observacoes.length ? observacoes : undefined,
         },
       });
+    }
+  }
+
+  // Bloco de exame, padrão comum nos laudos dela: título do exame
+  // numa linha, Material/Método no meio e "Resultado: valor unidade"
+  // algumas linhas depois (ou "Resultado...... valor" pontilhado,
+  // que o OCR lê com letras soltas). Só entra se o título for um dos
+  // 92, as linhas do meio forem de material/método/coleta e o
+  // resultado trouxer valor com unidade compatível (ou inferida e
+  // declarada, como no hemograma). Nota/referência não vira bloco.
+  const RE_ROTULO_RESULTADO =
+    /^(?:[a-z]{1,3}\s+)?[^a-z0-9]*(?:resultado|tesultado|zesultado|hbsultado|resuitado)\b[\s.:;|•·\-_=~]*/;
+  const RE_LINHA_MEIO_BLOCO =
+    /^[^a-z0-9]*(?:material|metodo|setor|coleta|data|exame realizado|valores? de referencia|valor de referencia|idade|sexo|convenio|cadastro|emissao|paciente|medico|protocolo|unidade|automacao|obs|observacao|referencia|negativo|positivo|inferior|superior|adultos?|homem|homens|mulher|mulheres|prematuro|recem|crianca|criancas|todas as idades|limitrofe|alto|baixo|elevado|muito|intermediario|desejavel|normal|categoria de risco|de \d|formula)\b/;
+  for (let posicao = 0; posicao < linhas.length; posicao++) {
+    const titulo = linhas[posicao];
+    const tituloNorm = normalizar(titulo.texto);
+    const aliasTitulo = INDICE_ALIASES.find(({ aliasNorm }) => {
+      if (!tituloNorm.startsWith(aliasNorm)) return false;
+      const depois = tituloNorm[aliasNorm.length] ?? "";
+      return !/[a-z0-9#]/.test(depois);
+    });
+    if (!aliasTitulo || aliasTitulo.marcador.tipo_resultado === "titulo") continue;
+    const { marcador, alias, aliasNorm } = aliasTitulo;
+    const restoTitulo = tituloNorm.slice(aliasNorm.length);
+    // Título já com valor+unidade é linha de resultado comum (acima).
+    if (/-?\d+(?:[.,]\d+)?\s*[a-zµ%][a-z0-9µ%/³]*/.test(restoTitulo)) continue;
+    // Título dentro de nota/texto corrido não abre bloco.
+    if (
+      /\b(interferem|nota|observacao|interpretacao|metodo|referencia)\b/.test(restoTitulo) &&
+      !/^(?:\s|:|-)/.test(restoTitulo)
+    ) {
+      continue;
+    }
+    for (let j = posicao + 1; j < Math.min(linhas.length, posicao + 8); j++) {
+      const linhaMeio = linhas[j];
+      const meioNorm = normalizar(linhaMeio.texto);
+      let rotulo = meioNorm.match(RE_ROTULO_RESULTADO);
+      // Perfil lipídico e afins: título + "Valores de Referência" e
+      // o valor sozinho na coluna da esquerda, referência à direita
+      // na mesma linha ("188 mg/dL Desejável inferior a ...").
+      if (
+        !rotulo &&
+        marcador.tipo_resultado === "quantitativo" &&
+        /valores? de referencia/.test(restoTitulo) &&
+        /^[<>=≤≥]?\s*-?\d/.test(meioNorm)
+      ) {
+        rotulo = [""] as unknown as RegExpMatchArray;
+      }
+      if (!rotulo) {
+        if (RE_LINHA_MEIO_BLOCO.test(meioNorm) || meioNorm.length <= 3) continue;
+        // Outra linha qualquer (outro título, nota) fecha o bloco.
+        break;
+      }
+      let resto = meioNorm.slice(rotulo[0].length);
+      resto = resto.replace(
+        /^[\s.:;|•·\-_=~?!«»'\"()\[\]]*(?:[a-z][a-z0-9]{0,23}[\s.:;|•·\-_=~?!«»'\"()\[\]]+){0,4}(?=[<>=≤≥]?\s*-?\d|nao reagente|negativo|positivo|reagente|ausente|presente)/,
+        "",
+      );
+      // Repetição do nome/sigla depois do rótulo: "Resultado HbA1C: 5,7 %".
+      resto = resto.replace(
+        /^(?:hba1c|hbaic|gme|cme|resultado)\b\s*[:\-]?\s*/,
+        "",
+      );
+      const trecho = `${titulo.texto} — ${linhaMeio.texto}`;
+      if (marcador.tipo_resultado !== "quantitativo") {
+        const qualitativo = resto.match(RE_QUALITATIVO);
+        if (qualitativo) {
+          linhasComMencao.add(titulo.indice);
+          linhasComMencao.add(linhaMeio.indice);
+          candidatos.push({
+            linha: titulo.indice,
+            pontos: 130,
+            item: {
+              id: marcador.id,
+              marcador_id: marcador.id,
+              nome_extraido: alias,
+              trecho,
+              valor: null,
+              valor_texto: qualitativo[0],
+              unidade: marcador.unidade_padrao,
+              referencia_laudo: null,
+            },
+          });
+        }
+        break;
+      }
+      const sinal = resto.match(/^[<>=≤≥]\s*/)?.[0].trim() ?? null;
+      const restoNumero = sinal
+        ? resto.slice(resto.indexOf(sinal) + sinal.length).trimStart()
+        : resto;
+      const numero = restoNumero.match(RE_NUMERO_ANCORADO);
+      if (!numero) break;
+      const valorBruto = analisarNumero(numero[1]);
+      if (valorBruto === null || valorBruto < 0) break;
+      const depoisValor = restoNumero.slice(numero[1].length);
+      if (/^\s*(?:a|-|–|—|até)\s*-?\d/.test(depoisValor)) break;
+      let unidadeLida = unidadeAposValor(depoisValor);
+      let unidadeInferida = false;
+      const semUnidade =
+        marcador.unidade_padrao.includes("sem unidade") ||
+        marcador.unidade_padrao === "índice" ||
+        marcador.unidade_padrao === "título";
+      if (!unidadeLida && !semUnidade) {
+        if (
+          valorPlausivelSigla(marcador, valorBruto) &&
+          !avisoValorAbsurdo(marcador, valorBruto)
+        ) {
+          unidadeLida = { unidade: marcador.unidade_padrao, consumido: 0 };
+          unidadeInferida = true;
+        } else {
+          break;
+        }
+      }
+      const unidadeOrigem = unidadeLida?.unidade ?? marcador.unidade_padrao;
+      const fator =
+        semUnidade && !unidadeLida ? 1 : fatorConversao(marcador, unidadeOrigem);
+      if (fator === null) {
+        descartar(
+          trecho,
+          `Unidade incompatível com o marcador (${unidadeOrigem}; padrão ${marcador.unidade_padrao}) — não entrou como item aceitável.`,
+          marcador,
+          alias,
+          titulo.indice,
+        );
+        break;
+      }
+      const valor = valorBruto * fator;
+      if (
+        marcador.unidade_padrao === "%" &&
+        marcador.id !== "atividade-da-protrombina" &&
+        valor > 100
+      ) {
+        break;
+      }
+      const observacoes: string[] = [];
+      if (unidadeInferida) {
+        observacoes.push(
+          `Unidade não lida com clareza neste bloco: assumida a padrão do marcador (${marcador.unidade_padrao}) só para conferência — confira no laudo antes de aceitar.`,
+        );
+      }
+      if (sinal) {
+        observacoes.push(
+          `Resultado impresso com sinal "${sinal}" no laudo: confira o limite antes de aceitar.`,
+        );
+      }
+      if (fator !== 1 || !unidadeEquivalente(unidadeOrigem, marcador.unidade_padrao)) {
+        observacoes.push(
+          `Unidade convertida de ${unidadeOrigem} para ${marcador.unidade_padrao}: ${formatarConvertido(valorBruto)} ${unidadeOrigem} = ${formatarConvertido(valor)} ${marcador.unidade_padrao}. Confira a conversão na conferência.`,
+        );
+      }
+      const absurdo = avisoValorAbsurdo(marcador, valor);
+      if (absurdo) observacoes.push(`Confira com atenção: ${absurdo}`);
+      const restoAposUnidade = unidadeLida
+        ? depoisValor.slice(unidadeLida.consumido)
+        : depoisValor;
+      linhasComMencao.add(titulo.indice);
+      linhasComMencao.add(linhaMeio.indice);
+      candidatos.push({
+        linha: titulo.indice,
+        pontos: 130 + (unidadeInferida ? -15 : 0) - (absurdo ? 20 : 0),
+        item: {
+          id: marcador.id,
+          marcador_id: marcador.id,
+          nome_extraido: alias,
+          trecho,
+          valor,
+          valor_texto: null,
+          unidade: marcador.unidade_padrao,
+          referencia_laudo: referenciaAposResultado(restoAposUnidade, fator),
+          observacoes: observacoes.length ? observacoes : undefined,
+        },
+      });
+      break;
     }
   }
 
@@ -983,7 +1272,7 @@ async function inflar(bytes: Uint8Array): Promise<string | null> {
  * PDF escaneado/foto não tem texto: devolve texto curto e a tela
  * declara a limitação, pedindo lançamento manual.
  */
-export async function extrairTextoPdf(arquivo: File): Promise<string> {
+async function extrairTextoPdfLegado(arquivo: File): Promise<string> {
   const buffer = await arquivo.arrayBuffer();
   const bruto = new TextDecoder("latin1").decode(buffer);
   if (!bruto.startsWith("%PDF")) {
@@ -1012,4 +1301,70 @@ export async function extrairTextoPdf(arquivo: File): Promise<string> {
     reFluxo.lastIndex = fim + "endstream".length;
   }
   return textos.join("\n");
+}
+
+
+/**
+ * Extrai o texto de um PDF com texto selecionável usando o pdf.js
+ * (já usado no OCR), reconstruindo as linhas pelas coordenadas:
+ * laudo é tabela (nome, valor, unidade, referência em colunas) e a
+ * ordem crua dos fluxos do PDF embaralha as colunas. Roda no
+ * navegador, sem enviar o arquivo a ninguém. Se o pdf.js falhar,
+ * cai para o extrator simples acima.
+ */
+export async function extrairTextoPdf(arquivo: File): Promise<string> {
+  try {
+    const pdfjs = await import("pdfjs-dist");
+    pdfjs.GlobalWorkerOptions.workerSrc = "/ocr/pdf.worker.min.mjs";
+    const dados = new Uint8Array(await arquivo.arrayBuffer());
+    const tarefa = pdfjs.getDocument({ data: dados });
+    const documento = await tarefa.promise;
+    const paginas: string[] = [];
+    try {
+      for (let numero = 1; numero <= documento.numPages; numero++) {
+        const pagina = await documento.getPage(numero);
+        const conteudo = await pagina.getTextContent();
+        type ItemTexto = { texto: string; x: number; y: number; largura: number };
+        const itens: ItemTexto[] = [];
+        for (const item of conteudo.items) {
+          if (!("str" in item) || !item.str.trim()) continue;
+          itens.push({
+            texto: item.str,
+            x: item.transform[4],
+            y: item.transform[5],
+            largura: item.width ?? 0,
+          });
+        }
+        itens.sort((a, b) => b.y - a.y || a.x - b.x);
+        const linhas: { y: number; itens: ItemTexto[] }[] = [];
+        for (const item of itens) {
+          const linha = linhas.find((l) => Math.abs(l.y - item.y) <= 2.5);
+          if (linha) linha.itens.push(item);
+          else linhas.push({ y: item.y, itens: [item] });
+        }
+        const textoPagina = linhas
+          .map((linha) => {
+            const ordenados = linha.itens.sort((a, b) => a.x - b.x);
+            let texto = "";
+            let fimAnterior: number | null = null;
+            for (const item of ordenados) {
+              if (fimAnterior !== null && item.x - fimAnterior > 4) texto += " ";
+              texto += item.texto;
+              fimAnterior = item.x + item.largura;
+            }
+            return texto.trim();
+          })
+          .filter(Boolean)
+          .join("\n");
+        paginas.push(textoPagina);
+      }
+    } finally {
+      await tarefa.destroy().catch(() => undefined);
+    }
+    const texto = paginas.join("\n");
+    if (texto.replace(/\s/g, "").length >= 40) return texto;
+    return extrairTextoPdfLegado(arquivo);
+  } catch {
+    return extrairTextoPdfLegado(arquivo);
+  }
 }
