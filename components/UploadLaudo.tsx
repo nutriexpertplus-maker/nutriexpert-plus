@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, FileUp, Play, Trash2, X } from "lucide-react";
+import { Check, FileUp, Pencil, Play, RotateCcw, Trash2, X } from "lucide-react";
 import { analisarNumero, formatarNumero, type ResultadoLancado } from "@/lib/fase-b";
 import {
   analisarTextoLaudo,
@@ -317,12 +317,18 @@ export function ConferenciaLaudo({
   aoAtualizar,
   aoAceitar,
   aoRegistrarAuditoria,
+  aoCorrigirAceito,
+  aoReabrir,
 }: {
   conferencia: ItemConferenciaLaudo[];
   marcadoresJaLancados: string[];
   aoAtualizar: (conferencia: ItemConferenciaLaudo[]) => void;
   aoAceitar: (resultado: ResultadoLancado) => void;
   aoRegistrarAuditoria: (item: ItemAuditoriaLaudo) => void;
+  /** Corrigir valor/unidade de item já aceito, sem perder os demais. */
+  aoCorrigirAceito: (resultado: ResultadoLancado, valorTexto: string) => void;
+  /** Voltar o item para a conferência (aceito ou recusado). */
+  aoReabrir: (marcadorId: string) => void;
 }) {
   function atualizar(id: string, mudanca: Partial<ItemConferenciaLaudo>) {
     aoAtualizar(
@@ -399,13 +405,16 @@ export function ConferenciaLaudo({
             marcador.tipo_resultado === "quantitativo"
               ? analisarNumero(itemConferencia.valorTexto)
               : null;
+          const jaLancadoPorOutro =
+            itemConferencia.decisao !== "aceito" &&
+            marcadoresJaLancados.includes(item.marcador_id);
           const avisos = avisosItemExtraido(
             item,
             valorEditado,
             itemConferencia.unidade,
-            marcadoresJaLancados,
+            jaLancadoPorOutro ? marcadoresJaLancados : [],
           );
-          const duplicado = marcadoresJaLancados.includes(item.marcador_id);
+          const duplicado = jaLancadoPorOutro;
           const valorInvalido =
             marcador.tipo_resultado === "quantitativo" && valorEditado === null;
           return (
@@ -446,7 +455,7 @@ export function ConferenciaLaudo({
                       marcador.tipo_resultado === "quantitativo" ? "decimal" : "text"
                     }
                     value={itemConferencia.valorTexto}
-                    disabled={itemConferencia.decisao !== "pendente"}
+                    disabled={itemConferencia.decisao === "recusado"}
                     onChange={(e) =>
                       atualizar(item.id, { valorTexto: e.target.value })
                     }
@@ -457,7 +466,7 @@ export function ConferenciaLaudo({
                   <input
                     type="text"
                     value={itemConferencia.unidade}
-                    disabled={itemConferencia.decisao !== "pendente"}
+                    disabled={itemConferencia.decisao === "recusado"}
                     onChange={(e) => atualizar(item.id, { unidade: e.target.value })}
                   />
                 </label>
@@ -487,7 +496,58 @@ export function ConferenciaLaudo({
                     </button>
                   </>
                 )}
+                {itemConferencia.decisao === "aceito" && (
+                  <>
+                    <button
+                      type="button"
+                      className="botao-primario"
+                      disabled={valorInvalido}
+                      title={valorInvalido ? "Confira o valor antes de salvar a correção" : undefined}
+                      onClick={() =>
+                        aoCorrigirAceito(
+                          {
+                            marcador_id: item.marcador_id,
+                            valor: valorEditado,
+                            valor_texto:
+                              marcador.tipo_resultado === "quantitativo"
+                                ? null
+                                : itemConferencia.valorTexto.trim() || null,
+                            unidade:
+                              itemConferencia.unidade.trim() ||
+                              marcador.unidade_padrao,
+                          },
+                          itemConferencia.valorTexto,
+                        )
+                      }
+                    >
+                      <Pencil size={16} aria-hidden /> Salvar correção
+                    </button>
+                    <button
+                      type="button"
+                      className="botao-secundario"
+                      onClick={() => aoReabrir(item.marcador_id)}
+                    >
+                      <RotateCcw size={16} aria-hidden /> Reabrir item
+                    </button>
+                  </>
+                )}
+                {itemConferencia.decisao === "recusado" && (
+                  <button
+                    type="button"
+                    className="botao-secundario"
+                    onClick={() => aoReabrir(item.marcador_id)}
+                  >
+                    <RotateCcw size={16} aria-hidden /> Reabrir item
+                  </button>
+                )}
               </div>
+              {itemConferencia.decisao === "aceito" && (
+                <p className="form-dica">
+                  Aceito não é definitivo: corrija o valor/unidade aqui e toque em
+                  “Salvar correção”, ou reabra o item para decidir de novo. A correção
+                  fica registrada na auditoria.
+                </p>
+              )}
               {avisos.map((aviso) => (
                 <div key={aviso} className="aviso aviso-atencao" role="alert">
                   <p>{aviso}</p>

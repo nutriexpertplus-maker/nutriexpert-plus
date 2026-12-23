@@ -177,6 +177,11 @@ Tudo nas contas da proprietária do sistema.
   duplicidade; não reconhecidos e descartados ficam listados para
   lançamento manual e a
   auditoria extraído × confirmado é gravada junto da análise.
+  Bloqueio para conferir/gerar nunca é silencioso: a tela lista o
+  que falta em cada coleta (ciclo, item pendente, conflito) com
+  rolagem até o ponto exato, e item já aceito continua editável
+  ("Salvar correção"/"Reabrir item", Editar/Remover na coleta e na
+  revisão final), com a correção registrada na auditoria.
   Guardar o arquivo no Storage privado está proposto em
   `docs/sql/laudo-pdf-storage.sql`, sem executar. Registro em
   `docs/laudo-pdf-conferencia.md`.

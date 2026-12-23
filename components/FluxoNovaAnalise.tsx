@@ -8,8 +8,9 @@ import {
   ArrowRight,
   Check,
   FlaskConical,
-  Pill,
+  Pencil,
   Plus,
+  RotateCcw,
   Salad,
   Sparkles,
   Syringe,
@@ -20,8 +21,13 @@ import LinhaCiclo from "@/components/LinhaCiclo";
 import UploadLaudo, { ConferenciaLaudo, type AnexoAnalisado } from "@/components/UploadLaudo";
 import {
   agruparColetasPorData,
+  bloqueiosParaConferir,
   dataDoNomeArquivo,
+  editarResultadoColeta,
   novaColetaManual,
+  reabrirItemColeta,
+  removerResultadoColeta,
+  type BloqueioFluxo,
   type ColetaTrabalho,
 } from "@/lib/laudo-lote";
 import {
@@ -66,6 +72,133 @@ type Etapa = 1 | 2 | 3 | 4;
  * marcador nos 92, lançar só o valor, ver a barrinha na hora.
  * Nada é analisado nem salvo sem a conferência confirmada.
  */
+
+/**
+ * Linha de resultado lançado, editável no lugar: corrigir
+ * valor/unidade ou remover sem perder os demais — vale na lista da
+ * coleta e na revisão final antes de gerar.
+ */
+function LinhaResultadoEditavel({
+  marcador,
+  resultado,
+  leituraTitulo,
+  rotuloQuartil,
+  aoCorrigir,
+  aoRemover,
+}: {
+  marcador: Marcador;
+  resultado: ResultadoLancado;
+  leituraTitulo: string;
+  rotuloQuartil?: string | null;
+  aoCorrigir: (resultado: ResultadoLancado, valorTexto: string) => void;
+  aoRemover: () => void;
+}) {
+  const [editando, setEditando] = useState(false);
+  const [valorTexto, setValorTexto] = useState(
+    resultado.valor !== null
+      ? formatarNumero(resultado.valor)
+      : (resultado.valor_texto ?? ""),
+  );
+  const [unidade, setUnidade] = useState(resultado.unidade);
+  const quantitativo = marcador.tipo_resultado === "quantitativo";
+  const numero = quantitativo ? analisarNumero(valorTexto) : null;
+  const invalido = quantitativo ? numero === null : !valorTexto.trim();
+  if (!editando) {
+    return (
+      <li>
+        <span>
+          <strong>{marcador.nome}:</strong>{" "}
+          {resultado.valor !== null
+            ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
+            : resultado.valor_texto}{" "}
+          <span className="composicao-nota">· {leituraTitulo}</span>
+          {rotuloQuartil && (
+            <span className="composicao-nota"> · {rotuloQuartil}</span>
+          )}
+        </span>
+        <span className="card-acoes-botoes">
+          <button
+            type="button"
+            className="botao-secundario"
+            onClick={() => {
+              setValorTexto(
+                resultado.valor !== null
+                  ? formatarNumero(resultado.valor)
+                  : (resultado.valor_texto ?? ""),
+              );
+              setUnidade(resultado.unidade);
+              setEditando(true);
+            }}
+          >
+            <Pencil size={15} aria-hidden /> Editar
+          </button>
+          <button
+            type="button"
+            className="botao-icone botao-icone-perigo"
+            aria-label={`Remover ${marcador.nome} desta coleta`}
+            onClick={aoRemover}
+          >
+            <Trash2 size={16} aria-hidden />
+          </button>
+        </span>
+      </li>
+    );
+  }
+  return (
+    <li>
+      <span>
+        <strong>{marcador.nome}</strong> — corrigir lançamento
+      </span>
+      <span className="lancamento-linha">
+        <label className="filtro">
+          <span>{quantitativo ? "Valor corrigido" : "Resultado corrigido"}</span>
+          <input
+            type="text"
+            inputMode={quantitativo ? "decimal" : "text"}
+            value={valorTexto}
+            onChange={(e) => setValorTexto(e.target.value)}
+          />
+        </label>
+        <label className="filtro">
+          <span>Unidade</span>
+          <input
+            type="text"
+            value={unidade}
+            onChange={(e) => setUnidade(e.target.value)}
+          />
+        </label>
+        <button
+          type="button"
+          className="botao-primario"
+          disabled={invalido}
+          title={invalido ? "Confira o valor antes de salvar a correção" : undefined}
+          onClick={() => {
+            aoCorrigir(
+              {
+                marcador_id: resultado.marcador_id,
+                valor: numero,
+                valor_texto: quantitativo ? null : valorTexto.trim(),
+                unidade: unidade.trim() || marcador.unidade_padrao,
+              },
+              valorTexto,
+            );
+            setEditando(false);
+          }}
+        >
+          <Check size={16} aria-hidden /> Salvar correção
+        </button>
+        <button
+          type="button"
+          className="botao-secundario"
+          onClick={() => setEditando(false)}
+        >
+          Cancelar
+        </button>
+      </span>
+    </li>
+  );
+}
+
 export default function FluxoNovaAnalise({
   servicosIniciais,
   pacienteInicialId,
@@ -243,6 +376,60 @@ export default function FluxoNovaAnalise({
   const coletasSemData = coletas.filter(
     (c) => c.resultados.length > 0 && !c.dataColeta,
   );
+  // Bloqueio nunca silencioso: a lista diz o que falta e em qual
+  // coleta; o botão explica e rola até o ponto exato.
+  const bloqueios = bloqueiosParaConferir(coletas, paciente?.sexo);
+
+  function irParaBloqueio(bloqueio: BloqueioFluxo) {
+    setEtapa(3);
+    window.setTimeout(() => {
+      const secao = bloqueio.coletaId
+        ? document.getElementById(`coleta-${bloqueio.coletaId}`)
+        : null;
+      secao?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (bloqueio.tipo === "ciclo") {
+        secao
+          ?.querySelector<HTMLInputElement>(".ciclo-secao input")
+          ?.focus({ preventScroll: true });
+      }
+    }, 60);
+  }
+
+  function tentarConferir() {
+    if (bloqueios.length) {
+      setErro(
+        `Ainda falta: ${bloqueios.map((b) => b.mensagem).join(" ")}`,
+      );
+      irParaBloqueio(bloqueios[0]);
+      return;
+    }
+    setErro(null);
+    setEtapa(4);
+  }
+
+  function corrigirResultado(
+    coletaIds: string[],
+    resultado: ResultadoLancado,
+    valorTexto: string,
+  ) {
+    setColetas((atual) =>
+      atual.map((c) =>
+        coletaIds.includes(c.id) &&
+        c.resultados.some((r) => r.marcador_id === resultado.marcador_id)
+          ? editarResultadoColeta(c, resultado, valorTexto)
+          : c,
+      ),
+    );
+    setErro(null);
+  }
+
+  function removerResultado(coletaIds: string[], marcadorId: string) {
+    setColetas((atual) =>
+      atual.map((c) =>
+        coletaIds.includes(c.id) ? removerResultadoColeta(c, marcadorId) : c,
+      ),
+    );
+  }
 
   function adicionarResultado() {
     if (!marcadorEscolhido || !coletaAtiva) return;
@@ -287,6 +474,11 @@ export default function FluxoNovaAnalise({
 
   async function gerarRelatorio() {
     if (!paciente) return;
+    if (bloqueios.length) {
+      setErro(`Ainda falta: ${bloqueios.map((b) => b.mensagem).join(" ")}`);
+      irParaBloqueio(bloqueios[0]);
+      return;
+    }
     if (coletasComErroCiclo.length) {
       setErro(
         `Confira o ciclo menstrual em: ${coletasComErroCiclo.map((c) => c.titulo).join("; ")}.`,
@@ -595,6 +787,7 @@ export default function FluxoNovaAnalise({
             return (
               <section
                 key={coleta.id}
+                id={`coleta-${coleta.id}`}
                 className="ficha-secao coleta-secao"
                 aria-labelledby={`coleta-titulo-${coleta.id}`}
               >
@@ -794,6 +987,18 @@ export default function FluxoNovaAnalise({
                         ],
                       })
                     }
+                    aoCorrigirAceito={(resultado, valorTexto) =>
+                      corrigirResultado([coleta.id], resultado, valorTexto)
+                    }
+                    aoReabrir={(marcadorId) =>
+                      setColetas((atual) =>
+                        atual.map((c) =>
+                          c.id === coleta.id
+                            ? reabrirItemColeta(c, marcadorId)
+                            : c,
+                        ),
+                      )
+                    }
                   />
                 )}
 
@@ -853,35 +1058,19 @@ export default function FluxoNovaAnalise({
                       if (!marcador) return null;
                       const leitura = lerResultado(marcador, resultado, contextoPrevia);
                       return (
-                        <li key={resultado.marcador_id}>
-                          <span>
-                            <strong>{marcador.nome}:</strong>{" "}
-                            {resultado.valor !== null
-                              ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
-                              : resultado.valor_texto}{" "}
-                            <span className="composicao-nota">· {leitura.titulo}</span>
-                            {leitura.rotuloQuartil && (
-                              <span className="composicao-nota">
-                                {" "}
-                                · {leitura.rotuloQuartil}
-                              </span>
-                            )}
-                          </span>
-                          <button
-                            type="button"
-                            className="botao-icone botao-icone-perigo"
-                            aria-label={`Remover ${marcador.nome} desta coleta`}
-                            onClick={() =>
-                              atualizarColeta(coleta.id, {
-                                resultados: coleta.resultados.filter(
-                                  (r) => r.marcador_id !== resultado.marcador_id,
-                                ),
-                              })
-                            }
-                          >
-                            <Trash2 size={16} aria-hidden />
-                          </button>
-                        </li>
+                        <LinhaResultadoEditavel
+                          key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}
+                          marcador={marcador}
+                          resultado={resultado}
+                          leituraTitulo={leitura.titulo}
+                          rotuloQuartil={leitura.rotuloQuartil}
+                          aoCorrigir={(novo, valorTexto) =>
+                            corrigirResultado([coleta.id], novo, valorTexto)
+                          }
+                          aoRemover={() =>
+                            removerResultado([coleta.id], resultado.marcador_id)
+                          }
+                        />
                       );
                     })}
                   </ul>
@@ -1016,35 +1205,34 @@ export default function FluxoNovaAnalise({
             <button
               type="button"
               className="botao-primario"
-              disabled={
-                totalResultados === 0 ||
-                coletasComErroCiclo.length > 0 ||
-                conflitos.length > 0 ||
-                pendentesConferencia > 0
-              }
-              title={
-                pendentesConferencia
-                  ? "Aceite ou recuse cada item dos anexos antes de conferir"
-                  : coletasComErroCiclo.length
-                    ? "Confira DUM/menopausa em cada coleta com resultado"
-                    : conflitos[0]
-              }
-              onClick={() => setEtapa(4)}
+              onClick={tentarConferir}
             >
               Conferir antes de gerar <ArrowRight size={17} aria-hidden />
             </button>
           </div>
-          {pendentesConferencia > 0 && (
-            <p className="nota-honesta">
-              Faltam {pendentesConferencia} decisão(ões) nos itens dos anexos. Nada é
-              analisado antes de você aceitar ou recusar cada um.
-            </p>
-          )}
-          {conflitos.map((conflito) => (
-            <div key={conflito} className="aviso aviso-atencao" role="alert">
-              <p>{conflito}</p>
+          {bloqueios.length > 0 && (
+            <div className="aviso aviso-atencao" role="alert">
+              <p>
+                <strong>Para conferir e gerar, ainda falta:</strong>
+              </p>
+              <ul className="ficha-lista">
+                {bloqueios.map((bloqueio, indice) => (
+                  <li key={`${indice}-${bloqueio.mensagem}`}>
+                    {bloqueio.mensagem}{" "}
+                    {bloqueio.coletaId && (
+                      <button
+                        type="button"
+                        className="botao-secundario"
+                        onClick={() => irParaBloqueio(bloqueio)}
+                      >
+                        Ir para a coleta
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
+          )}
         </>
       )}
 
@@ -1102,22 +1290,19 @@ export default function FluxoNovaAnalise({
                     if (!marcador) return null;
                     const leitura = lerResultado(marcador, resultado, contextoPrevia);
                     return (
-                      <li key={resultado.marcador_id}>
-                        <span>
-                          <strong>{marcador.nome}</strong> ({marcador.grupo}):{" "}
-                          {resultado.valor !== null
-                            ? `${formatarNumero(resultado.valor)} ${resultado.unidade}`
-                            : resultado.valor_texto}
-                          <span className="composicao-nota"> · {leitura.titulo}</span>
-                        </span>
-                        <button
-                          type="button"
-                          className="botao-secundario"
-                          onClick={() => setEtapa(3)}
-                        >
-                          <Pill size={15} aria-hidden /> Editar no lançamento
-                        </button>
-                      </li>
+                      <LinhaResultadoEditavel
+                        key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}
+                        marcador={marcador}
+                        resultado={resultado}
+                        leituraTitulo={`${marcador.grupo} · ${leitura.titulo}`}
+                        rotuloQuartil={leitura.rotuloQuartil}
+                        aoCorrigir={(novo, valorTexto) =>
+                          corrigirResultado(grupo.coletaIds, novo, valorTexto)
+                        }
+                        aoRemover={() =>
+                          removerResultado(grupo.coletaIds, resultado.marcador_id)
+                        }
+                      />
                     );
                   })}
                 </ul>
@@ -1134,6 +1319,21 @@ export default function FluxoNovaAnalise({
               </section>
             );
           })}
+          {bloqueios.length > 0 && (
+            <div className="aviso aviso-atencao" role="alert">
+              <p>
+                <strong>Antes de gerar, ainda falta:</strong>{" "}
+                {bloqueios.map((b) => b.mensagem).join(" ")}
+              </p>
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={() => irParaBloqueio(bloqueios[0])}
+              >
+                <RotateCcw size={15} aria-hidden /> Resolver nos exames
+              </button>
+            </div>
+          )}
           <div className="painel-rodape">
             <button type="button" className="botao-secundario" onClick={() => setEtapa(3)}>
               <ArrowLeft size={16} aria-hidden /> Voltar: Exames
@@ -1141,7 +1341,7 @@ export default function FluxoNovaAnalise({
             <button
               type="button"
               className="botao-primario"
-              disabled={gerando || totalResultados === 0}
+              disabled={gerando}
               onClick={() => void gerarRelatorio()}
             >
               {gerando

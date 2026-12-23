@@ -205,3 +205,34 @@ declarada.
    meio do lote, as análises já criadas do lote são apagadas.
 5. Auditoria extraído × confirmado é gravada por arquivo, ligada à
    análise da sua data. Arquivo original continua não guardado.
+
+## Correção 23/12/2026 — botão que não liberava e item aceito editável
+
+Ela testou o lote: aceitou todos os itens (5 coletas, 59
+resultados) e o botão "Conferir antes de gerar" não liberou, sem
+dizer por quê; e um item aceito errado não podia ser corrigido.
+
+- **Causa:** o botão desabilitava em silêncio quando faltava
+  DUM/menopausa em alguma coleta com resultado (obrigatório por
+  coleta), item pendente ou conflito de mesma data. A explicação
+  do ciclo ficava só dentro de cada coleta, longe do botão, e o
+  motivo do botão ia num `title` invisível no celular.
+- **Correção — bloqueio nunca silencioso:** `bloqueiosParaConferir`
+  (lib/laudo-lote.ts) lista o que falta, em qual coleta; o painel
+  aparece junto do botão com "Ir para a coleta" (rola até a seção
+  e foca o ciclo), e tocar no botão com bloqueio explica e rola
+  até o primeiro problema. Sem bloqueio, avança. O mesmo vale
+  para "Confirmar e gerar" na revisão final.
+- **Item aceito editável:** no cartão da conferência, valor/unidade
+  continuam editáveis depois de aceitar, com "Salvar correção" e
+  "Reabrir item" (aceito ou recusado volta a pendente). Na lista de
+  resultados da coleta e na revisão final antes de gerar, cada
+  item tem Editar/Remover no lugar, sem perder os demais.
+  Remover um aceito devolve o item à conferência como pendente.
+- **Auditoria:** correção depois de aceitar atualiza o confirmado,
+  vira "aceito_corrigido" quando difere do extraído e ganha a nota
+  "Corrigido por você depois de aceitar"; remoção registra
+  "Removido por você depois de aceitar" até nova decisão.
+- **Testes:** aceitar todos + ciclo libera; falta de ciclo,
+  pendente e sem resultado geram bloqueio com motivo e coleta;
+  editar/remover/reabrir aceito preservando os demais.

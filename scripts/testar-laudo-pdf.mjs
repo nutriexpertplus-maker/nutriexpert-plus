@@ -314,5 +314,71 @@ const conflito = agruparColetasPorData([
 conferir("lote: mesmo marcador com valor diferente na data vira conflito",
   conflito[0].conflitos.length === 1 && conflito[0].resultados.length === 1);
 
+// Botão que não liberava + item aceito editável (23/12/2026).
+const {
+  bloqueiosParaConferir,
+  editarResultadoColeta,
+  removerResultadoColeta,
+  reabrirItemColeta,
+} = createRequire(import.meta.url)(`${destino}/lib/laudo-lote.js`);
+const itemConf = (id, decisao) => ({
+  item: { id: `item-${id}`, marcador_id: id, nome_extraido: id, trecho: `${id} 10 mg/dL`, valor: 10, valor_texto: null, unidade: "mg/dL", referencia_laudo: null, observacoes: [] },
+  valorTexto: "10", unidade: "mg/dL", decisao, arquivoNome: "exame.pdf",
+});
+const audit = (id) => ({
+  marcador_id: id, nome_extraido: id, trecho: `${id} 10 mg/dL`,
+  extraido: { valor: 10, valor_texto: null, unidade: "mg/dL" },
+  confirmado: { valor: 10, valor_texto: null, unidade: "mg/dL" },
+  decisao: "aceito", referencia_laudo: null, observacoes: [],
+});
+const coletaAceita = {
+  ...novaColetaManual("x"), titulo: "exame.pdf", origem: "anexo",
+  dataColeta: "2026-06-10", situacaoCiclo: "",
+  resultados: [
+    { marcador_id: "glicose", valor: 10, valor_texto: null, unidade: "mg/dL" },
+    { marcador_id: "ferritina-serica", valor: 64, valor_texto: null, unidade: "ng/mL" },
+  ],
+  conferencia: [itemConf("glicose", "aceito")],
+  auditoriaItens: [audit("glicose")],
+};
+const semCiclo = bloqueiosParaConferir([coletaAceita], "Feminino");
+conferir("bloqueio: aceitou tudo mas falta ciclo, com motivo e coleta",
+  semCiclo.length === 1 && semCiclo[0].tipo === "ciclo" &&
+    semCiclo[0].coletaId === "x" && semCiclo[0].mensagem.includes("exame.pdf") &&
+    semCiclo[0].mensagem.includes("menopausa"), JSON.stringify(semCiclo));
+conferir("aceitar todos + ciclo marcado libera (sem bloqueio)",
+  bloqueiosParaConferir([{ ...coletaAceita, situacaoCiclo: "menopausa" }], "Feminino").length === 0);
+conferir("bloqueio: item pendente nomeia a coleta e a quantidade",
+  bloqueiosParaConferir(
+    [{ ...coletaAceita, situacaoCiclo: "menopausa", conferencia: [itemConf("glicose", "pendente")] }],
+    "Feminino",
+  ).some((b) => b.tipo === "pendentes" && b.mensagem.includes("1 item")));
+conferir("bloqueio: sem resultado explica",
+  bloqueiosParaConferir([novaColetaManual("vazia")], "Masculino")
+    .some((b) => b.tipo === "sem_resultados"));
+const corrigida = editarResultadoColeta(
+  coletaAceita,
+  { marcador_id: "glicose", valor: 92, valor_texto: null, unidade: "mg/dL" },
+  "92",
+);
+conferir("editar aceito: lançamento, conferência e auditoria corrigidos, demais intactos",
+  corrigida.resultados[0].valor === 92 && corrigida.resultados[1].valor === 64 &&
+    corrigida.conferencia[0].valorTexto === "92" &&
+    corrigida.auditoriaItens[0].confirmado.valor === 92 &&
+    corrigida.auditoriaItens[0].decisao === "aceito_corrigido" &&
+    corrigida.auditoriaItens[0].observacoes.some((o) => o.includes("depois de aceitar")));
+const removida = removerResultadoColeta(corrigida, "glicose");
+conferir("remover aceito: sai do lançamento e volta pendente na conferência",
+  removida.resultados.length === 1 && removida.resultados[0].marcador_id === "ferritina-serica" &&
+    removida.conferencia[0].decisao === "pendente" &&
+    removida.auditoriaItens[0].confirmado === null &&
+    removida.auditoriaItens[0].observacoes.some((o) => o.includes("Removido por você")));
+const reaberta = reabrirItemColeta(
+  { ...coletaAceita, conferencia: [itemConf("glicose", "recusado")] },
+  "glicose",
+);
+conferir("reabrir recusado volta a pendente",
+  reaberta.conferencia[0].decisao === "pendente");
+
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do parser do laudo e do OCR local passaram.");
