@@ -143,6 +143,16 @@ Tudo nas contas da proprietária do sistema.
   evoluções e antropometria calculada, Prescrições manuais,
   Solicitar Exames com 13 painéis prontos editáveis e Comparativo
   entre coletas), cadastro complementar e lista com filtros.
+- **Comparativo de verdade entre coletas** (Fase 1 do relatório
+  comparativo, aprovada em 23/12/2026): tabela marcador × datas por
+  sistema, variação absoluta/percentual traduzida pela direção
+  desejável em melhorou/piorou/estável (tolerância declarada de
+  5%), quartil em cada data, mini-gráfico evolutivo, razões
+  TG/HDL, neutrófilo/linfócito e TGO/TGP evoluindo por data,
+  hormônios com fase do ciclo de cada coleta, alertas de
+  comparabilidade e alertas prioritários por critério visível.
+  Sem IA e sem SQL novo. Registro em
+  `docs/comparativo-entre-coletas.md`.
   Evoluções/prescrições/solicitações vivem em `pacientes.anamnese`
   (jsonb) até ela aprovar as tabelas próprias propostas em
   `docs/sql/pacientes-area-completa.sql`. Registro em

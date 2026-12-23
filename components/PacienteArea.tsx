@@ -15,7 +15,6 @@ import {
   CAMPOS_ANTROPOMETRIA,
   PAINEIS_EXAMES,
   calcularImc,
-  montarComparativo,
   montarLinhaDoTempo,
   relacaoCinturaQuadril,
   validarEvolucao,
@@ -732,79 +731,6 @@ export function PacienteSolicitarExames(props: Props) {
             </li>
           ))}
         </ul>
-      )}
-    </section>
-  );
-}
-
-/** Comparativo de marcadores entre coletas, sem interpretação automática. */
-export function PacienteComparativo(props: Props) {
-  const linhas = useMemo(
-    () => montarComparativo(props.analises, props.resultados),
-    [props.analises, props.resultados],
-  );
-  const datas = useMemo(() => {
-    const mapa = new Map<string, string>();
-    for (const linha of linhas) {
-      for (const valor of linha.valores) mapa.set(valor.analiseId, valor.data);
-    }
-    return [...mapa.entries()].sort((a, b) => a[1].localeCompare(b[1]));
-  }, [linhas]);
-
-  return (
-    <section className="ficha-secao" aria-labelledby="comparativo-titulo">
-      <h3 id="comparativo-titulo">Comparativo de exames</h3>
-      <p className="descricao">
-        Evolução dos marcadores lançados em 2 ou mais coletas, com variação entre a
-        primeira e a última. Organização dos dados para sua avaliação — sem
-        interpretação automática.
-      </p>
-      {linhas.length === 0 ? (
-        <p>
-          Ainda não há marcador repetido em duas coletas. Lance uma nova análise com os
-          mesmos marcadores e o comparativo aparece aqui.
-        </p>
-      ) : (
-        <div className="paciente-tabela-wrap">
-          <table className="paciente-tabela">
-            <thead>
-              <tr>
-                <th>Marcador</th>
-                {datas.map(([id, data]) => (
-                  <th key={id}>{formatarData(data)}</th>
-                ))}
-                <th>Variação</th>
-              </tr>
-            </thead>
-            <tbody>
-              {linhas.map((linha) => (
-                <tr key={linha.marcadorId}>
-                  <td>
-                    {linha.nome}
-                    {linha.unidade ? <span className="composicao-nota"> ({linha.unidade})</span> : null}
-                  </td>
-                  {datas.map(([id]) => {
-                    const valor = linha.valores.find((v) => v.analiseId === id);
-                    return (
-                      <td key={id}>
-                        {valor
-                          ? valor.valor !== null
-                            ? formatarNumero(valor.valor)
-                            : (valor.valorTexto ?? "—")
-                          : "—"}
-                      </td>
-                    );
-                  })}
-                  <td>
-                    {linha.variacaoPercentual !== null
-                      ? `${linha.variacaoPercentual > 0 ? "+" : ""}${formatarNumero(linha.variacaoPercentual)}%`
-                      : "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       )}
     </section>
   );

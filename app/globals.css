@@ -775,3 +775,19 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .ciclo-fase strong { font-size: .72rem; }
   .ciclo-fase small { font-size: .66rem; }
 }
+
+/* Comparativo de verdade entre coletas (Fase 1 do relatório comparativo) */
+.comparativo-alertas ul { margin: .6rem 0 0; padding-left: 1.2rem; line-height: 1.55; }
+.comparativo-grupo { margin-top: 1.4rem; }
+.comparativo-grupo > h4 { margin: 0 0 .6rem; color: var(--verde-escuro); font-size: 1.02rem; }
+.comparativo-tabela { min-width: 760px; }
+.comparativo-tabela td { vertical-align: top; }
+.comparativo-referencia, .comparativo-posicao, .comparativo-ciclo { display: block; margin-top: .2rem; }
+.comparativo-alerta-linha { display: flex; gap: .35rem; align-items: flex-start; margin-top: .45rem; color: #92400e; font-size: .85rem; line-height: 1.45; }
+.comparativo-alerta-linha svg { flex: none; margin-top: .15rem; }
+.comparativo-grafico { width: 120px; height: 36px; display: block; }
+.comparativo-variacao { display: block; margin-top: .4rem; line-height: 1.5; font-size: .92rem; }
+.comparativo-vizinhas { margin-top: .5rem; font-size: .9rem; }
+.comparativo-vizinhas summary { cursor: pointer; color: var(--verde-escuro); font-weight: 650; }
+.comparativo-vizinhas ul { margin: .5rem 0 0; padding-left: 1.1rem; line-height: 1.55; }
+.selo-neutro { background: var(--verde-fundo); color: var(--texto-suave); border: 1px solid var(--borda); }

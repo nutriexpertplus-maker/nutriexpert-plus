@@ -1,5 +1,4 @@
 import type { Analise, ResultadoAnalise } from "@/lib/fase-b";
-import { buscarMarcador } from "@/lib/marcadores";
 
 /**
  * Área completa do paciente (prints de 17/12/2026): prontuário com
@@ -222,64 +221,6 @@ export const PAINEIS_EXAMES: { id: string; titulo: string; descricao: string; ex
     exames: ["Hemograma completo", "Ferritina", "Ferro sérico", "Saturação de transferrina", "TSH", "T4 livre", "Anti-TPO", "Vitamina D 25-hidroxi", "Vitamina B12", "Folato sérico", "Zinco sérico", "Testosterona total", "Testosterona livre", "SHBG", "DHEA-S", "Prolactina", "PCR ultrassensível"],
   },
 ];
-
-export type LinhaComparativo = {
-  marcadorId: string;
-  nome: string;
-  unidade: string;
-  valores: { analiseId: string; data: string; valor: number | null; valorTexto: string | null }[];
-  variacaoPercentual: number | null;
-};
-
-/**
- * Comparativo entre análises: para cada marcador lançado em 2 ou
- * mais coletas, valores por data e variação percentual entre a
- * primeira e a última coleta numérica. Sem interpretação clínica
- * automática — só organização para a profissional avaliar.
- */
-export function montarComparativo(
-  analises: Analise[],
-  resultados: ResultadoAnalise[],
-): LinhaComparativo[] {
-  const porAnalise = new Map(analises.map((a) => [a.id, a]));
-  const porMarcador = new Map<string, LinhaComparativo["valores"]>();
-  for (const resultado of resultados) {
-    const analise = porAnalise.get(resultado.analise_id);
-    if (!analise) continue;
-    const lista = porMarcador.get(resultado.marcador_id) ?? [];
-    lista.push({
-      analiseId: analise.id,
-      data: analise.data_coleta ?? analise.created_at,
-      valor: resultado.valor,
-      valorTexto: resultado.valor_texto,
-    });
-    porMarcador.set(resultado.marcador_id, lista);
-  }
-  const linhas: LinhaComparativo[] = [];
-  for (const [marcadorId, valores] of porMarcador) {
-    const coletas = new Set(valores.map((v) => v.analiseId));
-    if (coletas.size < 2) continue;
-    const ordenados = [...valores].sort((a, b) => a.data.localeCompare(b.data));
-    const numericos = ordenados.filter((v) => v.valor !== null);
-    let variacao: number | null = null;
-    if (numericos.length >= 2) {
-      const primeiro = numericos[0].valor as number;
-      const ultimo = numericos[numericos.length - 1].valor as number;
-      if (primeiro !== 0) {
-        variacao = Math.round(((ultimo - primeiro) / Math.abs(primeiro)) * 1000) / 10;
-      }
-    }
-    const marcador = buscarMarcador(marcadorId);
-    linhas.push({
-      marcadorId,
-      nome: marcador?.nome ?? marcadorId,
-      unidade: marcador?.unidade_padrao ?? "",
-      valores: ordenados,
-      variacaoPercentual: variacao,
-    });
-  }
-  return linhas.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-}
 
 export type EventoLinhaDoTempo = {
   id: string;

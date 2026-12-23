@@ -19,8 +19,8 @@ import {
 import FormularioPaciente from "@/components/FormularioPaciente";
 import AnamneseCompletaPaciente from "@/components/AnamneseCompletaPaciente";
 import AnamneseLinkPaciente from "@/components/AnamneseLinkPaciente";
+import ComparativoPaciente from "@/components/ComparativoPaciente";
 import {
-  PacienteComparativo,
   PacientePrescricoes,
   PacienteProntuario,
   PacienteSolicitarExames,
@@ -338,7 +338,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
       {aba === "prontuario" && <PacienteProntuario {...propsArea} />}
       {aba === "prescricoes" && <PacientePrescricoes {...propsArea} />}
       {aba === "solicitar" && <PacienteSolicitarExames {...propsArea} />}
-      {aba === "comparativo" && <PacienteComparativo {...propsArea} />}
+      {aba === "comparativo" && <ComparativoPaciente paciente={propsArea.paciente} analises={propsArea.analises} resultados={propsArea.resultados} />}
 
       {editando && (
         <FormularioPaciente
