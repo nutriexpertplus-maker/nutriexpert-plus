@@ -1,5 +1,10 @@
-import ModuloEmConstrucao from "@/components/ModuloEmConstrucao";
+import PaginaInterna from "@/components/PaginaInterna";
+import { ConfiguracoesDocumento } from "@/components/ConfigDocumento";
 
 export default function Page() {
-  return <ModuloEmConstrucao titulo="Configurações" />;
+  return (
+    <PaginaInterna>
+      <ConfiguracoesDocumento />
+    </PaginaInterna>
+  );
 }

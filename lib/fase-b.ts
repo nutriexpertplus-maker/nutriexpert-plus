@@ -4,6 +4,7 @@ import { normalizar } from "@/lib/texto";
 import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
 import type { ExtensoesPaciente } from "@/lib/paciente-area";
 import type { AuditoriaLaudoAnalise } from "@/lib/laudo-pdf";
+import type { RelatorioModeloSalvo } from "@/lib/relatorio-modelo";
 import {
   contextoHormonioNaAnalise,
   resumoContextoCiclo,
@@ -44,6 +45,8 @@ export type Anamnese = {
   ciclos_analises?: ContextoCicloAnalise[];
   /** Auditoria extraído × confirmado do PDF do laudo, por analise_id. */
   auditorias_laudo?: AuditoriaLaudoAnalise[];
+  /** Relatórios modelo editáveis (Fase 3), por analise_id. */
+  relatorios_modelo?: RelatorioModeloSalvo[];
 };
 
 export const ANAMNESE_VAZIA: Anamnese = {
@@ -65,6 +68,7 @@ export type ChaveAnamneseResumida = Exclude<
   | "solicitacoes_exames"
   | "ciclos_analises"
   | "auditorias_laudo"
+  | "relatorios_modelo"
 >;
 
 export const CAMPOS_ANAMNESE: { chave: ChaveAnamneseResumida; rotulo: string; dica: string }[] = [
@@ -230,6 +234,9 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
         : {}),
       ...(dados.anamnese.auditorias_laudo
         ? { auditorias_laudo: dados.anamnese.auditorias_laudo }
+        : {}),
+      ...(dados.anamnese.relatorios_modelo
+        ? { relatorios_modelo: dados.anamnese.relatorios_modelo }
         : {}),
     } as Anamnese,
   };

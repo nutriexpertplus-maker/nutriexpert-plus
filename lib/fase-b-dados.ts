@@ -289,3 +289,63 @@ export async function salvarExtensoesPaciente(
   if (error) throw new Error(error.message);
   return data as Paciente;
 }
+
+/**
+ * Configurações do documento (cabeçalho/assinatura do relatório),
+ * guardadas por usuária nos metadados da própria conta Supabase —
+ * sem tabela nova. Cada login tem as suas.
+ */
+export async function buscarConfigDocumento(): Promise<
+  import("@/lib/relatorio-modelo").ConfigDocumento
+> {
+  const { normalizarConfigDocumento } = await import("@/lib/relatorio-modelo");
+  const { user } = await usuarioAtual();
+  const salvo = (user.user_metadata as Record<string, unknown> | undefined)
+    ?.nutriexpert_documento as
+    | Partial<import("@/lib/relatorio-modelo").ConfigDocumento>
+    | undefined;
+  return normalizarConfigDocumento(salvo);
+}
+
+export async function salvarConfigDocumento(
+  config: import("@/lib/relatorio-modelo").ConfigDocumento,
+): Promise<import("@/lib/relatorio-modelo").ConfigDocumento> {
+  const { normalizarConfigDocumento } = await import("@/lib/relatorio-modelo");
+  const { supabase } = await usuarioAtual();
+  const limpa = normalizarConfigDocumento(config);
+  const { error } = await supabase.auth.updateUser({
+    data: { nutriexpert_documento: limpa },
+  });
+  if (error) throw new Error(error.message);
+  return limpa;
+}
+
+/**
+ * Salva o relatório modelo editável (Fase 3) em
+ * pacientes.anamnese.relatorios_modelo, ligado pelo analise_id —
+ * jsonb já existente, sem SQL novo, relendo antes para não apagar
+ * anamnese, ciclo, auditoria nem outro relatório salvo no meio.
+ */
+export async function salvarRelatorioModelo(
+  pacienteId: string,
+  modelo: import("@/lib/relatorio-modelo").RelatorioModeloSalvo,
+): Promise<Paciente> {
+  const atual = await buscarPaciente(pacienteId);
+  if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+  const { supabase } = await usuarioAtual();
+  const anteriores = (atual.anamnese?.relatorios_modelo ?? []).filter(
+    (r) => r.analise_id !== modelo.analise_id,
+  );
+  const anamnese = {
+    ...(atual.anamnese ?? {}),
+    relatorios_modelo: [...anteriores, modelo],
+  };
+  const { data, error } = await supabase
+    .from("pacientes")
+    .update({ anamnese, updated_at: new Date().toISOString() })
+    .eq("id", pacienteId)
+    .select(COLUNAS_PACIENTE)
+    .single();
+  if (error) throw new Error(error.message);
+  return data as Paciente;
+}

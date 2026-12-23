@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, FileDown, Save } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Save } from "lucide-react";
 import BarraLeitura from "@/components/BarraLeitura";
+import RelatorioModelo from "@/components/RelatorioModelo";
 import LinhaCiclo from "@/components/LinhaCiclo";
 import {
   contextoCicloDaAnalise,
@@ -24,9 +25,16 @@ import {
 import {
   atualizarAnalise,
   buscarAnalise,
+  buscarConfigDocumento,
   buscarPaciente,
+  listarAnalises,
   listarResultados,
+  listarResultadosDeAnalises,
 } from "@/lib/fase-b-dados";
+import {
+  CONFIG_DOCUMENTO_PADRAO,
+  type ConfigDocumento,
+} from "@/lib/relatorio-modelo";
 import { buscarMarcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
@@ -34,13 +42,18 @@ import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 /**
  * Relatório da análise: resumo cruzando resultados com a anamnese,
  * marcador a marcador por grupo com barrinha e faixas honestas,
- * sugestões clicáveis para avaliação clínica e texto editável
- * salvo no Supabase. PDF/compartilhar é etapa futura, sem fingir.
+ * sugestões clicáveis para avaliação clínica, texto editável e o
+ * relatório modelo da Fase 3 (seções editáveis, tabela travada,
+ * PDF pela impressão e compartilhamento sem envio automático).
  */
 export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
   const [analise, setAnalise] = useState<Analise | null | undefined>(undefined);
   const [paciente, setPaciente] = useState<Paciente | null>(null);
   const [resultados, setResultados] = useState<ResultadoAnalise[]>([]);
+  const [analisesPaciente, setAnalisesPaciente] = useState<Analise[]>([]);
+  const [resultadosPaciente, setResultadosPaciente] = useState<ResultadoAnalise[]>([]);
+  const [configDocumento, setConfigDocumento] =
+    useState<ConfigDocumento>(CONFIG_DOCUMENTO_PADRAO);
   const [texto, setTexto] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -55,13 +68,20 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         setAnalise(encontrada);
         if (!encontrada) return;
         setTexto(encontrada.relatorio_texto ?? "");
-        const [p, lista] = await Promise.all([
+        const [p, lista, analises, config] = await Promise.all([
           buscarPaciente(encontrada.paciente_id),
           listarResultados(encontrada.id),
+          listarAnalises(encontrada.paciente_id),
+          buscarConfigDocumento().catch(() => CONFIG_DOCUMENTO_PADRAO),
         ]);
         if (!ativo) return;
         setPaciente(p);
         setResultados(lista);
+        setAnalisesPaciente(analises);
+        setConfigDocumento(config);
+        const todos = await listarResultadosDeAnalises(analises.map((a) => a.id));
+        if (!ativo) return;
+        setResultadosPaciente(todos);
       } catch (e) {
         if (!ativo) return;
         setErro(e instanceof Error ? e.message : "Não foi possível carregar a análise.");
@@ -169,14 +189,14 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
   return (
     <>
       <Link
-        className="voltar"
+        className="voltar nao-imprimir"
         href={paciente ? `/pacientes/${paciente.id}` : "/dashboard"}
       >
         <ArrowLeft size={17} aria-hidden />{" "}
         {paciente ? `Voltar para ${paciente.nome}` : "Voltar para o Dashboard"}
       </Link>
 
-      <div className="meus-cabecalho">
+      <div className="meus-cabecalho nao-imprimir">
         <div>
           <h1>Relatório de análise{paciente ? ` — ${paciente.nome}` : ""}</h1>
           <p className="descricao">
@@ -202,7 +222,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         </div>
       )}
 
-      <section className="ficha-secao" aria-labelledby="resumo-analise-titulo">
+      <section className="ficha-secao nao-imprimir" aria-labelledby="resumo-analise-titulo">
         <h3 id="resumo-analise-titulo">Resumo — exame × história clínica</h3>
         <p>
           {itens.length} marcador(es) lançado(s): {contagens.dentro} dentro da faixa
@@ -238,7 +258,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       {(contextoCiclo ||
         saudeMulher.length > 0 ||
         itens.some((item) => ehHormonioFeminino(item.marcador.id))) && (
-        <section className="ficha-secao" aria-labelledby="ciclo-relatorio-titulo">
+        <section className="ficha-secao nao-imprimir" aria-labelledby="ciclo-relatorio-titulo">
           <h3 id="ciclo-relatorio-titulo">Ciclo menstrual e saúde da mulher</h3>
           {contextoCiclo ? (
             <LinhaCiclo contexto={contextoCiclo} />
@@ -267,7 +287,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       )}
 
       {grupos.map(([grupo, itensDoGrupo]) => (
-        <section className="ficha-secao" key={grupo} aria-label={`Marcadores de ${grupo}`}>
+        <section className="ficha-secao nao-imprimir" key={grupo} aria-label={`Marcadores de ${grupo}`}>
           <h3>{grupo}</h3>
           {itensDoGrupo.map(({ marcador, resultado, leitura }) => {
             const ativos = marcador.ativos_relacionados
@@ -349,7 +369,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           (id) => buscarMarcador(id)?.unidade_padrao ?? "",
         );
         return razoes.length > 0 ? (
-          <section className="ficha-secao" aria-labelledby="razoes-relatorio-titulo">
+          <section className="ficha-secao nao-imprimir" aria-labelledby="razoes-relatorio-titulo">
             <h3 id="razoes-relatorio-titulo">Razões calculadas da mesma coleta</h3>
             <ul className="ficha-lista">
               {razoes.map((razao) => (
@@ -360,8 +380,8 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         ) : null;
       })()}
 
-      <section className="ficha-secao" aria-labelledby="texto-relatorio-titulo">
-        <h3 id="texto-relatorio-titulo">Texto do relatório (editável por você)</h3>
+      <section className="ficha-secao nao-imprimir" aria-labelledby="texto-relatorio-titulo">
+        <h3 id="texto-relatorio-titulo">Texto complementar da análise (editável por você)</h3>
         <p className="form-dica">
           O texto nasce organizado a partir dos resultados e da anamnese. Edite com a sua
           interpretação clínica e salve — ele fica no seu Supabase, junto da análise.
@@ -377,13 +397,10 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         </label>
         <div className="painel-rodape">
           <span>
-            PDF e compartilhamento entram em etapa futura — por enquanto o relatório vive
-            aqui, salvo e editável, sem botão fingindo gerar arquivo.
+            Este texto complementar continua salvo junto da análise. O documento para
+            baixar/compartilhar é o relatório modelo logo abaixo.
           </span>
           <span className="card-acoes-botoes">
-            <button type="button" className="botao-secundario" disabled title="Etapa futura">
-              <FileDown size={16} aria-hidden /> PDF — etapa futura
-            </button>
             <button
               type="button"
               className="botao-secundario"
@@ -403,6 +420,18 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           </span>
         </div>
       </section>
+
+      {paciente && (
+        <RelatorioModelo
+          paciente={paciente}
+          analise={analise}
+          analises={analisesPaciente.length ? analisesPaciente : [analise]}
+          resultados={resultadosPaciente.length ? resultadosPaciente : resultados}
+          config={configDocumento}
+          aoSalvarConfig={setConfigDocumento}
+          aoSalvarPaciente={setPaciente}
+        />
+      )}
     </>
   );
 }

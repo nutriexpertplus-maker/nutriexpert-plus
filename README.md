@@ -108,7 +108,7 @@ Tudo nas contas da proprietária do sistema.
   (sem prescrição automática). Dados só no Supabase da proprietária,
   com RLS (`pacientes`/`analises`/`analise_resultados`, schema em
   `docs/sql/fase-b-nova-analise.sql`, registro em
-  `docs/fase-b-nova-analise.md`). PDF/compartilhar é etapa futura.
+  `docs/fase-b-nova-analise.md`). PDF/compartilhar do relatório modelo entrou na Fase 3 (abaixo).
 - **Ciclo menstrual na análise**: para paciente do sexo feminino,
   informar a data da última menstruação (DUM) ou marcar "já fez
   menopausa" é obrigatório para concluir a Nova Análise (com "não se
@@ -165,6 +165,24 @@ Tudo nas contas da proprietária do sistema.
   Guardar o PDF no Storage privado está proposto em
   `docs/sql/laudo-pdf-storage.sql`, sem executar. Registro em
   `docs/laudo-pdf-conferencia.md`.
+- **Relatório modelo editável com PDF** (Fase 3 do relatório
+  comparativo, aprovada em 23/12/2026): na tela da análise, modelo
+  no formato dos relatórios de exemplo dela gerado por regras sobre
+  números confirmados — cabeçalho configurável, alertas prioritários
+  com critério visível, tabela evolutiva marcador × datas por
+  sistema com números travados, análise integrada cruzando anamnese,
+  pontos para a equipe médica, sugestões de suplementação sem dose
+  automática, plano alimentar e reavaliação editáveis e assinatura.
+  Texto editável por seção, regeneração preservando edições dela
+  (do zero só com confirmação), salvamento versionado em
+  `pacientes.anamnese.relatorios_modelo` sem SQL novo, PDF pela
+  impressão do navegador com layout verde próprio e
+  compartilhamento WhatsApp/e-mail que só abre a mensagem pronta
+  (sem valores no link, nada enviado sozinho), com emissão
+  registrada. Cabeçalho/assinatura editáveis no relatório e em
+  Configurações, guardados por usuária na própria conta Supabase.
+  Sem diagnóstico, sem meta sem fonte, sem prescrição automática.
+  Registro em `docs/relatorio-modelo-editavel.md`.
   Evoluções/prescrições/solicitações vivem em `pacientes.anamnese`
   (jsonb) até ela aprovar as tabelas próprias propostas em
   `docs/sql/pacientes-area-completa.sql`. Registro em
@@ -173,9 +191,10 @@ Tudo nas contas da proprietária do sistema.
   devolvida para a tela de login. Com login, vê o menu lateral
   (Dashboard, Pacientes, Nova Análise, Bibliotecas, Estoque,
   Configurações, Tutorial e Sair) e os contadores reais.
-- **Páginas dos próximos módulos** (Estoque, Configurações e
-  Tutorial) mostram um aviso honesto de "módulo em construção" —
-  ainda sem funcionalidades nem dados falsos.
+- **Páginas dos próximos módulos** (Estoque e Tutorial) mostram um
+  aviso honesto de "módulo em construção" — ainda sem
+  funcionalidades nem dados falsos. Configurações já guarda o
+  cabeçalho/assinatura do relatório (Fase 3).
 - **Botão Sair** funcionando: encerra a sessão e volta ao login.
 
 Os próximos módulos serão adicionados um de cada vez, com testes,
@@ -208,7 +227,7 @@ app/
   bibliotecas/protocolos/    Biblioteca de Protocolos
   bibliotecas/protocolos/[id]/  página de cada protocolo
   estoque/            página "em construção" (próxima etapa)
-  configuracoes/      página "em construção" (próxima etapa)
+  configuracoes/      cabeçalho/assinatura do relatório (Fase 3)
   tutorial/           página "em construção" (próxima etapa)
 components/
   MenuLateral.tsx     menu verde com ícones + botão Sair
