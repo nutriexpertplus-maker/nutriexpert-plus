@@ -349,3 +349,27 @@ export async function salvarRelatorioModelo(
   if (error) throw new Error(error.message);
   return data as Paciente;
 }
+
+/**
+ * Salva anamnese alimentar + plano montado em
+ * pacientes.anamnese.plano_alimentar — jsonb já existente, sem SQL
+ * novo, relendo antes para não apagar anamnese, ciclo, auditoria
+ * nem relatório modelo salvo no meio.
+ */
+export async function salvarPlanoAlimentar(
+  pacienteId: string,
+  plano: import("@/lib/plano-alimentar").PlanoAlimentarSalvo,
+): Promise<Paciente> {
+  const atual = await buscarPaciente(pacienteId);
+  if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+  const { supabase } = await usuarioAtual();
+  const anamnese = { ...(atual.anamnese ?? {}), plano_alimentar: plano };
+  const { data, error } = await supabase
+    .from("pacientes")
+    .update({ anamnese, updated_at: new Date().toISOString() })
+    .eq("id", pacienteId)
+    .select(COLUNAS_PACIENTE)
+    .single();
+  if (error) throw new Error(error.message);
+  return data as Paciente;
+}

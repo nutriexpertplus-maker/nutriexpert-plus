@@ -99,7 +99,7 @@ Tudo nas contas da proprietária do sistema.
   entra com o seu próprio e-mail e senha.
 - **Pacientes e Nova Análise (Fase B)**: cadastro de pacientes com
   anamnese resumida estruturada e anamnese completa por seções
-  (66 perguntas em 10 seções, com progresso; queixas, história clínica,
+  (78 perguntas em 11 seções, com progresso; queixas, história clínica,
   medicamentos, suplementos, alergias, hábitos/sono/intestino,
   objetivo), ficha com histórico, Nova Análise em Serviços →
   Paciente → Exame → Conferência item a item, lançamento manual dos
@@ -134,7 +134,7 @@ Tudo nas contas da proprietária do sistema.
 - **Link público de anamnese**: na ficha do paciente, a profissional
   gera um link único (validade de 7 dias, uso único, só o hash do
   token fica no banco), copia ou compartilha por WhatsApp/e-mail, e
-  o paciente preenche as 66 perguntas sem login em `/anamnese/[token]`.
+  o paciente preenche as 78 perguntas sem login em `/anamnese/[token]`.
   As respostas voltam pendentes de revisão: nada entra na ficha sem
   ela aplicar. Registro em `docs/anamnese-link-publico.md`, schema em
   `docs/sql/anamnese-links.sql`.
@@ -183,6 +183,25 @@ Tudo nas contas da proprietária do sistema.
   Configurações, guardados por usuária na própria conta Supabase.
   Sem diagnóstico, sem meta sem fonte, sem prescrição automática.
   Registro em `docs/relatorio-modelo-editavel.md`.
+- **Plano alimentar a partir dos usuais** (aprovado em 23/12/2026):
+  anamnese alimentar (refeições usuais, alimentos frequentes, gostos,
+  aversões, alergias/intolerâncias, orçamento, quem cozinha, onde
+  compra, rotina, marmita, adições possíveis, objetivo) na ficha e
+  no link público; aba Plano alimentar montando refeições dos
+  usuais com adições viáveis graduais marcadas, busca na base IBGE
+  POF 2008-2009 (1.971 itens, 37 nutrientes/100 g, 59 medidas
+  caseiras agregadas; API autenticada `/api/alimentos`), soma do dia
+  com cobertura declarada, substituições sempre do mesmo subgrupo
+  com porção equivalente e critério visível, refeições na ordem do
+  dia e subgrupos na ordem usual de montagem (carboidratos/
+  leguminosas mesmo carboidrato, proteínas mesma proteína, folhosos
+  mesma porção em gramas, frutas/laticínios/gorduras mesma energia),
+  aversões/alergias fora das sugestões, lista de compras dia/semana
+  e seção Plano alimentar do relatório modelo preenchida do plano
+  salvo em `pacientes.anamnese.plano_alimentar` (sem SQL novo).
+  Subgrupos e porções iniciais de folhosos/frutas são sugestão para
+  revisão dela; sem meta calórica automática (TMB só candidata
+  rotulada). Registro em `docs/plano-alimentar-usuais.md`.
   Evoluções/prescrições/solicitações vivem em `pacientes.anamnese`
   (jsonb) até ela aprovar as tabelas próprias propostas em
   `docs/sql/pacientes-area-completa.sql`. Registro em

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
+  Apple,
   ArrowLeft,
   ClipboardList,
   FileSearch,
@@ -20,6 +21,7 @@ import FormularioPaciente from "@/components/FormularioPaciente";
 import AnamneseCompletaPaciente from "@/components/AnamneseCompletaPaciente";
 import AnamneseLinkPaciente from "@/components/AnamneseLinkPaciente";
 import ComparativoPaciente from "@/components/ComparativoPaciente";
+import PlanoAlimentarPaciente from "@/components/PlanoAlimentarPaciente";
 import {
   PacientePrescricoes,
   PacienteProntuario,
@@ -53,6 +55,7 @@ const ABAS = [
   { id: "prescricoes", rotulo: "Prescrições", Icone: Pill },
   { id: "solicitar", rotulo: "Solicitar Exames", Icone: FlaskConical },
   { id: "comparativo", rotulo: "Comparativo", Icone: GitCompareArrows },
+  { id: "plano", rotulo: "Plano alimentar", Icone: Apple },
 ] as const;
 
 type AbaId = (typeof ABAS)[number]["id"];
@@ -339,6 +342,13 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
       {aba === "prescricoes" && <PacientePrescricoes {...propsArea} />}
       {aba === "solicitar" && <PacienteSolicitarExames {...propsArea} />}
       {aba === "comparativo" && <ComparativoPaciente paciente={propsArea.paciente} analises={propsArea.analises} resultados={propsArea.resultados} />}
+      {aba === "plano" && (
+        <PlanoAlimentarPaciente
+          key={paciente.updated_at}
+          paciente={paciente}
+          aoSalvar={setPaciente}
+        />
+      )}
 
       {editando && (
         <FormularioPaciente

@@ -27,7 +27,7 @@ export type PerguntaAnamnese = {
   tipo: TipoPerguntaAnamnese;
   opcoes?: string[];
   dica?: string;
-  origem: "prints_detalhe" | "prints_aba" | "resumo_existente";
+  origem: "prints_detalhe" | "prints_aba" | "resumo_existente" | "plano_alimentar";
 };
 
 export type SecaoAnamnese = {
@@ -213,6 +213,39 @@ export const SECOES_ANAMNESE: SecaoAnamnese[] = [
       p("hidratacao", "Quanta água costuma beber por dia?", "texto", "prints_aba"),
       p("alcool_tabaco", "Uso de álcool, tabaco ou outras substâncias", "texto_longo", "prints_aba"),
       p("cafeina", "Café e outras fontes de cafeína", "texto", "prints_aba"),
+    ],
+  },
+  {
+    id: "alimentar",
+    titulo: "Anamnese alimentar",
+    descricao:
+      "Alimentos usuais, gostos, orçamento e rotina — o plano nasce do que a pessoa já come e do que conseguiria adicionar.",
+    origem: "plano_alimentar",
+    perguntas: [
+      p("refeicoes_usuais", "Quais refeições faz num dia comum, e em que horários?", "texto_longo", "plano_alimentar", undefined, "Ex.: café 7h, almoço 12h, lanche 16h, jantar 20h"),
+      p("alimentos_frequentes", "Quais alimentos aparecem quase todo dia?", "texto_longo", "plano_alimentar"),
+      p("gostos_alimentares", "O que você gosta muito de comer?", "texto_longo", "plano_alimentar"),
+      p("aversoes_alimentares", "O que você não gosta ou não consegue comer?", "texto_longo", "plano_alimentar"),
+      p("alergias_intolerancias_alimentares", "Alergias ou intolerâncias alimentares", "texto_longo", "plano_alimentar", undefined, "Ex.: leite, glúten, amendoim, frutos do mar"),
+      p("orcamento_alimentacao", "Quanto costuma gastar com comida por semana ou mês?", "texto", "plano_alimentar", undefined, "Só para montar um plano que caiba no bolso"),
+      p("quem_cozinha", "Quem cozinha em casa? Quanto tempo tem para cozinhar?", "texto_longo", "plano_alimentar"),
+      p("onde_compra", "Onde costuma comprar comida?", "multipla_escolha", "plano_alimentar", [
+        "Mercado / supermercado",
+        "Feira livre",
+        "Sacolão / hortifruti",
+        "Açougue / peixaria",
+        "Entrega / aplicativo",
+        "Horta / produção própria",
+      ]),
+      p("rotina_horarios_alimentacao", "Como é a rotina: trabalho, horários, come fora?", "texto_longo", "plano_alimentar"),
+      p("marmita", "Leva marmita ou come fora de casa?", "escolha_unica", "plano_alimentar", [
+        "Levo marmita",
+        "Como em restaurante / refeitório",
+        "Como em casa",
+        "Varia conforme o dia",
+      ]),
+      p("adicoes_possiveis", "O que você conseguiria adicionar à sua alimentação hoje?", "texto_longo", "plano_alimentar", undefined, "Ex.: uma fruta no lanche, salada no almoço, trocar o refrigerante"),
+      p("objetivo_alimentar", "Qual é o objetivo com a alimentação?", "texto_longo", "plano_alimentar"),
     ],
   },
   {

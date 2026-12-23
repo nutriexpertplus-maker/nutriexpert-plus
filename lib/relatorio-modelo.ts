@@ -18,6 +18,7 @@ import {
 } from "@/lib/fase-b";
 import { buscarMarcador } from "@/lib/marcadores";
 import { contextoCicloDaAnalise, saudeMulherAnamnese } from "@/lib/ciclo";
+import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
 
 /**
  * Relatório modelo editável — Fase 3 do relatório comparativo,
@@ -372,19 +373,27 @@ export function gerarRelatorioModelo(params: {
 
   const objetivo = anamneseCompleta(paciente.anamnese).objetivo.trim();
   const habitos = anamneseCompleta(paciente.anamnese).habitos_sono_intestino.trim();
-  const textoPlano = [
-    objetivo ? `Objetivo registrado: ${objetivo}.` : "Objetivo ainda não registrado na anamnese.",
-    habitos ? `Hábitos, sono e intestino registrados: ${habitos}.` : "",
-    "",
-    "Escreva aqui o plano alimentar por refeição, com opções e substituições, do seu jeito:",
-    "- Café da manhã:",
-    "- Almoço:",
-    "- Lanche:",
-    "- Jantar:",
-    "- Observações:",
-  ]
-    .filter((linha) => linha !== "")
-    .join("\n");
+  const planoMontado = textoPlanoAlimentar(paciente.anamnese?.plano_alimentar);
+  const textoPlano = planoMontado
+    ? [
+        habitos ? `Hábitos, sono e intestino registrados: ${habitos}.` : "",
+        planoMontado,
+      ]
+        .filter(Boolean)
+        .join("\n\n")
+    : [
+        objetivo ? `Objetivo registrado: ${objetivo}.` : "Objetivo ainda não registrado na anamnese.",
+        habitos ? `Hábitos, sono e intestino registrados: ${habitos}.` : "",
+        "",
+        "Monte o plano na aba Plano alimentar da ficha (a partir dos usuais, com substituições) ou escreva aqui do seu jeito:",
+        "- Café da manhã:",
+        "- Almoço:",
+        "- Lanche:",
+        "- Jantar:",
+        "- Observações:",
+      ]
+        .filter((linha) => linha !== "")
+        .join("\n");
 
   const idade = idadeEmAnos(paciente.data_nascimento);
   const contextoPaciente = [

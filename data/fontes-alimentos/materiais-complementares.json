@@ -1,0 +1,1710 @@
+{
+ "fonte_planos": "Biblioteca Nutri 2000 — 100 planos, 10 blocos (material licenciado; só índice/agregados)",
+ "indice_planos": [
+  {
+   "numero": 1,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Equilibrado - 5 refeições",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 2,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Equilibrado - 6 refeições",
+   "refeicoes_no_dia": 6
+  },
+  {
+   "numero": 3,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Equilibrado - 4 refeições",
+   "refeicoes_no_dia": 4
+  },
+  {
+   "numero": 4,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Café da manhã reforçado",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 5,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Jantar leve",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 6,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Lanche da tarde estruturado",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 7,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Básico para rotina comum",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 8,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Refeições coloridas",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 9,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Prático para o dia a dia",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 10,
+   "bloco": 1,
+   "tema_bloco": "equilibrado/rotina",
+   "titulo": "Completo com observações",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 11,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Rotina corrida",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 12,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Home office",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 13,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Trabalho externo",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 14,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Para quem leva marmita",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 15,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Para quem come fora",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 16,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Fim de semana",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 17,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Viagem",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 18,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Plantão",
+   "refeicoes_no_dia": 6
+  },
+  {
+   "numero": 19,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Estudante",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 20,
+   "bloco": 2,
+   "tema_bloco": "rotina prática",
+   "titulo": "Para quem cozinha pouco",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 21,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Emagrecimento leve",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 22,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Foco em saciedade",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 23,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Fome noturna",
+   "refeicoes_no_dia": 6
+  },
+  {
+   "numero": 24,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Reduzir beliscos",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 25,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Reeducação alimentar",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 26,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Emagrecimento com praticidade",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 27,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Controle de porções",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 28,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Após excessos alimentares",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 29,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Reduzir ultraprocessados",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 30,
+   "bloco": 3,
+   "tema_bloco": "emagrecimento",
+   "titulo": "Manutenção do emagrecimento",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 31,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Hipertrofia - básico",
+   "refeicoes_no_dia": 6
+  },
+  {
+   "numero": 32,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Treino pela manhã",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 33,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Treino à noite",
+   "refeicoes_no_dia": 4
+  },
+  {
+   "numero": 34,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Foco em proteína",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 35,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Praticante de academia",
+   "refeicoes_no_dia": 6
+  },
+  {
+   "numero": 36,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Definição corporal",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 37,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Recuperação muscular",
+   "refeicoes_no_dia": 6
+  },
+  {
+   "numero": 38,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Marmita fitness",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 39,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Lanches pré e pós-treino",
+   "refeicoes_no_dia": 4
+  },
+  {
+   "numero": 40,
+   "bloco": 4,
+   "tema_bloco": "hipertrofia/treino",
+   "titulo": "Ganho de massa na rotina corrida",
+   "refeicoes_no_dia": 6
+  },
+  {
+   "numero": 41,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Pré-diabetes",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 42,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Resistência à insulina",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 43,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Diabetes tipo 2 - base",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 44,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Café da manhã e glicemia",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 45,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Carboidratos distribuídos",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 46,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Saciedade e controle glicêmico",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 47,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Reduzir açúcar adicionado",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 48,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Lanches inteligentes",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 49,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Trabalho e controle glicêmico",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 50,
+   "bloco": 5,
+   "tema_bloco": "glicemia/diabetes",
+   "titulo": "Constância no cuidado glicêmico",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 51,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Para hipertensão",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 52,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Com redução de sódio",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 53,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Para colesterol elevado",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 54,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Para triglicerídeos elevados",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 55,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Cardioprotetor",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 56,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Para síndrome metabólica",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 57,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Com foco em fibras",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 58,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Com foco em gorduras boas",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 59,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Para controle de peso e pressão",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 60,
+   "bloco": 6,
+   "tema_bloco": "cardiovascular",
+   "titulo": "Para saúde do coração",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 61,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para intestino preso",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 62,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para melhorar o hábito intestinal",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 63,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para desconforto abdominal leve",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 64,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para refluxo",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 65,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para gastrite leve",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 66,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para sensibilidade digestiva",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 67,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Com foco em mastigação e fracionamento",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 68,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para diarreia em recuperação",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 69,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Para saúde intestinal geral",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 70,
+   "bloco": 7,
+   "tema_bloco": "digestivo/intestinal",
+   "titulo": "Com foco em fibras + água",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 71,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para síndrome dos ovários policísticos",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 72,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para TPM",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 73,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para menopausa",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 74,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para fertilidade e preparo nutricional",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 75,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para gestação - modelo base",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 76,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para pós-parto",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 77,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para aleitamento",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 78,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Com foco em ferro",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 79,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Com foco em cálcio",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 80,
+   "bloco": 8,
+   "tema_bloco": "saúde da mulher",
+   "titulo": "Para energia e rotina feminina",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 81,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Sem lactose",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 82,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Sem glúten",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 83,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Vegetariano",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 84,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Vegano",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 85,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Com foco em proteína vegetal",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 86,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Sem carne vermelha",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 87,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Com redução de açúcar",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 88,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Para quem quer comer “mais natural”",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 89,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Com lanches sem ultraprocessados",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 90,
+   "bloco": 9,
+   "tema_bloco": "restrições/padrões",
+   "titulo": "Flexitariano",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 91,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para criança em rotina escolar",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 92,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para adolescente",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 93,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para adolescente esportista",
+   "refeicoes_no_dia": 3
+  },
+  {
+   "numero": 94,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para idoso",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 95,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para lancheira escolar",
+   "refeicoes_no_dia": 0
+  },
+  {
+   "numero": 96,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para família",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 97,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para baixo orçamento",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 98,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para quem quer organizar a semana",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 99,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para alimentação fora de casa com equilíbrio",
+   "refeicoes_no_dia": 5
+  },
+  {
+   "numero": 100,
+   "bloco": 10,
+   "tema_bloco": "fases da vida/orçamento/adesão",
+   "titulo": "Para adesão e constância",
+   "refeicoes_no_dia": 5
+  }
+ ],
+ "medidas_caseiras_agregadas": [
+  {
+   "medida": "col. de chá",
+   "alimento": "azeite",
+   "unidade": "ml",
+   "ocorrencias": 71,
+   "gramas_por_medida_mediana": 5.0,
+   "min": 5.0,
+   "max": 5.0
+  },
+  {
+   "medida": "col. de chá",
+   "alimento": "cacau",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 5.0,
+   "min": 5.0,
+   "max": 5.0
+  },
+  {
+   "medida": "col. de chá",
+   "alimento": "chia",
+   "unidade": "g",
+   "ocorrencias": 4,
+   "gramas_por_medida_mediana": 5.0,
+   "min": 5.0,
+   "max": 5.0
+  },
+  {
+   "medida": "col. de chá",
+   "alimento": "gergelim",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 5.0,
+   "min": 5.0,
+   "max": 5.0
+  },
+  {
+   "medida": "col. de chá",
+   "alimento": "linhaça moída",
+   "unidade": "g",
+   "ocorrencias": 5,
+   "gramas_por_medida_mediana": 5.0,
+   "min": 5.0,
+   "max": 5.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "amendoim sem sal",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 15.0,
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "amêndoas",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 15.0,
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "arroz cozido",
+   "unidade": "g",
+   "ocorrencias": 17,
+   "gramas_por_medida_mediana": 25.0,
+   "min": 25.0,
+   "max": 25.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "arroz integral",
+   "unidade": "g",
+   "ocorrencias": 21,
+   "gramas_por_medida_mediana": 25.0,
+   "min": 25.0,
+   "max": 25.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "aveia",
+   "unidade": "g",
+   "ocorrencias": 20,
+   "gramas_por_medida_mediana": 10.0,
+   "min": 10.0,
+   "max": 10.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "cottage",
+   "unidade": "g",
+   "ocorrencias": 4,
+   "gramas_por_medida_mediana": 16.7,
+   "min": 16.7,
+   "max": 16.7
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "farelo de aveia",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 10.0,
+   "min": 10.0,
+   "max": 10.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "frango desfiado",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 20.0,
+   "min": 20.0,
+   "max": 20.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "granola sem açúcar",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 10.0,
+   "min": 10.0,
+   "max": 10.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "homus",
+   "unidade": "g",
+   "ocorrencias": 5,
+   "gramas_por_medida_mediana": 15.0,
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "nozes picadas",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 10.0,
+   "min": 10.0,
+   "max": 10.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "pasta de amendoim",
+   "unidade": "g",
+   "ocorrencias": 8,
+   "gramas_por_medida_mediana": 15.0,
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "ricota",
+   "unidade": "g",
+   "ocorrencias": 7,
+   "gramas_por_medida_mediana": 15.0,
+   "min": 15.0,
+   "max": 15.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "sementes de abóbora",
+   "unidade": "g",
+   "ocorrencias": 7,
+   "gramas_por_medida_mediana": 10.0,
+   "min": 10.0,
+   "max": 10.0
+  },
+  {
+   "medida": "col. de sopa",
+   "alimento": "sementes de girassol",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 10.0,
+   "min": 10.0,
+   "max": 10.0
+  },
+  {
+   "medida": "concha",
+   "alimento": "feijão",
+   "unidade": "g",
+   "ocorrencias": 14,
+   "gramas_por_medida_mediana": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  {
+   "medida": "copo",
+   "alimento": "leite",
+   "unidade": "ml",
+   "ocorrencias": 20,
+   "gramas_por_medida_mediana": 200.0,
+   "min": 150.0,
+   "max": 250.0
+  },
+  {
+   "medida": "copo",
+   "alimento": "leite desnatado",
+   "unidade": "ml",
+   "ocorrencias": 4,
+   "gramas_por_medida_mediana": 150.0,
+   "min": 150.0,
+   "max": 150.0
+  },
+  {
+   "medida": "copo",
+   "alimento": "água",
+   "unidade": "ml",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 200.0,
+   "min": 200.0,
+   "max": 200.0
+  },
+  {
+   "medida": "fatia",
+   "alimento": "abacaxi",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 90.0,
+   "min": 80.0,
+   "max": 100.0
+  },
+  {
+   "medida": "fatia",
+   "alimento": "mamão",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  {
+   "medida": "fatia",
+   "alimento": "melancia",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 150.0,
+   "min": 150.0,
+   "max": 150.0
+  },
+  {
+   "medida": "fatia",
+   "alimento": "melão",
+   "unidade": "g",
+   "ocorrencias": 7,
+   "gramas_por_medida_mediana": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  {
+   "medida": "fatia",
+   "alimento": "pão de sementes",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 30.0,
+   "min": 30.0,
+   "max": 30.0
+  },
+  {
+   "medida": "fatia",
+   "alimento": "pão integral",
+   "unidade": "g",
+   "ocorrencias": 14,
+   "gramas_por_medida_mediana": 25.0,
+   "min": 25.0,
+   "max": 30.0
+  },
+  {
+   "medida": "fatia",
+   "alimento": "pão macio",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 30.0,
+   "min": 25.0,
+   "max": 30.0
+  },
+  {
+   "medida": "fatias",
+   "alimento": "lombo assado",
+   "unidade": "g",
+   "ocorrencias": 5,
+   "gramas_por_medida_mediana": 50.0,
+   "min": 50.0,
+   "max": 75.0
+  },
+  {
+   "medida": "fatias",
+   "alimento": "pão",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 25.0,
+   "min": 25.0,
+   "max": 25.0
+  },
+  {
+   "medida": "fatias",
+   "alimento": "pão caseiro integral",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 25.0,
+   "min": 25.0,
+   "max": 25.0
+  },
+  {
+   "medida": "fatias",
+   "alimento": "pão integral",
+   "unidade": "g",
+   "ocorrencias": 30,
+   "gramas_por_medida_mediana": 25.0,
+   "min": 25.0,
+   "max": 30.0
+  },
+  {
+   "medida": "fatias",
+   "alimento": "pão integral sem leite",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 25.0,
+   "min": 25.0,
+   "max": 25.0
+  },
+  {
+   "medida": "fatias",
+   "alimento": "queijo branco",
+   "unidade": "g",
+   "ocorrencias": 5,
+   "gramas_por_medida_mediana": 20.0,
+   "min": 20.0,
+   "max": 20.0
+  },
+  {
+   "medida": "fatias",
+   "alimento": "queijo minas",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 20.0,
+   "min": 20.0,
+   "max": 20.0
+  },
+  {
+   "medida": "filé",
+   "alimento": "frango grelhado",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 100.0,
+   "min": 100.0,
+   "max": 100.0
+  },
+  {
+   "medida": "filé",
+   "alimento": "peixe assado com ervas",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  {
+   "medida": "filé",
+   "alimento": "peixe ensopado",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 120.0,
+   "min": 120.0,
+   "max": 120.0
+  },
+  {
+   "medida": "filé",
+   "alimento": "peixe grelhado",
+   "unidade": "g",
+   "ocorrencias": 5,
+   "gramas_por_medida_mediana": 120.0,
+   "min": 120.0,
+   "max": 150.0
+  },
+  {
+   "medida": "filé",
+   "alimento": "tilápia grelhada",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 135.0,
+   "min": 120.0,
+   "max": 150.0
+  },
+  {
+   "medida": "prato fundo",
+   "alimento": "sopa de legumes",
+   "unidade": "ml",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 350.0,
+   "min": 350.0,
+   "max": 350.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "café",
+   "unidade": "ml",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 150.0,
+   "min": 150.0,
+   "max": 150.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "café com leite",
+   "unidade": "ml",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 150.0,
+   "min": 150.0,
+   "max": 150.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "café sem açúcar",
+   "unidade": "ml",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 150.0,
+   "min": 150.0,
+   "max": 150.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "cevadinha cozida",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 180.0,
+   "min": 180.0,
+   "max": 180.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "chá",
+   "unidade": "ml",
+   "ocorrencias": 7,
+   "gramas_por_medida_mediana": 150.0,
+   "min": 150.0,
+   "max": 150.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "chá sem açúcar",
+   "unidade": "ml",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 150.0,
+   "min": 150.0,
+   "max": 150.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "cuscuz pronto",
+   "unidade": "g",
+   "ocorrencias": 6,
+   "gramas_por_medida_mediana": 160.0,
+   "min": 160.0,
+   "max": 160.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "ervilha",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 160.0,
+   "min": 160.0,
+   "max": 160.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "feijão",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 160.0,
+   "min": 160.0,
+   "max": 160.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "lentilha",
+   "unidade": "g",
+   "ocorrencias": 11,
+   "gramas_por_medida_mediana": 160.0,
+   "min": 160.0,
+   "max": 160.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "lentilha cozida",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 160.0,
+   "min": 160.0,
+   "max": 160.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "macarrão cozido",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 120.0,
+   "min": 120.0,
+   "max": 360.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "molho de tomate caseiro",
+   "unidade": "g",
+   "ocorrencias": 2,
+   "gramas_por_medida_mediana": 160.0,
+   "min": 160.0,
+   "max": 160.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "purê de abóbora",
+   "unidade": "g",
+   "ocorrencias": 3,
+   "gramas_por_medida_mediana": 240.0,
+   "min": 240.0,
+   "max": 240.0
+  },
+  {
+   "medida": "xícara",
+   "alimento": "quinoa cozida",
+   "unidade": "g",
+   "ocorrencias": 7,
+   "gramas_por_medida_mediana": 180.0,
+   "min": 180.0,
+   "max": 180.0
+  }
+ ],
+ "fonte_kit": "Nutri Prática — Kit de Cálculo e Acompanhamento (estrutura)",
+ "kit_calculo": {
+  "abas": [
+   "Como Usar",
+   "Dados do Paciente",
+   "Anamnese e Triagem",
+   "Antropometria",
+   "Exames Laboratoriais",
+   "Calculadora TMB-GET-Macros",
+   "Micronutrientes",
+   "Base de Alimentos",
+   "Montagem de Cardápio",
+   "Acompanhamento de Evolução",
+   "Relatório para o Paciente"
+  ],
+  "base_alimentos": [
+   {
+    "alimento": "Arroz branco cozido",
+    "categoria": "Carboidrato",
+    "kcal_100g": 128,
+    "proteina_100g": 2.5,
+    "carboidrato_100g": 28.1,
+    "gordura_100g": 0.2,
+    "fibra_100g": 0.4,
+    "sodio_100mg": 1
+   },
+   {
+    "alimento": "Arroz integral cozido",
+    "categoria": "Carboidrato",
+    "kcal_100g": 124,
+    "proteina_100g": 2.6,
+    "carboidrato_100g": 25.8,
+    "gordura_100g": 1,
+    "fibra_100g": 2.7,
+    "sodio_100mg": 3
+   },
+   {
+    "alimento": "Batata-doce cozida",
+    "categoria": "Carboidrato",
+    "kcal_100g": 77,
+    "proteina_100g": 1.3,
+    "carboidrato_100g": 18.4,
+    "gordura_100g": 0.1,
+    "fibra_100g": 2.2,
+    "sodio_100mg": 5
+   },
+   {
+    "alimento": "Batata inglesa cozida",
+    "categoria": "Carboidrato",
+    "kcal_100g": 52,
+    "proteina_100g": 1.2,
+    "carboidrato_100g": 11.9,
+    "gordura_100g": 0.1,
+    "fibra_100g": 1.3,
+    "sodio_100mg": 4
+   },
+   {
+    "alimento": "Aveia em flocos",
+    "categoria": "Carboidrato",
+    "kcal_100g": 394,
+    "proteina_100g": 13.9,
+    "carboidrato_100g": 67,
+    "gordura_100g": 8.5,
+    "fibra_100g": 9.1,
+    "sodio_100mg": 5
+   },
+   {
+    "alimento": "Pão integral",
+    "categoria": "Carboidrato",
+    "kcal_100g": 253,
+    "proteina_100g": 9.4,
+    "carboidrato_100g": 43.3,
+    "gordura_100g": 3.5,
+    "fibra_100g": 6.9,
+    "sodio_100mg": 400
+   },
+   {
+    "alimento": "Macarrão cozido",
+    "categoria": "Carboidrato",
+    "kcal_100g": 111,
+    "proteina_100g": 3.9,
+    "carboidrato_100g": 22.7,
+    "gordura_100g": 0.9,
+    "fibra_100g": 1.8,
+    "sodio_100mg": 3
+   },
+   {
+    "alimento": "Quinoa cozida",
+    "categoria": "Carboidrato",
+    "kcal_100g": 120,
+    "proteina_100g": 4.4,
+    "carboidrato_100g": 21.3,
+    "gordura_100g": 1.9,
+    "fibra_100g": 2.8,
+    "sodio_100mg": 5
+   },
+   {
+    "alimento": "Feijão carioca cozido",
+    "categoria": "Carboidrato/Proteína",
+    "kcal_100g": 76,
+    "proteina_100g": 4.8,
+    "carboidrato_100g": 13.6,
+    "gordura_100g": 0.5,
+    "fibra_100g": 8.5,
+    "sodio_100mg": 2
+   },
+   {
+    "alimento": "Lentilha cozida",
+    "categoria": "Carboidrato/Proteína",
+    "kcal_100g": 93,
+    "proteina_100g": 6.3,
+    "carboidrato_100g": 16.3,
+    "gordura_100g": 0.5,
+    "fibra_100g": 7.9,
+    "sodio_100mg": 2
+   },
+   {
+    "alimento": "Grão-de-bico cozido",
+    "categoria": "Carboidrato/Proteína",
+    "kcal_100g": 121,
+    "proteina_100g": 7.3,
+    "carboidrato_100g": 20.1,
+    "gordura_100g": 1.9,
+    "fibra_100g": 7.6,
+    "sodio_100mg": 7
+   },
+   {
+    "alimento": "Peito de frango grelhado",
+    "categoria": "Proteína",
+    "kcal_100g": 159,
+    "proteina_100g": 32,
+    "carboidrato_100g": 0,
+    "gordura_100g": 2.5,
+    "fibra_100g": 0,
+    "sodio_100mg": 65
+   },
+   {
+    "alimento": "Carne bovina magra grelhada",
+    "categoria": "Proteína",
+    "kcal_100g": 172,
+    "proteina_100g": 27,
+    "carboidrato_100g": 0,
+    "gordura_100g": 6.5,
+    "fibra_100g": 0,
+    "sodio_100mg": 55
+   },
+   {
+    "alimento": "Peixe (tilápia) grelhado",
+    "categoria": "Proteína",
+    "kcal_100g": 128,
+    "proteina_100g": 26.1,
+    "carboidrato_100g": 0,
+    "gordura_100g": 2.3,
+    "fibra_100g": 0,
+    "sodio_100mg": 50
+   },
+   {
+    "alimento": "Ovo cozido",
+    "categoria": "Proteína",
+    "kcal_100g": 155,
+    "proteina_100g": 13,
+    "carboidrato_100g": 1.1,
+    "gordura_100g": 10.6,
+    "fibra_100g": 0,
+    "sodio_100mg": 124
+   },
+   {
+    "alimento": "Tofu",
+    "categoria": "Proteína",
+    "kcal_100g": 76,
+    "proteina_100g": 8,
+    "carboidrato_100g": 1.9,
+    "gordura_100g": 4.8,
+    "fibra_100g": 1.2,
+    "sodio_100mg": 7
+   },
+   {
+    "alimento": "Whey protein (pó)",
+    "categoria": "Proteína",
+    "kcal_100g": 400,
+    "proteina_100g": 80,
+    "carboidrato_100g": 8,
+    "gordura_100g": 5,
+    "fibra_100g": 1.5,
+    "sodio_100mg": 150
+   },
+   {
+    "alimento": "Iogurte natural integral",
+    "categoria": "Proteína/Laticínio",
+    "kcal_100g": 61,
+    "proteina_100g": 3.5,
+    "carboidrato_100g": 4.7,
+    "gordura_100g": 3.3,
+    "fibra_100g": 0,
+    "sodio_100mg": 46
+   },
+   {
+    "alimento": "Queijo branco (minas frescal)",
+    "categoria": "Proteína/Laticínio",
+    "kcal_100g": 264,
+    "proteina_100g": 17.4,
+    "carboidrato_100g": 3.2,
+    "gordura_100g": 20.2,
+    "fibra_100g": 0,
+    "sodio_100mg": 310
+   },
+   {
+    "alimento": "Leite integral",
+    "categoria": "Laticínio",
+    "kcal_100g": 61,
+    "proteina_100g": 3.2,
+    "carboidrato_100g": 4.7,
+    "gordura_100g": 3.3,
+    "fibra_100g": 0,
+    "sodio_100mg": 40
+   },
+   {
+    "alimento": "Azeite de oliva",
+    "categoria": "Gordura",
+    "kcal_100g": 884,
+    "proteina_100g": 0,
+    "carboidrato_100g": 0,
+    "gordura_100g": 100,
+    "fibra_100g": 0,
+    "sodio_100mg": 0
+   },
+   {
+    "alimento": "Abacate",
+    "categoria": "Gordura",
+    "kcal_100g": 96,
+    "proteina_100g": 1.2,
+    "carboidrato_100g": 6,
+    "gordura_100g": 8.4,
+    "fibra_100g": 6.7,
+    "sodio_100mg": 2
+   },
+   {
+    "alimento": "Castanha-do-pará",
+    "categoria": "Gordura",
+    "kcal_100g": 656,
+    "proteina_100g": 14.3,
+    "carboidrato_100g": 12.3,
+    "gordura_100g": 66.4,
+    "fibra_100g": 7.5,
+    "sodio_100mg": 3
+   },
+   {
+    "alimento": "Amendoim",
+    "categoria": "Gordura",
+    "kcal_100g": 567,
+    "proteina_100g": 25.8,
+    "carboidrato_100g": 16.1,
+    "gordura_100g": 49.2,
+    "fibra_100g": 8,
+    "sodio_100mg": 4
+   },
+   {
+    "alimento": "Pasta de amendoim integral",
+    "categoria": "Gordura",
+    "kcal_100g": 588,
+    "proteina_100g": 25,
+    "carboidrato_100g": 20,
+    "gordura_100g": 50,
+    "fibra_100g": 6,
+    "sodio_100mg": 350
+   },
+   {
+    "alimento": "Banana",
+    "categoria": "Fruta",
+    "kcal_100g": 89,
+    "proteina_100g": 1.1,
+    "carboidrato_100g": 22.8,
+    "gordura_100g": 0.3,
+    "fibra_100g": 2,
+    "sodio_100mg": 1
+   },
+   {
+    "alimento": "Maçã",
+    "categoria": "Fruta",
+    "kcal_100g": 52,
+    "proteina_100g": 0.3,
+    "carboidrato_100g": 13.8,
+    "gordura_100g": 0.2,
+    "fibra_100g": 2.4,
+    "sodio_100mg": 1
+   },
+   {
+    "alimento": "Morango",
+    "categoria": "Fruta",
+    "kcal_100g": 32,
+    "proteina_100g": 0.7,
+    "carboidrato_100g": 7.7,
+    "gordura_100g": 0.3,
+    "fibra_100g": 2,
+    "sodio_100mg": 1
+   },
+   {
+    "alimento": "Laranja",
+    "categoria": "Fruta",
+    "kcal_100g": 47,
+    "proteina_100g": 0.9,
+    "carboidrato_100g": 11.8,
+    "gordura_100g": 0.1,
+    "fibra_100g": 2.4,
+    "sodio_100mg": 0
+   },
+   {
+    "alimento": "Brócolis cozido",
+    "categoria": "Vegetal",
+    "kcal_100g": 35,
+    "proteina_100g": 2.4,
+    "carboidrato_100g": 7.2,
+    "gordura_100g": 0.4,
+    "fibra_100g": 3.4,
+    "sodio_100mg": 20
+   },
+   {
+    "alimento": "Alface",
+    "categoria": "Vegetal",
+    "kcal_100g": 15,
+    "proteina_100g": 1.4,
+    "carboidrato_100g": 2.9,
+    "gordura_100g": 0.2,
+    "fibra_100g": 1.3,
+    "sodio_100mg": 5
+   },
+   {
+    "alimento": "Tomate",
+    "categoria": "Vegetal",
+    "kcal_100g": 18,
+    "proteina_100g": 0.9,
+    "carboidrato_100g": 3.9,
+    "gordura_100g": 0.2,
+    "fibra_100g": 1.2,
+    "sodio_100mg": 5
+   },
+   {
+    "alimento": "Cenoura crua",
+    "categoria": "Vegetal",
+    "kcal_100g": 41,
+    "proteina_100g": 0.9,
+    "carboidrato_100g": 9.6,
+    "gordura_100g": 0.2,
+    "fibra_100g": 2.8,
+    "sodio_100mg": 35
+   }
+  ],
+  "metas_dri": [
+   {
+    "nutriente": "Fibra alimentar",
+    "origem": "Automático",
+    "unidade": "g",
+    "meta": 25
+   },
+   {
+    "nutriente": "Sódio",
+    "origem": "Automático",
+    "unidade": "mg",
+    "meta": 2000
+   },
+   {
+    "nutriente": "Cálcio",
+    "origem": "Manual",
+    "unidade": "mg",
+    "meta": 1000
+   },
+   {
+    "nutriente": "Ferro",
+    "origem": "Manual",
+    "unidade": "mg",
+    "meta": "por sexo (fórmula)"
+   },
+   {
+    "nutriente": "Magnésio",
+    "origem": "Manual",
+    "unidade": "mg",
+    "meta": "por sexo (fórmula)"
+   },
+   {
+    "nutriente": "Zinco",
+    "origem": "Manual",
+    "unidade": "mg",
+    "meta": "por sexo (fórmula)"
+   },
+   {
+    "nutriente": "Potássio",
+    "origem": "Manual",
+    "unidade": "mg",
+    "meta": "por sexo (fórmula)"
+   },
+   {
+    "nutriente": "Vitamina A",
+    "origem": "Manual",
+    "unidade": "mcg RAE",
+    "meta": "por sexo (fórmula)"
+   },
+   {
+    "nutriente": "Vitamina C",
+    "origem": "Manual",
+    "unidade": "mg",
+    "meta": "por sexo (fórmula)"
+   },
+   {
+    "nutriente": "Vitamina D",
+    "origem": "Manual",
+    "unidade": "mcg",
+    "meta": 15
+   },
+   {
+    "nutriente": "Vitamina E",
+    "origem": "Manual",
+    "unidade": "mg",
+    "meta": 15
+   },
+   {
+    "nutriente": "Vitamina B12",
+    "origem": "Manual",
+    "unidade": "mcg",
+    "meta": 2.4
+   },
+   {
+    "nutriente": "Ácido fólico",
+    "origem": "Manual",
+    "unidade": "mcg",
+    "meta": 400
+   },
+   {
+    "nutriente": "Ômega-3 (EPA+DHA)",
+    "origem": "Manual",
+    "unidade": "g",
+    "meta": "por sexo (fórmula)"
+   },
+   {
+    "nutriente": "  Metas de referência adaptadas de DRI (Dietary Reference Intakes, Institute of Medicine/National Academies) para adultos saudáveis — ajuste para gestantes, lactantes, idosos ou condições clínicas específicas. \"Ingestão estimada\" reflete recordatório alimentar, registro alimentar ou avaliação clínica do profissional — não é medição laboratorial.",
+    "origem": null,
+    "unidade": null,
+    "meta": null
+   }
+  ],
+  "formulas_tmb": [
+   "Mifflin-St Jeor (principal)",
+   "Harris-Benedict revisada (1984)",
+   "FAO/OMS/UNU (2001)"
+  ],
+  "fatores_atividade": {
+   "sedentario": 1.2,
+   "levemente_ativo": 1.375,
+   "moderadamente_ativo": 1.55,
+   "muito_ativo": 1.725,
+   "extremamente_ativo": 1.9
+  },
+  "ajustes_objetivo": {
+   "emagrecimento": {
+    "ajuste_pct": -20,
+    "carbo": 40,
+    "proteina": 30,
+    "gordura": 30
+   },
+   "manutencao": {
+    "ajuste_pct": 0,
+    "carbo": 45,
+    "proteina": 20,
+    "gordura": 35
+   },
+   "hipertrofia": {
+    "ajuste_pct": 15,
+    "carbo": 45,
+    "proteina": 25,
+    "gordura": 30
+   }
+  }
+ }
+}

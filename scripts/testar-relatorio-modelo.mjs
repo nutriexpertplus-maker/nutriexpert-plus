@@ -22,6 +22,7 @@ for (const nome of [
   "ciclo",
   "fase-b",
   "comparativo",
+  "plano-alimentar",
   "relatorio-modelo",
 ]) {
   const fonte = readFileSync(`${raiz}lib/${nome}.ts`, "utf8");
