@@ -3,6 +3,7 @@ import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
 import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
 import type { ExtensoesPaciente } from "@/lib/paciente-area";
+import type { AuditoriaLaudoAnalise } from "@/lib/laudo-pdf";
 import {
   contextoHormonioNaAnalise,
   resumoContextoCiclo,
@@ -41,6 +42,8 @@ export type Anamnese = {
   solicitacoes_exames?: ExtensoesPaciente["solicitacoes_exames"];
   /** Contexto do ciclo (DUM/menopausa/fase) de cada análise, por analise_id. */
   ciclos_analises?: ContextoCicloAnalise[];
+  /** Auditoria extraído × confirmado do PDF do laudo, por analise_id. */
+  auditorias_laudo?: AuditoriaLaudoAnalise[];
 };
 
 export const ANAMNESE_VAZIA: Anamnese = {
@@ -61,6 +64,7 @@ export type ChaveAnamneseResumida = Exclude<
   | "prescricoes_manuais"
   | "solicitacoes_exames"
   | "ciclos_analises"
+  | "auditorias_laudo"
 >;
 
 export const CAMPOS_ANAMNESE: { chave: ChaveAnamneseResumida; rotulo: string; dica: string }[] = [
@@ -223,6 +227,9 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
         : {}),
       ...(dados.anamnese.ciclos_analises
         ? { ciclos_analises: dados.anamnese.ciclos_analises }
+        : {}),
+      ...(dados.anamnese.auditorias_laudo
+        ? { auditorias_laudo: dados.anamnese.auditorias_laudo }
         : {}),
     } as Anamnese,
   };

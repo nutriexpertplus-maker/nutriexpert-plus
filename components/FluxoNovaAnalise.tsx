@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import BarraLeitura from "@/components/BarraLeitura";
 import LinhaCiclo from "@/components/LinhaCiclo";
+import UploadLaudo from "@/components/UploadLaudo";
+import type { ItemAuditoriaLaudo } from "@/lib/laudo-pdf";
 import {
   calcularCiclo,
   ehSexoFeminino,
@@ -83,6 +85,14 @@ export default function FluxoNovaAnalise({
   const [marcadorEscolhido, setMarcadorEscolhido] = useState<Marcador | null>(null);
   const [valorTexto, setValorTexto] = useState("");
   const [resultados, setResultados] = useState<ResultadoLancado[]>([]);
+  const [auditoriaItens, setAuditoriaItens] = useState<ItemAuditoriaLaudo[]>([]);
+  const [laudoMeta, setLaudoMeta] = useState<{
+    arquivo_nome: string;
+    arquivo_tamanho_bytes: number;
+    data_coleta_extraida: string | null;
+    laboratorio_extraido: string | null;
+    nao_reconhecidos: string[];
+  } | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [gerando, setGerando] = useState(false);
 
@@ -256,6 +266,15 @@ export default function FluxoNovaAnalise({
         resultados,
         contextoCiclo:
           exigeCiclo && situacaoCiclo ? { situacao: situacaoCiclo, dum } : null,
+        auditoriaLaudo:
+          laudoMeta && auditoriaItens.length
+            ? {
+                ...laudoMeta,
+                itens: auditoriaItens,
+                observacao:
+                  "PDF lido no navegador e conferido item a item; arquivo original não guardado nesta fase.",
+              }
+            : null,
       });
       router.push(`/analises/${analise.id}`);
     } catch (e) {
@@ -551,6 +570,29 @@ export default function FluxoNovaAnalise({
               )}
             </section>
           )}
+
+          <UploadLaudo
+            marcadoresJaLancados={resultados.map((r) => r.marcador_id)}
+            dataColetaAtual={dataColeta}
+            aoAceitar={(resultado) =>
+              setResultados((atual) =>
+                atual.some((r) => r.marcador_id === resultado.marcador_id)
+                  ? atual
+                  : [...atual, resultado],
+              )
+            }
+            aoRegistrarAuditoria={(item) =>
+              setAuditoriaItens((atual) => [
+                ...atual.filter((a) => a.marcador_id !== item.marcador_id),
+                item,
+              ])
+            }
+            aoSugerirColeta={(data, lab) => {
+              if (data && !dataColeta) setDataColeta(data);
+              if (lab && !laboratorio) setLaboratorio(lab);
+            }}
+            aoCarregarLaudo={setLaudoMeta}
+          />
 
           <div className="lancamento">
             <label className="filtro lancamento-busca">

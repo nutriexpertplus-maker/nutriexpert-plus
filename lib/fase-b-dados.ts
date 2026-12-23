@@ -7,6 +7,7 @@ import type {
   ResultadoLancado,
 } from "@/lib/fase-b";
 import { montarContextoCiclo, type SituacaoCiclo } from "@/lib/ciclo";
+import type { AuditoriaLaudoAnalise } from "@/lib/laudo-pdf";
 
 /**
  * Acesso às tabelas pacientes, analises e analise_resultados no
@@ -134,6 +135,8 @@ export async function criarAnaliseComResultados(params: {
   resultados: ResultadoLancado[];
   /** DUM/menopausa/não se aplica da análise (obrigatório p/ mulher). */
   contextoCiclo?: { situacao: SituacaoCiclo; dum: string } | null;
+  /** Auditoria do PDF do laudo (extraído × confirmado), sem o id ainda. */
+  auditoriaLaudo?: Omit<AuditoriaLaudoAnalise, "analise_id" | "confirmado_em"> | null;
 }): Promise<Analise> {
   const { supabase, user } = await usuarioAtual();
   const { data: analise, error: erroAnalise } = await supabase
@@ -168,38 +171,49 @@ export async function criarAnaliseComResultados(params: {
     }
   }
 
-  if (params.contextoCiclo) {
+  if (params.contextoCiclo || params.auditoriaLaudo) {
     // A tabela analises não tem coluna jsonb: o contexto do ciclo
-    // (DUM, dia, fase ou menopausa) fica no jsonb já existente
-    // pacientes.anamnese.ciclos_analises, ligado pelo id da análise.
-    // Relê a paciente antes para não apagar anamnese nem extensões.
+    // (DUM, dia, fase ou menopausa) e a auditoria do laudo
+    // (extraído × confirmado) ficam no jsonb já existente
+    // pacientes.anamnese, ligados pelo id da análise. Relê a
+    // paciente antes para não apagar anamnese nem extensões.
     try {
       const atual = await buscarPaciente(params.pacienteId);
       if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
-      const contexto = montarContextoCiclo({
-        analiseId: (analise as Analise).id,
-        situacao: params.contextoCiclo.situacao,
-        dum: params.contextoCiclo.dum,
-        dataColeta: params.dataColeta ?? "",
-      });
-      const anteriores = (atual.anamnese?.ciclos_analises ?? []).filter(
-        (ciclo) => ciclo.analise_id !== contexto.analise_id,
-      );
-      const { error: erroCiclo } = await supabase
+      const analiseId = (analise as Analise).id;
+      const anamnese: Record<string, unknown> = { ...(atual.anamnese ?? {}) };
+      if (params.contextoCiclo) {
+        const contexto = montarContextoCiclo({
+          analiseId,
+          situacao: params.contextoCiclo.situacao,
+          dum: params.contextoCiclo.dum,
+          dataColeta: params.dataColeta ?? "",
+        });
+        const anteriores = (atual.anamnese?.ciclos_analises ?? []).filter(
+          (ciclo) => ciclo.analise_id !== contexto.analise_id,
+        );
+        anamnese.ciclos_analises = [...anteriores, contexto];
+      }
+      if (params.auditoriaLaudo) {
+        const auditoria: AuditoriaLaudoAnalise = {
+          ...params.auditoriaLaudo,
+          analise_id: analiseId,
+          confirmado_em: new Date().toISOString(),
+        };
+        const anteriores = (atual.anamnese?.auditorias_laudo ?? []).filter(
+          (a) => a.analise_id !== analiseId,
+        );
+        anamnese.auditorias_laudo = [...anteriores, auditoria];
+      }
+      const { error: erroExtras } = await supabase
         .from("pacientes")
-        .update({
-          anamnese: {
-            ...(atual.anamnese ?? {}),
-            ciclos_analises: [...anteriores, contexto],
-          },
-          updated_at: new Date().toISOString(),
-        })
+        .update({ anamnese, updated_at: new Date().toISOString() })
         .eq("id", params.pacienteId);
-      if (erroCiclo) throw new Error(erroCiclo.message);
+      if (erroExtras) throw new Error(erroExtras.message);
     } catch (e) {
       await supabase.from("analises").delete().eq("id", (analise as Analise).id);
       throw e instanceof Error
-        ? new Error(`Não foi possível gravar a DUM/menopausa da análise: ${e.message}`)
+        ? new Error(`Não foi possível gravar o contexto da análise: ${e.message}`)
         : e;
     }
   }

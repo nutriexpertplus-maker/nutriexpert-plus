@@ -1,0 +1,32 @@
+-- PROPOSTA — NÃO EXECUTADO. Aguardando aprovação da Lucimar.
+-- Fase 2 do relatório comparativo: guardar o PDF original do laudo
+-- no Supabase Storage privado dela, ligado à análise.
+-- Hoje o arquivo fica só na sessão de conferência (declarado na tela)
+-- e a auditoria extraído × confirmado vive em
+-- pacientes.anamnese.auditorias_laudo.
+--
+-- Se ela aprovar guardar o PDF:
+-- 1. Criar bucket privado "laudos" (public = false).
+-- 2. Políticas: cada usuária só acessa a própria pasta
+--    (primeiro segmento do caminho = auth.uid()).
+-- 3. Caminho sugerido: {user_id}/{paciente_id}/{analise_id}.pdf
+-- 4. Registrar o caminho na auditoria da análise.
+
+-- insert into storage.buckets (id, name, public)
+-- values ('laudos', 'laudos', false)
+-- on conflict (id) do nothing;
+--
+-- create policy "laudos: ler os próprios"
+--   on storage.objects for select to authenticated
+--   using (bucket_id = 'laudos'
+--     and (storage.foldername(name))[1] = auth.uid()::text);
+--
+-- create policy "laudos: enviar os próprios"
+--   on storage.objects for insert to authenticated
+--   with check (bucket_id = 'laudos'
+--     and (storage.foldername(name))[1] = auth.uid()::text);
+--
+-- create policy "laudos: apagar os próprios"
+--   on storage.objects for delete to authenticated
+--   using (bucket_id = 'laudos'
+--     and (storage.foldername(name))[1] = auth.uid()::text);

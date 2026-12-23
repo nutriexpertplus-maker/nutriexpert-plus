@@ -791,3 +791,16 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .comparativo-vizinhas summary { cursor: pointer; color: var(--verde-escuro); font-weight: 650; }
 .comparativo-vizinhas ul { margin: .5rem 0 0; padding-left: 1.1rem; line-height: 1.55; }
 .selo-neutro { background: var(--verde-fundo); color: var(--texto-suave); border: 1px solid var(--borda); }
+
+/* Upload do PDF do laudo com conferência item a item (Fase 2) */
+.laudo-secao { margin-bottom: 1rem; }
+.laudo-botao { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; }
+.laudo-itens { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: .9rem; }
+.laudo-item { border: 1px solid var(--borda); border-radius: 14px; padding: 1rem; background: #fff; }
+.laudo-item-aceito { border-color: #bfe3cf; background: var(--verde-fundo); }
+.laudo-item-recusado { opacity: .65; }
+.laudo-item-cabecalho { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
+.laudo-trecho { margin: .55rem 0 .8rem; color: var(--texto-suave); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
+.laudo-trecho code, .laudo-nao-reconhecidos code { font-size: .88rem; }
+.laudo-nao-reconhecidos { margin-top: 1.2rem; }
+.laudo-nao-reconhecidos h4 { margin: 0 0 .4rem; color: var(--verde-escuro); }
