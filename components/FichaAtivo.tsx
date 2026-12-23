@@ -58,7 +58,7 @@ function ListaInteracoes({ itens }: { itens?: string | Interacao[] }) {
       {lista.map((item, i) => {
         if (typeof item === "string") return <li key={i}><p>{item}</p></li>;
         if ("parceiro" in item) {
-          const atencao = item.tipo === "competicao_cuidado";
+          const atencao = item.tipo === "competicao_cuidado" || item.tipo === "incompatibilidade_mescla";
           return (
             <li key={`${item.parceiro}-${i}`} className={atencao ? "interacao-atencao" : undefined}>
               <p className="interacao-topo">
@@ -70,7 +70,7 @@ function ListaInteracoes({ itens }: { itens?: string | Interacao[] }) {
                   <strong>{item.parceiro}</strong>
                 )}
                 <span className={`selo${atencao ? " selo-incompleta" : ""}`}>
-                  {atencao ? "Atenção — competição/cuidado" : "Sinergia"}
+                  {item.tipo === "incompatibilidade_mescla" ? "Incompatibilidade de mescla (injetável)" : atencao ? "Atenção — competição/cuidado" : "Sinergia"}
                 </span>
               </p>
               <p>{item.texto}</p>
@@ -92,7 +92,7 @@ function ListaEspelhadas({ itens }: { itens: InteracaoEspelhada[] }) {
   return (
     <ul className="interacoes-lista">
       {itens.map((item, i) => {
-        const atencao = item.tipo === "competicao_cuidado";
+        const atencao = item.tipo === "competicao_cuidado" || item.tipo === "incompatibilidade_mescla";
         return (
           <li key={`${item.origem_id}-${i}`} className={atencao ? "interacao-atencao" : undefined}>
             <p className="interacao-topo">
@@ -104,7 +104,7 @@ function ListaEspelhadas({ itens }: { itens: InteracaoEspelhada[] }) {
               </Link>
               {item.tipo && (
                 <span className={`selo${atencao ? " selo-incompleta" : ""}`}>
-                  {atencao ? "Atenção — competição/cuidado" : "Sinergia"}
+                  {item.tipo === "incompatibilidade_mescla" ? "Incompatibilidade de mescla (injetável)" : atencao ? "Atenção — competição/cuidado" : "Sinergia"}
                 </span>
               )}
             </p>

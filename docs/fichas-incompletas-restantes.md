@@ -25,7 +25,7 @@ Nenhuma ficha incompleta nesta aba.
 | Vitamina E | magra | contraindicações, sinergias, pesquisas/referências, interações conhecidas, concentração da ampola |
 | Vitamina K2 MK-7 | magra | contraindicações, sinergias, pesquisas/referências, interações conhecidas, concentração da ampola |
 | BCAA | magra | contraindicações, sinergias, pesquisas/referências, interações conhecidas, concentração da ampola |
-| HMB | magra | contraindicações, pesquisas/referências, interações conhecidas, concentração da ampola |
+| HMB | magra | contraindicações, pesquisas/referências, concentração da ampola |
 | L-Tirosina | magra | contraindicações, sinergias, pesquisas/referências, concentração da ampola |
 | L-Fenilalanina | magra | sinergias, pesquisas/referências, interações conhecidas, concentração da ampola |
 | Baicalina | magra | contraindicações, sinergias, pesquisas/referências, concentração da ampola |
@@ -33,7 +33,7 @@ Nenhuma ficha incompleta nesta aba.
 | Geranilgeraniol | magra | contraindicações, pesquisas/referências, interações conhecidas, concentração da ampola |
 | Morosil | magra | contraindicações, sinergias, pesquisas/referências, interações conhecidas, concentração da ampola, revisão clínica da via injetável |
 | NADH | magra | contraindicações, sinergias, pesquisas/referências, interações conhecidas |
-| PQQ | magra | contraindicações, sinergias, pesquisas/referências, interações conhecidas |
+| PQQ | magra | contraindicações, sinergias, pesquisas/referências |
 | Timomodulina | magra | contraindicações, sinergias, pesquisas/referências, interações conhecidas, concentração da ampola |
 | SAMe | magra | contraindicações, pesquisas/referências, interações conhecidas, concentração da ampola |
 | L-Prolina | magra | contraindicações, pesquisas/referências, interações conhecidas, concentração da ampola |
@@ -70,7 +70,7 @@ complementar quando houver material:
 ### Injetáveis (33 completas)
 
 - Sem mecanismo de ação (0): nenhuma
-- Sem interações conhecidas (28): Vitamina B12, Vitamina B1, Vitamina B6, Ácido fólico (Vitamina B9), Vitamina C, Vitamina D3, Vitamina K1 (Fitomenadiona), Biotina, Magnésio, Cálcio (gluconato), Fósforo, Zinco, Selênio, Cobre, Manganês, Cromo, Glutationa reduzida, Ácido alfa-lipóico, Coenzima Q10, MIC, Taurina, Glutamina, Glicina, Complexo de aminoácidos, Ácido deoxicólico, Vitamina B5, Ferro (sacarato / carboximaltose férrica), N-Acetilcisteína (NAC)
+- Sem interações conhecidas (23): Vitamina B12, Vitamina B1, Vitamina B6, Vitamina D3, Vitamina K1 (Fitomenadiona), Biotina, Magnésio, Cálcio (gluconato), Fósforo, Zinco, Selênio, Manganês, Cromo, Glutationa reduzida, Coenzima Q10, MIC, Taurina, Glutamina, Glicina, Complexo de aminoácidos, Vitamina B5, Ferro (sacarato / carboximaltose férrica), N-Acetilcisteína (NAC)
 - Sem pesquisas/referências (18): Vitamina B12, Complexo B, Vitamina B1, Ácido fólico (Vitamina B9), Vitamina K1 (Fitomenadiona), Cálcio (gluconato), Fósforo, Zinco, Cobre, Manganês, Cromo, Coenzima Q10, MIC, Glicina, Complexo de aminoácidos, Vitamina B5, Ferro (sacarato / carboximaltose férrica), N-Acetilcisteína (NAC)
 
 ### Peptídeos (59 completas)

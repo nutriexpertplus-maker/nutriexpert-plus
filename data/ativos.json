@@ -296,6 +296,54 @@
    "script": "scripts/importar-fichas-completas-orais-injetaveis.py",
    "fichas_importadas": 57,
    "nota": "As 33 orais completaram e perderam o selo; B6 injetável completou (mecanismo/pesquisas/sinergias); 23 injetáveis magras vieram no mesmo formato da Etapa 6, com referências placeholder, e continuam magras. Peptídeos não vieram (proprietária avisou que por enquanto não tem). Divergências reais ficaram pendentes."
+  },
+  "incompatibilidades_mescla_2026_12_23": {
+   "fonte": "INCOMPATIBILIDADES_ENTRE_ATIVOS.pdf, caderno NotebookLM 'Exames Laboratoriais e Suplementação' da proprietária; tabela prática do laboratório Pineda, sem bibliografia. Orientação de mescla injetável, não interação de suplementação oral. Aprovado pela proprietária em 23/12/2026, para revisão dela.",
+   "script": "scripts/importar-incompatibilidades-mescla.py",
+   "pares_total": 36,
+   "pares_com_ficha_injetavel": 23,
+   "pares_sem_nenhuma_ficha": [
+    "Bicarbonato de Sódio × Capilar System",
+    "Cafeína × Ioimbina",
+    "Capilar System × Melatonina",
+    "Citrus Sinensis Blend × Desox-Sil",
+    "Citrus Máster × Desox-Sil",
+    "Citrus Sinensis Blend × Fatores Mitocondriais Minerais",
+    "Citrus Máster × Fatores Mitocondriais Minerais",
+    "Cofatores Mitocondriais Vitaminas × Fatores Mitocondriais Minerais",
+    "Complexo B sem B1 × Fatores Mitocondriais Minerais",
+    "Desox-Sil × Tripeptídeo 41 Plus",
+    "Desox-Sil × Ultra Lipo",
+    "Fatores Mitocondriais Minerais × Pill Food",
+    "Fatores Mitocondriais Minerais × Trio Metilador"
+   ],
+   "nomes_sem_ficha_injetavel": [
+    "Azul de Metileno",
+    "BHB",
+    "Bicarbonato de Sódio",
+    "Blend de Aminoácidos",
+    "Cafeína",
+    "Capilar System",
+    "Carnosina",
+    "Citrus Máster",
+    "Citrus Sinensis Blend",
+    "Cofatores Mitocondriais Vitaminas",
+    "Complexo B sem B1",
+    "DMSO",
+    "Desox-Sil",
+    "Fatores Mitocondriais Minerais",
+    "Ioimbina",
+    "Melatonina",
+    "Metilfolato",
+    "Picnogenol",
+    "Pill Food",
+    "Trio Metilador",
+    "Tripeptídeo 41 Plus",
+    "Triptofano L",
+    "Ultra Lipo"
+   ],
+   "injetaveis_sem_interacao_apos": 40,
+   "nota": "Tipo próprio incompatibilidade_mescla na Sinergia das apresentações injetáveis; pares já registrados em texto nas fichas não foram duplicados."
   }
  },
  "ativos": [
@@ -16046,7 +16094,12 @@
     "referencias_status": "Referências ainda não cadastradas nesta ficha.",
     "interacoes": [
      "Complexo B injetável + Vitamina C (Ácido ascórbico) — Vitamina C alta dose degrada componentes do complexo B (especialmente B12); preferir vias/momentos separados ou bolsa exclusiva, protegida da luz.",
-     "Resveratrol injetável + Complexo B injetável — Pela característica da molécula, o resveratrol deve ser associado a no máximo +1 item na mesma seringa. Não associar com Complexo B (com/sem B1), Trio Metilador, Fatores Mitocondriais nem Cofatores Vitaminas."
+     "Resveratrol injetável + Complexo B injetável — Pela característica da molécula, o resveratrol deve ser associado a no máximo +1 item na mesma seringa. Não associar com Complexo B (com/sem B1), Trio Metilador, Fatores Mitocondriais nem Cofatores Vitaminas.",
+     {
+      "parceiro": "Fatores Mitocondriais Minerais",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Complexo B e Fatores Mitocondriais Minerais na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     }
     ],
     "interacoes_status": "",
     "reconstituicao": "Fácil",
@@ -16428,7 +16481,19 @@
     "mecanismo": "Como tetra-hidrofolato, transfere unidades de um carbono na síntese de purinas/pirimidinas e na remetilação da homocisteína em metionina.",
     "pesquisas": [],
     "referencias_status": "Referências ainda não cadastradas nesta ficha.",
-    "interacoes": [],
+    "interacoes": [
+     {
+      "parceiro": "Resveratrol",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Ácido Fólico e Resveratrol na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral.",
+      "parceiro_id": "resveratrol--injetavel"
+     },
+     {
+      "parceiro": "Infusão separada (bolsa de 50 mL)",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Ácido fólico EV: quando o tratamento inclui Blend de Aminoácidos, Cofatores Mitocondriais Vitaminas, Complexo B, Complexo B sem B1 ou Trio Metilador, infundir separadamente em bolsa menor de soro (50 mL), sem necessidade de trocar o acesso. A mesma regra vale para o metilfolato EV (sem ficha injetável na base). Para ácido fólico IM, a tabela indica associações liberadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     }
+    ],
     "interacoes_status": "Nenhuma interação documentada na ficha.",
     "reconstituicao": "Fácil",
     "classificacao": "Folato (vitamina B9)",
@@ -16538,7 +16603,14 @@
      "Intravenously administered vitamin C as cancer therapy: three cases — CMAJ • 2006"
     ],
     "referencias_status": "reais",
-    "interacoes": [],
+    "interacoes": [
+     {
+      "parceiro": "Cobre Elementar",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Cobre Elementar e Vitamina C na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral.",
+      "parceiro_id": "cobre--injetavel"
+     }
+    ],
     "interacoes_status": "Nenhuma interação documentada na ficha.",
     "reconstituicao": "Médio",
     "classificacao": "Ácido ascórbico (vitamina C)",
@@ -17420,7 +17492,14 @@
     "mecanismo": "Cofator de cuproenzimas como ceruloplasmina (transporte de ferro), citocromo c oxidase (cadeia respiratória), superóxido dismutase (antioxidante), lisil oxidase (síntese de colágeno/elastina) e dopamina-beta-hidroxilase (neurotransmissores).",
     "pesquisas": [],
     "referencias_status": "Referências ainda não cadastradas nesta ficha.",
-    "interacoes": [],
+    "interacoes": [
+     {
+      "parceiro": "Vitamina C",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Cobre Elementar e Vitamina C na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral.",
+      "parceiro_id": "vitamina-c--injetavel"
+     }
+    ],
     "interacoes_status": "Nenhuma interação documentada na ficha.",
     "reconstituicao": "Fácil",
     "classificacao": "Microelemento traço injetável para nutrição parenteral",
@@ -17762,7 +17841,13 @@
      "Alpha-lipoic acid in the treatment of diabetic peripheral and cardiac autonomic neuropathy — Diabetes • 1997"
     ],
     "referencias_status": "reais",
-    "interacoes": [],
+    "interacoes": [
+     {
+      "parceiro": "Administração EV isolada",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Ácido Alfa Lipóico: administração EV sempre isolada, sozinho na preparação (a tabela anota 600 mg). Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     }
+    ],
     "interacoes_status": "Nenhuma interação documentada na ficha.",
     "reconstituicao": "Médio",
     "classificacao": "Cofator de enzimas mitocondriais; antioxidante anfipático",
@@ -18650,7 +18735,28 @@
      "REFINE-1, a Multicenter, Randomized, Double-Blind, Placebo-Controlled, Phase 3 Trial With ATX-101, an Injectable Drug for Submental Fat Reduction — Dermatologic Surgery • 2016"
     ],
     "referencias_status": "reais",
-    "interacoes": [],
+    "interacoes": [
+     {
+      "parceiro": "Citrus Sinensis Blend",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Citrus Sinensis Blend e Desoxicolato de Sódio na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Citrus Máster",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Citrus Máster e Desoxicolato de Sódio na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Tripeptídeo 41 Plus",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Desoxicolato de Sódio e Tripeptídeo 41 Plus na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Ultra Lipo",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Desoxicolato de Sódio e Ultra Lipo na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     }
+    ],
     "interacoes_status": "Nenhuma interação documentada na ficha.",
     "reconstituicao": "Fácil",
     "classificacao": "Ácido biliar citolítico (agente de lise de adipócitos)",
@@ -18774,7 +18880,27 @@
     "referencias_status": "reais",
     "interacoes": [
      "Ácido Fólico / Folato (Vitamina B9) + Resveratrol injetável — Ácido fólico/metilfolato é incompatível com resveratrol. Se a aplicação for EV e estiverem na mesma prescrição, infundir o folato em bolsa de soro menor (50 mL) separadamente (não precisa trocar o acesso).",
-     "Resveratrol injetável + Complexo B injetável — Pela característica da molécula, o resveratrol deve ser associado a no máximo +1 item na mesma seringa. Não associar com Complexo B (com/sem B1), Trio Metilador, Fatores Mitocondriais nem Cofatores Vitaminas."
+     "Resveratrol injetável + Complexo B injetável — Pela característica da molécula, o resveratrol deve ser associado a no máximo +1 item na mesma seringa. Não associar com Complexo B (com/sem B1), Trio Metilador, Fatores Mitocondriais nem Cofatores Vitaminas.",
+     {
+      "parceiro": "Cofatores Mitocondriais Vitaminas",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Cofatores Mitocondriais Vitaminas e Resveratrol na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Fatores Mitocondriais Minerais",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Fatores Mitocondriais Minerais e Resveratrol na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Triptofano L",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Resveratrol e Triptofano L na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Limite de associação na seringa",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Resveratrol injetável: associar a no máximo mais 1 item na mesma seringa, e nenhum dos incompatíveis listados nesta ficha. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     }
     ],
     "interacoes_status": "",
     "reconstituicao": "Complexo",
@@ -19486,7 +19612,14 @@
     "mecanismo": "Inibe a degradação proteica (via ubiquitina-proteassoma) e estimula a mTOR, preservando a massa muscular.",
     "pesquisas": [],
     "referencias_status": "Referências ainda não cadastradas nesta ficha.",
-    "interacoes": [],
+    "interacoes": [
+     {
+      "parceiro": "PQQ",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar HMB e PQQ na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral.",
+      "parceiro_id": "pqq--injetavel"
+     }
+    ],
     "interacoes_status": "",
     "reconstituicao": "Fácil",
     "classificacao": "Metabólito da leucina (anticatabólico)",
@@ -19688,7 +19821,12 @@
     "pesquisas": [],
     "referencias_status": "Referências ainda não cadastradas nesta ficha.",
     "interacoes": [
-     "Baicalina + Silício Orgânico — Baicalina e Silício Orgânico são incompatíveis na mesma mescla. Aplicar em mesclas/seringas separadas."
+     "Baicalina + Silício Orgânico — Baicalina e Silício Orgânico são incompatíveis na mesma mescla. Aplicar em mesclas/seringas separadas.",
+     {
+      "parceiro": "Capilar System",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Baicalina e Capilar System na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     }
     ],
     "interacoes_status": "",
     "reconstituicao": "Fácil",
@@ -20107,7 +20245,24 @@
     "mecanismo": "Ativa PGC-1α e SIRT3, promovendo a biogênese mitocondrial e a defesa antioxidante; neuroprotetor.",
     "pesquisas": [],
     "referencias_status": "Referências ainda não cadastradas nesta ficha.",
-    "interacoes": [],
+    "interacoes": [
+     {
+      "parceiro": "BHB",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar BHB e PQQ na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Fatores Mitocondriais Minerais",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Fatores Mitocondriais Minerais e PQQ na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "HMB",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar HMB e PQQ na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral.",
+      "parceiro_id": "hmb"
+     }
+    ],
     "interacoes_status": "Nenhuma interação documentada na ficha.",
     "reconstituicao": "Fácil",
     "classificacao": "Cofator redox / biogênese mitocondrial",
@@ -20385,7 +20540,27 @@
     "pesquisas": [],
     "referencias_status": "Referências ainda não cadastradas nesta ficha.",
     "interacoes": [
-     "Baicalina + Silício Orgânico — Baicalina e Silício Orgânico são incompatíveis na mesma mescla. Aplicar em mesclas/seringas separadas."
+     "Baicalina + Silício Orgânico — Baicalina e Silício Orgânico são incompatíveis na mesma mescla. Aplicar em mesclas/seringas separadas.",
+     {
+      "parceiro": "Picnogenol",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Picnogenol e Silício Orgânico na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Tripeptídeo 41 Plus",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Silício Orgânico e Tripeptídeo 41 Plus na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Ultra Lipo",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Não associar Silício Orgânico e Ultra Lipo na mesma mescla/preparação injetável; se ambos forem prescritos, aplicar em mesclas separadas. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     },
+     {
+      "parceiro": "Infusão separada (bolsa de 50 mL)",
+      "tipo": "incompatibilidade_mescla",
+      "texto": "Silício orgânico EV: administrar em infusão separada, em bolsa menor de soro (50 mL), sem necessidade de trocar o acesso. Orientação prática da tabela de incompatibilidades do laboratório Pineda (caderno NotebookLM da proprietária), sem bibliografia — aguardando revisão dela. Não é interação de suplementação oral."
+     }
     ],
     "interacoes_status": "",
     "reconstituicao": "Fácil",

@@ -33,7 +33,7 @@ export type Interacao =
   | {
       parceiro: string;
       parceiro_id?: string;
-      tipo?: "sinergia" | "competicao_cuidado";
+      tipo?: "sinergia" | "competicao_cuidado" | "incompatibilidade_mescla";
       texto: string;
     };
 
@@ -118,14 +118,14 @@ export type InteracaoEspelhada = {
   origem_id: string;
   origem_nome: string;
   origem_via: string;
-  tipo?: "sinergia" | "competicao_cuidado";
+  tipo?: "sinergia" | "competicao_cuidado" | "incompatibilidade_mescla";
   texto: string;
 };
 
 type InteracaoExtraida = {
   parceiroRotulo: string;
   parceiro_id?: string;
-  tipo?: "sinergia" | "competicao_cuidado";
+  tipo?: "sinergia" | "competicao_cuidado" | "incompatibilidade_mescla";
   texto: string;
 };
 
