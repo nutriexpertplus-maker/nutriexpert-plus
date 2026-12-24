@@ -270,3 +270,35 @@ e o botão continuava sem liberar mesmo com todas as DUM marcadas.
   conflito geram motivo nomeado e acionável; presença/ordem dos
   painéis e botões na tela conferidas em
   `scripts/testar-laudo-pdf.mjs`.
+
+## Correção 23/12/2026 (3ª vez) — coleta manual por engano sem como deletar
+
+Ela clicou em inserir exame manualmente por engano e não conseguia
+deletar essa coleta para analisar. Havia só um ícone de lixeira sem
+texto, e só quando existia mais de uma coleta.
+
+- **Excluir coleta visível:** botão com texto **Excluir coleta** no
+  topo de cada coleta da etapa Exame — manual ou de anexo, mesmo
+  sendo a única. Coleta **vazia** (sem resultado lançado e sem item
+  de anexo) sai **direto, sem confirmação**. Com resultados
+  lançados ou itens do anexo, só com confirmação nomeando o que se
+  perde ("N resultado(s) lançado(s)… não tem volta"); sem
+  confirmar, nada é excluído. Excluir a única coleta deixa uma
+  manual vazia nova no lugar, que não bloqueia nada.
+- **Vazia não bloqueia nem conta:** `coletaEstaVazia` /
+  `avaliarExclusaoColeta` / `excluirColeta` (lib/laudo-lote.ts);
+  `bloqueiosParaConferir` ignora coleta vazia, as contagens da tela
+  e o resumo do rascunho não a contam como coleta/pendência, e a
+  própria coleta avisa isso com o caminho de exclusão.
+- **Cancelar lançamento manual:** com busca/marcador/valor em
+  andamento, aparece **Cancelar lançamento manual** — limpa só o
+  lançamento começado, sem tocar nas coletas nem no já lançado.
+  Excluir a coleta ativa também limpa esse lançamento.
+- **Rascunho atualizado:** excluir muda o estado e o salvamento
+  automático grava na hora (navegador e Supabase); a coleta
+  excluída não volta ao recarregar.
+- **Testes:** regressão em `scripts/testar-laudo-pdf.mjs` (vazia sai
+  direto, não bloqueia as 5 coletas, com resultados confirma ou
+  fica, anexo pendente confirma, única coleta substituída, botões
+  na tela) e em `scripts/testar-rascunho-analise.mjs` (resumo sem a
+  vazia; excluída não volta após recarregar).

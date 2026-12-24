@@ -15,15 +15,19 @@ import {
   Sparkles,
   Syringe,
   Trash2,
+  X,
 } from "lucide-react";
 import BarraLeitura from "@/components/BarraLeitura";
 import LinhaCiclo from "@/components/LinhaCiclo";
 import UploadLaudo, { ConferenciaLaudo, type AnexoAnalisado } from "@/components/UploadLaudo";
 import {
   agruparColetasPorData,
+  avaliarExclusaoColeta,
   bloqueiosParaConferir,
+  coletaEstaVazia,
   dataDoNomeArquivo,
   editarResultadoColeta,
+  excluirColeta,
   novaColetaManual,
   reabrirItemColeta,
   removerResultadoColeta,
@@ -676,6 +680,10 @@ export default function FluxoNovaAnalise({
 
   const coletaAtiva =
     coletas.find((c) => c.id === coletaAtivaId) ?? coletas[0] ?? null;
+  // Coleta vazia (manual criada por engano) não conta como coleta
+  // nem como pendência: aparece só para ser excluída ou usada.
+  const coletasComConteudo = coletas.filter((c) => !coletaEstaVazia(c));
+  const coletasVazias = coletas.length - coletasComConteudo.length;
   const totalResultados = coletas.reduce((total, c) => total + c.resultados.length, 0);
   const pendentesConferencia = coletas.reduce(
     (total, c) => total + c.conferencia.filter((i) => i.decisao === "pendente").length,
@@ -778,6 +786,42 @@ export default function FluxoNovaAnalise({
         coletaIds.includes(c.id) ? reabrirItemColeta(c, marcadorId) : c,
       ),
     );
+    setErro(null);
+  }
+
+  /**
+   * Excluir coleta criada por engano (manual ou de anexo): vazia
+   * sai direto; com resultados lançados, só com confirmação dela.
+   * O rascunho salvo acompanha pelo salvamento automático.
+   */
+  function excluirColetaDaTela(coleta: ColetaTrabalho) {
+    const avaliacao = avaliarExclusaoColeta(coleta);
+    const confirmado =
+      !avaliacao.precisaConfirmacao ||
+      window.confirm(avaliacao.mensagemConfirmacao);
+    if (!confirmado) return;
+    const restantes = excluirColeta(
+      coletas,
+      coleta.id,
+      confirmado,
+      `manual-${Date.now()}`,
+    );
+    setColetas(restantes);
+    if (coletaAtivaId === coleta.id) {
+      setColetaAtivaId(restantes[0]?.id ?? "");
+      // Lançamento manual era na coleta excluída: limpa o rascunho dele.
+      setMarcadorEscolhido(null);
+      setBuscaMarcador("");
+      setValorTexto("");
+    }
+    setErro(null);
+  }
+
+  /** Cancelar o lançamento manual em andamento, sem tocar nas coletas. */
+  function cancelarLancamentoManual() {
+    setMarcadorEscolhido(null);
+    setBuscaMarcador("");
+    setValorTexto("");
     setErro(null);
   }
 
@@ -1186,9 +1230,12 @@ export default function FluxoNovaAnalise({
           </p>
 
           <p className="form-dica" role="status">
-            {coletas.length} coleta(s) · {totalResultados} resultado(s) lançado(s)
+            {coletasComConteudo.length} coleta(s) · {totalResultados} resultado(s) lançado(s)
             {pendentesConferencia
               ? ` · ${pendentesConferencia} item(ns) aguardando decisão`
+              : ""}
+            {coletasVazias > 0
+              ? ` · ${coletasVazias} coleta(s) vazia(s), que não conta(m) nem bloqueia(m) — exclua se foi engano`
               : ""}
             {bloqueios.length === 0 && totalResultados > 0
               ? " · tudo pronto para conferir e gerar."
@@ -1241,28 +1288,25 @@ export default function FluxoNovaAnalise({
                         ? "Coleta selecionada p/ lançamento manual"
                         : "Lançar manual nesta coleta"}
                     </button>
-                    {coletas.length > 1 && (
-                      <button
-                        type="button"
-                        className="botao-icone botao-icone-perigo"
-                        aria-label={`Remover coleta ${coleta.titulo}`}
-                        onClick={() => {
-                          setColetas((atual) =>
-                            atual.filter((c) => c.id !== coleta.id),
-                          );
-                          if (coletaAtivaId === coleta.id) {
-                            setColetaAtivaId(
-                              coletas.find((c) => c.id !== coleta.id)?.id ?? "",
-                            );
-                          }
-                        }}
-                      >
-                        <Trash2 size={16} aria-hidden />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      className="botao-secundario"
+                      aria-label={`Excluir coleta ${coleta.titulo}`}
+                      onClick={() => excluirColetaDaTela(coleta)}
+                    >
+                      <Trash2 size={15} aria-hidden /> Excluir coleta
+                    </button>
                   </span>
                 </div>
 
+                {coletaEstaVazia(coleta) && (
+                  <p className="form-dica">
+                    Coleta vazia: não bloqueia a análise nem conta como
+                    pendência. Se foi criada por engano, toque em{" "}
+                    <strong>Excluir coleta</strong> acima — sai direto, sem
+                    confirmação. Se quiser usar, lance resultados nela.
+                  </p>
+                )}
                 <div className="form-grade">
                   <label className="filtro">
                     <span>Data da coleta *</span>
@@ -1529,9 +1573,12 @@ export default function FluxoNovaAnalise({
 
           <div className="painel-rodape">
             <span>
-              {coletas.length} coleta(s) · {totalResultados} resultado(s) lançado(s)
+              {coletasComConteudo.length} coleta(s) · {totalResultados} resultado(s) lançado(s)
               {pendentesConferencia
                 ? ` · ${pendentesConferencia} item(ns) aguardando decisão`
+                : ""}
+              {coletasVazias > 0
+                ? ` · ${coletasVazias} vazia(s), sem bloquear`
                 : ""}
             </span>
             <button
@@ -1560,6 +1607,20 @@ export default function FluxoNovaAnalise({
             Lançamento manual
             {coletaAtiva ? ` — na coleta “${coletaAtiva.titulo}”` : ""}
           </h3>
+          {(buscaMarcador || marcadorEscolhido || valorTexto) && (
+            <p className="form-dica">
+              Lançamento manual em andamento. Se foi engano,{" "}
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={cancelarLancamentoManual}
+              >
+                <X size={15} aria-hidden /> Cancelar lançamento manual
+              </button>{" "}
+              — limpa a busca e o valor, sem tocar nas coletas nem no que já
+              foi lançado.
+            </p>
+          )}
           <div className="lancamento">
             <label className="filtro lancamento-busca">
               <span>Buscar marcador (nome ou sinônimo)</span>

@@ -189,6 +189,81 @@ export type BloqueioFluxo = {
   mensagem: string;
 };
 
+/**
+ * Coleta vazia: nenhum resultado lançado e nenhum item de anexo
+ * para decidir. A manual criada por engano é o caso típico
+ * (23/12/2026): ela não pode bloquear a análise, não conta como
+ * pendência e sai direto, sem confirmação.
+ */
+export function coletaEstaVazia(coleta: ColetaTrabalho): boolean {
+  return coleta.resultados.length === 0 && coleta.conferencia.length === 0;
+}
+
+export type AvaliacaoExclusaoColeta = {
+  vazia: boolean;
+  /** Há trabalho a perder (resultados lançados ou itens do anexo). */
+  precisaConfirmacao: boolean;
+  /** Texto da confirmação, nomeando o que se perde. */
+  mensagemConfirmacao: string;
+};
+
+/**
+ * Excluir coleta criada por engano: vazia sai direto; com
+ * resultados lançados (ou itens de anexo aguardando/decididos)
+ * só com confirmação dela, dizendo quantos se perdem. Vale para
+ * coleta manual e para coleta de anexo.
+ */
+export function avaliarExclusaoColeta(
+  coleta: ColetaTrabalho,
+): AvaliacaoExclusaoColeta {
+  const vazia = coletaEstaVazia(coleta);
+  const pendentes = coleta.conferencia.filter(
+    (i) => i.decisao === "pendente",
+  ).length;
+  const decididos = coleta.conferencia.length - pendentes;
+  const partes: string[] = [];
+  if (coleta.resultados.length > 0) {
+    partes.push(`${coleta.resultados.length} resultado(s) lançado(s)`);
+  }
+  if (pendentes > 0) {
+    partes.push(`${pendentes} item(ns) do anexo aguardando sua decisão`);
+  }
+  if (decididos > 0) {
+    partes.push(`${decididos} item(ns) já decidido(s) na conferência`);
+  }
+  return {
+    vazia,
+    precisaConfirmacao: !vazia,
+    mensagemConfirmacao:
+      `Excluir a coleta “${coleta.titulo}”? Ela tem ${partes.join(", ")} ` +
+      "e isso se perde — não tem volta. As outras coletas ficam intactas.",
+  };
+}
+
+/**
+ * Remove a coleta da lista. Sem confirmação, coleta com trabalho
+ * fica intacta (a trava contra apagar aceitos sem querer). Se era
+ * a única, entra uma manual vazia nova no lugar: a tela e o
+ * rascunho sempre têm uma coleta, e ela não bloqueia nada.
+ * O rascunho salvo acompanha sozinho (salvamento automático).
+ */
+export function excluirColeta(
+  coletas: ColetaTrabalho[],
+  coletaId: string,
+  confirmado: boolean,
+  idColetaSubstituta: string,
+): ColetaTrabalho[] {
+  const alvo = coletas.find((c) => c.id === coletaId);
+  if (!alvo) return coletas;
+  if (avaliarExclusaoColeta(alvo).precisaConfirmacao && !confirmado) {
+    return coletas;
+  }
+  const restantes = coletas.filter((c) => c.id !== coletaId);
+  return restantes.length > 0
+    ? restantes
+    : [novaColetaManual(idColetaSubstituta)];
+}
+
 export function bloqueiosParaConferir(
   coletas: ColetaTrabalho[],
   sexo: string | null | undefined,
@@ -207,6 +282,9 @@ export function bloqueiosParaConferir(
   const formatarData = (iso: string) =>
     iso ? iso.split("-").reverse().join("/") : "sem data";
   for (const coleta of coletas) {
+    // Coleta vazia (manual criada por engano) não bloqueia nem
+    // conta como pendência: é só excluir, ou deixar lá.
+    if (coletaEstaVazia(coleta)) continue;
     const pendentes = coleta.conferencia.filter(
       (i) => i.decisao === "pendente",
     );

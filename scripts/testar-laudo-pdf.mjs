@@ -438,5 +438,50 @@ conferir("tela: lançados antes da conferência, com Editar aceito/Reabrir/Remov
     fonteFluxo.includes("aoReabrir={") &&
     fonteFluxo.includes("Ir direto ao ponto"));
 
+// Regressão 23/12/2026 (3ª vez): clicou em inserir exame manual
+// por engano e não conseguia deletar a coleta para analisar.
+const {
+  avaliarExclusaoColeta,
+  coletaEstaVazia,
+  excluirColeta,
+} = createRequire(import.meta.url)(`${destino}/lib/laudo-lote.js`);
+const manualEngano = { ...novaColetaManual("engano"), dataColeta: "2026-06-10" };
+conferir("coleta manual vazia: reconhecida como vazia, sai sem confirmação",
+  coletaEstaVazia(manualEngano) &&
+    avaliarExclusaoColeta(manualEngano).precisaConfirmacao === false);
+const semEngano = excluirColeta(
+  [...cincoCertas, manualEngano], "engano", false, "manual-nova");
+conferir("excluir manual vazia direto: some, as 5 coletas ficam intactas",
+  semEngano.length === 5 && !semEngano.some((c) => c.id === "engano"));
+conferir("coleta manual vazia não bloqueia nem conta como pendência",
+  bloqueiosParaConferir([...cincoCertas, manualEngano], "Feminino").length === 0);
+const avaliacaoComResultados = avaliarExclusaoColeta(cincoCertas[0]);
+conferir("coleta com resultados: confirmação nomeia o que se perde",
+  avaliacaoComResultados.precisaConfirmacao === true &&
+    avaliacaoComResultados.mensagemConfirmacao.includes("1 resultado(s) lançado(s)") &&
+    avaliacaoComResultados.mensagemConfirmacao.includes("2024.pdf"));
+conferir("sem confirmar, coleta com resultados não é excluída",
+  excluirColeta(cincoCertas, "2024", false, "manual-nova").length === 5);
+conferir("confirmando, coleta com resultados é excluída e as demais ficam",
+  excluirColeta(cincoCertas, "2024", true, "manual-nova").length === 4);
+const anexoPendente = {
+  ...novaColetaManual("anexo-engano"), titulo: "errado.pdf", origem: "anexo",
+  conferencia: [itemConf("glicose", "pendente")],
+};
+conferir("coleta de anexo por engano: pendentes pedem confirmação nomeada",
+  avaliarExclusaoColeta(anexoPendente).precisaConfirmacao === true &&
+    avaliarExclusaoColeta(anexoPendente).mensagemConfirmacao.includes("aguardando sua decisão") &&
+    excluirColeta([anexoPendente, ...cincoCertas], "anexo-engano", true, "manual-nova").length === 5);
+const unicaExcluida = excluirColeta([manualEngano], "engano", false, "manual-nova");
+conferir("excluir a única coleta: entra manual vazia nova, sem bloquear",
+  unicaExcluida.length === 1 && unicaExcluida[0].id === "manual-nova" &&
+    coletaEstaVazia(unicaExcluida[0]));
+conferir("tela: Excluir coleta com texto em toda coleta e cancelar manual",
+  fonteFluxo.includes("Excluir coleta") &&
+    fonteFluxo.includes("excluirColetaDaTela(coleta)") &&
+    !fonteFluxo.includes("botao-icone-perigo") &&
+    fonteFluxo.includes("Cancelar lançamento manual") &&
+    fonteFluxo.includes("não bloqueia a análise nem conta como"));
+
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do parser do laudo e do OCR local passaram.");

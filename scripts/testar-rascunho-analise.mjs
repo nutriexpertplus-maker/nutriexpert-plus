@@ -49,7 +49,7 @@ const {
   rascunhoTemConteudo,
   resumoRascunho,
 } = createRequire(import.meta.url)(`${destino}/lib/rascunho-analise.js`);
-const { novaColetaManual } = createRequire(import.meta.url)(
+const { excluirColeta, novaColetaManual } = createRequire(import.meta.url)(
   `${destino}/lib/laudo-lote.js`,
 );
 
@@ -217,6 +217,40 @@ conferir("rascunho adulterado vira null",
 gravarRascunhosNoNavegador(armazenamento, []);
 conferir("lista vazia limpa o navegador",
   carregarRascunhosDoNavegador(armazenamento).length === 0);
+
+// Excluir coleta por engano atualiza o rascunho: a excluída não
+// volta ao recarregar, e a vazia não conta no resumo.
+const rascunhoComEngano = {
+  versao: 1,
+  id: "rascunho-engano",
+  pacienteId: "paciente-ficticio",
+  pacienteNome: "Paciente Fictícia",
+  etapa: 3,
+  servicos: ["exame"],
+  coletaAtivaId: "engano",
+  coletas: [coletaAnexo, novaColetaManual("engano")],
+  buscaMarcador: "",
+  marcadorEscolhidoId: null,
+  valorTexto: "",
+  atualizado_em: "2026-06-10T12:00:00.000Z",
+};
+conferir("resumo do rascunho não conta a coleta vazia",
+  resumoRascunho(rascunhoComEngano).coletas === 1);
+const rascunhoAposExcluir = {
+  ...rascunhoComEngano,
+  coletaAtivaId: "anexo-1",
+  coletas: excluirColeta(rascunhoComEngano.coletas, "engano", false, "manual-nova"),
+  atualizado_em: "2026-06-10T12:05:00.000Z",
+};
+gravarRascunhosNoNavegador(
+  armazenamento,
+  guardarRascunhoNaLista([rascunhoComEngano], rascunhoAposExcluir),
+);
+const relidoAposExcluir = carregarRascunhosDoNavegador(armazenamento);
+conferir("rascunho após excluir: coleta excluída não volta ao recarregar",
+  relidoAposExcluir.length === 1 &&
+    relidoAposExcluir[0].coletas.length === 1 &&
+    relidoAposExcluir[0].coletas[0].id === "anexo-1");
 
 if (falhas) {
   console.error(`\n${falhas} teste(s) do rascunho falharam.`);

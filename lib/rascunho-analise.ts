@@ -87,7 +87,17 @@ export function resumoRascunho(rascunho: RascunhoNovaAnalise): {
   pendentes: number;
 } {
   return {
-    coletas: rascunho.coletas.length,
+    // Coleta vazia de verdade (manual criada por engano, sem nada
+    // preenchido) não conta no resumo; com data/ciclo marcados, conta.
+    coletas: rascunho.coletas.filter(
+      (coleta) =>
+        coleta.resultados.length > 0 ||
+        coleta.conferencia.length > 0 ||
+        coleta.dataColeta !== "" ||
+        coleta.laboratorio.trim() !== "" ||
+        coleta.situacaoCiclo !== "" ||
+        coleta.dum !== "",
+    ).length,
     resultados: rascunho.coletas.reduce(
       (soma, coleta) => soma + coleta.resultados.length,
       0,
