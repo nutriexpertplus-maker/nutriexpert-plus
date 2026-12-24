@@ -483,5 +483,22 @@ conferir("tela: Excluir coleta com texto em toda coleta e cancelar manual",
     fonteFluxo.includes("Cancelar lançamento manual") &&
     fonteFluxo.includes("não bloqueia a análise nem conta como"));
 
+// Regressão 23/12/2026 (4ª vez): "há o botão, mas não exclui".
+// A coleta manual dela tinha conteúdo, então a exclusão dependia
+// de window.confirm — bloqueado em silêncio no navegador dela, o
+// clique não fazia nada e nenhum aviso aparecia. Confirmação
+// agora é na própria tela, com retorno visual e rascunho gravado
+// na hora (verificado clicando de verdade em jsdom: 1º toque abre
+// o painel, 2º exclui, recarregar não ressuscita).
+conferir("tela: nenhuma confirmação nativa no fluxo (window.confirm fora)",
+  !fonteFluxo.includes("window.confirm("));
+conferir("tela: confirmação de exclusão na própria tela, em dois toques",
+  fonteFluxo.includes("Sim, excluir esta") &&
+    fonteFluxo.includes("Cancelar, manter a coleta") &&
+    fonteFluxo.includes("confirmandoExclusaoColetaId"));
+conferir("tela: retorno visual imediato e rascunho gravado na hora ao excluir",
+  fonteFluxo.includes("avisoExclusaoColeta") &&
+    fonteFluxo.includes("persistirRascunhoAgora(restantes, coletaAtivaNova)"));
+
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do parser do laudo e do OCR local passaram.");

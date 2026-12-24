@@ -252,6 +252,16 @@ conferir("rascunho após excluir: coleta excluída não volta ao recarregar",
     relidoAposExcluir[0].coletas.length === 1 &&
     relidoAposExcluir[0].coletas[0].id === "anexo-1");
 
+// Id de coleta repetido no rascunho restaurado ganha sufixo:
+// excluir uma não pode mexer na outra.
+const rascunhoIdsRepetidos = interpretarRascunho({
+  ...rascunhoComEngano,
+  coletas: [coletaAnexo, { ...coletaAnexo, titulo: "copia.pdf" }],
+});
+conferir("rascunho com id de coleta repetido: repetida ganha sufixo único",
+  rascunhoIdsRepetidos.coletas[0].id === "anexo-1" &&
+    rascunhoIdsRepetidos.coletas[1].id === "anexo-1-2");
+
 if (falhas) {
   console.error(`\n${falhas} teste(s) do rascunho falharam.`);
   process.exit(1);

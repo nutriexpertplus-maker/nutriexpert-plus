@@ -302,3 +302,31 @@ texto, e só quando existia mais de uma coleta.
   fica, anexo pendente confirma, única coleta substituída, botões
   na tela) e em `scripts/testar-rascunho-analise.mjs` (resumo sem a
   vazia; excluída não volta após recarregar).
+
+### Botão Excluir coleta não excluía (23/12/2026, 4ª correção)
+
+Ela relatou: "há o botão, mas não exclui". Reproduzido clicando de
+verdade no componente (jsdom, rascunho restaurado com 5 coletas de
+anexo + manual por engano): coleta vazia excluía, mas coleta com
+conteúdo dependia de `window.confirm` — quando o navegador/webview
+bloqueia a confirmação nativa, ela retorna "não" sem mostrar nada,
+o clique não fazia nada e nenhum aviso aparecia.
+
+- **Confirmação na própria tela, em dois toques:** primeiro toque em
+  **Excluir coleta** abre, dentro da coleta, o painel nomeando o que
+  se perde, com **Sim, excluir esta coleta** e **Cancelar, manter a
+  coleta**. Nenhum `window.confirm` resta no fluxo (descartar
+  rascunho e começar nova análise também viraram dois toques).
+- **Retorno visual imediato:** aviso verde no topo — "Coleta X
+  excluída. Restam N coleta(s) com conteúdo".
+- **Rascunho gravado na hora da exclusão** (`persistirRascunhoAgora`:
+  navegador síncrono + Supabase em seguida), sem esperar os timers
+  do salvamento automático: recarregar logo depois não ressuscita a
+  coleta excluída. Id de coleta repetido no rascunho restaurado ganha
+  sufixo em `interpretarRascunho`, para excluir uma não mexer na outra.
+- **Testes:** regressão em `scripts/testar-laudo-pdf.mjs` (sem
+  confirmação nativa, painel em dois toques, retorno visual e
+  persistência imediata na tela) e `scripts/testar-rascunho-analise.mjs`
+  (id repetido com sufixo); verificação clicando de verdade em jsdom
+  com estado equivalente ao dela, incluindo recarregar e continuar —
+  excluiu, avisou e não ressuscitou.

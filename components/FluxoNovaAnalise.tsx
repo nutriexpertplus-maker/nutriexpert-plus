@@ -329,6 +329,18 @@ export default function FluxoNovaAnalise({
   const pacienteRascunhoSupabaseRef = useRef<string | null>(null);
   const [rascunhoSalvoEm, setRascunhoSalvoEm] = useState<string | null>(null);
   const [rascunhoNoSupabase, setRascunhoNoSupabase] = useState(false);
+  // Confirmações na própria tela, nunca window.confirm: em alguns
+  // navegadores/webviews a confirmação nativa é bloqueada em
+  // silêncio (retorna "não" sem mostrar nada) e o botão parecia
+  // morto — foi o que aconteceu com Excluir coleta em 23/12/2026.
+  const [confirmandoExclusaoColetaId, setConfirmandoExclusaoColetaId] =
+    useState<string | null>(null);
+  const [avisoExclusaoColeta, setAvisoExclusaoColeta] = useState<string | null>(
+    null,
+  );
+  const [confirmandoDescartarRascunhoId, setConfirmandoDescartarRascunhoId] =
+    useState<string | null>(null);
+  const [confirmandoNovaAnalise, setConfirmandoNovaAnalise] = useState(false);
 
   useEffect(() => {
     // Rascunhos deste navegador aparecem na hora; os do Supabase
@@ -377,7 +389,10 @@ export default function FluxoNovaAnalise({
 
 
   /** Fotografia completa do trabalho em andamento, para o rascunho. */
-  function montarRascunhoAtual(): RascunhoNovaAnalise {
+  function montarRascunhoAtual(
+    coletasOverride?: ColetaTrabalho[],
+    coletaAtivaOverride?: string,
+  ): RascunhoNovaAnalise {
     return {
       versao: 1,
       id: rascunhoIdRef.current,
@@ -389,8 +404,8 @@ export default function FluxoNovaAnalise({
         null,
       etapa,
       servicos,
-      coletaAtivaId,
-      coletas,
+      coletaAtivaId: coletaAtivaOverride ?? coletaAtivaId,
+      coletas: coletasOverride ?? coletas,
       buscaMarcador,
       marcadorEscolhidoId: marcadorEscolhido?.id ?? null,
       valorTexto,
@@ -399,6 +414,37 @@ export default function FluxoNovaAnalise({
   }
   const montarRascunhoRef = useRef(montarRascunhoAtual);
   montarRascunhoRef.current = montarRascunhoAtual;
+
+  /**
+   * Grava o rascunho AGORA (navegador na hora, Supabase em seguida),
+   * sem esperar os timers do salvamento automático. Usado ao
+   * excluir coleta: recarregar logo depois não pode ressuscitar a
+   * coleta excluída a partir de uma cópia antiga do rascunho.
+   */
+  function persistirRascunhoAgora(
+    coletasNovas: ColetaTrabalho[],
+    coletaAtivaNova: string,
+  ) {
+    const rascunho = montarRascunhoAtual(coletasNovas, coletaAtivaNova);
+    if (!rascunhoTemConteudo(rascunho)) return;
+    gravarRascunhosNoNavegador(
+      armazenamentoNavegador,
+      guardarRascunhoNaLista(
+        carregarRascunhosDoNavegador(armazenamentoNavegador),
+        rascunho,
+      ),
+    );
+    setRascunhoSalvoEm(rascunho.atualizado_em);
+    if (rascunho.pacienteId) {
+      const pacienteDoRascunho = rascunho.pacienteId;
+      void salvarRascunhoNovaAnalise(pacienteDoRascunho, rascunho)
+        .then(() => {
+          pacienteRascunhoSupabaseRef.current = pacienteDoRascunho;
+          setRascunhoNoSupabase(true);
+        })
+        .catch(() => setRascunhoNoSupabase(false));
+    }
+  }
 
   // Salvamento automático contínuo: navegador rápido, Supabase em
   // seguida quando há paciente. Pausa enquanto ela decide sobre um
@@ -554,13 +600,17 @@ export default function FluxoNovaAnalise({
     );
   }
 
+  // Confirmação em dois toques na própria tela (sem window.confirm,
+  // que pode ser bloqueado em silêncio): o primeiro toque arma a
+  // confirmação e muda o botão; o segundo executa.
   function descartarUmRascunho(rascunho: RascunhoNovaAnalise) {
-    const resumo = resumoRascunho(rascunho);
-    const confirmado = window.confirm(
-      `Descartar o rascunho${rascunho.pacienteNome ? ` de ${rascunho.pacienteNome}` : ""} (${resumo.coletas} coleta(s), ${resumo.resultados} resultado(s) lançado(s))? Isso apaga o trabalho salvo e não tem volta.`,
-    );
-    const restantes = descartarRascunho(rascunhosDisponiveis, rascunho.id, confirmado);
-    if (!confirmado) return;
+    if (confirmandoDescartarRascunhoId !== rascunho.id) {
+      setConfirmandoDescartarRascunhoId(rascunho.id);
+      setConfirmandoNovaAnalise(false);
+      return;
+    }
+    setConfirmandoDescartarRascunhoId(null);
+    const restantes = descartarRascunho(rascunhosDisponiveis, rascunho.id, true);
     void apagarRascunhos([rascunho]);
     setRascunhosDisponiveis(restantes);
     if (restantes.length === 0) {
@@ -570,10 +620,12 @@ export default function FluxoNovaAnalise({
   }
 
   function comecarNovaAnalise() {
-    const confirmado = window.confirm(
-      "Começar uma nova análise apaga o(s) rascunho(s) salvo(s) acima, com as coletas e decisões guardadas. Quer apagar e começar do zero?",
-    );
-    if (!confirmado) return;
+    if (!confirmandoNovaAnalise) {
+      setConfirmandoNovaAnalise(true);
+      setConfirmandoDescartarRascunhoId(null);
+      return;
+    }
+    setConfirmandoNovaAnalise(false);
     void apagarRascunhos(rascunhosDisponiveis);
     decisaoRascunhoTomadaRef.current = true;
     rascunhoIdRef.current = novoIdRascunho();
@@ -791,29 +843,45 @@ export default function FluxoNovaAnalise({
 
   /**
    * Excluir coleta criada por engano (manual ou de anexo): vazia
-   * sai direto; com resultados lançados, só com confirmação dela.
-   * O rascunho salvo acompanha pelo salvamento automático.
+   * sai direto; com resultados lançados, confirmação NA PRÓPRIA
+   * TELA (primeiro toque mostra o que se perde, segundo exclui).
+   * Antes era window.confirm: quando o navegador/webview bloqueia
+   * a confirmação nativa, ela retorna "não" sem mostrar nada e o
+   * botão parecia morto (relato dela em 23/12/2026). Ao excluir,
+   * retorno visual imediato e rascunho gravado na hora, para a
+   * coleta não ressuscitar ao recarregar.
    */
   function excluirColetaDaTela(coleta: ColetaTrabalho) {
     const avaliacao = avaliarExclusaoColeta(coleta);
-    const confirmado =
-      !avaliacao.precisaConfirmacao ||
-      window.confirm(avaliacao.mensagemConfirmacao);
-    if (!confirmado) return;
+    if (
+      avaliacao.precisaConfirmacao &&
+      confirmandoExclusaoColetaId !== coleta.id
+    ) {
+      setConfirmandoExclusaoColetaId(coleta.id);
+      setAvisoExclusaoColeta(null);
+      return;
+    }
+    setConfirmandoExclusaoColetaId(null);
     const restantes = excluirColeta(
       coletas,
       coleta.id,
-      confirmado,
+      true,
       `manual-${Date.now()}`,
     );
     setColetas(restantes);
+    const coletaAtivaNova =
+      coletaAtivaId === coleta.id ? (restantes[0]?.id ?? "") : coletaAtivaId;
     if (coletaAtivaId === coleta.id) {
-      setColetaAtivaId(restantes[0]?.id ?? "");
+      setColetaAtivaId(coletaAtivaNova);
       // Lançamento manual era na coleta excluída: limpa o rascunho dele.
       setMarcadorEscolhido(null);
       setBuscaMarcador("");
       setValorTexto("");
     }
+    persistirRascunhoAgora(restantes, coletaAtivaNova);
+    setAvisoExclusaoColeta(
+      `Coleta “${coleta.titulo}” excluída. Restam ${restantes.filter((c) => !coletaEstaVazia(c)).length} coleta(s) com conteúdo — o rascunho já foi atualizado, ela não volta ao recarregar.`,
+    );
     setErro(null);
   }
 
@@ -1003,6 +1071,12 @@ export default function FluxoNovaAnalise({
         </div>
       )}
 
+      {avisoExclusaoColeta && (
+        <div className="aviso aviso-sucesso" role="status">
+          <p>{avisoExclusaoColeta}</p>
+        </div>
+      )}
+
       {rascunhoSalvoEm && !decisaoRascunhoPendente && (
         <p className="nota-honesta" role="status">
           <strong>Rascunho salvo às {horaDoRascunho(rascunhoSalvoEm)}</strong>
@@ -1049,11 +1123,22 @@ export default function FluxoNovaAnalise({
                     </button>
                     <button
                       type="button"
-                      className="botao-secundario"
+                      className="botao-secundario botao-secundario-perigo"
                       onClick={() => descartarUmRascunho(rascunho)}
                     >
-                      Descartar rascunho
+                      {confirmandoDescartarRascunhoId === rascunho.id
+                        ? `Sim, descartar o rascunho (${resumo.coletas} coleta(s), ${resumo.resultados} resultado(s)) — não tem volta`
+                        : "Descartar rascunho"}
                     </button>
+                    {confirmandoDescartarRascunhoId === rascunho.id && (
+                      <button
+                        type="button"
+                        className="botao-secundario"
+                        onClick={() => setConfirmandoDescartarRascunhoId(null)}
+                      >
+                        Cancelar
+                      </button>
+                    )}
                   </span>
                 </li>
               );
@@ -1064,8 +1149,19 @@ export default function FluxoNovaAnalise({
             className="botao-secundario"
             onClick={comecarNovaAnalise}
           >
-            Começar nova análise
+            {confirmandoNovaAnalise
+              ? "Sim, apagar o(s) rascunho(s) acima e começar do zero"
+              : "Começar nova análise"}
           </button>
+          {confirmandoNovaAnalise && (
+            <button
+              type="button"
+              className="botao-secundario"
+              onClick={() => setConfirmandoNovaAnalise(false)}
+            >
+              Cancelar
+            </button>
+          )}
         </div>
       )}
 
@@ -1290,14 +1386,42 @@ export default function FluxoNovaAnalise({
                     </button>
                     <button
                       type="button"
-                      className="botao-secundario"
+                      className="botao-secundario botao-secundario-perigo"
                       aria-label={`Excluir coleta ${coleta.titulo}`}
                       onClick={() => excluirColetaDaTela(coleta)}
                     >
-                      <Trash2 size={15} aria-hidden /> Excluir coleta
+                      <Trash2 size={15} aria-hidden />{" "}
+                      {confirmandoExclusaoColetaId === coleta.id
+                        ? "Confirmar exclusão abaixo"
+                        : "Excluir coleta"}
                     </button>
                   </span>
                 </div>
+
+                {confirmandoExclusaoColetaId === coleta.id && (
+                  <div className="aviso aviso-atencao" role="alert">
+                    <p>
+                      {avaliarExclusaoColeta(coleta).mensagemConfirmacao}
+                    </p>
+                    <p className="card-acoes-botoes">
+                      <button
+                        type="button"
+                        className="botao-perigo"
+                        onClick={() => excluirColetaDaTela(coleta)}
+                      >
+                        <Trash2 size={15} aria-hidden /> Sim, excluir esta
+                        coleta
+                      </button>
+                      <button
+                        type="button"
+                        className="botao-secundario"
+                        onClick={() => setConfirmandoExclusaoColetaId(null)}
+                      >
+                        Cancelar, manter a coleta
+                      </button>
+                    </p>
+                  </div>
+                )}
 
                 {coletaEstaVazia(coleta) && (
                   <p className="form-dica">

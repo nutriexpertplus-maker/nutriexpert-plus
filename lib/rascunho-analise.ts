@@ -152,6 +152,17 @@ export function interpretarRascunho(valor: unknown): RascunhoNovaAnalise | null 
     })
     .filter((coleta) => coleta !== null);
   if (coletas.length === 0) return null;
+  // Id de coleta repetido no rascunho (ex.: cópias mescladas) faria
+  // excluir/editar uma mexer na outra: a repetida ganha sufixo.
+  const idsVistos = new Set<string>();
+  for (const coleta of coletas) {
+    if (idsVistos.has(coleta.id)) {
+      let sufixo = 2;
+      while (idsVistos.has(`${coleta.id}-${sufixo}`)) sufixo++;
+      coleta.id = `${coleta.id}-${sufixo}`;
+    }
+    idsVistos.add(coleta.id);
+  }
   const etapaBruta = Number(bruto.etapa);
   return {
     versao: 1,
