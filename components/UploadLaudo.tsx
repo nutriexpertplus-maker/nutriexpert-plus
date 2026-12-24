@@ -520,7 +520,7 @@ export function ConferenciaLaudo({
                         )
                       }
                     >
-                      <Pencil size={16} aria-hidden /> Salvar correção
+                      <Pencil size={16} aria-hidden /> Editar aceito — salvar correção
                     </button>
                     <button
                       type="button"
@@ -544,8 +544,10 @@ export function ConferenciaLaudo({
               {itemConferencia.decisao === "aceito" && (
                 <p className="form-dica">
                   Aceito não é definitivo: corrija o valor/unidade aqui e toque em
-                  “Salvar correção”, ou reabra o item para decidir de novo. A correção
-                  fica registrada na auditoria.
+                  “Editar aceito — salvar correção”, ou reabra o item para decidir de
+                  novo. Na lista “Resultados aceitos e lançados”, acima, cada linha
+                  também tem Editar aceito, Reabrir e Remover. A correção fica
+                  registrada na auditoria.
                 </p>
               )}
               {avisos.map((aviso) => (

@@ -236,3 +236,37 @@ dizer por quê; e um item aceito errado não podia ser corrigido.
 - **Testes:** aceitar todos + ciclo libera; falta de ciclo,
   pendente e sem resultado geram bloqueio com motivo e coleta;
   editar/remover/reabrir aceito preservando os demais.
+
+## Correção 23/12/2026 (2ª vez) — DUM marcada e botão sem liberar; editar lançado invisível
+
+Ela testou de novo: não via opção de alterar item aceito e lançado
+e o botão continuava sem liberar mesmo com todas as DUM marcadas.
+
+- **Causas reproduzidas com dados fictícios:** (1) DUM marcada, mas
+  posterior à data da coleta antiga — a validação recusava dizendo
+  só "falta o ciclo menstrual", sem nomear as datas; (2) item
+  pendente duplicado escondido no meio da conferência; (3) conflito
+  de mesmo marcador na mesma data sem nomear o marcador. A lista de
+  motivos ficava **abaixo** do botão, e o erro, no topo da página —
+  longe de onde ela estava olhando. A lista de lançados ficava no
+  fim de cada coleta, depois da conferência, descartados e não
+  reconhecidos, com remover só em ícone e sem Reabrir.
+- **Correção:** uma só validação (`bloqueiosParaConferir`) alimenta
+  o painel de motivos no **topo da etapa**, imediatamente **acima
+  do botão** (etapas Exame e Conferência) e o próprio botão, cujo
+  rótulo diz "falta N item(ns) acima". Cada motivo nomeia coleta,
+  marcador/datas e a ação; "Ir direto ao ponto" rola até ciclo,
+  conferência ou lançados da coleta certa e foca o controle.
+  DUM depois da coleta explica: informar a DUM da época, anterior
+  à coleta, ou menopausa/não se aplica se for o caso.
+- **Editar lançado visível:** "Resultados aceitos e lançados" sobe
+  para antes da conferência de cada coleta, com instrução e, por
+  linha, **Editar aceito** (valor/unidade, salvar correção),
+  **Reabrir** (volta à conferência) e **Remover** com texto — o
+  mesmo na revisão final. No cartão aceito, o botão virou "Editar
+  aceito — salvar correção".
+- **Testes:** fluxo completo de 5 coletas aceitas com DUM da época
+  libera; DUM recente em coleta antiga, pendente duplicado e
+  conflito geram motivo nomeado e acionável; presença/ordem dos
+  painéis e botões na tela conferidas em
+  `scripts/testar-laudo-pdf.mjs`.

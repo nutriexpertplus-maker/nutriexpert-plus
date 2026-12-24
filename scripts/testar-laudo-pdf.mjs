@@ -380,5 +380,63 @@ const reaberta = reabrirItemColeta(
 conferir("reabrir recusado volta a pendente",
   reaberta.conferencia[0].decisao === "pendente");
 
+
+// Regressão 23/12/2026 (2ª vez): DUM marcada em todas, mas posterior
+// às coletas antigas; pendente duplicado escondido; conflito mesma
+// data; edição do lançado visível. Fluxo completo com 5 coletas.
+const coletaFluxo = (id, data, dum, extra = {}) => ({
+  ...novaColetaManual(id), titulo: `${id}.pdf`, origem: "anexo",
+  dataColeta: data, situacaoCiclo: "dum", dum,
+  resultados: [{ marcador_id: "glicose", valor: 90, valor_texto: null, unidade: "mg/dL" }],
+  conferencia: [itemConf("glicose", "aceito")],
+  auditoriaItens: [audit("glicose")], ...extra,
+});
+const cincoCertas = [
+  coletaFluxo("2024", "2024-04-04", "2024-03-20"),
+  coletaFluxo("2025a", "2025-03-17", "2025-03-01"),
+  coletaFluxo("2025b", "2025-04-17", "2025-04-01"),
+  coletaFluxo("2026a", "2026-01-12", "2025-12-28"),
+  coletaFluxo("2026b", "2026-12-22", "2026-12-05"),
+];
+conferir("fluxo completo: 5 coletas aceitas + DUM da época libera",
+  bloqueiosParaConferir(cincoCertas, "Feminino").length === 0);
+const dumRecente = bloqueiosParaConferir(
+  cincoCertas.map((c) => ({ ...c, dum: "2026-12-01" })), "Feminino");
+conferir("DUM marcada mas depois da coleta antiga: motivo nomeia as duas datas e a ação",
+  dumRecente.length === 4 &&
+    dumRecente[0].mensagem.includes("01/12/2026") &&
+    dumRecente[0].mensagem.includes("04/04/2024") &&
+    dumRecente[0].mensagem.includes("DUM da época") &&
+    !dumRecente[0].mensagem.includes("falta o ciclo"),
+  JSON.stringify(dumRecente.map((b) => b.mensagem)));
+const pendenteDup = bloqueiosParaConferir(
+  [coletaFluxo("dup", "2026-06-10", "2026-06-01",
+    { conferencia: [itemConf("glicose", "aceito"), itemConf("glicose", "pendente")] })],
+  "Feminino");
+conferir("pendente duplicado escondido: motivo nomeia coleta e marcador",
+  pendenteDup.length === 1 && pendenteDup[0].tipo === "pendentes" &&
+    pendenteDup[0].mensagem.includes("dup.pdf") &&
+    pendenteDup[0].mensagem.includes("glicose"));
+const conflitoBloqueio = bloqueiosParaConferir([
+  coletaFluxo("a", "2026-06-10", "2026-06-01"),
+  { ...coletaFluxo("b", "2026-06-10", "2026-06-01"),
+    resultados: [{ marcador_id: "glicose", valor: 140, valor_texto: null, unidade: "mg/dL" }] },
+], "Feminino");
+conferir("conflito mesma data: motivo nomeia marcador e onde resolver",
+  conflitoBloqueio.some((b) => b.tipo === "conflito" &&
+    b.mensagem.includes("glicose") && b.mensagem.includes("Editar") === false &&
+    b.mensagem.includes("resultados lançados")));
+const fonteFluxo = readFileSync(`${raiz}components/FluxoNovaAnalise.tsx`, "utf8");
+conferir("tela: motivos no topo da etapa e acima do botão, mesma validação",
+  (fonteFluxo.match(/<PainelBloqueios/g) ?? []).length >= 4 &&
+    fonteFluxo.includes("falta ${bloqueios.length} item(ns) acima") &&
+    !fonteFluxo.includes("coletasComErroCiclo"));
+conferir("tela: lançados antes da conferência, com Editar aceito/Reabrir/Remover",
+  fonteFluxo.indexOf("Resultados aceitos e lançados nesta coleta") <
+    fonteFluxo.indexOf("<ConferenciaLaudo") &&
+    fonteFluxo.includes("Editar aceito") &&
+    fonteFluxo.includes("aoReabrir={") &&
+    fonteFluxo.includes("Ir direto ao ponto"));
+
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do parser do laudo e do OCR local passaram.");

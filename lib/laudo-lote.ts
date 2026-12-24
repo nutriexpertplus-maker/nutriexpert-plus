@@ -139,7 +139,7 @@ export function agruparColetasPorData(coletas: ColetaTrabalho[]): ColetaAgrupada
           resultados.push(resultado);
         } else if (!mesmoResultado(existente, resultado)) {
           conflitos.push(
-            `Marcador repetido com valores diferentes na mesma data (${coleta.titulo}): confira qual vale e remova o outro lançamento.`,
+            `Marcador “${resultado.marcador_id}” repetido com valores diferentes na mesma data (${coleta.titulo}): na lista de resultados lançados, edite ou remova o lançamento que não vale.`,
           );
         }
       }
@@ -204,16 +204,22 @@ export function bloqueiosParaConferir(
         "Ainda não há nenhum resultado lançado: aceite itens dos anexos ou lance manualmente para conferir.",
     });
   }
+  const formatarData = (iso: string) =>
+    iso ? iso.split("-").reverse().join("/") : "sem data";
   for (const coleta of coletas) {
     const pendentes = coleta.conferencia.filter(
       (i) => i.decisao === "pendente",
-    ).length;
-    if (pendentes > 0) {
+    );
+    if (pendentes.length > 0) {
+      const nomes = pendentes
+        .slice(0, 5)
+        .map((i) => i.item.nome_extraido || i.item.marcador_id)
+        .join(", ");
       bloqueios.push({
         tipo: "pendentes",
         coletaId: coleta.id,
         tituloColeta: coleta.titulo,
-        mensagem: `Na coleta “${coleta.titulo}” ainda há ${pendentes} item(ns) do anexo aguardando sua decisão: aceite ou recuse cada um.`,
+        mensagem: `Na coleta “${coleta.titulo}” ainda há ${pendentes.length} item(ns) do anexo aguardando sua decisão (${nomes}${pendentes.length > 5 ? "…" : ""}): aceite ou recuse cada um na conferência dessa coleta.`,
       });
     }
     if (coleta.resultados.length > 0) {
@@ -224,11 +230,21 @@ export function bloqueiosParaConferir(
         dataColeta: coleta.dataColeta,
       });
       if (erroCiclo) {
+        // DUM marcada mas incompatível com a coleta antiga era o
+        // bloqueio que parecia "marquei tudo e não libera": nomear
+        // as duas datas e a ação exata, sem dizer só "falta".
+        const detalhe =
+          coleta.situacaoCiclo === "dum" &&
+          coleta.dum &&
+          coleta.dataColeta &&
+          coleta.dum > coleta.dataColeta
+            ? `A DUM marcada (${formatarData(coleta.dum)}) é depois da data desta coleta (${formatarData(coleta.dataColeta)}). Para exame antigo, informe a DUM da época, anterior à coleta — ou marque menopausa/não se aplica, se for o caso.`
+            : erroCiclo;
         bloqueios.push({
           tipo: "ciclo",
           coletaId: coleta.id,
           tituloColeta: coleta.titulo,
-          mensagem: `Na coleta “${coleta.titulo}” falta o ciclo menstrual: ${erroCiclo}`,
+          mensagem: `Na coleta “${coleta.titulo}” o ciclo menstrual precisa de ajuste: ${detalhe}`,
         });
       }
     }

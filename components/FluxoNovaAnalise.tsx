@@ -122,6 +122,7 @@ function LinhaResultadoEditavel({
   rotuloQuartil,
   aoCorrigir,
   aoRemover,
+  aoReabrir,
 }: {
   marcador: Marcador;
   resultado: ResultadoLancado;
@@ -129,6 +130,8 @@ function LinhaResultadoEditavel({
   rotuloQuartil?: string | null;
   aoCorrigir: (resultado: ResultadoLancado, valorTexto: string) => void;
   aoRemover: () => void;
+  /** Item vindo de anexo: voltar para a conferência e decidir de novo. */
+  aoReabrir?: () => void;
 }) {
   const [editando, setEditando] = useState(false);
   const [valorTexto, setValorTexto] = useState(
@@ -167,15 +170,20 @@ function LinhaResultadoEditavel({
               setEditando(true);
             }}
           >
-            <Pencil size={15} aria-hidden /> Editar
+            <Pencil size={15} aria-hidden /> Editar aceito
           </button>
+          {aoReabrir && (
+            <button type="button" className="botao-secundario" onClick={aoReabrir}>
+              <RotateCcw size={15} aria-hidden /> Reabrir
+            </button>
+          )}
           <button
             type="button"
-            className="botao-icone botao-icone-perigo"
+            className="botao-secundario"
             aria-label={`Remover ${marcador.nome} desta coleta`}
             onClick={aoRemover}
           >
-            <Trash2 size={16} aria-hidden />
+            <Trash2 size={15} aria-hidden /> Remover
           </button>
         </span>
       </li>
@@ -233,6 +241,48 @@ function LinhaResultadoEditavel({
         </button>
       </span>
     </li>
+  );
+}
+
+/**
+ * Lista nomeada do que falta para avançar — mesma validação
+ * (`bloqueiosParaConferir`) no topo da etapa e imediatamente acima
+ * do botão, nunca abaixo dele nem só no erro do topo da página.
+ */
+function PainelBloqueios({
+  bloqueios,
+  aoIrParaBloqueio,
+  titulo,
+}: {
+  bloqueios: BloqueioFluxo[];
+  aoIrParaBloqueio: (bloqueio: BloqueioFluxo) => void;
+  titulo: string;
+}) {
+  if (bloqueios.length === 0) return null;
+  return (
+    <div className="aviso aviso-atencao" role="alert">
+      <p>
+        <strong>
+          {titulo} ({bloqueios.length}):
+        </strong>
+      </p>
+      <ul className="ficha-lista">
+        {bloqueios.map((bloqueio, indice) => (
+          <li key={`${indice}-${bloqueio.mensagem}`}>
+            {bloqueio.mensagem}{" "}
+            {bloqueio.coletaId && (
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={() => aoIrParaBloqueio(bloqueio)}
+              >
+                Ir direto ao ponto
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -653,9 +703,7 @@ export default function FluxoNovaAnalise({
     });
   }
 
-  const coletasComErroCiclo = coletas.filter((c) => erroCicloDaColeta(c));
   const agrupadas = agruparColetasPorData(coletas);
-  const conflitos = agrupadas.flatMap((g) => g.conflitos);
   const coletasSemData = coletas.filter(
     (c) => c.resultados.length > 0 && !c.dataColeta,
   );
@@ -666,15 +714,25 @@ export default function FluxoNovaAnalise({
   function irParaBloqueio(bloqueio: BloqueioFluxo) {
     setEtapa(3);
     window.setTimeout(() => {
-      const secao = bloqueio.coletaId
-        ? document.getElementById(`coleta-${bloqueio.coletaId}`)
-        : null;
-      secao?.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (bloqueio.tipo === "ciclo") {
-        secao
-          ?.querySelector<HTMLInputElement>(".ciclo-secao input")
-          ?.focus({ preventScroll: true });
-      }
+      const prefixo =
+        bloqueio.tipo === "ciclo"
+          ? "ciclo"
+          : bloqueio.tipo === "pendentes"
+            ? "conferencia"
+            : bloqueio.tipo === "conflito"
+              ? "lancados"
+              : "coleta";
+      const alvo =
+        (bloqueio.coletaId
+          ? document.getElementById(`${prefixo}-${bloqueio.coletaId}`)
+          : null) ??
+        (bloqueio.coletaId
+          ? document.getElementById(`coleta-${bloqueio.coletaId}`)
+          : null);
+      alvo?.scrollIntoView({ behavior: "smooth", block: "start" });
+      alvo
+        ?.querySelector<HTMLElement>("input, button")
+        ?.focus({ preventScroll: true });
     }, 60);
   }
 
@@ -712,6 +770,15 @@ export default function FluxoNovaAnalise({
         coletaIds.includes(c.id) ? removerResultadoColeta(c, marcadorId) : c,
       ),
     );
+  }
+
+  function reabrirResultado(coletaIds: string[], marcadorId: string) {
+    setColetas((atual) =>
+      atual.map((c) =>
+        coletaIds.includes(c.id) ? reabrirItemColeta(c, marcadorId) : c,
+      ),
+    );
+    setErro(null);
   }
 
   function adicionarResultado() {
@@ -760,25 +827,6 @@ export default function FluxoNovaAnalise({
     if (bloqueios.length) {
       setErro(`Ainda falta: ${bloqueios.map((b) => b.mensagem).join(" ")}`);
       irParaBloqueio(bloqueios[0]);
-      return;
-    }
-    if (coletasComErroCiclo.length) {
-      setErro(
-        `Confira o ciclo menstrual em: ${coletasComErroCiclo.map((c) => c.titulo).join("; ")}.`,
-      );
-      setEtapa(3);
-      return;
-    }
-    if (conflitos.length) {
-      setErro(conflitos.join(" "));
-      setEtapa(3);
-      return;
-    }
-    if (pendentesConferencia > 0) {
-      setErro(
-        `Ainda há ${pendentesConferencia} item(ns) de anexo aguardando sua decisão. Aceite ou recuse cada um antes de gerar.`,
-      );
-      setEtapa(3);
       return;
     }
     setGerando(true);
@@ -1137,6 +1185,21 @@ export default function FluxoNovaAnalise({
             coleta selecionada.
           </p>
 
+          <p className="form-dica" role="status">
+            {coletas.length} coleta(s) · {totalResultados} resultado(s) lançado(s)
+            {pendentesConferencia
+              ? ` · ${pendentesConferencia} item(ns) aguardando decisão`
+              : ""}
+            {bloqueios.length === 0 && totalResultados > 0
+              ? " · tudo pronto para conferir e gerar."
+              : ""}
+          </p>
+          <PainelBloqueios
+            bloqueios={bloqueios}
+            aoIrParaBloqueio={irParaBloqueio}
+            titulo="Para conferir e gerar, ainda falta"
+          />
+
           <UploadLaudo aoAnalisarAnexos={adicionarAnexos} />
 
           {coletas.map((coleta, indiceColeta) => {
@@ -1233,7 +1296,7 @@ export default function FluxoNovaAnalise({
                 )}
 
                 {exigeCiclo && (
-                  <div className="ciclo-secao">
+                  <div className="ciclo-secao" id={`ciclo-${coleta.id}`}>
                     <h4>
                       Ciclo menstrual desta coleta — obrigatório
                       {ehSexoFeminino(paciente.sexo)
@@ -1326,7 +1389,56 @@ export default function FluxoNovaAnalise({
                   </div>
                 )}
 
+                <div id={`lancados-${coleta.id}`}>
+                <h4>Resultados aceitos e lançados nesta coleta ({coleta.resultados.length})</h4>
+                {coleta.resultados.length > 0 && (
+                  <p className="form-dica">
+                    Para corrigir um item já aceito, toque em <strong>Editar aceito</strong>{" "}
+                    na linha dele, ajuste valor/unidade e salve — ou Reabrir/Remover,
+                    sem perder os demais.
+                  </p>
+                )}
+                {coleta.resultados.length === 0 ? (
+                  <p className="descricao">
+                    Nenhum resultado lançado ainda nesta coleta.
+                  </p>
+                ) : (
+                  <ul className="ficha-lista historico-lista">
+                    {coleta.resultados.map((resultado) => {
+                      const marcador = buscarMarcador(resultado.marcador_id);
+                      if (!marcador) return null;
+                      const leitura = lerResultado(marcador, resultado, contextoPrevia);
+                      return (
+                        <LinhaResultadoEditavel
+                          key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}
+                          marcador={marcador}
+                          resultado={resultado}
+                          leituraTitulo={leitura.titulo}
+                          rotuloQuartil={leitura.rotuloQuartil}
+                          aoCorrigir={(novo, valorTexto) =>
+                            corrigirResultado([coleta.id], novo, valorTexto)
+                          }
+                          aoRemover={() =>
+                            removerResultado([coleta.id], resultado.marcador_id)
+                          }
+                          aoReabrir={
+                            coleta.conferencia.some(
+                              (c) =>
+                                c.item.marcador_id === resultado.marcador_id &&
+                                c.decisao === "aceito",
+                            )
+                              ? () =>
+                                  reabrirResultado([coleta.id], resultado.marcador_id)
+                              : undefined
+                          }
+                        />
+                      );
+                    })}
+                  </ul>
+                )}
+                </div>
                 {coleta.conferencia.length > 0 && (
+                  <div id={`conferencia-${coleta.id}`}>
                   <ConferenciaLaudo
                     conferencia={coleta.conferencia}
                     marcadoresJaLancados={coleta.resultados.map((r) => r.marcador_id)}
@@ -1365,8 +1477,8 @@ export default function FluxoNovaAnalise({
                       )
                     }
                   />
+                  </div>
                 )}
-
                 {coleta.laudos.map((meta) => (
                   <div key={meta.arquivo_nome}>
                     {meta.descartados.length > 0 && (
@@ -1411,35 +1523,6 @@ export default function FluxoNovaAnalise({
                   </div>
                 ))}
 
-                <h4>Resultados lançados nesta coleta ({coleta.resultados.length})</h4>
-                {coleta.resultados.length === 0 ? (
-                  <p className="descricao">
-                    Nenhum resultado lançado ainda nesta coleta.
-                  </p>
-                ) : (
-                  <ul className="ficha-lista historico-lista">
-                    {coleta.resultados.map((resultado) => {
-                      const marcador = buscarMarcador(resultado.marcador_id);
-                      if (!marcador) return null;
-                      const leitura = lerResultado(marcador, resultado, contextoPrevia);
-                      return (
-                        <LinhaResultadoEditavel
-                          key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}
-                          marcador={marcador}
-                          resultado={resultado}
-                          leituraTitulo={leitura.titulo}
-                          rotuloQuartil={leitura.rotuloQuartil}
-                          aoCorrigir={(novo, valorTexto) =>
-                            corrigirResultado([coleta.id], novo, valorTexto)
-                          }
-                          aoRemover={() =>
-                            removerResultado([coleta.id], resultado.marcador_id)
-                          }
-                        />
-                      );
-                    })}
-                  </ul>
-                )}
               </section>
             );
           })}
@@ -1563,6 +1646,11 @@ export default function FluxoNovaAnalise({
             )}
           </div>
 
+          <PainelBloqueios
+            bloqueios={bloqueios}
+            aoIrParaBloqueio={irParaBloqueio}
+            titulo="Antes de conferir, ainda falta"
+          />
           <div className="painel-rodape">
             <button type="button" className="botao-secundario" onClick={() => setEtapa(2)}>
               <ArrowLeft size={16} aria-hidden /> Voltar: Paciente
@@ -1572,32 +1660,12 @@ export default function FluxoNovaAnalise({
               className="botao-primario"
               onClick={tentarConferir}
             >
-              Conferir antes de gerar <ArrowRight size={17} aria-hidden />
+              {bloqueios.length > 0
+                ? `Conferir antes de gerar — falta ${bloqueios.length} item(ns) acima`
+                : "Conferir antes de gerar"}{" "}
+              <ArrowRight size={17} aria-hidden />
             </button>
           </div>
-          {bloqueios.length > 0 && (
-            <div className="aviso aviso-atencao" role="alert">
-              <p>
-                <strong>Para conferir e gerar, ainda falta:</strong>
-              </p>
-              <ul className="ficha-lista">
-                {bloqueios.map((bloqueio, indice) => (
-                  <li key={`${indice}-${bloqueio.mensagem}`}>
-                    {bloqueio.mensagem}{" "}
-                    {bloqueio.coletaId && (
-                      <button
-                        type="button"
-                        className="botao-secundario"
-                        onClick={() => irParaBloqueio(bloqueio)}
-                      >
-                        Ir para a coleta
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </>
       )}
 
@@ -1612,6 +1680,11 @@ export default function FluxoNovaAnalise({
           <p className="descricao">
             Serviços: {servicos.map(rotuloServico).join("; ") || "nenhum marcado"}.
           </p>
+          <PainelBloqueios
+            bloqueios={bloqueios}
+            aoIrParaBloqueio={irParaBloqueio}
+            titulo="Antes de gerar, ainda falta"
+          />
           {coletasSemData.length > 0 && (
             <div className="aviso aviso-atencao" role="alert">
               <p>
@@ -1667,6 +1740,9 @@ export default function FluxoNovaAnalise({
                         aoRemover={() =>
                           removerResultado(grupo.coletaIds, resultado.marcador_id)
                         }
+                        aoReabrir={() =>
+                          reabrirResultado(grupo.coletaIds, resultado.marcador_id)
+                        }
                       />
                     );
                   })}
@@ -1684,21 +1760,11 @@ export default function FluxoNovaAnalise({
               </section>
             );
           })}
-          {bloqueios.length > 0 && (
-            <div className="aviso aviso-atencao" role="alert">
-              <p>
-                <strong>Antes de gerar, ainda falta:</strong>{" "}
-                {bloqueios.map((b) => b.mensagem).join(" ")}
-              </p>
-              <button
-                type="button"
-                className="botao-secundario"
-                onClick={() => irParaBloqueio(bloqueios[0])}
-              >
-                <RotateCcw size={15} aria-hidden /> Resolver nos exames
-              </button>
-            </div>
-          )}
+          <PainelBloqueios
+            bloqueios={bloqueios}
+            aoIrParaBloqueio={irParaBloqueio}
+            titulo="Antes de gerar, ainda falta"
+          />
           <div className="painel-rodape">
             <button type="button" className="botao-secundario" onClick={() => setEtapa(3)}>
               <ArrowLeft size={16} aria-hidden /> Voltar: Exames
@@ -1711,7 +1777,9 @@ export default function FluxoNovaAnalise({
             >
               {gerando
                 ? "Salvando coletas e gerando relatório..."
-                : `Confirmar e gerar relatório (${agrupadas.length} coleta(s))`}
+                : bloqueios.length > 0
+                  ? `Confirmar e gerar — falta ${bloqueios.length} item(ns) acima`
+                  : `Confirmar e gerar relatório (${agrupadas.length} coleta(s))`}
             </button>
           </div>
           <p className="nota-honesta">
