@@ -53,3 +53,11 @@ anti-TPO/anti-TG, sódio/potássio (ponto médio) e itens cujo
 catálogo junta espécimes (ApoA1/ApoB, cobre, manganês, cromo e
 metais combinados). Magnésio tem divergência interna na página
 (2,06–2,3 × >2,1 mg/dL), sinalizada.
+
+## Segunda cópia recebida (30/12/2026)
+
+A proprietária enviou outra cópia ("curso de extensão", 6 páginas,
+imagem sem texto). Conferência página a página: é a mesma tabela
+já importada, mesmos marcadores e faixas; a página final vem
+duplicada e há uma página extra só com o nome do arquivo.
+Nenhum acréscimo: descartada como repetida, sem alterar o banco.
