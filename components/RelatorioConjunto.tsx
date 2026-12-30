@@ -104,7 +104,7 @@ export default function RelatorioConjunto({
         <ArrowLeft size={17} aria-hidden /> Voltar para a ficha da paciente
       </Link>
       <section className="painel nao-imprimir fluxo-simples">
-        <h1>Relatório descritivo temporal</h1>
+        <h1>{selecionadas.length > 1 ? "Relatório descritivo temporal" : "Relatório"}</h1>
         <p className="descricao">
           {selecionadas.length} exame(s) do histórico, juntados pela sua seleção.
           Itens: {rotulosServicos(conjunto.servicos).join("; ") || "todos"}.

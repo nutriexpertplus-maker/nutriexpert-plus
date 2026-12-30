@@ -101,8 +101,8 @@ ok(
   modelo.secoesDoRelatorio(["servico-que-nao-existe"]).join(","),
 );
 const fluxoFonte = readFileSync(`${raiz}components/FluxoNovaAnalise.tsx`, "utf8");
-ok(fluxoFonte.includes("useState<Etapa>(1)"), "tela: Nova Análise sempre começa nos Serviços (etapa 1)");
-ok(fluxoFonte.includes("SERVICOS_ANALISE.map"), "tela: os 5 cartões vêm de SERVICOS_ANALISE");
+ok(fluxoFonte.includes("useState<Etapa>(1)"), "tela: analisar exame começa na Paciente (etapa 1), sem itens");
+ok(!fluxoFonte.includes("SERVICOS_ANALISE.map"), "tela: sem cartões de itens na análise individual");
 
 // ------------------------------------------------------------------
 // 2. Paciente fictícia + rascunho que guarda serviços/paciente/coletas.

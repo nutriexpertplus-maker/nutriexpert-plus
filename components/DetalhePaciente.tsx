@@ -174,8 +174,8 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
 
   function gerarConjunto() {
     const escolhidas = analises.filter((a) => selecionadas.includes(a.id));
-    if (escolhidas.length < 2) {
-      setAvisoConjunto("Marque ao menos dois exames analisados para gerar o relatório completo e temporal.");
+    if (escolhidas.length < 1) {
+      setAvisoConjunto("Marque ao menos um exame analisado para gerar o relatório.");
       return;
     }
     if (itensConjunto.length === 0) {
@@ -191,7 +191,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
     });
     void salvarConjuntos(
       [...conjuntos, conjunto],
-      "Relatório completo e temporal criado a partir da sua seleção, sem reconferir nada. Ele aparece logo abaixo, em Relatórios conjuntos.",
+      "Relatório criado a partir da sua seleção, sem reconferir nada. Ele aparece logo abaixo, em Relatórios gerados.",
     );
   }
 
@@ -249,14 +249,14 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
               <FileText size={17} aria-hidden /> Abrir relatório
             </Link>
           )}
-          <Link className="botao-secundario" href={`/nova-analise?paciente=${paciente.id}&servicos=exame`}>
+          <Link className="botao-secundario" href={`/nova-analise?paciente=${paciente.id}`}>
             <Plus size={16} aria-hidden /> Analisar exame
           </Link>
         </span>
       </div>
 
       <p className="form-dica guia-simples">
-        <strong>Analisar exame</strong> salva um por vez no histórico. Depois selecione os exames e gere o relatório temporal.
+        <strong>Analisar exame</strong> salva um por vez no histórico, sem escolher itens. Depois selecione um ou vários exames e gere o relatório escolhendo os itens.
       </p>
 
       {erro && (
@@ -318,7 +318,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
             <h3 id="historico-titulo">
               <FileSearch size={19} aria-hidden /> Histórico de exames ({analises.length})
             </h3>
-            <Link className="botao-primario" href={`/nova-analise?paciente=${paciente.id}&servicos=exame`}>
+            <Link className="botao-primario" href={`/nova-analise?paciente=${paciente.id}`}>
               <Plus size={16} aria-hidden /> Analisar exame
             </Link>
           </div>
@@ -413,9 +413,9 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
           {analises.length > 0 && (
             <>
               <div className="conjunto-montar">
-                <h4>Relatório descritivo temporal</h4>
+                <h4>Gerar relatório</h4>
                 <p className="form-dica">
-                  {selecionadas.length} exame(s) marcado(s). Escolha os itens e objetivos; desfazer depois não apaga nenhum exame do histórico.
+                  {selecionadas.length} exame(s) marcado(s) — um só já gera, vários geram o descritivo temporal. Agora sim escolha os itens e objetivos; desfazer depois não apaga nenhum exame do histórico.
                 </p>
                 <p className="form-dica">{textoAnamneseConjunto}</p>
                 <fieldset className="itens-conjunto">
@@ -450,7 +450,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                 </fieldset>
                 <span className="card-acoes-botoes">
                   <button type="button" className="botao-primario" disabled={ocupado} onClick={gerarConjunto}>
-                    Gerar relatório temporal
+                    {selecionadas.length > 1 ? "Gerar relatório temporal" : "Gerar relatório"}
                   </button>
                   {selecionadas.length > 0 && (
                     <button type="button" className="botao-secundario" onClick={() => setSelecionadas([])}>
@@ -462,7 +462,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
               {avisoConjunto && (
                 <div className="aviso" role="status"><p>{avisoConjunto}</p></div>
               )}
-              <h4>Relatórios conjuntos ({conjuntos.length})</h4>
+              <h4>Relatórios gerados ({conjuntos.length})</h4>
               {conjuntos.length === 0 ? (
                 <p className="form-dica">
                   Nenhum ainda: marque os exames acima e gere o primeiro. Dá para gerar
@@ -478,7 +478,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                       .join(" · ");
                     return (
                       <li key={conjunto.id}>
-                        <strong>Temporal</strong> — {datas}
+                        <strong>{conjunto.analise_ids.length > 1 ? "Temporal" : "Relatório"}</strong> — {datas}
                         {conjunto.servicos?.length ? <> · {rotulosServicos(conjunto.servicos).join(" + ")}</> : null}
                         {conjunto.objetivos?.length ? <> · Objetivos: {rotulosObjetivos(conjunto.objetivos).join("; ")}</> : null}
                         {desatualizado
@@ -486,7 +486,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                           : ""}
                         <span className="card-acoes-botoes">
                           <Link className="botao-primario" href={`/pacientes/${paciente.id}/conjunto/${conjunto.id}`}>
-                            <FileText size={15} aria-hidden /> Abrir relatório conjunto
+                            <FileText size={15} aria-hidden /> Abrir relatório
                           </Link>
                           {desatualizado && (
                             <button

@@ -82,10 +82,10 @@ ok(modelo.secoesDoRelatorio(["plano_alimentar", "suplementacao_oral", "injetavel
 ok(modelo.secoesDoRelatorio([]).length === modelo.SECOES_RELATORIO_MODELO.length, "análise antiga sem serviço mantém tudo");
 
 const fluxo = readFileSync(`${raiz}components/FluxoNovaAnalise.tsx`, "utf8");
-ok(fluxo.includes("useState<Etapa>(1)"), "Nova Análise sempre começa nos Serviços");
-ok(!fluxo.includes("pacienteInicialId ? 2 : 1"), "vindo da ficha não pula os Serviços");
-ok(fluxo.includes("Trocar itens"), "trocar itens de qualquer etapa");
-ok(fluxo.includes("Antes de gerar: marque ao menos um item"), "sem item pergunta antes de gerar");
+ok(fluxo.includes("useState<Etapa>(1)"), "analisar exame começa na Paciente, sem itens");
+ok(!fluxo.includes("pacienteInicialId ? 2 : 1"), "vindo da ficha segue o mesmo fluxo simples");
+ok(!fluxo.includes("Trocar itens"), "sem trocar itens na análise individual");
+ok(fluxo.includes('servicos: ["exame"]'), "exame salvo no histórico só como exame");
 const pagina = readFileSync(`${raiz}app/nova-analise/page.tsx`, "utf8");
 ok(!pagina.includes('["exame"]'), "sem serviço pré-marcado escondido");
 const dash = readFileSync(`${raiz}app/dashboard/page.tsx`, "utf8");

@@ -31,6 +31,10 @@ export type RascunhoNovaAnalise = {
   /** Nome só para a tela de retomada dizer de quem é o rascunho. */
   pacienteNome: string | null;
   etapa: 1 | 2 | 3 | 4;
+  /** "exame_historico": fluxo novo de 3 etapas (Paciente, Exame,
+   * Conferência), sem escolha de itens. Ausente = rascunho antigo
+   * de 4 etapas, mapeado na retomada. */
+  fluxo?: "exame_historico";
   servicos: string[];
   /** Objetivos marcados da paciente; rascunho antigo não tinha. */
   objetivos?: string[];
@@ -172,6 +176,7 @@ export function interpretarRascunho(valor: unknown): RascunhoNovaAnalise | null 
     pacienteId: typeof bruto.pacienteId === "string" ? bruto.pacienteId : null,
     pacienteNome: typeof bruto.pacienteNome === "string" ? bruto.pacienteNome : null,
     etapa: ([1, 2, 3, 4].includes(etapaBruta) ? etapaBruta : 1) as 1 | 2 | 3 | 4,
+    fluxo: bruto.fluxo === "exame_historico" ? "exame_historico" : undefined,
     servicos: lista(bruto.servicos).filter(
       (servico): servico is string => typeof servico === "string",
     ),

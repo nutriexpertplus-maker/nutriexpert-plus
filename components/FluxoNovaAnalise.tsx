@@ -7,14 +7,9 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  FlaskConical,
   Pencil,
-  Pill,
   Plus,
   RotateCcw,
-  Salad,
-  Sparkles,
-  Syringe,
   Trash2,
   X,
 } from "lucide-react";
@@ -45,8 +40,6 @@ import {
 } from "@/lib/ciclo";
 import FormularioPaciente from "@/components/FormularioPaciente";
 import {
-  OBJETIVOS_PACIENTE,
-  SERVICOS_ANALISE,
   analisarNumero,
   avisoValorAbsurdo,
   formatarNumero,
@@ -54,11 +47,8 @@ import {
   idadeEmAnos,
   lerResultado,
   normalizarObjetivos,
-  normalizarServicos,
   resumoAnamnese,
   secoesAnamnesePreenchidas,
-  rotulosObjetivos,
-  rotulosServicos,
   type Paciente,
   type ResultadoLancado,
 } from "@/lib/fase-b";
@@ -87,15 +77,7 @@ import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
 import { coberturaDaColeta, resumoFilaUmAUum } from "@/lib/analise-um-a-um";
 
-const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
-  exame: FlaskConical,
-  plano_alimentar: Salad,
-  suplementacao_oral: Pill,
-  injetavel: Syringe,
-  peptideos: Sparkles,
-};
-
-type Etapa = 1 | 2 | 3 | 4;
+type Etapa = 1 | 2 | 3;
 
 /** localStorage do navegador dela, no formato do módulo de rascunho. */
 const armazenamentoNavegador: ArmazenamentoRascunho = {
@@ -116,7 +98,10 @@ function horaDoRascunho(iso: string): string {
 }
 
 /**
- * Nova Análise em 3 passos (Serviços, Paciente, Exame) + conferência
+ * Analisar exame em 3 passos (Paciente, Exame, Conferência): aqui
+ * analisa-se só o exame, que entra no histórico da paciente. Os
+ * itens do relatório são escolhidos depois, ao gerar o relatório
+ * (um exame só ou vários juntos), na ficha da paciente.
  * item a item antes de gerar. O lançamento é manual: buscar o
  * marcador nos 92, lançar só o valor, ver a barrinha na hora.
  * Nada é analisado nem salvo sem a conferência confirmada.
@@ -299,17 +284,17 @@ function PainelBloqueios({
 }
 
 export default function FluxoNovaAnalise({
-  servicosIniciais,
   pacienteInicialId,
 }: {
-  servicosIniciais: string[];
   pacienteInicialId?: string;
 }) {
   const router = useRouter();
-  // Sempre começa nos Serviços, mesmo vindo da ficha da paciente:
-// foi entrando por lá que a proprietária não viu as 4 opções.
+  // Sem escolha de itens aqui: a análise individual é só do exame.
+  // Itens/objetivos são escolhidos ao gerar o relatório, no histórico.
   const [etapa, setEtapa] = useState<Etapa>(1);
-  const [servicos, setServicos] = useState<string[]>(normalizarServicos(servicosIniciais));
+  // Legado do rascunho antigo (itens/objetivos já marcados): guardado
+  // no rascunho para não apagar nada, mas não aplicado a este exame.
+  const [servicos, setServicos] = useState<string[]>([]);
   const [objetivos, setObjetivos] = useState<string[]>([]);
   const [pacientes, setPacientes] = useState<Paciente[] | null>(null);
   const [pacienteId, setPacienteId] = useState(pacienteInicialId ?? "");
@@ -417,6 +402,7 @@ export default function FluxoNovaAnalise({
           ?.pacienteNome ??
         null,
       etapa,
+      fluxo: "exame_historico",
       servicos,
       objetivos,
       coletaAtivaId: coletaAtivaOverride ?? coletaAtivaId,
@@ -566,7 +552,7 @@ export default function FluxoNovaAnalise({
   function continuarRascunho(rascunho: RascunhoNovaAnalise) {
     decisaoRascunhoTomadaRef.current = true;
     rascunhoIdRef.current = rascunho.id;
-    setServicos(normalizarServicos(rascunho.servicos));
+    setServicos(rascunho.servicos);
     setObjetivos(normalizarObjetivos(rascunho.objetivos));
     setPacienteId(rascunho.pacienteId ?? "");
     setColetas(rascunho.coletas);
@@ -586,9 +572,12 @@ export default function FluxoNovaAnalise({
       !rascunho.pacienteId ||
       pacientes === null ||
       pacientes.some((p) => p.id === rascunho.pacienteId);
-    setEtapa(
-      rascunho.servicos.length === 0 ? 1 : pacienteExiste ? rascunho.etapa : 2,
-    );
+    // Rascunho antigo tinha 4 etapas (1 Itens, 2 Paciente, 3 Exame,
+    // 4 Conferência); o novo tem 3. Mapeia sem perder o ponto.
+    const etapaNova = (rascunho.fluxo === "exame_historico"
+      ? Math.min(rascunho.etapa, 3)
+      : rascunho.etapa >= 4 ? 3 : rascunho.etapa === 3 ? 2 : 1) as Etapa;
+    setEtapa(pacienteExiste ? etapaNova : 1);
     if (!pacienteExiste) {
       setErro(
         "O paciente deste rascunho não foi encontrado nos cadastros: escolha o paciente para continuar — as coletas e decisões foram mantidas.",
@@ -685,7 +674,6 @@ export default function FluxoNovaAnalise({
 
   function selecionarPaciente(p: Paciente) {
     setPacienteId(p.id);
-    setObjetivos(normalizarObjetivos(p.anamnese?.objetivos_paciente));
     // Se a anamnese completa já diz menopausa, a caixinha nasce
     // marcada em cada coleta — ela pode trocar antes de concluir.
     const situacaoAnamnese = p.anamnese?.completa?.respostas?.situacao_ciclo;
@@ -738,17 +726,6 @@ export default function FluxoNovaAnalise({
     setErro(null);
   }
 
-  function alternarObjetivo(id: string) {
-    setObjetivos((atual) =>
-      atual.includes(id) ? atual.filter((o) => o !== id) : [...atual, id],
-    );
-  }
-
-  function alternarServico(id: string) {
-    setServicos((atual) =>
-      atual.includes(id) ? atual.filter((s) => s !== id) : [...atual, id],
-    );
-  }
 
   function escolherMarcador(marcador: Marcador) {
     setMarcadorEscolhido(marcador);
@@ -800,7 +777,7 @@ export default function FluxoNovaAnalise({
 
   function irParaBloqueio(bloqueio: BloqueioFluxo) {
     if (bloqueio.coletaId) setColetaAtivaId(bloqueio.coletaId);
-    setEtapa(3);
+    setEtapa(2);
     window.setTimeout(() => {
       const prefixo =
         bloqueio.tipo === "ciclo"
@@ -833,7 +810,7 @@ export default function FluxoNovaAnalise({
       return;
     }
     setErro(null);
-    setEtapa(4);
+    setEtapa(3);
   }
 
   function corrigirResultado(
@@ -964,13 +941,6 @@ export default function FluxoNovaAnalise({
 
   async function gerarRelatorio(grupoUnico?: (typeof agrupadas)[number]) {
     if (!paciente) return;
-    if (servicos.length === 0) {
-      setErro(
-        "Antes de gerar: marque ao menos um item — Exame, Plano Alimentar, Suplementação Oral, Injetável ou Peptídeos.",
-      );
-      setEtapa(1);
-      return;
-    }
     // Um a um: gerar um exame só é bloqueado pelo que falta NELE;
     // pendência de outro exame da fila não trava este.
     const bloqueiosDoGrupo = grupoUnico
@@ -1012,8 +982,7 @@ export default function FluxoNovaAnalise({
           .filter((item) => item !== null);
         const texto = gerarTextoRelatorio({
           paciente,
-          servicos: normalizarServicos(servicos),
-          objetivos,
+          servicos: ["exame"],
           dataColeta: grupo.dataColeta,
           laboratorio: grupo.laboratorio,
           itens,
@@ -1023,8 +992,7 @@ export default function FluxoNovaAnalise({
           pacienteId: paciente.id,
           dataColeta: grupo.dataColeta,
           laboratorio: grupo.laboratorio,
-          servicos: normalizarServicos(servicos),
-          objetivos,
+          servicos: ["exame"],
           relatorioTexto: texto,
           resultados: grupo.resultados,
           contextoCiclo:
@@ -1065,7 +1033,7 @@ export default function FluxoNovaAnalise({
           setColetas(restantes);
           setColetaAtivaId(proxima.id);
           setUltimoGerado({ id: ultimaAnaliseId, titulo: grupoUnico.titulos.join(" · ") });
-          setEtapa(3);
+          setEtapa(2);
           persistirRascunhoAgora(restantes, proxima.id);
           setGerando(false);
           return;
@@ -1110,11 +1078,11 @@ export default function FluxoNovaAnalise({
     <section className="painel fluxo-simples" aria-labelledby="nova-analise-fluxo-titulo">
       <div className="painel-cabecalho">
         <div>
-          <h1 id="nova-analise-fluxo-titulo">Nova Análise / Protocolo</h1>
-          <p>Um exame por vez. Ele entra no histórico da paciente; depois você junta os que quiser.</p>
+          <h1 id="nova-analise-fluxo-titulo">Analisar exame</h1>
+          <p>Um exame por vez, só o exame. Ele entra no histórico da paciente; os itens do relatório você escolhe depois, ao gerar — com um exame só ou vários juntos.</p>
         </div>
         <ol className="passos" aria-label="Etapas">
-          {["Itens", "Paciente", "Exame", "Conferência"].map((rotulo, indice) => (
+          {["Paciente", "Exame", "Conferência"].map((rotulo, indice) => (
             <li
               key={rotulo}
               className={`passo${etapa === indice + 1 ? " ativo" : ""}`}
@@ -1161,11 +1129,7 @@ export default function FluxoNovaAnalise({
                   <strong>
                     {rascunho.pacienteNome ?? "Paciente ainda não escolhido"}
                   </strong>{" "}
-                  · rascunho salvo às {horaDoRascunho(rascunho.atualizado_em)} ·
-                  itens:{" "}
-                  {rotulosServicos(rascunho.servicos).join("; ") ||
-                    "nenhum marcado ainda"}{" "}
-                  ·{" "}
+                  · rascunho salvo às {horaDoRascunho(rascunho.atualizado_em)} ·{" "}
                   {resumo.coletas} coleta(s) · {resumo.resultados} resultado(s)
                   lançado(s)
                   {resumo.pendentes
@@ -1223,75 +1187,12 @@ export default function FluxoNovaAnalise({
         </div>
       )}
 
-      {etapa > 1 && (
-        <div className="aviso" role="note">
-          <p>
-            <strong>Itens:</strong>{" "}
-            {rotulosServicos(servicos).join("; ") || "nenhum marcado ainda"}
-            {objetivos.length ? <> · <strong>Objetivos:</strong> {rotulosObjetivos(objetivos).join("; ")}</> : null}.{" "}
-            <button
-              type="button"
-              className="link-acao"
-              onClick={() => setEtapa(1)}
-            >
-              Trocar itens
-            </button>
-          </p>
-        </div>
-      )}
-
       {etapa === 1 && (
-        <>
-          <p className="descricao">O que você quer gerar? Pode marcar mais de um:</p>
-          <div className="servicos">
-            {SERVICOS_ANALISE.map((servico) => {
-              const Icone = ICONES_SERVICO[servico.id] ?? FlaskConical;
-              const ativo = servicos.includes(servico.id);
-              return (
-                <button
-                  key={servico.id}
-                  type="button"
-                  className={`servico${ativo ? " selecionado" : ""}`}
-                  aria-pressed={ativo}
-                  onClick={() => alternarServico(servico.id)}
-                >
-                  <Icone size={20} aria-hidden />
-                  <strong>{servico.titulo}</strong>
-                  <span>{servico.texto}</span>
-                  {ativo && (
-                    <span className="selo">
-                      <Check size={14} aria-hidden /> Selecionado
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <p className="form-dica">Leitura integrativa primeiro; sem ela, a melhor referência normal dos livros.</p>
-          <div className="painel-rodape">
-            <span>
-              {servicos.length === 0
-                ? "Marque ao menos um item para continuar."
-                : `${servicos.length} item(ns): ${rotulosServicos(servicos).join("; ")}`}
-            </span>
-            <button
-              type="button"
-              className="botao-primario"
-              disabled={servicos.length === 0}
-              onClick={() => setEtapa(2)}
-            >
-              Próximo: Paciente <ArrowRight size={17} aria-hidden />
-            </button>
-          </div>
-        </>
-      )}
-
-      {etapa === 2 && (
         <>
           <div className="meus-cabecalho">
             <div>
               <h2>Paciente</h2>
-              <p>Escolha a paciente e marque os objetivos dela.</p>
+              <p>Escolha a paciente. Objetivos e itens entram só ao gerar o relatório, no histórico dela.</p>
             </div>
             <button type="button" className="botao-secundario" onClick={() => setCadastrando(true)}>
               <Plus size={16} aria-hidden /> Cadastrar paciente
@@ -1335,25 +1236,6 @@ export default function FluxoNovaAnalise({
           )}
 
           {paciente && (
-            <section className="ficha-secao objetivos-secao" aria-labelledby="objetivos-titulo">
-              <h3 id="objetivos-titulo">Objetivos de {paciente.nome}</h3>
-              <p className="form-dica">Marque um ou mais. Eles orientam a leitura e entram no relatório.</p>
-              <div className="objetivos-grade">
-                {OBJETIVOS_PACIENTE.map((objetivo) => (
-                  <label key={objetivo.id} className={`objetivo-chip${objetivos.includes(objetivo.id) ? " marcado" : ""}`}>
-                    <input
-                      type="checkbox"
-                      checked={objetivos.includes(objetivo.id)}
-                      onChange={() => alternarObjetivo(objetivo.id)}
-                    />
-                    {objetivo.rotulo}
-                  </label>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {paciente && (
             <details className="ficha-secao anamnese-recolhida">
               <summary>Anamnese de {paciente.nome} — {anamnesePaciente.length || secoesAnamnesePreenchidas(paciente.anamnese).length ? "registrada, toque para ver" : "ainda não registrada"}</summary>
               {anamnesePaciente.length === 0 && secoesAnamnesePreenchidas(paciente.anamnese).length === 0 ? (
@@ -1384,14 +1266,11 @@ export default function FluxoNovaAnalise({
           )}
 
           <div className="painel-rodape">
-            <button type="button" className="botao-secundario" onClick={() => setEtapa(1)}>
-              <ArrowLeft size={16} aria-hidden /> Voltar: Itens
-            </button>
             <button
               type="button"
               className="botao-primario"
               disabled={!paciente}
-              onClick={() => setEtapa(3)}
+              onClick={() => setEtapa(2)}
             >
               Próximo: Exame <ArrowRight size={17} aria-hidden />
             </button>
@@ -1399,7 +1278,7 @@ export default function FluxoNovaAnalise({
         </>
       )}
 
-      {etapa === 3 && paciente && (
+      {etapa === 2 && paciente && (
         <>
           <h2>Exames de {paciente.nome}</h2>
           <p className="descricao">Anexe <strong>um exame</strong> e confira. Vários entram em fila, um a um. Também dá para lançar à mão.</p>
@@ -1967,7 +1846,7 @@ export default function FluxoNovaAnalise({
             titulo="Antes de conferir, ainda falta"
           />
           <div className="painel-rodape">
-            <button type="button" className="botao-secundario" onClick={() => setEtapa(2)}>
+            <button type="button" className="botao-secundario" onClick={() => setEtapa(1)}>
               <ArrowLeft size={16} aria-hidden /> Voltar: Paciente
             </button>
             <button
@@ -1984,17 +1863,11 @@ export default function FluxoNovaAnalise({
         </>
       )}
 
-      {etapa === 4 && paciente && (
+      {etapa === 3 && paciente && (
         <>
           <h2>Conferência item a item</h2>
           <p className="descricao">Confira e salve <strong>um exame por vez</strong> no histórico de {paciente.nome}. Nada é salvo sem sua confirmação.</p>
-          <p className="descricao">
-            Itens: {rotulosServicos(servicos).join("; ") || "nenhum marcado"}
-            {objetivos.length ? ` · Objetivos: ${rotulosObjetivos(objetivos).join("; ")}` : ""}.{" "}
-            <button type="button" className="link-acao" onClick={() => setEtapa(1)}>
-              Trocar itens
-            </button>
-          </p>
+          <p className="descricao">Salvar guarda só o exame no histórico. Os itens do relatório são escolhidos depois, ao gerar.</p>
           <PainelBloqueios
             bloqueios={bloqueios}
             aoIrParaBloqueio={irParaBloqueio}
@@ -2096,7 +1969,7 @@ export default function FluxoNovaAnalise({
             titulo="Antes de gerar, ainda falta"
           />
           <div className="painel-rodape">
-            <button type="button" className="botao-secundario" onClick={() => setEtapa(3)}>
+            <button type="button" className="botao-secundario" onClick={() => setEtapa(2)}>
               <ArrowLeft size={16} aria-hidden /> Voltar: Exames
             </button>
             <button

@@ -120,13 +120,13 @@ ok(modelo.secoesDoRelatorio(conjunto.servicos).includes("sugestoes_suplementacao
 const fluxo = readFileSync(`${raiz}components/FluxoNovaAnalise.tsx`, "utf8");
 const detalhe = readFileSync(`${raiz}components/DetalhePaciente.tsx`, "utf8");
 const css = readFileSync(`${raiz}app/globals.css`, "utf8");
-ok(fluxo.includes("OBJETIVOS_PACIENTE.map") && fluxo.includes("Objetivos de"),
-  "objetivos marcáveis na Nova Análise");
+ok(!fluxo.includes("OBJETIVOS_PACIENTE.map") && !fluxo.includes("SERVICOS_ANALISE.map"),
+  "análise individual sem escolher itens nem objetivos");
 ok(fluxo.includes("Salvar exame no histórico") &&
   fluxo.includes("?aba=exames"), "exame salvo volta ao histórico da paciente");
-ok(detalhe.includes("Analisar exame") && detalhe.includes("servicos=exame"),
+ok(detalhe.includes("Analisar exame") && !detalhe.includes("servicos=exame"),
   "dentro da paciente: analisar um exame");
-ok(detalhe.includes("Relatório descritivo temporal") &&
+ok(detalhe.includes("Gerar relatório") &&
   detalhe.includes("Itens para gerar") && detalhe.includes("Objetivos da paciente"),
   "temporal escolhendo itens e objetivos no histórico");
 ok(detalhe.includes("aguardando sua revisão") && detalhe.includes("só as queixas serão correlacionadas"),
