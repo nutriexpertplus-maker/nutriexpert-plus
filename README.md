@@ -130,7 +130,24 @@ Tudo nas contas da proprietária do sistema.
   sem ficha marcados, doses a conferir por ela, sem copiar
   fórmulas/doses do curso. Registro em
   `docs/gabriel-curso-lote3-conduta.md`; testes em
-  `scripts/testar-gabriel-lote3.mjs`.
+  `scripts/testar-gabriel-lote3.mjs`. **Curso Gabriel de Carvalho,
+  lote 4 — plano alimentar (30/12/2026, local, aguardando
+  aprovação para publicar):** modo eliminação/reintrodução sobre o
+  plano dos usuais — fase e prazos combinados, 14 suspeitos
+  genéricos selecionáveis (nenhum pré-marcado) + nome livre, item
+  em retirada sinalizado para troca pela substituição (suspeitos
+  fora das substituições e da lista de compras; liberado volta),
+  reintrodução um a um com registro de sintomas/data/decisão e
+  avisos suaves sem bloquear, rotação de proteínas sem
+  aversões/alergias/suspeitos com rodízio sugerido de 7 dias, e
+  orientações editáveis da base da pirâmide (hidratação com faixa
+  candidata por peso rotulada sugestão, sono, janela alimentar,
+  comida de verdade), sem regra rígida nem prescrição automática;
+  bloco limpo na seção Plano alimentar do relatório/PDF, sem fonte
+  do curso. Nutrigenética só registrada como futuro em docs, não
+  construída. Registro em
+  `docs/gabriel-curso-lote4-plano-alimentar.md`; testes em
+  `scripts/testar-gabriel-lote4.mjs`.
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada

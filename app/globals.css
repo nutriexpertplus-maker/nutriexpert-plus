@@ -903,6 +903,10 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .plano-substitutos { margin: .8rem 0 0; }
 .plano-compras li { display: flex; gap: .5rem; align-items: center; line-height: 1.5; }
 .plano-acoes { margin-top: 1rem; align-items: center; }
+.plano-eliminacao { border: 1px solid #d9ecdf; border-radius: 14px; padding: 1rem; background: var(--verde-fundo); margin-bottom: 1rem; }
+.plano-suspeitos { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-bottom: 1rem; }
+.plano-suspeito { display: flex; gap: .4rem; align-items: center; line-height: 1.5; }
+.plano-registro { border: 1px solid var(--borda); border-radius: 12px; padding: .9rem; background: #fff; margin-bottom: 1rem; }
 @media (max-width: 760px) {
   .plano-resultados li, .plano-substitutos li { align-items: flex-start; flex-direction: column; }
 }

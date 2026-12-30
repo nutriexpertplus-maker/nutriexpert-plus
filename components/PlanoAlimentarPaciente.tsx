@@ -6,16 +6,29 @@ import { idadeEmAnos, type Paciente } from "@/lib/fase-b";
 import { salvarPlanoAlimentar } from "@/lib/fase-b-dados";
 import {
   CRITERIO_SUBGRUPO,
+  ROTULOS_DECISAO_REINTRODUCAO,
+  ROTULOS_FASE_ELIMINACAO,
   ROTULOS_SUBGRUPO,
+  avisosReintroducao,
+  hidratacaoCandidata,
+  itensEmRetirada,
   listaDeCompras,
   normalizarPlano,
+  proteinasRotacaoDisponiveis,
+  rodizioProteinas,
   somarNutrientes,
+  termosEvitarDoPlano,
   tmbCandidata,
   type Alimento,
   type AnamneseAlimentar,
+  type DecisaoReintroducao,
+  type EliminacaoReintroducao,
+  type FaseEliminacao,
   type ItemPlanoAlimentar,
+  type ModoPlanoAlimentar,
   type OrigemItemPlano,
   type PlanoAlimentarSalvo,
+  type RegistroReintroducao,
   type Substituto,
 } from "@/lib/plano-alimentar";
 
@@ -105,6 +118,7 @@ export default function PlanoAlimentarPaciente({
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [salvo, setSalvo] = useState(false);
+  const [novoSuspeito, setNovoSuspeito] = useState("");
 
   const todosItens = useMemo(
     () => plano.refeicoes.flatMap((refeicao) => refeicao.itens),
@@ -134,6 +148,29 @@ export default function PlanoAlimentarPaciente({
       anamnese: { ...atual.anamnese, [chave]: valor },
     }));
   }
+
+  function atualizarEliminacao(mudanca: Partial<EliminacaoReintroducao>) {
+    setSalvo(false);
+    setPlano((atual) => ({
+      ...atual,
+      eliminacao: { ...atual.eliminacao, ...mudanca },
+    }));
+  }
+
+  function atualizarRegistro(id: string, mudanca: Partial<RegistroReintroducao>) {
+    atualizarEliminacao({
+      reintroducoes: plano.eliminacao.reintroducoes.map((registro) =>
+        registro.id === id ? { ...registro, ...mudanca } : registro,
+      ),
+    });
+  }
+
+  const conflitosRetirada = itensEmRetirada(plano);
+  const idsEmRetirada = new Set(conflitosRetirada.map((conflito) => conflito.item.id));
+  const avisos = avisosReintroducao(plano.eliminacao.reintroducoes);
+  const proteinasDisponiveis = proteinasRotacaoDisponiveis(plano);
+  const rodizio = rodizioProteinas(plano.eliminacao.rotacao_proteinas.selecionadas);
+  const hidratacao = hidratacaoCandidata(numeroResposta("peso_kg"));
 
   async function buscar(consulta = busca) {
     setBuscando(true);
@@ -213,9 +250,9 @@ export default function PlanoAlimentarPaciente({
   async function verSubstitutos(item: ItemPlanoAlimentar) {
     setErro(null);
     try {
-      const evitar = [plano.anamnese.aversoes, plano.anamnese.alergias_intolerancias]
-        .filter(Boolean)
-        .join(", ");
+      // Aversões, alergias e, no modo eliminação, os suspeitos em
+      // retirada saem das substituições sugeridas.
+      const evitar = termosEvitarDoPlano(plano);
       const params = new URLSearchParams({
         substitutos: item.alimento_id,
         gramas: String(item.gramas),
@@ -327,6 +364,414 @@ export default function PlanoAlimentarPaciente({
           </label>
         ))}
       </div>
+
+      <h4>Modo do plano</h4>
+      <div className="plano-busca">
+        <label className="filtro">
+          Modo
+          <select
+            value={plano.modo}
+            onChange={(e) => {
+              setSalvo(false);
+              setPlano((atual) => ({ ...atual, modo: e.target.value as ModoPlanoAlimentar }));
+            }}
+          >
+            <option value="usual">Usual — a partir dos alimentos habituais</option>
+            <option value="eliminacao_reintroducao">
+              Eliminação e reintrodução — retirada de suspeitos e retorno um a um
+            </option>
+          </select>
+        </label>
+      </div>
+      {plano.modo === "eliminacao_reintroducao" && (
+        <div className="plano-eliminacao">
+          <p className="descricao">
+            Estrutura de estudo do curso Gabriel de Carvalho (módulos 1 e 2), em
+            síntese própria: você seleciona os suspeitos, combina os prazos e
+            decide cada retorno. Nada vem pré-marcado e nada é prescrição
+            automática. Aversões e alergias da anamnese continuam fora das
+            substituições, e alimento com alergia conhecida só volta com sua
+            avaliação.
+          </p>
+          <div className="form-grade">
+            <label className="filtro">
+              Fase
+              <select
+                value={plano.eliminacao.fase}
+                onChange={(e) => atualizarEliminacao({ fase: e.target.value as FaseEliminacao })}
+              >
+                {Object.entries(ROTULOS_FASE_ELIMINACAO).map(([id, rotulo]) => (
+                  <option key={id} value={id}>
+                    {rotulo}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="filtro">
+              Início da retirada
+              <input
+                type="date"
+                value={plano.eliminacao.data_inicio}
+                onChange={(e) => atualizarEliminacao({ data_inicio: e.target.value })}
+              />
+            </label>
+            <label className="filtro">
+              Revisão combinada
+              <input
+                type="date"
+                value={plano.eliminacao.data_revisao}
+                onChange={(e) => atualizarEliminacao({ data_revisao: e.target.value })}
+              />
+            </label>
+            <label className="filtro form-largo">
+              Motivo / queixas que levaram à retirada
+              <textarea
+                rows={2}
+                value={plano.eliminacao.motivo}
+                placeholder="Ex.: distensão e pele, a investigar um a um"
+                onChange={(e) => atualizarEliminacao({ motivo: e.target.value })}
+              />
+            </label>
+          </div>
+
+          <h4>Alimentos suspeitos em retirada</h4>
+          <p className="form-dica">
+            Candidatos para você marcar conforme a história da pessoa — marcar
+            não é diagnóstico. Item do plano que casar com suspeito marcado é
+            sinalizado para você trocar pela substituição, e sai da lista de
+            compras enquanto estiver em retirada.
+          </p>
+          <div className="plano-suspeitos">
+            {plano.eliminacao.suspeitos.map((suspeito) => (
+              <label key={suspeito.id} className="plano-suspeito">
+                <input
+                  type="checkbox"
+                  checked={suspeito.selecionado}
+                  onChange={(e) =>
+                    atualizarEliminacao({
+                      suspeitos: plano.eliminacao.suspeitos.map((s) =>
+                        s.id === suspeito.id ? { ...s, selecionado: e.target.checked } : s,
+                      ),
+                    })
+                  }
+                />{" "}
+                {suspeito.nome}
+              </label>
+            ))}
+          </div>
+          <div className="plano-busca">
+            <label className="filtro">
+              Outro suspeito (nome livre)
+              <input
+                value={novoSuspeito}
+                placeholder="Ex.: abacaxi, pimentão, tomate"
+                onChange={(e) => setNovoSuspeito(e.target.value)}
+              />
+            </label>
+            <button
+              type="button"
+              className="botao-secundario"
+              disabled={!novoSuspeito.trim()}
+              onClick={() => {
+                const nome = novoSuspeito.trim();
+                atualizarEliminacao({
+                  suspeitos: [
+                    ...plano.eliminacao.suspeitos,
+                    {
+                      id: `suspeito-${Date.now()}`,
+                      nome,
+                      termos: nome,
+                      selecionado: true,
+                      observacao: "",
+                    },
+                  ],
+                });
+                setNovoSuspeito("");
+              }}
+            >
+              <Plus size={15} aria-hidden /> Adicionar suspeito
+            </button>
+          </div>
+          {conflitosRetirada.length > 0 && (
+            <div className="aviso" role="status">
+              <p>
+                <strong>Conferir no plano:</strong>{" "}
+                {conflitosRetirada
+                  .map((c) => `${c.item.nome} (${c.refeicao}, suspeito: ${c.suspeito})`)
+                  .join("; ")}
+                . Use “Substituições” no item para trocar — o sistema não apaga
+                nem troca sozinho.
+              </p>
+            </div>
+          )}
+
+          <h4>Reintrodução — um alimento por vez, com sintomas e data</h4>
+          {avisos.map((aviso) => (
+            <div key={aviso} className="aviso" role="status">
+              <p>{aviso}</p>
+            </div>
+          ))}
+          {plano.eliminacao.reintroducoes.map((registro) => (
+            <div key={registro.id} className="plano-registro">
+              <div className="form-grade">
+                <label className="filtro">
+                  Alimento testado
+                  <input
+                    value={registro.alimento}
+                    placeholder="Ex.: ovo"
+                    onChange={(e) => atualizarRegistro(registro.id, { alimento: e.target.value })}
+                  />
+                </label>
+                <label className="filtro">
+                  Data do teste
+                  <input
+                    type="date"
+                    value={registro.data_teste}
+                    onChange={(e) => atualizarRegistro(registro.id, { data_teste: e.target.value })}
+                  />
+                </label>
+                <label className="filtro">
+                  Porção testada
+                  <input
+                    value={registro.porcao}
+                    placeholder="Ex.: 1 ovo no café"
+                    onChange={(e) => atualizarRegistro(registro.id, { porcao: e.target.value })}
+                  />
+                </label>
+                <label className="filtro">
+                  Intensidade
+                  <select
+                    value={registro.intensidade}
+                    onChange={(e) =>
+                      atualizarRegistro(registro.id, {
+                        intensidade: e.target.value as RegistroReintroducao["intensidade"],
+                      })
+                    }
+                  >
+                    <option value="">Não registrada</option>
+                    <option value="leve">Leve</option>
+                    <option value="moderada">Moderada</option>
+                    <option value="intensa">Intensa</option>
+                  </select>
+                </label>
+                <label className="filtro form-largo">
+                  Sintomas observados (ou “nenhum”)
+                  <textarea
+                    rows={2}
+                    value={registro.sintomas}
+                    placeholder="Ex.: distensão e coceira; ou nenhum sintoma"
+                    onChange={(e) => atualizarRegistro(registro.id, { sintomas: e.target.value })}
+                  />
+                </label>
+                <label className="filtro">
+                  Quando começou
+                  <input
+                    value={registro.quando_comecou}
+                    placeholder="Ex.: 2 h depois; no dia seguinte"
+                    onChange={(e) =>
+                      atualizarRegistro(registro.id, { quando_comecou: e.target.value })
+                    }
+                  />
+                </label>
+                <label className="filtro">
+                  Duração
+                  <input
+                    value={registro.duracao}
+                    placeholder="Ex.: 1 dia"
+                    onChange={(e) => atualizarRegistro(registro.id, { duracao: e.target.value })}
+                  />
+                </label>
+                <label className="filtro">
+                  Sua decisão
+                  <select
+                    value={registro.decisao}
+                    onChange={(e) =>
+                      atualizarRegistro(registro.id, {
+                        decisao: e.target.value as DecisaoReintroducao,
+                      })
+                    }
+                  >
+                    {Object.entries(ROTULOS_DECISAO_REINTRODUCAO).map(([id, rotulo]) => (
+                      <option key={id} value={id}>
+                        {rotulo}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="filtro">
+                  Próxima data combinada
+                  <input
+                    type="date"
+                    value={registro.data_proxima}
+                    onChange={(e) =>
+                      atualizarRegistro(registro.id, { data_proxima: e.target.value })
+                    }
+                  />
+                </label>
+                <label className="filtro form-largo">
+                  Observação
+                  <input
+                    value={registro.observacao}
+                    onChange={(e) =>
+                      atualizarRegistro(registro.id, { observacao: e.target.value })
+                    }
+                  />
+                </label>
+              </div>
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={() =>
+                  atualizarEliminacao({
+                    reintroducoes: plano.eliminacao.reintroducoes.filter(
+                      (r) => r.id !== registro.id,
+                    ),
+                  })
+                }
+              >
+                <Trash2 size={15} aria-hidden /> Remover registro
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="botao-secundario"
+            onClick={() =>
+              atualizarEliminacao({
+                reintroducoes: [
+                  ...plano.eliminacao.reintroducoes,
+                  {
+                    id: `reintroducao-${Date.now()}`,
+                    alimento: "",
+                    data_teste: "",
+                    porcao: "",
+                    sintomas: "",
+                    intensidade: "",
+                    quando_comecou: "",
+                    duracao: "",
+                    decisao: "aguardando",
+                    data_proxima: "",
+                    observacao: "",
+                  },
+                ],
+              })
+            }
+          >
+            <Plus size={15} aria-hidden /> Registrar teste de reintrodução
+          </button>
+
+          <h4>Rotação de proteínas</h4>
+          <p className="form-dica">
+            Marque as fontes que entram no rodízio. Aversões, alergias e
+            suspeitos em retirada já ficam fora da lista de candidatas.
+          </p>
+          <div className="plano-suspeitos">
+            {proteinasDisponiveis.map((proteina) => (
+              <label key={proteina} className="plano-suspeito">
+                <input
+                  type="checkbox"
+                  checked={plano.eliminacao.rotacao_proteinas.selecionadas.includes(proteina)}
+                  onChange={(e) =>
+                    atualizarEliminacao({
+                      rotacao_proteinas: {
+                        ...plano.eliminacao.rotacao_proteinas,
+                        selecionadas: e.target.checked
+                          ? [...plano.eliminacao.rotacao_proteinas.selecionadas, proteina]
+                          : plano.eliminacao.rotacao_proteinas.selecionadas.filter(
+                              (p) => p !== proteina,
+                            ),
+                      },
+                    })
+                  }
+                />{" "}
+                {proteina}
+              </label>
+            ))}
+          </div>
+          {rodizio.length > 0 && (
+            <p className="descricao">
+              Rodízio sugerido da semana (ajustável):{" "}
+              {rodizio.map((dia) => `dia ${dia.dia}: ${dia.proteina.toLowerCase()}`).join(" · ")}.
+            </p>
+          )}
+          <label className="filtro form-largo">
+            Observação da rotação
+            <input
+              value={plano.eliminacao.rotacao_proteinas.observacao}
+              placeholder="Ex.: peixe só no fim de semana, pelo bolso"
+              onChange={(e) =>
+                atualizarEliminacao({
+                  rotacao_proteinas: {
+                    ...plano.eliminacao.rotacao_proteinas,
+                    observacao: e.target.value,
+                  },
+                })
+              }
+            />
+          </label>
+
+          <h4>Orientações da base (pirâmide) — editáveis</h4>
+          <p className="form-dica">
+            Textos sugeridos para você ajustar ao caso ou apagar. Entram no
+            relatório só neste modo, do jeito que ficarem aqui.
+          </p>
+          {hidratacao && (
+            <p className="descricao">
+              {hidratacao.rotulo} Para o peso registrado:{" "}
+              {formatar(hidratacao.minimoMl)}–{formatar(hidratacao.maximoMl)} ml/dia.{" "}
+              <button
+                type="button"
+                className="botao-secundario"
+                onClick={() =>
+                  atualizarEliminacao({
+                    orientacoes_base: {
+                      ...plano.eliminacao.orientacoes_base,
+                      hidratacao: `Água ao longo do dia, em torno de ${formatar(hidratacao.minimoMl)}–${formatar(hidratacao.maximoMl)} ml/dia, ajustando por sede, clima, atividade e rotina.`,
+                    },
+                  })
+                }
+              >
+                Usar como texto editável
+              </button>
+            </p>
+          )}
+          <div className="form-grade">
+            {(
+              [
+                ["hidratacao", "Hidratação"],
+                ["sono", "Sono"],
+                ["janela_alimentar", "Janela alimentar"],
+                ["comida_de_verdade", "Comida de verdade"],
+                ["outras", "Outras orientações de base"],
+              ] as [keyof EliminacaoReintroducao["orientacoes_base"], string][]
+            ).map(([chave, rotulo]) => (
+              <label key={chave} className="filtro form-largo">
+                {rotulo}
+                <textarea
+                  rows={2}
+                  value={plano.eliminacao.orientacoes_base[chave]}
+                  onChange={(e) =>
+                    atualizarEliminacao({
+                      orientacoes_base: {
+                        ...plano.eliminacao.orientacoes_base,
+                        [chave]: e.target.value,
+                      },
+                    })
+                  }
+                />
+              </label>
+            ))}
+          </div>
+          <label className="filtro form-largo">
+            Observação do processo
+            <textarea
+              rows={2}
+              value={plano.eliminacao.observacao}
+              onChange={(e) => atualizarEliminacao({ observacao: e.target.value })}
+            />
+          </label>
+        </div>
+      )}
 
       <h4>Montar o plano</h4>
       {(chipsUsuais.length > 0 || chipsAdicoes.length > 0) && (
@@ -486,6 +931,9 @@ export default function PlanoAlimentarPaciente({
                               ? "adição viável"
                               : "ajuste"}
                         </span>
+                        {idsEmRetirada.has(item.id) && (
+                          <span className="selo plano-selo">em retirada — conferir troca</span>
+                        )}
                         <span className="composicao-nota">
                           {" "}
                           {ROTULOS_SUBGRUPO[item.subgrupo] ?? item.subgrupo} · substituição:{" "}
