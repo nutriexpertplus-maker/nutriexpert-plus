@@ -79,6 +79,7 @@ import {
 import { MARCADORES_LANCAVEIS, buscarMarcador, rotuloSituacao, textoFaixaGovernante, type Marcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
+import { coberturaDaColeta, resumoFilaUmAUum } from "@/lib/analise-um-a-um";
 
 const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
   exame: FlaskConical,
@@ -343,6 +344,11 @@ export default function FluxoNovaAnalise({
   const [confirmandoDescartarRascunhoId, setConfirmandoDescartarRascunhoId] =
     useState<string | null>(null);
   const [confirmandoNovaAnalise, setConfirmandoNovaAnalise] = useState(false);
+  // Último exame gerado um a um, quando ainda resta fila para conferir.
+  const [ultimoGerado, setUltimoGerado] = useState<{
+    id: string;
+    titulo: string;
+  } | null>(null);
 
   useEffect(() => {
     // Rascunhos deste navegador aparecem na hora; os do Supabase
@@ -778,6 +784,7 @@ export default function FluxoNovaAnalise({
   const bloqueios = bloqueiosParaConferir(coletas, paciente?.sexo);
 
   function irParaBloqueio(bloqueio: BloqueioFluxo) {
+    if (bloqueio.coletaId) setColetaAtivaId(bloqueio.coletaId);
     setEtapa(3);
     window.setTimeout(() => {
       const prefixo =
@@ -940,7 +947,7 @@ export default function FluxoNovaAnalise({
     setErro(null);
   }
 
-  async function gerarRelatorio() {
+  async function gerarRelatorio(grupoUnico?: (typeof agrupadas)[number]) {
     if (!paciente) return;
     if (servicos.length === 0) {
       setErro(
@@ -949,9 +956,16 @@ export default function FluxoNovaAnalise({
       setEtapa(1);
       return;
     }
-    if (bloqueios.length) {
-      setErro(`Ainda falta: ${bloqueios.map((b) => b.mensagem).join(" ")}`);
-      irParaBloqueio(bloqueios[0]);
+    // Um a um: gerar um exame só é bloqueado pelo que falta NELE;
+    // pendência de outro exame da fila não trava este.
+    const bloqueiosDoGrupo = grupoUnico
+      ? bloqueios.filter(
+          (b) => !b.coletaId || grupoUnico.coletaIds.includes(b.coletaId),
+        )
+      : bloqueios;
+    if (bloqueiosDoGrupo.length) {
+      setErro(`Ainda falta: ${bloqueiosDoGrupo.map((b) => b.mensagem).join(" ")}`);
+      irParaBloqueio(bloqueiosDoGrupo[0]);
       return;
     }
     setGerando(true);
@@ -959,7 +973,7 @@ export default function FluxoNovaAnalise({
     const criadas: string[] = [];
     try {
       let ultimaAnaliseId: string | null = null;
-      for (const grupo of agrupadas) {
+      for (const grupo of grupoUnico ? [grupoUnico] : agrupadas) {
         const contextoPrevia =
           exigeCiclo && grupo.situacaoCiclo
             ? montarContextoCiclo({
@@ -1022,6 +1036,24 @@ export default function FluxoNovaAnalise({
         criadas.push(analise.id);
         ultimaAnaliseId = analise.id;
       }
+      if (ultimaAnaliseId && grupoUnico) {
+        const restantes = coletas.filter(
+          (c) => !grupoUnico.coletaIds.includes(c.id),
+        );
+        const restantesComConteudo = restantes.filter((c) => !coletaEstaVazia(c));
+        if (restantesComConteudo.length > 0) {
+          // Um exame fechado e salvo; a fila continua, sem perder
+          // nada — o rascunho passa a guardar só o que resta.
+          const proxima = restantesComConteudo[0];
+          setColetas(restantes);
+          setColetaAtivaId(proxima.id);
+          setUltimoGerado({ id: ultimaAnaliseId, titulo: grupoUnico.titulos.join(" · ") });
+          setEtapa(3);
+          persistirRascunhoAgora(restantes, proxima.id);
+          setGerando(false);
+          return;
+        }
+      }
       if (ultimaAnaliseId) {
         // Gerou com sucesso: o rascunho deste trabalho é limpo
         // (navegador e Supabase). Se gerar falhar, ele fica
@@ -1061,8 +1093,10 @@ export default function FluxoNovaAnalise({
         <div>
           <h1 id="nova-analise-fluxo-titulo">Nova Análise / Protocolo</h1>
           <p>
-            Serviços, paciente com anamnese e exames de várias datas — anexe tudo,
-            confira item a item e só então gere o relatório comparativo.
+            Um exame por vez: anexe, confira item a item com a cobertura visível e
+            gere o relatório daquele exame. Vários de uma vez entram como fila,
+            conferindo um a um — depois, na ficha da paciente, você junta os que
+            quiser no relatório completo e temporal.
           </p>
         </div>
         <ol className="passos" aria-label="Etapas">
@@ -1352,11 +1386,25 @@ export default function FluxoNovaAnalise({
         <>
           <h2>Exames de {paciente.nome}</h2>
           <p className="descricao">
-            Anexe todos os exames, de datas diferentes, e só analise depois de terminar de
-            anexar. Cada exame vira uma coleta com data e laboratório editáveis, ciclo
-            menstrual próprio e conferência item a item. Também dá para lançar à mão, na
-            coleta selecionada.
+            Analise <strong>um exame por vez</strong>: a conferência aberta é só do exame
+            selecionado, com a cobertura dele na tela — o que leu, o que não reconheceu e
+            o que era esperado e não apareceu. Anexar vários continua como atalho: eles
+            formam uma fila e você confere um a um, em sequência. Também dá para lançar
+            à mão, no exame selecionado.
           </p>
+          <p className="form-dica" role="status">{resumoFilaUmAUum(coletas).texto}</p>
+          {ultimoGerado && (
+            <div className="aviso" role="status">
+              <p>
+                Exame “{ultimoGerado.titulo}” analisado e salvo.{" "}
+                <Link className="link-acao" href={`/analises/${ultimoGerado.id}`}>
+                  Abrir o relatório dele
+                </Link>{" "}
+                — ou continue conferindo o próximo da fila, abaixo. Nada do restante se
+                perdeu.
+              </p>
+            </div>
+          )}
 
           <p className="form-dica" role="status">
             {coletasComConteudo.length} coleta(s) · {totalResultados} resultado(s) lançado(s)
@@ -1401,9 +1449,10 @@ export default function FluxoNovaAnalise({
                       Coleta {indiceColeta + 1} — {coleta.titulo}
                     </h3>
                     <p className="form-dica">
-                      {coleta.origem === "anexo"
-                        ? `${coleta.laudos.map((l) => `${l.itens_reconhecidos} item(ns) reconhecido(s)`).join(" · ")}${pendentes ? ` · ${pendentes} aguardando decisão` : ""} · ${coleta.resultados.length} lançado(s)`
-                        : `${coleta.resultados.length} resultado(s) lançado(s) à mão`}
+                      Cobertura deste exame: {coberturaDaColeta(coleta).texto}
+                      {coleta.laudos.some((l) => l.passadas_ocr)
+                        ? ` · leitura focada com ${Math.max(...coleta.laudos.map((l) => l.passadas_ocr ?? 0))} passada(s) de OCR`
+                        : ""}
                     </p>
                   </div>
                   <span className="card-acoes-botoes">
@@ -1414,8 +1463,8 @@ export default function FluxoNovaAnalise({
                       onClick={() => setColetaAtivaId(coleta.id)}
                     >
                       {coletaAtiva?.id === coleta.id
-                        ? "Coleta selecionada p/ lançamento manual"
-                        : "Lançar manual nesta coleta"}
+                        ? "Conferindo este exame"
+                        : "Conferir este exame"}
                     </button>
                     <button
                       type="button"
@@ -1431,6 +1480,48 @@ export default function FluxoNovaAnalise({
                   </span>
                 </div>
 
+                {coletaAtiva?.id !== coleta.id && !coletaEstaVazia(coleta) ? (
+                  <p className="form-dica">
+                    Na fila, aguardando a vez: toque em{" "}
+                    <strong>Conferir este exame</strong> para abrir a conferência só
+                    dele. O que já foi aceito nos outros exames fica guardado no
+                    rascunho.
+                  </p>
+                ) : (
+                <>
+                {(() => {
+                  const cobertura = coberturaDaColeta(coleta);
+                  return cobertura.esperadosNaoEncontrados.length > 0 ? (
+                    <div className="aviso aviso-atencao" role="alert">
+                      <p>
+                        <strong>Esperado e não encontrado neste exame:</strong>{" "}
+                        {cobertura.esperadosNaoEncontrados
+                          .map((e) => `${e.nome} (${e.painel})`)
+                          .join(", ")}
+                        . Se estão no laudo, lance à mão aqui embaixo — um toque
+                        já abre o lançamento:
+                      </p>
+                      <p className="card-acoes-botoes">
+                        {cobertura.esperadosNaoEncontrados.map((esperado) => (
+                          <button
+                            key={esperado.id}
+                            type="button"
+                            className="botao-secundario"
+                            onClick={() => {
+                              const marcador = buscarMarcador(esperado.id);
+                              if (marcador) escolherMarcador(marcador);
+                              document
+                                .getElementById("lancamento-manual")
+                                ?.scrollIntoView({ behavior: "smooth" });
+                            }}
+                          >
+                            <Plus size={15} aria-hidden /> Lançar {esperado.nome}
+                          </button>
+                        ))}
+                      </p>
+                    </div>
+                  ) : null;
+                })()}
                 {confirmandoExclusaoColetaId === coleta.id && (
                   <div className="aviso aviso-atencao" role="alert">
                     <p>
@@ -1709,8 +1800,8 @@ export default function FluxoNovaAnalise({
                           manualmente
                         </h4>
                         <p className="form-dica">
-                          Linhas com cara de resultado que não casaram com os 92
-                          marcadores. Nada foi chutado.
+                          Linhas com cara de resultado que não casaram com o banco
+                          de marcadores. Nada foi chutado: lance à mão se for resultado.
                         </p>
                         <ul className="ficha-lista">
                           {meta.nao_reconhecidos.map((linha, indice) => (
@@ -1723,7 +1814,8 @@ export default function FluxoNovaAnalise({
                     )}
                   </div>
                 ))}
-
+                </>
+                )}
               </section>
             );
           })}
@@ -1760,7 +1852,7 @@ export default function FluxoNovaAnalise({
             </button>
           </div>
 
-          <h3 className="meus-secao-titulo">
+          <h3 className="meus-secao-titulo" id="lancamento-manual">
             Lançamento manual
             {coletaAtiva ? ` — na coleta “${coletaAtiva.titulo}”` : ""}
           </h3>
@@ -1886,9 +1978,11 @@ export default function FluxoNovaAnalise({
         <>
           <h2>Conferência item a item</h2>
           <p className="descricao">
-            Confira cada coleta de <strong>{paciente.nome}</strong>: serão salvas{" "}
-            {agrupadas.length} análise(s), uma por data, alimentando o comparativo e o
-            relatório modelo. Nada é salvo sem a sua confirmação.
+            Confira cada exame de <strong>{paciente.nome}</strong> e gere{" "}
+            <strong>um por vez</strong>: cada um vira uma análise individual datada, com
+            o relatório dele. Depois, na ficha da paciente, você seleciona os que quiser
+            juntar no relatório completo e temporal — sem reconferir nada. Nada é salvo
+            sem a sua confirmação.
           </p>
           <p className="descricao">
             Serviços: {servicos.map(rotuloServico).join("; ") || "nenhum marcado"}.{" "}
@@ -1973,6 +2067,22 @@ export default function FluxoNovaAnalise({
                     </ul>
                   </>
                 )}
+                <div className="painel-rodape">
+                  <span>
+                    {grupo.resultados.length} resultado(s) neste exame. Gerar salva só
+                    ele; o restante da fila continua guardado.
+                  </span>
+                  <button
+                    type="button"
+                    className="botao-primario"
+                    disabled={gerando}
+                    onClick={() => void gerarRelatorio(grupo)}
+                  >
+                    {gerando
+                      ? "Salvando este exame..."
+                      : "Gerar análise deste exame"}
+                  </button>
+                </div>
               </section>
             );
           })}
@@ -1992,16 +2102,17 @@ export default function FluxoNovaAnalise({
               onClick={() => void gerarRelatorio()}
             >
               {gerando
-                ? "Salvando coletas e gerando relatório..."
+                ? "Salvando exames um a um..."
                 : bloqueios.length > 0
-                  ? `Confirmar e gerar — falta ${bloqueios.length} item(ns) acima`
-                  : `Confirmar e gerar relatório (${agrupadas.length} coleta(s))`}
+                  ? `Gerar todos um a um — falta ${bloqueios.length} item(ns) acima`
+                  : `Gerar todos um a um (${agrupadas.length} exame(s))`}
             </button>
           </div>
           <p className="nota-honesta">
-            O relatório nasce como rascunho editável por você, cruzando os resultados com
-            a anamnese e comparando as datas. Sugestões de ativos e protocolos são para a
-            sua avaliação — nunca prescrição automática.
+            Cada relatório nasce como rascunho editável por você, cruzando os resultados
+            daquele exame com a anamnese. A comparação entre datas nasce depois, do
+            relatório conjunto que você montar na ficha da paciente. Sugestões de ativos
+            e protocolos são para a sua avaliação — nunca prescrição automática.
           </p>
         </>
       )}

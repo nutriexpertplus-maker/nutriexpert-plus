@@ -19,6 +19,7 @@ import {
   type SecoesRelatorioModelo,
 } from "@/lib/relatorio-modelo";
 import { salvarRelatorioModelo } from "@/lib/fase-b-dados";
+import { dividirColetasParaTabela } from "@/lib/analise-um-a-um";
 
 type Props = {
   paciente: Paciente;
@@ -30,6 +31,8 @@ type Props = {
   aoSalvarPaciente: (paciente: Paciente) => void;
   /** relatorio = só leitura simples; demais = aba de edição aberta. */
   abaEdicao?: string;
+  /** Chave do texto salvo quando é relatório conjunto (não o individual). */
+  relatorioId?: string;
 };
 
 function textoComNegrito(texto: string) {
@@ -91,7 +94,7 @@ export default function RelatorioModelo(props: Props) {
   const salvoInicial = useMemo(
     () =>
       props.paciente.anamnese?.relatorios_modelo?.find(
-        (r) => r.analise_id === props.analise.id,
+        (r) => r.analise_id === (props.relatorioId ?? props.analise.id),
       ) ?? null,
     // Só o valor de entrada: depois quem manda é o estado local.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -133,7 +136,7 @@ export default function RelatorioModelo(props: Props) {
   ): RelatorioModeloSalvo {
     const agora = new Date().toISOString();
     return {
-      analise_id: props.analise.id,
+      analise_id: props.relatorioId ?? props.analise.id,
       versao: novaVersao,
       gerado_em: salvoInicial?.gerado_em ?? agora,
       atualizado_em: agora,
@@ -376,15 +379,23 @@ export default function RelatorioModelo(props: Props) {
         {mostrarExame && (
         <section className="relatorio-secao">
           <h3>2. Evolução laboratorial comparativa</h3>
-          <div className="relatorio-tabela-wrap">
+          {dividirColetasParaTabela(coletas).map((parte, indiceParte) => (
+          <div className="relatorio-tabela-wrap" key={indiceParte}>
+            {coletas.length > parte.length && (
+              <p className="relatorio-tabela-parte">
+                Datas {indiceParte * parte.length + 1}–
+                {indiceParte * parte.length + parte.length} de {coletas.length} — a
+                faixa se repete em cada parte, nada é cortado.
+              </p>
+            )}
             <table className="relatorio-tabela">
               <thead>
                 <tr>
-                  <th>Marcador</th>
-                  {coletas.map((coleta) => (
+                  <th className="relatorio-col-marcador">Marcador</th>
+                  {parte.map((coleta) => (
                     <th key={coleta.analiseId}>{formatarData(coleta.data)}</th>
                   ))}
-                  <th>Faixa</th>
+                  <th className="relatorio-col-faixa">Faixa</th>
                   <th>{coletas.length > 1 ? "Tendência" : "Leitura"}</th>
                 </tr>
               </thead>
@@ -392,24 +403,30 @@ export default function RelatorioModelo(props: Props) {
                 {gerado.gruposTabela.map((grupo) => (
                   <React.Fragment key={grupo.grupo}>
                     <tr className="relatorio-grupo-linha">
-                      <td colSpan={coletas.length + 3}>{grupo.grupo}</td>
+                      <td colSpan={parte.length + 3}>{grupo.grupo}</td>
                     </tr>
                     {grupo.linhas.map((linha) => (
                       <tr key={linha.marcadorId}>
-                        <td className="relatorio-marcador">{linha.nome}</td>
-                        {coletas.map((coleta) => {
+                        <td className="relatorio-marcador relatorio-col-marcador">{linha.nome}</td>
+                        {parte.map((coleta) => {
                           const valor = linha.valores[coleta.analiseId];
                           return (
                             <td
                               key={coleta.analiseId}
+                              data-rotulo={formatarData(coleta.data)}
                               className={valor ? `relatorio-valor-${valor.classe}` : undefined}
                             >
                               {valor ? valor.texto : "—"}
                             </td>
                           );
                         })}
-                        <td className="relatorio-faixa">{linha.faixaTexto}</td>
-                        <td className={`relatorio-valor-${linha.classeLeitura}`}>{linha.leitura}</td>
+                        <td className="relatorio-faixa relatorio-col-faixa" data-rotulo="Faixa">{linha.faixaTexto}</td>
+                        <td
+                          data-rotulo={coletas.length > 1 ? "Tendência" : "Leitura"}
+                          className={`relatorio-valor-${linha.classeLeitura}`}
+                        >
+                          {linha.leitura}
+                        </td>
                       </tr>
                     ))}
                   </React.Fragment>
@@ -417,6 +434,7 @@ export default function RelatorioModelo(props: Props) {
               </tbody>
             </table>
           </div>
+          ))}
           {gerado.comparativo.razoes.length > 0 && (
             <p className="relatorio-razoes">
               {gerado.comparativo.razoes

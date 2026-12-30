@@ -28,6 +28,8 @@ export type MetaLaudoAnexo = {
   descartados: MencaoDescartadaLaudo[];
   /** Itens reconhecidos neste arquivo, para o resumo da coleta. */
   itens_reconhecidos: number;
+  /** Passadas de OCR focadas neste arquivo (escaneado/foto). */
+  passadas_ocr?: number;
 };
 
 export type ItemConferenciaLaudo = {

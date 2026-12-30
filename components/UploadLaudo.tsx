@@ -77,6 +77,7 @@ export default function UploadLaudo({
     let paginas = 1;
     let confianca: number | null = null;
     let palavras: { texto: string; confianca: number }[] = [];
+    let passadas = 0;
     if (tipo === "imagem") {
       const ocr = await ocrFoto(arquivo, setProgresso, controleOcr.current);
       texto = ocr.texto;
@@ -84,6 +85,7 @@ export default function UploadLaudo({
       paginas = ocr.paginas;
       confianca = ocr.confianca_media;
       palavras = ocr.palavras;
+      passadas = ocr.passadas;
     } else {
       texto = await extrairTextoPdf(arquivo);
       origem = "pdf_texto";
@@ -94,6 +96,7 @@ export default function UploadLaudo({
         paginas = ocr.paginas;
         confianca = ocr.confianca_media;
         palavras = ocr.palavras;
+      passadas = ocr.passadas;
       }
     }
     if (texto.replace(/\s/g, "").length < 40) {
@@ -121,6 +124,7 @@ export default function UploadLaudo({
         nao_reconhecidos: laudo.nao_reconhecidos,
         descartados: laudo.descartados,
         itens_reconhecidos: laudo.itens.length,
+        passadas_ocr: passadas || undefined,
       },
       conferencia: laudo.itens.map((item) => ({
         item,
@@ -187,11 +191,14 @@ export default function UploadLaudo({
 
   return (
     <section className="ficha-secao laudo-secao" aria-labelledby="laudo-titulo">
-      <h3 id="laudo-titulo">Anexar exames — vários de uma vez</h3>
+      <h3 id="laudo-titulo">Analisar um exame por vez</h3>
       <p className="form-dica">
-        Anexe <strong>todos os exames que o paciente tiver</strong>, de datas diferentes —
-        PDF, PDF escaneado e foto (JPG, PNG ou WebP). Monte a fila com calma, remova o que
-        não quiser e só depois toque em <strong>Analisar anexos</strong>. A leitura acontece{" "}
+        Anexe <strong>um exame</strong> — ou vários de uma vez, como atalho: eles entram
+        numa fila e a conferência é <strong>um a um, em sequência</strong>, cada um com a
+        sua cobertura (o que leu, o que faltou). PDF, PDF escaneado e foto (JPG, PNG ou
+        WebP); no escaneado, a leitura focada faz passadas extras só nele. Monte a fila
+        com calma, remova o que não quiser e só depois toque em{" "}
+        <strong>Analisar anexos</strong>. A leitura acontece{" "}
         <strong>neste navegador</strong>, sem enviar a terceiros nem a IA externa, e os
         arquivos <strong>não ficam guardados</strong>. Cada exame vira uma coleta com data
         detectada (editável) e conferência item a item —{" "}

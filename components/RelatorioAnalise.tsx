@@ -30,9 +30,7 @@ import {
   buscarAnalise,
   buscarConfigDocumento,
   buscarPaciente,
-  listarAnalises,
   listarResultados,
-  listarResultadosDeAnalises,
 } from "@/lib/fase-b-dados";
 import {
   CONFIG_DOCUMENTO_PADRAO,
@@ -70,8 +68,6 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
   const [analise, setAnalise] = useState<Analise | null | undefined>(undefined);
   const [paciente, setPaciente] = useState<Paciente | null>(null);
   const [resultados, setResultados] = useState<ResultadoAnalise[]>([]);
-  const [analisesPaciente, setAnalisesPaciente] = useState<Analise[]>([]);
-  const [resultadosPaciente, setResultadosPaciente] = useState<ResultadoAnalise[]>([]);
   const [configDocumento, setConfigDocumento] =
     useState<ConfigDocumento>(CONFIG_DOCUMENTO_PADRAO);
   const [texto, setTexto] = useState("");
@@ -94,20 +90,15 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         setAnalise(encontrada);
         if (!encontrada) return;
         setTexto(encontrada.relatorio_texto ?? "");
-        const [p, lista, analises, config] = await Promise.all([
+        const [p, lista, config] = await Promise.all([
           buscarPaciente(encontrada.paciente_id),
           listarResultados(encontrada.id),
-          listarAnalises(encontrada.paciente_id),
           buscarConfigDocumento().catch(() => CONFIG_DOCUMENTO_PADRAO),
         ]);
         if (!ativo) return;
         setPaciente(p);
         setResultados(lista);
-        setAnalisesPaciente(analises);
         setConfigDocumento(config);
-        const todos = await listarResultadosDeAnalises(analises.map((a) => a.id));
-        if (!ativo) return;
-        setResultadosPaciente(todos);
       } catch (e) {
         if (!ativo) return;
         setErro(e instanceof Error ? e.message : "Não foi possível carregar a análise.");
@@ -264,9 +255,6 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       setResultados((atual) =>
         atual.map((r) => (r.id === atualizado.id ? atualizado : r)),
       );
-      setResultadosPaciente((atual) =>
-        atual.map((r) => (r.id === atualizado.id ? atualizado : r)),
-      );
       setPaciente(pacienteAtualizado);
       setAviso(`${item.marcador.nome} salvo. O relatório já usa o valor novo.`);
     } catch (e) {
@@ -281,7 +269,6 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
     try {
       await excluirResultadoAnalise(item.resultado.id);
       setResultados((atual) => atual.filter((r) => r.id !== item.resultado.id));
-      setResultadosPaciente((atual) => atual.filter((r) => r.id !== item.resultado.id));
       setAviso(`${item.marcador.nome} removido do relatório.`);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível remover o marcador.");
@@ -635,8 +622,8 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         <RelatorioModelo
           paciente={paciente}
           analise={analise}
-          analises={analisesPaciente.length ? analisesPaciente : [analise]}
-          resultados={resultadosPaciente.length ? resultadosPaciente : resultados}
+          analises={[analise]}
+          resultados={resultados}
           config={configDocumento}
           aoSalvarConfig={setConfigDocumento}
           aoSalvarPaciente={setPaciente}

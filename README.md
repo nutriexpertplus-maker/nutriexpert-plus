@@ -251,6 +251,22 @@ Tudo nas contas da proprietária do sistema.
   avisos de sistema; fontes ficam só na aba Detalhes técnicos.
   Relatório antigo não editado ganha o texto limpo sozinho.
   Registro em `docs/relatorio-limpo-pdf.md`.
+- **Análise um exame por vez + juntar depois** (aprovado em
+  30/12/2026): conferência de um exame por vez com **cobertura
+  visível** (reconhecidos/aceitos/pendentes/não reconhecidos/
+  descartados com motivo/**esperado e não encontrado** por painel,
+  com lançamento manual em um toque); vários anexos viram fila
+  conferindo um a um; OCR focado com duas passadas sempre no
+  escaneado e terceira se fraco, perfil de leitura por
+  laboratório sem valores; **Gerar análise deste exame** salva o
+  individual datado sem travar pela pendência do outro e sem
+  perder a fila; na ficha, seleção de individuais gera o
+  **relatório completo e temporal** à parte, com desfazer sem
+  apagar individuais e regenerar após correção. Tabela evolutiva
+  sem corte: máx. 4 datas por tabela com Faixa repetida, Faixa
+  fixa na rolagem, cartões no celular e PDF dimensionado.
+  Registro em `docs/analise-um-a-um.md`; testes em
+  `scripts/testar-analise-um-a-um.mjs`.
 - **Plano alimentar a partir dos usuais** (aprovado em 23/12/2026):
   anamnese alimentar (refeições usuais, alimentos frequentes, gostos,
   aversões, alergias/intolerâncias, orçamento, quem cozinha, onde

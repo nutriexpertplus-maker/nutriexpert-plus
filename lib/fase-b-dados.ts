@@ -8,6 +8,10 @@ import type {
 } from "@/lib/fase-b";
 import { montarContextoCiclo, type SituacaoCiclo } from "@/lib/ciclo";
 import type { AuditoriaLaudoAnalise } from "@/lib/laudo-pdf";
+import {
+  atualizarPerfisLaboratorio,
+  type RelatorioConjuntoSalvo,
+} from "@/lib/analise-um-a-um";
 
 /**
  * Acesso às tabelas pacientes, analises e analise_resultados no
@@ -207,6 +211,13 @@ export async function criarAnaliseComResultados(params: {
           (a) => a.analise_id !== analiseId,
         );
         anamnese.auditorias_laudo = [...anteriores, ...novas];
+        // Aprendizado por laboratório: só padrão de leitura
+        // (unidade deformada, correções), nunca valores.
+        anamnese.perfis_leitura_laboratorios = atualizarPerfisLaboratorio(
+          atual.anamnese?.perfis_leitura_laboratorios,
+          params.laboratorio,
+          novas.flatMap((a) => a.itens),
+        );
       }
       const { error: erroExtras } = await supabase
         .from("pacientes")
@@ -448,6 +459,33 @@ export async function salvarEdicaoResultado(
       ...(atual.anamnese?.edicoes_resultados ?? {}),
       [resultadoId]: edicao,
     },
+  };
+  const { data, error } = await supabase
+    .from("pacientes")
+    .update({ anamnese, updated_at: new Date().toISOString() })
+    .eq("id", pacienteId)
+    .select(COLUNAS_PACIENTE)
+    .single();
+  if (error) throw new Error(error.message);
+  return data as Paciente;
+}
+
+/**
+ * Salva a lista de relatórios completos/temporais (juntar depois)
+ * em pacientes.anamnese.relatorios_conjuntos — jsonb existente,
+ * sem SQL novo. Desfazer um conjunto é salvar a lista sem ele:
+ * as análises individuais não são tocadas.
+ */
+export async function salvarRelatoriosConjuntos(
+  pacienteId: string,
+  conjuntos: RelatorioConjuntoSalvo[],
+): Promise<Paciente> {
+  const atual = await buscarPaciente(pacienteId);
+  if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+  const { supabase } = await usuarioAtual();
+  const anamnese = {
+    ...(atual.anamnese ?? {}),
+    relatorios_conjuntos: conjuntos,
   };
   const { data, error } = await supabase
     .from("pacientes")

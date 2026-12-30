@@ -44,7 +44,16 @@ import {
   excluirAnalise,
   listarAnalises,
   listarResultadosDeAnalises,
+  salvarRelatoriosConjuntos,
 } from "@/lib/fase-b-dados";
+import {
+  coberturaDaAnalise,
+  conjuntoDesatualizado,
+  criarRelatorioConjunto,
+  desfazerRelatorioConjunto,
+  regenerarRelatorioConjunto,
+  type RelatorioConjuntoSalvo,
+} from "@/lib/analise-um-a-um";
 import { listarLinksAnamnese } from "@/lib/anamnese-link-dados";
 import type { AnamneseLink } from "@/lib/anamnese-link";
 import { contextoCicloDaAnalise, resumoContextoCiclo } from "@/lib/ciclo";
@@ -77,6 +86,8 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
   const [excluindoAnalise, setExcluindoAnalise] = useState<Analise | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const [aba, setAba] = useState<AbaId>("geral");
+  const [selecionadas, setSelecionadas] = useState<string[]>([]);
+  const [avisoConjunto, setAvisoConjunto] = useState<string | null>(null);
 
   useEffect(() => {
     let ativo = true;
@@ -133,6 +144,38 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
     .slice(0, 2)
     .map((parte) => parte[0]?.toUpperCase())
     .join("");
+  const conjuntos = paciente.anamnese?.relatorios_conjuntos ?? [];
+
+  async function salvarConjuntos(novos: RelatorioConjuntoSalvo[], aviso: string) {
+    setOcupado(true);
+    try {
+      const atualizado = await salvarRelatoriosConjuntos(pacienteId, novos);
+      setPaciente(atualizado);
+      setAvisoConjunto(aviso);
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível salvar o relatório conjunto.");
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  function gerarConjunto() {
+    const escolhidas = analises.filter((a) => selecionadas.includes(a.id));
+    if (escolhidas.length < 2) {
+      setAvisoConjunto("Marque ao menos dois exames analisados para gerar o relatório completo e temporal.");
+      return;
+    }
+    const conjunto = criarRelatorioConjunto({
+      id: `conjunto-${Date.now()}`,
+      analises: escolhidas,
+      servicos: [...new Set(escolhidas.flatMap((a) => a.servicos))],
+    });
+    void salvarConjuntos(
+      [...conjuntos, conjunto],
+      "Relatório completo e temporal criado a partir da sua seleção, sem reconferir nada. Ele aparece logo abaixo, em Relatórios conjuntos.",
+    );
+  }
+
   const propsArea = {
     paciente,
     analises,
@@ -264,11 +307,25 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
             <div className="paciente-tabela-wrap">
               <table className="paciente-tabela">
                 <thead>
-                  <tr><th>Relatório / exame</th><th>Data</th><th>Status</th><th>Ações</th></tr>
+                  <tr><th>Juntar</th><th>Relatório / exame</th><th>Data</th><th>Cobertura da leitura</th><th>Status</th><th>Ações</th></tr>
                 </thead>
                 <tbody>
                   {analises.map((analise) => (
                     <tr key={analise.id}>
+                      <td>
+                        <input
+                          type="checkbox"
+                          aria-label={`Selecionar exame de ${formatarData(analise.data_coleta ?? analise.created_at)} para o relatório conjunto`}
+                          checked={selecionadas.includes(analise.id)}
+                          onChange={(e) =>
+                            setSelecionadas((atual) =>
+                              e.target.checked
+                                ? [...atual, analise.id]
+                                : atual.filter((id) => id !== analise.id),
+                            )
+                          }
+                        />
+                      </td>
                       <td>
                         {analise.servicos.map(rotuloServico).join(" + ") || "Análise laboratorial"}
                         {analise.laboratorio ? (
@@ -294,6 +351,9 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                             )}
                           </span>
                         )}
+                      </td>
+                      <td className="cobertura-exame">
+                        {coberturaDaAnalise(analise, resultados, paciente.anamnese?.auditorias_laudo).texto}
                       </td>
                       <td>
                         <span className="selo">
@@ -326,6 +386,90 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                 </tbody>
               </table>
             </div>
+          )}
+          {analises.length > 0 && (
+            <>
+              <div className="conjunto-selecao">
+                <span>
+                  {selecionadas.length} exame(s) marcado(s) para juntar. O relatório
+                  conjunto é um documento à parte: desfazer não apaga nenhuma análise
+                  individual.
+                </span>
+                <button type="button" className="botao-primario" disabled={ocupado} onClick={gerarConjunto}>
+                  Gerar análise completa e temporal
+                </button>
+                {selecionadas.length > 0 && (
+                  <button type="button" className="botao-secundario" onClick={() => setSelecionadas([])}>
+                    Limpar seleção
+                  </button>
+                )}
+              </div>
+              {avisoConjunto && (
+                <div className="aviso" role="status"><p>{avisoConjunto}</p></div>
+              )}
+              <h4>Relatórios conjuntos ({conjuntos.length})</h4>
+              {conjuntos.length === 0 ? (
+                <p className="form-dica">
+                  Nenhum ainda: marque os exames acima e gere o primeiro. Dá para gerar
+                  outro conjunto com outra seleção, sem refazer conferência.
+                </p>
+              ) : (
+                <ul className="ficha-lista">
+                  {conjuntos.map((conjunto) => {
+                    const desatualizado = conjuntoDesatualizado(conjunto, analises);
+                    const datas = analises
+                      .filter((a) => conjunto.analise_ids.includes(a.id))
+                      .map((a) => formatarData(a.data_coleta ?? a.created_at))
+                      .join(" · ");
+                    return (
+                      <li key={conjunto.id}>
+                        <strong>Completo e temporal</strong> — {datas}
+                        {desatualizado
+                          ? " · uma análise individual foi corrigida depois: regenere para atualizar, sem perder suas edições de texto."
+                          : ""}
+                        <span className="card-acoes-botoes">
+                          <Link className="botao-primario" href={`/pacientes/${paciente.id}/conjunto/${conjunto.id}`}>
+                            <FileText size={15} aria-hidden /> Abrir relatório conjunto
+                          </Link>
+                          {desatualizado && (
+                            <button
+                              type="button"
+                              className="botao-secundario"
+                              disabled={ocupado}
+                              onClick={() =>
+                                void salvarConjuntos(
+                                  conjuntos.map((c) =>
+                                    c.id === conjunto.id
+                                      ? regenerarRelatorioConjunto(c, analises)
+                                      : c,
+                                  ),
+                                  "Relatório conjunto regenerado com as correções das análises individuais.",
+                                )
+                              }
+                            >
+                              Regenerar
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="botao-secundario"
+                            disabled={ocupado}
+                            onClick={() =>
+                              void salvarConjuntos(
+                                desfazerRelatorioConjunto(conjuntos, conjunto.id),
+                                "Seleção desfeita: só o relatório conjunto saiu. As análises individuais continuam intactas.",
+                              )
+                            }
+                          >
+                            Desfazer seleção
+                          </button>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </>
           )}
         </section>
       )}

@@ -24,6 +24,8 @@ export type ResultadoOcr = {
   /** Confiança média do OCR (0–100), quando a biblioteca fornece. */
   confianca_media: number | null;
   palavras: PalavraOcr[];
+  /** Passadas de OCR feitas neste arquivo (leitura focada um a um). */
+  passadas: number;
 };
 
 /** Abaixo disto a leitura é tratada como baixa confiança na tela. */
@@ -159,7 +161,7 @@ function palavrasDaPagina(dados: {
  * (empurra o muito escuro/claro, sem apagar o meio-tom de foto
  * com sombra). Roda no canvas, no aparelho dela.
  */
-function preprocessarCanvas(canvas: HTMLCanvasElement, limiar = false) {
+function preprocessarCanvas(canvas: HTMLCanvasElement, limiar: false | number = false) {
   const contexto = canvas.getContext("2d");
   if (!contexto) return;
   const imagem = contexto.getImageData(0, 0, canvas.width, canvas.height);
@@ -191,7 +193,7 @@ function preprocessarCanvas(canvas: HTMLCanvasElement, limiar = false) {
       // recupera linhas do hemograma e títulos que a leitura suave
       // perde (e vice-versa) — os textos são juntados e o parser
       // fica com a linha de resultado mais completa de cada marcador.
-      valor = valor < 170 ? 0 : 255;
+      valor = valor < limiar ? 0 : 255;
     } else {
       // Binarização leve: só os extremos viram preto/branco puro.
       if (valor < 70) valor = Math.round(valor * 0.55);
@@ -233,47 +235,63 @@ function clonarCanvas(origem: HTMLCanvasElement): HTMLCanvasElement {
 type WorkerOcr = Awaited<ReturnType<typeof criarWorkerOcr>>;
 
 /**
- * Lê a página/foto duas vezes quando a primeira leitura vem fraca
- * (confiança < 75, comum em laudo escaneado): leitura suave +
- * leitura binarizada, textos juntados. O parser deduplica por
- * marcador e a conferência item a item continua obrigatória.
+ * Leitura focada num arquivo só (um exame por vez): duas passadas
+ * sempre no escaneado/foto — suave + binarizada — e uma terceira
+ * com outro contraste quando a confiança continua baixa. Os textos
+ * são juntados; o parser deduplica por marcador e a conferência
+ * item a item continua obrigatória.
  */
 async function reconhecerCanvas(
   worker: WorkerOcr,
   canvasBruto: HTMLCanvasElement,
   controle: ControleOcr,
-): Promise<{ texto: string; confianca: number | null; palavras: PalavraOcr[] }> {
-  const suave = clonarCanvas(canvasBruto);
-  preprocessarCanvas(suave);
-  const primeira = await worker.recognize(suave, {}, { text: true, blocks: true });
-  const confianca1 =
-    typeof primeira.data.confidence === "number" ? primeira.data.confidence : null;
-  if (controle.cancelado) throw new Error("Leitura cancelada.");
-  if (confianca1 !== null && confianca1 >= 75) {
-    return {
-      texto: primeira.data.text ?? "",
-      confianca: Math.round(confianca1),
-      palavras: palavrasDaPagina(primeira.data),
-    };
+): Promise<{
+  texto: string;
+  confianca: number | null;
+  palavras: PalavraOcr[];
+  passadas: number;
+}> {
+  const leituras: { texto: string; confianca: number | null; palavras: PalavraOcr[] }[] = [];
+  const variantes: (false | number)[] = [false, 170];
+  for (const variante of variantes) {
+    const canvas = clonarCanvas(canvasBruto);
+    preprocessarCanvas(canvas, variante);
+    const leitura = await worker.recognize(canvas, {}, { text: true, blocks: true });
+    if (controle.cancelado) throw new Error("Leitura cancelada.");
+    leituras.push({
+      texto: leitura.data.text ?? "",
+      confianca:
+        typeof leitura.data.confidence === "number"
+          ? Math.round(leitura.data.confidence)
+          : null,
+      palavras: palavrasDaPagina(leitura.data),
+    });
   }
-  const binarizada = clonarCanvas(canvasBruto);
-  preprocessarCanvas(binarizada, true);
-  const segunda = await worker.recognize(binarizada, {}, { text: true, blocks: true });
-  if (controle.cancelado) throw new Error("Leitura cancelada.");
-  const confianca2 =
-    typeof segunda.data.confidence === "number" ? segunda.data.confidence : null;
-  const confiancas = [confianca1, confianca2].filter(
-    (c): c is number => c !== null,
-  );
+  const melhor = Math.max(...leituras.map((l) => l.confianca ?? 0));
+  if (melhor < 85) {
+    const canvas = clonarCanvas(canvasBruto);
+    preprocessarCanvas(canvas, 205);
+    const leitura = await worker.recognize(canvas, {}, { text: true, blocks: true });
+    if (controle.cancelado) throw new Error("Leitura cancelada.");
+    leituras.push({
+      texto: leitura.data.text ?? "",
+      confianca:
+        typeof leitura.data.confidence === "number"
+          ? Math.round(leitura.data.confidence)
+          : null,
+      palavras: palavrasDaPagina(leitura.data),
+    });
+  }
+  const confiancas = leituras
+    .map((l) => l.confianca)
+    .filter((c): c is number => c !== null);
   return {
-    texto: [primeira.data.text ?? "", segunda.data.text ?? ""].join("\n"),
+    texto: leituras.map((l) => l.texto).join("\n"),
     confianca: confiancas.length
       ? Math.round(confiancas.reduce((a, b) => a + b, 0) / confiancas.length)
       : null,
-    palavras: [
-      ...palavrasDaPagina(primeira.data),
-      ...palavrasDaPagina(segunda.data),
-    ],
+    palavras: leituras.flatMap((l) => l.palavras),
+    passadas: leituras.length,
   };
 }
 
@@ -293,6 +311,7 @@ export async function ocrFoto(
       paginas: 1,
       confianca_media: leitura.confianca,
       palavras: leitura.palavras,
+      passadas: leitura.passadas,
     };
   } finally {
     await worker.terminate().catch(() => undefined);
@@ -321,6 +340,7 @@ export async function ocrPdfEscaneado(
   const textos: string[] = [];
   const palavras: PalavraOcr[] = [];
   const confiancas: number[] = [];
+  let passadas = 0;
   try {
     for (let numero = 1; numero <= total; numero++) {
       if (controle.cancelado) throw new Error("Leitura cancelada.");
@@ -344,6 +364,7 @@ export async function ocrPdfEscaneado(
       textos.push(leitura.texto);
       palavras.push(...leitura.palavras);
       if (leitura.confianca !== null) confiancas.push(leitura.confianca);
+      passadas = Math.max(passadas, leitura.passadas);
     }
   } finally {
     await worker.terminate().catch(() => undefined);
@@ -356,5 +377,6 @@ export async function ocrPdfEscaneado(
       ? Math.round(confiancas.reduce((a, b) => a + b, 0) / confiancas.length)
       : null,
     palavras,
+    passadas,
   };
 }

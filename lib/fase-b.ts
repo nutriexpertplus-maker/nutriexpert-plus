@@ -7,6 +7,10 @@ import type { AuditoriaLaudoAnalise } from "@/lib/laudo-pdf";
 import type { RelatorioModeloSalvo } from "@/lib/relatorio-modelo";
 import type { PlanoAlimentarSalvo } from "@/lib/plano-alimentar";
 import type { RascunhoNovaAnalise } from "@/lib/rascunho-analise";
+import type {
+  PerfilLeituraLaboratorio,
+  RelatorioConjuntoSalvo,
+} from "@/lib/analise-um-a-um";
 import {
   contextoHormonioNaAnalise,
   resumoContextoCiclo,
@@ -55,6 +59,10 @@ export type Anamnese = {
   /** Rascunho da Nova Análise em andamento, para continuar depois. */
   rascunho_nova_analise?: RascunhoNovaAnalise;
   /** Referência/classificação editadas à mão no relatório, por resultado. */
+  /** Relatórios completos/temporais gerados da seleção de individuais. */
+  relatorios_conjuntos?: RelatorioConjuntoSalvo[];
+  /** Padrão de leitura aprendido por laboratório (sem valores). */
+  perfis_leitura_laboratorios?: PerfilLeituraLaboratorio[];
   edicoes_resultados?: Record<
     string,
     { referencia_texto?: string; classificacao?: string }
@@ -83,6 +91,8 @@ export type ChaveAnamneseResumida = Exclude<
   | "relatorios_modelo"
   | "plano_alimentar"
   | "rascunho_nova_analise"
+  | "relatorios_conjuntos"
+  | "perfis_leitura_laboratorios"
   | "edicoes_resultados"
 >;
 
@@ -264,6 +274,12 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
         : {}),
       ...(dados.anamnese.rascunho_nova_analise
         ? { rascunho_nova_analise: dados.anamnese.rascunho_nova_analise }
+        : {}),
+      ...(dados.anamnese.relatorios_conjuntos
+        ? { relatorios_conjuntos: dados.anamnese.relatorios_conjuntos }
+        : {}),
+      ...(dados.anamnese.perfis_leitura_laboratorios
+        ? { perfis_leitura_laboratorios: dados.anamnese.perfis_leitura_laboratorios }
         : {}),
       ...(dados.anamnese.edicoes_resultados
         ? { edicoes_resultados: dados.anamnese.edicoes_resultados }

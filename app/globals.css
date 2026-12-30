@@ -838,8 +838,15 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .relatorio-alertas p:first-child { margin-top: 0; }
 .relatorio-lista { margin: .4rem 0 .4rem 1.15rem; padding: 0; }
 .relatorio-lista li { margin: .3rem 0; }
-.relatorio-tabela-wrap { overflow-x: auto; }
-.relatorio-tabela { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.relatorio-tabela-wrap { overflow-x: auto; position: relative; box-shadow: inset -18px 0 18px -18px rgba(14,61,40,.45); }
+.relatorio-tabela-parte { color: #52645a; font-size: .85rem; margin: .8rem 0 .3rem; }
+.relatorio-tabela { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9rem; }
+.relatorio-tabela .relatorio-col-marcador { position: sticky; left: 0; background: #fff; z-index: 1; max-width: 220px; overflow-wrap: anywhere; }
+.relatorio-tabela th.relatorio-col-marcador { background: var(--verde-escuro); z-index: 2; }
+.relatorio-tabela .relatorio-col-faixa { position: sticky; right: 0; background: #fff; z-index: 1; box-shadow: -8px 0 12px -10px rgba(14,61,40,.5); }
+.relatorio-tabela th.relatorio-col-faixa { background: var(--verde-escuro); z-index: 2; }
+.relatorio-tabela tbody tr:nth-child(even) td.relatorio-col-marcador,
+.relatorio-tabela tbody tr:nth-child(even) td.relatorio-col-faixa { background: #f7faf7; }
 .relatorio-tabela th { background: var(--verde-escuro); color: #fff; text-align: left; font-weight: 600; padding: .55rem .7rem; white-space: nowrap; }
 .relatorio-tabela td { padding: .45rem .7rem; border-bottom: 1px solid #e6eee8; vertical-align: top; }
 .relatorio-tabela tbody tr:nth-child(even) td { background: #f7faf7; }
@@ -863,8 +870,11 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .app-shell { display: block; }
   .conteudo { max-width: none; padding: 0; }
   .relatorio-impressao { border: none; border-radius: 0; box-shadow: none; max-width: none; margin: 0; padding: 0; font-size: 10.5pt; }
-  .relatorio-tabela-wrap { overflow: visible; }
-  .relatorio-tabela { font-size: 9pt; }
+  .relatorio-tabela-wrap { overflow: visible; box-shadow: none; }
+  .relatorio-tabela { font-size: 8.5pt; min-width: 0; table-layout: fixed; }
+  .relatorio-tabela th, .relatorio-tabela td { padding: .35rem .45rem; overflow-wrap: anywhere; }
+  .relatorio-tabela .relatorio-col-marcador,
+  .relatorio-tabela .relatorio-col-faixa { position: static; box-shadow: none; }
   .relatorio-tabela thead { display: table-header-group; }
   .relatorio-tabela tr { break-inside: avoid; }
   .relatorio-secao h3 { break-after: avoid; }
@@ -911,4 +921,22 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .relatorio-editar-tabela input, .relatorio-editar-tabela select { width: 100%; min-width: 90px; padding: .5rem .6rem; border: 1px solid var(--borda); border-radius: 10px; font: inherit; background: #fff; }
 @media screen {
   .relatorio-so-impressao { display: none; }
+}
+
+/* Um exame por vez: cobertura, fila, conjunto e tabela no celular */
+.cobertura-exame { font-size: .92rem; }
+.conjunto-selecao { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1rem 0; }
+@media screen and (max-width: 720px) {
+  .relatorio-tabela-wrap { overflow-x: visible; box-shadow: none; }
+  .relatorio-tabela { min-width: 0; }
+  .relatorio-tabela thead { display: none; }
+  .relatorio-tabela, .relatorio-tabela tbody, .relatorio-tabela tr, .relatorio-tabela td { display: block; width: 100%; }
+  .relatorio-tabela tbody tr { border: 1px solid #e6eee8; border-radius: 10px; padding: .5rem .8rem; margin-bottom: .6rem; background: #fff; }
+  .relatorio-tabela tbody tr:nth-child(even) td { background: transparent; }
+  .relatorio-tabela td { border-bottom: none; padding: .25rem 0; display: flex; justify-content: space-between; gap: 1rem; }
+  .relatorio-tabela td[data-rotulo]::before { content: attr(data-rotulo); color: #52645a; font-weight: 600; }
+  .relatorio-tabela .relatorio-col-marcador,
+  .relatorio-tabela .relatorio-col-faixa { position: static; box-shadow: none; max-width: none; }
+  .relatorio-tabela .relatorio-grupo-linha { border: none; padding: .4rem 0; }
+  .relatorio-tabela .relatorio-grupo-linha td { display: block; }
 }
