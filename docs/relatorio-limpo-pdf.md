@@ -50,3 +50,15 @@ seções geradas, faixa só com números, classe de cor do valor,
 filtro de PDF e migração do relatório antigo preservando edição.
 Demais testes existentes, `tsc --noEmit` e build de produção
 aprovados. Construção local, sem push/deploy neste passo.
+
+## Anamnese fora do relatório (30/12/2026)
+
+Correção da proprietária: a anamnese não vai para o relatório da
+forma como foi. Saiu o dump (queixas/história/medicamentos/
+suplementos/alergias/hábitos/objetivo/saúde da mulher) do relatório
+limpo, do texto inicial e da aba de detalhes. Fica só a correlação
+curta e editável queixas × marcadores alterados, em síntese própria
+no estilo de análise do caderno. A anamnese completa continua na
+ficha da paciente. `limparTextoParaPdf` também barra as linhas de
+dump em relatório antigo. Teste de ausência em
+`scripts/testar-relatorio-modelo.mjs`.

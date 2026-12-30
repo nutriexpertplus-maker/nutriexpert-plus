@@ -83,3 +83,13 @@ Calixto-Lima obra completa encaixado em 30/12/2026 como camada
 técnica (ver `docs/calixto-lima-banco.md`): 63 marcadores, 13
 padrões, 5 divergências, página da edição completa a registrar
 antes de qualquer faixa virar utilizável.
+
+## Regra de prioridade da faixa (30/12/2026)
+
+Decisão da proprietária: a análise sempre prioriza a integrativa
+(decidida por ela, depois provisória governando). Sem integrativa
+utilizável, usa a melhor referência normal conferida dos livros,
+rotulada como normal na tela técnica e sem poluir o PDF
+(`faixaAnalisePara` em `lib/marcadores.ts`, usada no relatório e
+na leitura do resultado). Teste em
+`scripts/testar-banco-marcadores.mjs`.

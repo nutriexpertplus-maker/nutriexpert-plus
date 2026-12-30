@@ -229,6 +229,71 @@ export function faixaGovernantePara(
   return governante;
 }
 
+export type FaixaAnalise = {
+  min: number | null; max: number | null; unidade: string;
+  tipo: "integrativa_decidida" | "integrativa_provisoria" | "normal_livros";
+  rotulo: string; fonte: string; textoOriginal: string;
+};
+
+/**
+ * Regra da proprietária (30/12/2026): a análise sempre prioriza a
+ * integrativa (decidida por ela, depois provisória governando);
+ * sem integrativa utilizável, usa a melhor referência normal
+ * conferida dos livros — rotulada como normal na tela técnica,
+ * nunca misturada como se fosse integrativa.
+ */
+export function faixaAnalisePara(marcador: Marcador, sexo?: string | null): FaixaAnalise | null {
+  const governante = faixaGovernantePara(marcador, sexo);
+  if (governante) {
+    return {
+      min: governante.min, max: governante.max, unidade: governante.unidade,
+      tipo: governante.estado === "decidida" ? "integrativa_decidida" : "integrativa_provisoria",
+      rotulo: governante.rotulo, fonte: governante.fonte,
+      textoOriginal: governante.texto_original,
+    };
+  }
+  const conferidas = marcador.camadas.referencia_normal_conferida?.faixas_conferidas ?? [];
+  const utilizaveis = conferidas.filter((f) => f.utilizavel && (
+    f.min_unidade_padrao !== null || f.max_unidade_padrao !== null || f.limite_unidade_padrao !== null
+  ));
+  if (!utilizaveis.length) return null;
+  const sexoNorm = (sexo ?? "").toLowerCase();
+  const querHomem = sexoNorm.startsWith("masc") || sexoNorm === "m" || sexoNorm === "homem";
+  const querMulher = sexoNorm.startsWith("fem") || sexoNorm === "f" || sexoNorm === "mulher";
+  const pontuar = (f: (typeof utilizaveis)[number]) => {
+    const ctx = f.contexto.toLowerCase();
+    let pontos = 0;
+    if (f.min_unidade_padrao !== null && f.max_unidade_padrao !== null) pontos += 4;
+    if (querHomem && /homens|masculino/.test(ctx)) pontos += 6;
+    if (querMulher && /mulheres|feminino/.test(ctx) && !/pós-menopausa|pos-menopausa|fase|pico/.test(ctx)) pontos += 6;
+    if (/adultos|geral|valores normais|referência|referencia/.test(ctx)) pontos += 2;
+    if (/pós-menopausa|pos-menopausa|fase folicular|fase lútea|fase lutea|pico|gestan|criança|crianca|recém|recem/.test(ctx)) pontos -= 5;
+    if ((querHomem && /mulheres|feminino/.test(ctx)) || (querMulher && /homens|masculino/.test(ctx))) pontos -= 10;
+    return pontos;
+  };
+  const melhor = [...utilizaveis].sort((a, b) => pontuar(b) - pontuar(a))[0];
+  const limite = melhor.limite_unidade_padrao;
+  const ehTeto = melhor.limite?.trim().startsWith("<") || /limite superior/.test(melhor.contexto.toLowerCase());
+  return {
+    min: melhor.min_unidade_padrao ?? (limite !== null && !ehTeto ? limite : null),
+    max: melhor.max_unidade_padrao ?? (limite !== null && ehTeto ? limite : null),
+    unidade: marcador.unidade_padrao,
+    tipo: "normal_livros",
+    rotulo: "referência normal dos livros (sem integrativa cadastrada)",
+    fonte: melhor.fonte,
+    textoOriginal: melhor.texto_original,
+  };
+}
+
+export function textoFaixaAnalise(marcador: Marcador, sexo?: string | null): string | null {
+  const faixa = faixaAnalisePara(marcador, sexo);
+  if (!faixa) return null;
+  const numeros = faixa.min !== null && faixa.max !== null
+    ? `${formatar(faixa.min)}–${formatar(faixa.max)} ${faixa.unidade}`
+    : faixa.max !== null ? `< ${formatar(faixa.max)} ${faixa.unidade}` : `> ${formatar(faixa.min as number)} ${faixa.unidade}`;
+  return `${numeros} (${faixa.rotulo}; fonte: ${faixa.fonte})`;
+}
+
 export function textoFaixaGovernante(marcador: Marcador, sexo?: string | null): string | null {
   const governante = marcador.faixa_governante;
   if (!governante) return null;
@@ -364,6 +429,29 @@ export function lerValor(
         ref.tipo === "faixa"
           ? `Quartil dentro da referência impressa (${ref.texto})`
           : "Sem quartil nesta leitura",
+    };
+  }
+  const faixaAnalise = faixaAnalisePara(marcador, sexo);
+  if (faixaAnalise?.tipo === "normal_livros") {
+    const dentro = (faixaAnalise.min === null || valor >= faixaAnalise.min) && (faixaAnalise.max === null || valor <= faixaAnalise.max);
+    const baseMin = faixaAnalise.min ?? Math.min(0, valor, (faixaAnalise.max as number) * 0.5);
+    const baseMax = faixaAnalise.max ?? Math.max(valor, (faixaAnalise.min as number) * 1.5, 1);
+    const amplitude = Math.max(baseMax - baseMin, Math.abs(baseMax) * 0.2, 1);
+    const escalaMin = Math.min(baseMin - amplitude * 0.6, valor);
+    const escalaMax = Math.max(baseMax + amplitude * 0.6, valor);
+    return {
+      escalaMin, escalaMax,
+      segmentos: ([
+        { de: escalaMin, ate: baseMin, classe: "otimizar", rotulo: "Fora da referência normal" },
+        { de: baseMin, ate: baseMax, classe: "referencia", rotulo: "Referência normal dos livros" },
+        { de: baseMax, ate: escalaMax, classe: "otimizar", rotulo: "Fora da referência normal" },
+      ] as SegmentoBarra[]).filter((segmento) => segmento.ate > segmento.de),
+      posicaoPct: Math.min(100, Math.max(0, ((valor - escalaMin) / (escalaMax - escalaMin)) * 100)),
+      titulo: dentro ? "Dentro da referência normal" : "Fora da referência normal",
+      texto: `O valor testado (${formatar(valor)} ${unidade}) está ${dentro ? "dentro" : "fora"} da faixa ${textoFaixaAnalise(marcador, sexo)}. Sem integrativa cadastrada, a leitura usa a melhor referência normal conferida dos livros.`,
+      quartil: quartilNaFaixa(valor, baseMin, baseMax),
+      textoDirecional: leituraDirecional(marcador, quartilNaFaixa(valor, baseMin, baseMax), contextoCiclo),
+      rotuloFaixaBase: "Quartil dentro da referência normal dos livros",
     };
   }
   if (ref.tipo === "faixa" && ref.min !== undefined && ref.max !== undefined) {

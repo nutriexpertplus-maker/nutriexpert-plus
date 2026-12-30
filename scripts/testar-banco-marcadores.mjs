@@ -31,6 +31,7 @@ const {
   MARCADORES_RECONHECIVEIS_LAUDO,
   buscarMarcador,
   faixaGovernantePara,
+  faixaAnalisePara,
   lerValor,
   textoFaixaGovernante,
 } = createRequire(import.meta.url)(`${destino}/lib/marcadores.js`);
@@ -153,6 +154,16 @@ conferir("fonte futura aprovada governa e preserva anterior como substituída",
   plaquetasNova.camadas.integrativa.candidatas.some((cand) => cand.estado.startsWith("substituida_por_")));
 conferir("fonte futura não toca faixa decidida nem aprovando",
   aplicado.find((m) => m.id === "vitamina-d3-25-hidroxi").faixa_governante.min === 50);
+
+// Regra 30/12/2026: integrativa primeiro; sem ela, melhor normal conferida.
+{
+  const plaquetas = buscarMarcador("plaquetas");
+  const faixaPlaquetas = faixaAnalisePara(plaquetas, "Feminino");
+  conferir("integrativa provisória tem prioridade sobre a normal", faixaPlaquetas?.tipo === "integrativa_provisoria" && faixaPlaquetas.max === 250000, JSON.stringify(faixaPlaquetas));
+  const bastoes = buscarMarcador("bastoes");
+  const faixaBastoes = faixaAnalisePara(bastoes, "Feminino");
+  conferir("sem integrativa usa normal conferida rotulada", faixaBastoes?.tipo === "normal_livros" && faixaBastoes.min === 1 && faixaBastoes.max === 5 && /normal/.test(faixaBastoes.rotulo), JSON.stringify(faixaBastoes));
+}
 
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do banco de marcadores em camadas passaram.");

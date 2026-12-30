@@ -10,13 +10,11 @@ import {
   contextoCicloDaAnalise,
   contextoHormonioNaAnalise,
   ehHormonioFeminino,
-  saudeMulherAnamnese,
 } from "@/lib/ciclo";
 import {
   formatarData,
   formatarNumero,
   lerResultado,
-  resumoAnamnese,
   rotuloServico,
   type Analise,
   type Paciente,
@@ -36,7 +34,7 @@ import {
   CONFIG_DOCUMENTO_PADRAO,
   type ConfigDocumento,
 } from "@/lib/relatorio-modelo";
-import { buscarMarcador } from "@/lib/marcadores";
+import { buscarMarcador, textoFaixaAnalise } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
 import {
@@ -58,7 +56,7 @@ const ABAS_RELATORIO = [
 ] as const;
 
 /**
- * Relatório da análise: resumo cruzando resultados com a anamnese,
+ * Relatório da análise: resumo correlacionando queixas com marcadores alterados,
  * marcador a marcador por grupo com barrinha e faixas honestas,
  * sugestões clicáveis para avaliação clínica, texto editável e o
  * relatório modelo da Fase 3 (seções editáveis, tabela travada,
@@ -146,7 +144,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
     () => ({
       dentro: itens.filter((i) => i.leitura.situacao === "dentro_funcional").length,
       foraFuncional: itens.filter((i) => i.leitura.situacao === "fora_funcional").length,
-      foraLab: itens.filter((i) => i.leitura.situacao === "fora_laboratorial").length,
+      foraLab: itens.filter((i) => ["fora_laboratorial", "fora_normal"].includes(i.leitura.situacao)).length,
       pendentes: itens.filter((i) => i.leitura.situacao === "faixa_pendente").length,
       qualitativos: itens.filter((i) => i.leitura.situacao === "qualitativo").length,
     }),
@@ -154,11 +152,9 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
   );
 
   const atencao = itens.filter((item) =>
-    ["fora_laboratorial", "fora_funcional", "faixa_pendente"].includes(item.leitura.situacao),
+    ["fora_laboratorial", "fora_normal", "fora_funcional", "faixa_pendente"].includes(item.leitura.situacao),
   );
-  const anamnese = paciente ? resumoAnamnese(paciente.anamnese) : [];
-  const saudeMulher = paciente ? saudeMulherAnamnese(paciente.anamnese?.completa) : [];
-  const queixas = anamnese.find((linha) => linha.rotulo === "Queixas principais");
+  const queixasTexto = paciente?.anamnese?.queixas_principais?.trim() ?? "";
 
   if (analise === undefined) return <p className="descricao">Carregando relatório...</p>;
 
@@ -352,7 +348,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       )}
 
       {aba === "detalhes" && (<section className="ficha-secao nao-imprimir" aria-labelledby="resumo-analise-titulo">
-        <h3 id="resumo-analise-titulo">Resumo — exame × história clínica</h3>
+        <h3 id="resumo-analise-titulo">Resumo — exame × queixas</h3>
         <p>
           {itens.length} marcador(es) lançado(s): {contagens.dentro} dentro da faixa
           funcional definida, {contagens.foraFuncional} dentro do laboratório mas fora da
@@ -360,26 +356,11 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           {contagens.pendentes} com faixa funcional pendente e {contagens.qualitativos}{" "}
           qualitativo(s).
         </p>
-        {queixas && atencao.length > 0 && (
+        {queixasTexto && atencao.length > 0 && (
           <p>
-            Cruzando com as queixas (<strong>{queixas.texto}</strong>), vale olhar com
-            atenção: {atencao.map((item) => item.marcador.nome).join(", ")}. A correlação
-            clínica é sua; o sistema só organiza os dados.
-          </p>
-        )}
-        {anamnese.length > 0 ? (
-          <dl className="ficha-resumo">
-            {anamnese.map((linha) => (
-              <div key={linha.rotulo}>
-                <dt>{linha.rotulo}</dt>
-                <dd>{linha.texto}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <p>
-            Anamnese ainda não registrada para esta pessoa — preencha na ficha do paciente
-            para o cruzamento com a história clínica aparecer aqui.
+            As queixas relatadas (<strong>{queixasTexto}</strong>) conversam com os
+            marcadores alterados — {atencao.map((item) => item.marcador.nome).join(", ")} —,
+            pontos a acompanhar na conduta.
           </p>
         )}
       </section>)}
@@ -391,9 +372,8 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
             {itens.map(({ marcador }) => (
               <li key={marcador.id}>
                 <strong>{marcador.nome}:</strong>{" "}
-                {marcador.faixa_governante
-                  ? `${marcador.faixa_governante.texto_original} — ${marcador.faixa_governante.rotulo}; fonte: ${marcador.faixa_governante.fonte}.`
-                  : `sem faixa integrativa cadastrada; referência impressa ${marcador.referencia_relatorio.texto}, a confirmar contra o laudo.`}
+                {textoFaixaAnalise(marcador, paciente?.sexo) ??
+                  `sem integrativa nem referência normal conferida; referência impressa ${marcador.referencia_relatorio.texto}, a confirmar contra o laudo.`}
               </li>
             ))}
           </ul>
@@ -401,7 +381,6 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       )}
 
       {aba === "detalhes" && (contextoCiclo ||
-        saudeMulher.length > 0 ||
         itens.some((item) => ehHormonioFeminino(item.marcador.id))) && (
         <section className="ficha-secao nao-imprimir" aria-labelledby="ciclo-relatorio-titulo">
           <h3 id="ciclo-relatorio-titulo">Ciclo menstrual e saúde da mulher</h3>
@@ -412,16 +391,6 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
               Esta análise não tem DUM/menopausa registrados (foi criada antes desta
               exigência). Os hormônios femininos abaixo são lidos sem fase do ciclo.
             </p>
-          )}
-          {saudeMulher.length > 0 && (
-            <dl className="ficha-resumo">
-              {saudeMulher.map((linha) => (
-                <div key={linha.rotulo}>
-                  <dt>{linha.rotulo}</dt>
-                  <dd>{linha.texto}</dd>
-                </div>
-              ))}
-            </dl>
           )}
           <p className="form-dica">
             Fases de referência do ciclo médio de 28 dias: menstrual 1–5, folicular 6–13,
@@ -529,7 +498,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       {aba === "resumo" && (<section className="ficha-secao nao-imprimir" aria-labelledby="texto-relatorio-titulo">
         <h3 id="texto-relatorio-titulo">Texto complementar da análise (editável por você)</h3>
         <p className="form-dica">
-          O texto nasce organizado a partir dos resultados e da anamnese. Edite com a sua
+          O texto nasce organizado a partir dos resultados, correlacionando só as queixas com os marcadores alterados. Edite com a sua
           interpretação clínica e salve — ele fica no seu Supabase, junto da análise.
         </p>
         <label className="filtro">

@@ -1,4 +1,4 @@
-import { buscarMarcador, faixaGovernantePara, lerValor, textoFaixaGovernante, type Marcador } from "@/lib/marcadores";
+import { buscarMarcador, faixaAnalisePara, faixaGovernantePara, lerValor, textoFaixaAnalise, textoFaixaGovernante, type Marcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
 import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
@@ -14,7 +14,6 @@ import type {
 import {
   contextoHormonioNaAnalise,
   resumoContextoCiclo,
-  saudeMulherAnamnese,
   type ContextoCicloAnalise,
 } from "@/lib/ciclo";
 
@@ -359,6 +358,8 @@ export type SituacaoResultado =
   | "dentro_funcional"
   | "fora_funcional"
   | "fora_laboratorial"
+  | "dentro_normal"
+  | "fora_normal"
   | "faixa_pendente"
   | "qualitativo";
 
@@ -418,6 +419,18 @@ export function lerResultado(
     };
   }
 
+  const faixaAnalise = faixaAnalisePara(marcador, sexo);
+  if (faixaAnalise?.tipo === "normal_livros") {
+    const dentro = (faixaAnalise.min === null || valor >= faixaAnalise.min) && (faixaAnalise.max === null || valor <= faixaAnalise.max);
+    return {
+      situacao: dentro ? "dentro_normal" : "fora_normal",
+      titulo: leitura?.titulo ?? (dentro ? "Dentro da referência normal" : "Fora da referência normal"),
+      texto: `${formatarNumero(valor)} ${unidade}. Sem integrativa cadastrada, faixa da leitura: ${textoFaixaAnalise(marcador, sexo)}.`,
+      quartil: leitura?.quartil ?? null,
+      rotuloQuartil: leitura?.textoDirecional ?? null,
+    };
+  }
+
   if (funcional && laboratorial) {
     const dentroFuncional = valor >= funcional.min && valor <= funcional.max;
     const dentroLab = valor >= laboratorial.min && valor <= laboratorial.max;
@@ -451,8 +464,7 @@ export type ItemRelatorio = {
 
 /**
  * Texto inicial do relatório, gerado para a proprietária editar:
- * cruza anamnese (queixas × marcadores fora da faixa funcional ou
- * pendentes) e lista os resultados por grupo, sem prescrição.
+ * correlaciona só as queixas com marcadores alterados e lista os resultados por grupo, sem prescrição.
  */
 export function gerarTextoRelatorio(params: {
   paciente: Paciente;
@@ -477,22 +489,8 @@ export function gerarTextoRelatorio(params: {
   if (resumoCiclo) linhas.push(resumoCiclo);
   linhas.push("");
 
-  const anamnese = resumoAnamnese(paciente.anamnese);
-  if (anamnese.length) {
-    linhas.push("História clínica (anamnese resumida):");
-    for (const linha of anamnese) linhas.push(`- ${linha.rotulo}: ${linha.texto}`);
-    linhas.push("");
-  }
-
-  const saudeMulher = saudeMulherAnamnese(paciente.anamnese?.completa);
-  if (saudeMulher.length) {
-    linhas.push("Saúde da mulher (anamnese completa):");
-    for (const linha of saudeMulher) linhas.push(`- ${linha.rotulo}: ${linha.texto}`);
-    linhas.push("");
-  }
-
   const foraFuncional = itens.filter((item) => item.leitura.situacao === "fora_funcional");
-  const foraLab = itens.filter((item) => item.leitura.situacao === "fora_laboratorial");
+  const foraLab = itens.filter((item) => ["fora_laboratorial", "fora_normal"].includes(item.leitura.situacao));
   const pendentes = itens.filter((item) => item.leitura.situacao === "faixa_pendente");
   const dentro = itens.filter((item) => item.leitura.situacao === "dentro_funcional");
   linhas.push("Resumo da leitura:");
@@ -500,12 +498,12 @@ export function gerarTextoRelatorio(params: {
     `- ${itens.length} marcador(es) lançado(s): ${dentro.length} dentro da faixa funcional definida, ${foraFuncional.length} dentro do laboratório mas fora da faixa funcional, ${foraLab.length} fora da faixa laboratorial e ${pendentes.length} com faixa funcional pendente de definição.`,
   );
   const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
-  if (queixas && (foraFuncional.length || foraLab.length || pendentes.length)) {
-    const nomes = [...foraLab, ...foraFuncional, ...pendentes]
+  if (queixas && (foraFuncional.length || foraLab.length)) {
+    const nomes = [...foraLab, ...foraFuncional]
       .map((item) => item.marcador.nome)
       .join(", ");
     linhas.push(
-      `- Cruzando com as queixas (${queixas}), vale olhar com atenção: ${nomes}. A correlação clínica é da profissional; o sistema só organiza os dados.`,
+      `- As queixas relatadas (${queixas}) conversam com os marcadores alterados — ${nomes} —, pontos a acompanhar na conduta.`,
     );
   }
   linhas.push("");

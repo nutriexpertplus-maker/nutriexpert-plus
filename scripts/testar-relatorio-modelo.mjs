@@ -69,10 +69,10 @@ const paciente = {
   observacoes: null,
   anamnese: {
     queixas_principais: "cansaço fictício",
-    historia_clinica: "",
+    historia_clinica: "história fictícia sigilosa",
     medicamentos_em_uso: "medicamento fictício",
-    suplementos_em_uso: "",
-    alergias: "",
+    suplementos_em_uso: "suplemento fictício sigiloso",
+    alergias: "alergia fictícia sigilosa",
     habitos_sono_intestino: "sono irregular fictício",
     objetivo: "mais energia fictícia",
     ciclos_analises: [
@@ -169,14 +169,17 @@ conferir(
   !/diagnóstico de|doença de/i.test(JSON.stringify(modelo.secoesBase)),
 );
 conferir(
-  "análise integrada cruza queixas e objetivo",
+  "análise integrada só correlaciona queixas com alterados",
   modelo.secoesBase.analise_integrada.includes("cansaço fictício") &&
-    modelo.secoesBase.plano_alimentar.includes("mais energia fictícia"),
+    modelo.secoesBase.analise_integrada.includes("Vitamina D"),
+  modelo.secoesBase.analise_integrada,
 );
 conferir(
-  "pontos médica sem sugerir ajustar prescrição",
-  modelo.secoesBase.pontos_medica.includes("Medicamentos em uso"),
-  modelo.secoesBase.pontos_medica,
+  "sem dump de anamnese no relatório/PDF",
+  !/história fictícia|medicamento fictício|suplemento fictício|alergia fictícia|sono irregular|mais energia|Queixas principais:|História clínica|Medicamentos em uso:|Objetivo:/i.test(
+    JSON.stringify(modelo.secoesBase),
+  ),
+  JSON.stringify(modelo.secoesBase),
 );
 conferir(
   "sugestões limpas, sem texto de sistema",

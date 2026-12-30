@@ -10,14 +10,13 @@ import {
   formatarNumero,
   idadeEmAnos,
   lerResultado,
-  resumoAnamnese,
   rotuloServico,
   type Analise,
   type Paciente,
   type ResultadoAnalise,
 } from "@/lib/fase-b";
-import { buscarMarcador, faixaGovernantePara, type Marcador } from "@/lib/marcadores";
-import { contextoCicloDaAnalise, saudeMulherAnamnese } from "@/lib/ciclo";
+import { buscarMarcador, faixaAnalisePara, type Marcador } from "@/lib/marcadores";
+import { contextoCicloDaAnalise } from "@/lib/ciclo";
 import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
 
 /**
@@ -169,8 +168,9 @@ export function limitesFaixaLimpa(
   marcador: Marcador,
   sexo?: string | null,
 ): { min: number | null; max: number | null; unidade: string } | null {
-  const governante = faixaGovernantePara(marcador, sexo);
-  if (governante) return { min: governante.min, max: governante.max, unidade: governante.unidade };
+  // Integrativa primeiro; sem ela, melhor normal conferida dos livros.
+  const faixaAnalise = faixaAnalisePara(marcador, sexo);
+  if (faixaAnalise) return { min: faixaAnalise.min, max: faixaAnalise.max, unidade: faixaAnalise.unidade };
   if (marcador.faixa_laboratorial) {
     return { ...marcador.faixa_laboratorial };
   }
@@ -234,6 +234,20 @@ export const TERMOS_FORA_DO_PDF = [
   "ryuza",
   "sara health",
   "quartil",
+  // Dump de anamnese nunca vai ao relatório baixado (30/12/2026):
+  // só a correlação queixas × alterados, em frase curta.
+  "queixas principais:",
+  "história clínica",
+  "historia clinica",
+  "medicamentos em uso:",
+  "suplementos em uso:",
+  "alergias:",
+  "hábitos, sono e intestino:",
+  "habitos, sono e intestino:",
+  "objetivo:",
+  "saúde da mulher (anamnese",
+  "anamnese resumida",
+  "anamnese completa",
 ] as const;
 
 /** Remove linhas técnicas de um texto antes de imprimir/baixar. */
@@ -448,22 +462,14 @@ export function gerarRelatorioModelo(params: {
   const totalMarcadoresPeriodo = new Set(resultados.map((r) => r.marcador_id)).size;
   const introResumo =
     analises.length > 1
-      ? `Análise de ${totalMarcadoresPeriodo} marcadores em ${analises.length} coletas, cruzada com a história clínica registrada.`
-      : `Análise de ${totalMarcadoresPeriodo} marcadores desta coleta, cruzada com a história clínica registrada.`;
+      ? `Análise de ${totalMarcadoresPeriodo} marcadores em ${analises.length} coletas, com leitura integrada dos resultados.`
+      : `Análise de ${totalMarcadoresPeriodo} marcadores desta coleta, com leitura integrada dos resultados.`;
   const textoAlertas = alertas.length
     ? [introResumo, "", "Pontos de atenção:", ...alertas.slice(0, 10)].join("\n")
     : `${introResumo}\n\nNenhum marcador fora da faixa nesta coleta.`;
 
-  // ---- Análise integrada cruzando anamnese ----
-  const anamnese = resumoAnamnese(paciente.anamnese);
-  const saudeMulher = saudeMulherAnamnese(paciente.anamnese?.completa);
+  // ---- Análise integrada: só correlação queixas × alterados ----
   const linhasIntegrada: string[] = [];
-  if (anamnese.length) {
-    for (const linha of anamnese) linhasIntegrada.push(`- **${linha.rotulo}:** ${linha.texto}`);
-  }
-  for (const linha of saudeMulher) {
-    linhasIntegrada.push(`- **${linha.rotulo}:** ${linha.texto}`);
-  }
   const tendencias = comparativo.grupos.flatMap((g) => g.linhas);
   const melhoraram = tendencias.filter((l) => l.variacaoTotal?.leitura === "melhorou");
   const pioraram = tendencias.filter((l) => l.variacaoTotal?.leitura === "piorou");
@@ -480,9 +486,9 @@ export function gerarRelatorioModelo(params: {
   }
   const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
   if (queixas && atencao.length) {
+    if (linhasIntegrada.length) linhasIntegrada.push("");
     linhasIntegrada.push(
-      "",
-      `Diante das queixas registradas (${queixas}), os marcadores que mais pedem atenção são: ${atencao.map((i) => i.marcador.nome).join(", ")}.`,
+      `As queixas relatadas (${queixas}) conversam com os marcadores alterados desta coleta — ${atencao.map((i) => i.marcador.nome).join(", ")} —, que são os pontos a acompanhar na conduta.`,
     );
   }
   if (comparativo.razoes.length) {
@@ -506,7 +512,7 @@ export function gerarRelatorioModelo(params: {
     }
   }
   if (!linhasIntegrada.length) {
-    linhasIntegrada.push("História clínica ainda não registrada nesta ficha.");
+    linhasIntegrada.push("Sem marcadores alterados para correlacionar nesta coleta.");
   }
 
   // ---- Pontos para conduta e encaminhamento ----
@@ -515,10 +521,6 @@ export function gerarRelatorioModelo(params: {
     const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
     return `- **${item.marcador.nome}:** ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}) — alinhar conduta com a equipe médica.`;
   });
-  const medicamentos = anamneseCompleta(paciente.anamnese).medicamentos_em_uso.trim();
-  if (medicamentos) {
-    pontosMedica.push(`- **Medicamentos em uso:** ${medicamentos}.`);
-  }
   const textoMedica = pontosMedica.length
     ? pontosMedica.join("\n")
     : "Sem pontos de encaminhamento nesta coleta.";
@@ -540,19 +542,10 @@ export function gerarRelatorioModelo(params: {
     ? [...sugestoes.values()].slice(0, 12).join("\n")
     : "A definir na avaliação.";
 
-  const objetivo = anamneseCompleta(paciente.anamnese).objetivo.trim();
-  const habitos = anamneseCompleta(paciente.anamnese).habitos_sono_intestino.trim();
   const planoMontado = textoPlanoAlimentar(paciente.anamnese?.plano_alimentar);
   const textoPlano = planoMontado
-    ? [
-        habitos ? `Hábitos, sono e intestino: ${habitos}.` : "",
-        planoMontado,
-      ]
-        .filter(Boolean)
-        .join("\n\n")
+    ? planoMontado
     : [
-        objetivo ? `Objetivo: ${objetivo}.` : "",
-        habitos ? `Hábitos, sono e intestino: ${habitos}.` : "",
         "- Café da manhã:",
         "- Almoço:",
         "- Lanche:",

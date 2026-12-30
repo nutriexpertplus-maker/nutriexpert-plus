@@ -42,11 +42,13 @@ export function classificacaoAutomatica(params: {
   }
   switch (params.situacao) {
     case "dentro_funcional":
+    case "dentro_normal":
       return "Adequado";
     case "fora_funcional":
       return "Limítrofe";
     case "fora_laboratorial":
-      return "A confirmar";
+    case "fora_normal":
+      return "Alto";
     case "qualitativo":
       return "A confirmar";
     default:
