@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Save } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FileDown, Pencil, Save, Trash2 } from "lucide-react";
 import BarraLeitura from "@/components/BarraLeitura";
 import RelatorioModelo from "@/components/RelatorioModelo";
 import LinhaCiclo from "@/components/LinhaCiclo";
@@ -24,6 +24,9 @@ import {
 } from "@/lib/fase-b";
 import {
   atualizarAnalise,
+  atualizarResultadoAnalise,
+  excluirResultadoAnalise,
+  salvarEdicaoResultado,
   buscarAnalise,
   buscarConfigDocumento,
   buscarPaciente,
@@ -38,6 +41,23 @@ import {
 import { buscarMarcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
+import {
+  CLASSIFICACOES_RESULTADO,
+  GUIA_RELATORIO,
+  classificacaoAutomatica,
+  validarEdicaoResultado,
+} from "@/lib/relatorio-simples";
+
+const ABAS_RELATORIO = [
+  { id: "relatorio", rotulo: "Relatório" },
+  { id: "marcadores", rotulo: "Marcadores" },
+  { id: "resumo", rotulo: "Resumo" },
+  { id: "plano", rotulo: "Plano Alimentar" },
+  { id: "suplementacao", rotulo: "Suplementação" },
+  { id: "injetaveis", rotulo: "Injetáveis" },
+  { id: "peptideos", rotulo: "Peptídeos" },
+  { id: "detalhes", rotulo: "Detalhes técnicos" },
+] as const;
 
 /**
  * Relatório da análise: resumo cruzando resultados com a anamnese,
@@ -58,8 +78,14 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [aba, setAba] = useState<string>("relatorio");
+  const [edicoes, setEdicoes] = useState<Record<string, { valor: string; unidade: string; referencia: string; classificacao: string }>>({});
+  const [salvandoMarcador, setSalvandoMarcador] = useState<string | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("editar") === "1") setAba("marcadores");
+    if (params.get("pdf") === "1") setAviso("Toque em Baixar PDF aqui em cima para salvar o relatório.");
     let ativo = true;
     (async () => {
       try {
@@ -186,6 +212,84 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
     }
   }
 
+  function edicaoDoItem(item: (typeof itens)[number]) {
+    const salva = paciente?.anamnese?.edicoes_resultados?.[item.resultado.id];
+    return (
+      edicoes[item.resultado.id] ?? {
+        valor:
+          item.resultado.valor !== null
+            ? String(item.resultado.valor).replace(".", ",")
+            : (item.resultado.valor_texto ?? ""),
+        unidade: item.resultado.unidade ?? item.marcador.unidade_padrao,
+        referencia:
+          salva?.referencia_texto ??
+          item.marcador.faixa_governante?.texto_original ??
+          "A confirmar no laudo",
+        classificacao:
+          salva?.classificacao ??
+          classificacaoAutomatica({
+            situacao: item.leitura.situacao,
+            valor: item.resultado.valor,
+            valorTexto: item.resultado.valor_texto,
+          }),
+      }
+    );
+  }
+
+  async function salvarMarcador(item: (typeof itens)[number]) {
+    if (!paciente) return;
+    const edicao = edicaoDoItem(item);
+    const validacao = validarEdicaoResultado({
+      valorTextoDigitado: edicao.valor,
+      unidade: edicao.unidade,
+      referenciaTexto: edicao.referencia,
+      classificacao: edicao.classificacao,
+    });
+    if (validacao.erro) {
+      setErro(validacao.erro);
+      return;
+    }
+    setSalvandoMarcador(item.resultado.id);
+    setErro(null);
+    try {
+      const atualizado = await atualizarResultadoAnalise(item.resultado.id, {
+        valor: validacao.valor,
+        valor_texto: validacao.valorTexto,
+        unidade: edicao.unidade.trim() || null,
+      });
+      const pacienteAtualizado = await salvarEdicaoResultado(paciente.id, item.resultado.id, {
+        referencia_texto: edicao.referencia.trim(),
+        classificacao: edicao.classificacao,
+      });
+      setResultados((atual) =>
+        atual.map((r) => (r.id === atualizado.id ? atualizado : r)),
+      );
+      setResultadosPaciente((atual) =>
+        atual.map((r) => (r.id === atualizado.id ? atualizado : r)),
+      );
+      setPaciente(pacienteAtualizado);
+      setAviso(`${item.marcador.nome} salvo. O relatório já usa o valor novo.`);
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível salvar o marcador.");
+    } finally {
+      setSalvandoMarcador(null);
+    }
+  }
+
+  async function excluirMarcador(item: (typeof itens)[number]) {
+    setSalvandoMarcador(item.resultado.id);
+    try {
+      await excluirResultadoAnalise(item.resultado.id);
+      setResultados((atual) => atual.filter((r) => r.id !== item.resultado.id));
+      setResultadosPaciente((atual) => atual.filter((r) => r.id !== item.resultado.id));
+      setAviso(`${item.marcador.nome} removido do relatório.`);
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível remover o marcador.");
+    } finally {
+      setSalvandoMarcador(null);
+    }
+  }
+
   return (
     <>
       <Link
@@ -211,6 +315,36 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         </span>
       </div>
 
+      <div className="aviso guia-relatorio nao-imprimir" role="note">
+        <p>
+          <strong>Onde fica:</strong> {GUIA_RELATORIO.join(" → ")}. Este relatório fica
+          salvo na ficha da paciente — sair da tela não apaga nada.
+        </p>
+        <span className="card-acoes-botoes">
+          <button type="button" className="botao-primario" onClick={() => setAba("marcadores")}>
+            <Pencil size={16} aria-hidden /> Editar relatório
+          </button>
+          <button type="button" className="botao-secundario" onClick={() => { setAba("relatorio"); window.setTimeout(() => window.print(), 150); }}>
+            <FileDown size={16} aria-hidden /> Baixar PDF
+          </button>
+        </span>
+      </div>
+
+      <div className="abas paciente-abas nao-imprimir" role="tablist" aria-label="Relatório e edição">
+        {ABAS_RELATORIO.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={aba === item.id}
+            className={`aba ${aba === item.id ? "ativa" : ""}`}
+            onClick={() => setAba(item.id)}
+          >
+            {item.rotulo}
+          </button>
+        ))}
+      </div>
+
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">
           <p>{erro}</p>
@@ -222,7 +356,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         </div>
       )}
 
-      <section className="ficha-secao nao-imprimir" aria-labelledby="resumo-analise-titulo">
+      {aba === "detalhes" && (<section className="ficha-secao nao-imprimir" aria-labelledby="resumo-analise-titulo">
         <h3 id="resumo-analise-titulo">Resumo — exame × história clínica</h3>
         <p>
           {itens.length} marcador(es) lançado(s): {contagens.dentro} dentro da faixa
@@ -253,9 +387,9 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
             para o cruzamento com a história clínica aparecer aqui.
           </p>
         )}
-      </section>
+      </section>)}
 
-      {(contextoCiclo ||
+      {aba === "detalhes" && (contextoCiclo ||
         saudeMulher.length > 0 ||
         itens.some((item) => ehHormonioFeminino(item.marcador.id))) && (
         <section className="ficha-secao nao-imprimir" aria-labelledby="ciclo-relatorio-titulo">
@@ -286,7 +420,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         </section>
       )}
 
-      {grupos.map(([grupo, itensDoGrupo]) => (
+      {aba === "detalhes" && grupos.map(([grupo, itensDoGrupo]) => (
         <section className="ficha-secao nao-imprimir" key={grupo} aria-label={`Marcadores de ${grupo}`}>
           <h3>{grupo}</h3>
           {itensDoGrupo.map(({ marcador, resultado, leitura }) => {
@@ -364,7 +498,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         </section>
       ))}
 
-      {(() => {
+      {aba === "detalhes" && (() => {
         const razoes = calcularRazoes(
           resultados,
           (id) => buscarMarcador(id)?.unidade_padrao ?? "",
@@ -381,7 +515,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         ) : null;
       })()}
 
-      <section className="ficha-secao nao-imprimir" aria-labelledby="texto-relatorio-titulo">
+      {aba === "resumo" && (<section className="ficha-secao nao-imprimir" aria-labelledby="texto-relatorio-titulo">
         <h3 id="texto-relatorio-titulo">Texto complementar da análise (editável por você)</h3>
         <p className="form-dica">
           O texto nasce organizado a partir dos resultados e da anamnese. Edite com a sua
@@ -420,7 +554,58 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
             </button>
           </span>
         </div>
-      </section>
+      </section>)}
+
+      {aba === "marcadores" && (
+        <section className="ficha-secao nao-imprimir" aria-labelledby="editar-marcadores-titulo">
+          <h3 id="editar-marcadores-titulo">Marcadores do relatório</h3>
+          <p className="descricao">
+            Corrija valor, unidade, referência e classificação. Toque em Salvar em cada
+            linha alterada — o relatório e a tabela evolutiva passam a usar o valor novo.
+          </p>
+          <div className="paciente-tabela-wrap">
+            <table className="paciente-tabela relatorio-editar-tabela">
+              <thead>
+                <tr><th>Indicador</th><th>Valor</th><th>Unidade</th><th>Referência</th><th>Classificação</th><th>Ações</th></tr>
+              </thead>
+              <tbody>
+                {itens.map((item) => {
+                  const edicao = edicaoDoItem(item);
+                  const mudar = (campo: string, valor: string) =>
+                    setEdicoes((atual) => ({
+                      ...atual,
+                      [item.resultado.id]: { ...edicao, [campo]: valor },
+                    }));
+                  return (
+                    <tr key={item.resultado.id}>
+                      <td><strong>{item.marcador.nome}</strong></td>
+                      <td><input aria-label={`Valor de ${item.marcador.nome}`} value={edicao.valor} onChange={(e) => mudar("valor", e.target.value)} /></td>
+                      <td><input aria-label={`Unidade de ${item.marcador.nome}`} value={edicao.unidade} onChange={(e) => mudar("unidade", e.target.value)} /></td>
+                      <td><input aria-label={`Referência de ${item.marcador.nome}`} value={edicao.referencia} onChange={(e) => mudar("referencia", e.target.value)} /></td>
+                      <td>
+                        <select aria-label={`Classificação de ${item.marcador.nome}`} value={edicao.classificacao} onChange={(e) => mudar("classificacao", e.target.value)}>
+                          {CLASSIFICACOES_RESULTADO.map((c) => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                      </td>
+                      <td>
+                        <span className="card-acoes-botoes">
+                          <button type="button" className="botao-primario" disabled={salvandoMarcador === item.resultado.id} onClick={() => void salvarMarcador(item)}>
+                            <Save size={15} aria-hidden /> Salvar
+                          </button>
+                          <button type="button" className="botao-icone botao-icone-perigo" aria-label={`Remover ${item.marcador.nome}`} disabled={salvandoMarcador === item.resultado.id} onClick={() => void excluirMarcador(item)}>
+                            <Trash2 size={16} aria-hidden />
+                          </button>
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {itens.length === 0 && <p>Nenhum marcador lançado nesta análise ainda.</p>}
+        </section>
+      )}
 
       {paciente && (
         <RelatorioModelo
@@ -431,6 +616,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           config={configDocumento}
           aoSalvarConfig={setConfigDocumento}
           aoSalvarPaciente={setPaciente}
+          abaEdicao={aba}
         />
       )}
     </>

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Pencil, Plus, Trash2, UserRound } from "lucide-react";
+import { FileText, Pencil, Plus, Trash2, UserRound } from "lucide-react";
 import FormularioPaciente from "@/components/FormularioPaciente";
 import {
   formatarData,
@@ -10,7 +10,9 @@ import {
   resumoAnamnese,
   type Paciente,
 } from "@/lib/fase-b";
-import { excluirPaciente, listarPacientes } from "@/lib/fase-b-dados";
+import { excluirPaciente, listarAnalises, listarPacientes } from "@/lib/fase-b-dados";
+import { relatorioRecentePorPaciente } from "@/lib/relatorio-simples";
+import type { Analise } from "@/lib/fase-b";
 import { normalizar } from "@/lib/texto";
 
 /**
@@ -20,6 +22,7 @@ import { normalizar } from "@/lib/texto";
  */
 export default function Pacientes() {
   const [pacientes, setPacientes] = useState<Paciente[] | null>(null);
+  const [analises, setAnalises] = useState<Analise[]>([]);
   const [erro, setErro] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
   const [filtroSexo, setFiltroSexo] = useState("");
@@ -31,7 +34,12 @@ export default function Pacientes() {
   async function carregar() {
     setErro(null);
     try {
-      setPacientes(await listarPacientes());
+      const [lista, listaAnalises] = await Promise.all([
+        listarPacientes(),
+        listarAnalises().catch(() => [] as Analise[]),
+      ]);
+      setPacientes(lista);
+      setAnalises(listaAnalises);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível carregar os pacientes.");
       setPacientes([]);
@@ -60,6 +68,7 @@ export default function Pacientes() {
       return true;
     });
   }, [pacientes, busca, filtroSexo, filtroAnamnese]);
+  const recentes = relatorioRecentePorPaciente(analises);
   const comAnamnese = (pacientes ?? []).filter(
     (paciente) => resumoAnamnese(paciente.anamnese).length > 0,
   ).length;
@@ -95,6 +104,14 @@ export default function Pacientes() {
         >
           <Plus size={17} aria-hidden /> Novo paciente
         </button>
+      </div>
+
+      <div className="aviso guia-relatorio" role="note">
+        <p>
+          <strong>Procurando um relatório?</strong> Busque a paciente abaixo e toque em{" "}
+          <strong>Abrir relatório</strong> no cartão dela. Caminho completo: Pacientes →
+          nome da paciente → aba Exames e Relatórios → Abrir relatório.
+        </p>
       </div>
 
       <div className="filtros">
@@ -186,8 +203,39 @@ export default function Pacientes() {
                       <strong>{anamnese[0].rotulo}:</strong> {anamnese[0].texto}
                     </p>
                   )}
+                  {recentes.get(paciente.id) && (
+                    <p className="card-texto">
+                      <strong>Relatório mais recente:</strong>{" "}
+                      {formatarData(
+                        recentes.get(paciente.id)!.data_coleta ??
+                          recentes.get(paciente.id)!.created_at,
+                      )}{" "}
+                      ·{" "}
+                      {recentes.get(paciente.id)!.status === "concluido"
+                        ? "Concluído"
+                        : "Rascunho"}
+                    </p>
+                  )}
                   <div className="card-acoes">
                     <span className="card-acoes-botoes">
+                      {recentes.get(paciente.id) ? (
+                        <>
+                          <Link
+                            className="botao-primario"
+                            href={`/analises/${recentes.get(paciente.id)!.id}`}
+                          >
+                            <FileText size={16} aria-hidden /> Abrir relatório
+                          </Link>
+                          <Link
+                            className="link-acao"
+                            href={`/analises/${recentes.get(paciente.id)!.id}?editar=1`}
+                          >
+                            Editar
+                          </Link>
+                        </>
+                      ) : (
+                        <span className="composicao-nota">Sem relatório ainda</span>
+                      )}
                       <Link className="link-acao" href={`/pacientes/${paciente.id}`}>
                         Abrir ficha
                       </Link>

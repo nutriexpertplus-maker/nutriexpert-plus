@@ -403,3 +403,58 @@ export async function salvarRascunhoNovaAnalise(
     .eq("id", pacienteId);
   if (error) throw new Error(error.message);
 }
+
+/** Edita valor/unidade de um marcador já lançado no relatório. */
+export async function atualizarResultadoAnalise(
+  resultadoId: string,
+  dados: { valor: number | null; valor_texto: string | null; unidade: string | null },
+): Promise<ResultadoAnalise> {
+  const { supabase } = await usuarioAtual();
+  const { data, error } = await supabase
+    .from("analise_resultados")
+    .update(dados)
+    .eq("id", resultadoId)
+    .select(COLUNAS_RESULTADO)
+    .single();
+  if (error) throw new Error(error.message);
+  return data as ResultadoAnalise;
+}
+
+export async function excluirResultadoAnalise(resultadoId: string): Promise<void> {
+  const { supabase } = await usuarioAtual();
+  const { error } = await supabase
+    .from("analise_resultados")
+    .delete()
+    .eq("id", resultadoId);
+  if (error) throw new Error(error.message);
+}
+
+/**
+ * Referência/classificação editadas à mão ficam em
+ * pacientes.anamnese.edicoes_resultados (jsonb existente, sem SQL
+ * novo), relendo antes para não apagar anamnese nem relatório salvo.
+ */
+export async function salvarEdicaoResultado(
+  pacienteId: string,
+  resultadoId: string,
+  edicao: { referencia_texto?: string; classificacao?: string },
+): Promise<Paciente> {
+  const atual = await buscarPaciente(pacienteId);
+  if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+  const { supabase } = await usuarioAtual();
+  const anamnese = {
+    ...(atual.anamnese ?? {}),
+    edicoes_resultados: {
+      ...(atual.anamnese?.edicoes_resultados ?? {}),
+      [resultadoId]: edicao,
+    },
+  };
+  const { data, error } = await supabase
+    .from("pacientes")
+    .update({ anamnese, updated_at: new Date().toISOString() })
+    .eq("id", pacienteId)
+    .select(COLUNAS_PACIENTE)
+    .single();
+  if (error) throw new Error(error.message);
+  return data as Paciente;
+}

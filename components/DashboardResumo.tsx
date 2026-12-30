@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck2, Clock3, FileSearch, Users } from "lucide-react";
+import { CalendarCheck2, Clock3, FileSearch, FileText, Users } from "lucide-react";
 import {
   formatarData,
   rotuloServico,
@@ -110,7 +110,7 @@ export default function DashboardResumo() {
         </section>
 
         <section className="painel">
-          <h2>Histórico de Análises</h2>
+          <h2>Relatórios recentes</h2>
           {pacientes === null ? (
             <p>Carregando histórico...</p>
           ) : analises.length === 0 ? (
@@ -130,8 +130,16 @@ export default function DashboardResumo() {
                     <span className="composicao-nota">
                       {" "}
                       · {analise.servicos.map(rotuloServico).join("; ") || "Análise"} ·{" "}
-                      {analise.status === "concluido" ? "Concluída" : "Rascunho"}
+                      {analise.status === "concluido" ? "Concluído" : "Rascunho"}
                     </span>
+                  </span>
+                  <span className="card-acoes-botoes">
+                    <Link className="botao-primario" href={`/analises/${analise.id}`}>
+                      <FileText size={15} aria-hidden /> Abrir relatório
+                    </Link>
+                    <Link className="link-acao" href={`/analises/${analise.id}?editar=1`}>
+                      Editar
+                    </Link>
                   </span>
                 </li>
               ))}

@@ -7,6 +7,7 @@ import { formatarData, type Analise, type Paciente, type ResultadoAnalise } from
 import {
   gerarRelatorioModelo,
   mesclarRegeneracao,
+  preencherSecoesRelatorio,
   montarMensagemCompartilhamento,
   secoesEditadasManualmente,
   SECOES_RELATORIO_MODELO,
@@ -25,6 +26,8 @@ type Props = {
   config: ConfigDocumento;
   aoSalvarConfig: (config: ConfigDocumento) => void;
   aoSalvarPaciente: (paciente: Paciente) => void;
+  /** relatorio = só leitura simples; demais = aba de edição aberta. */
+  abaEdicao?: string;
 };
 
 function paragrafos(texto: string) {
@@ -70,18 +73,28 @@ export default function RelatorioModelo(props: Props) {
   );
 
   const [secoes, setSecoes] = useState<SecoesRelatorioModelo>(
-    salvoInicial?.secoes ?? gerado.secoesBase,
+    preencherSecoesRelatorio(salvoInicial?.secoes, gerado.secoesBase),
   );
   const [base, setBase] = useState<SecoesRelatorioModelo>(
-    salvoInicial?.secoes_base ?? gerado.secoesBase,
+    preencherSecoesRelatorio(salvoInicial?.secoes_base, gerado.secoesBase),
   );
   const [versao, setVersao] = useState(salvoInicial?.versao ?? 0);
   const [emissoes, setEmissoes] = useState(salvoInicial?.emissoes ?? []);
   const [salvando, setSalvando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const [confirmandoDoZero, setConfirmandoDoZero] = useState(false);
 
   const editadas = secoesEditadasManualmente({ secoes, secoes_base: base });
+  const aba = props.abaEdicao ?? "resumo";
+  const secoesDaAba: Record<string, string[]> = {
+    resumo: ["alertas", "analise_integrada", "pontos_medica", "reavaliacao"],
+    plano: ["plano_alimentar"],
+    suplementacao: ["sugestoes_suplementacao"],
+    injetaveis: ["injetaveis"],
+    peptideos: ["peptideos"],
+  };
+  const mostrarEditor = aba !== "relatorio" && aba !== "marcadores" && aba !== "detalhes";
   const coletas = gerado.comparativo.coletas;
 
   function montarSalvo(
@@ -106,7 +119,7 @@ export default function RelatorioModelo(props: Props) {
     novasSecoes = secoes,
     novaBase = base,
     novasEmissoes = emissoes,
-    mensagem = "Relatório modelo salvo no seu Supabase.",
+    mensagem = "Alterações salvas no seu Supabase.",
   ) {
     setSalvando(true);
     setErro(null);
@@ -147,14 +160,14 @@ export default function RelatorioModelo(props: Props) {
   }
 
   function regenerarDoZero() {
-    if (
-      editadas.length &&
-      !window.confirm(
-        "Regenerar do zero apaga suas edições manuais nas seções do relatório modelo. Continuar?",
-      )
-    ) {
+    if (editadas.length && !confirmandoDoZero) {
+      setConfirmandoDoZero(true);
+      setAviso(
+        "Regenerar do zero apaga suas edições manuais. Toque de novo em Regenerar do zero para confirmar, ou em Regenerar preservando edições para manter.",
+      );
       return;
     }
+    setConfirmandoDoZero(false);
     setSecoes(gerado.secoesBase);
     setBase(gerado.secoesBase);
     setAviso("Texto regenerado do zero pelas regras. Salve para gravar.");
@@ -185,8 +198,9 @@ export default function RelatorioModelo(props: Props) {
 
   return (
     <>
+      {mostrarEditor && (
       <section className="ficha-secao nao-imprimir" aria-labelledby="relatorio-modelo-titulo">
-        <h3 id="relatorio-modelo-titulo">Relatório modelo editável</h3>
+        <h3 id="relatorio-modelo-titulo">Editar relatório</h3>
         <p className="descricao">
           Formato dos seus relatórios de exemplo, gerado por regras sobre os números já
           confirmados: alertas com critério visível, tabela evolutiva por sistema, análise
@@ -217,7 +231,9 @@ export default function RelatorioModelo(props: Props) {
           </div>
         )}
 
-        {SECOES_RELATORIO_MODELO.map((secao) => (
+        {SECOES_RELATORIO_MODELO.filter((secao) =>
+          (secoesDaAba[aba] ?? []).includes(secao.id),
+        ).map((secao) => (
           <label className="filtro relatorio-modelo-secao" key={secao.id}>
             <span>
               {secao.titulo}
@@ -250,7 +266,7 @@ export default function RelatorioModelo(props: Props) {
               <RefreshCw size={16} aria-hidden /> Regenerar preservando edições
             </button>
             <button type="button" className="botao-secundario" onClick={regenerarDoZero}>
-              Regenerar do zero
+              {confirmandoDoZero ? "Confirmar: regenerar do zero" : "Regenerar do zero"}
             </button>
             <button
               type="button"
@@ -258,7 +274,7 @@ export default function RelatorioModelo(props: Props) {
               disabled={salvando}
               onClick={() => void salvar()}
             >
-              <Save size={16} aria-hidden /> {salvando ? "Salvando..." : "Salvar relatório modelo"}
+              <Save size={16} aria-hidden /> {salvando ? "Salvando..." : "Salvar alterações"}
             </button>
             <button
               type="button"
@@ -299,9 +315,10 @@ export default function RelatorioModelo(props: Props) {
           </p>
         )}
       </section>
+      )}
 
-      {/* Prévia que vira o PDF na impressão, layout verde próprio. */}
-      <article className="relatorio-impressao" aria-label="Prévia imprimível do relatório modelo">
+      {/* Relatório simples na tela e no PDF, layout verde próprio. */}
+      <article className={`relatorio-impressao ${aba !== "relatorio" ? "relatorio-so-impressao" : ""}`} aria-label="Prévia imprimível do relatório modelo">
         <header className="relatorio-impressao-cabecalho">
           <div>
             <strong>{props.config.cabecalho_nome}</strong>
@@ -324,12 +341,12 @@ export default function RelatorioModelo(props: Props) {
         </section>
 
         <section>
-          <h3>1. Resumo clínico e principais alertas</h3>
+          <h3>1. Resumo e principais alertas</h3>
           {paragrafos(secoes.alertas)}
         </section>
 
         <section>
-          <h3>2. Evolução laboratorial comparativa por sistema</h3>
+          <h3>2. Evolução dos exames por sistema</h3>
           <p className="relatorio-impressao-nota">
             Números vindos dos lançamentos confirmados; coleta sem o marcador aparece “—”.
             Referência impressa está rotulada “a confirmar”; faixa funcional só onde foi

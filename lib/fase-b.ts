@@ -54,6 +54,11 @@ export type Anamnese = {
   plano_alimentar?: PlanoAlimentarSalvo;
   /** Rascunho da Nova Análise em andamento, para continuar depois. */
   rascunho_nova_analise?: RascunhoNovaAnalise;
+  /** Referência/classificação editadas à mão no relatório, por resultado. */
+  edicoes_resultados?: Record<
+    string,
+    { referencia_texto?: string; classificacao?: string }
+  >;
 };
 
 export const ANAMNESE_VAZIA: Anamnese = {
@@ -78,6 +83,7 @@ export type ChaveAnamneseResumida = Exclude<
   | "relatorios_modelo"
   | "plano_alimentar"
   | "rascunho_nova_analise"
+  | "edicoes_resultados"
 >;
 
 export const CAMPOS_ANAMNESE: { chave: ChaveAnamneseResumida; rotulo: string; dica: string }[] = [
@@ -252,6 +258,9 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
         : {}),
       ...(dados.anamnese.rascunho_nova_analise
         ? { rascunho_nova_analise: dados.anamnese.rascunho_nova_analise }
+        : {}),
+      ...(dados.anamnese.edicoes_resultados
+        ? { edicoes_resultados: dados.anamnese.edicoes_resultados }
         : {}),
     } as Anamnese,
   };

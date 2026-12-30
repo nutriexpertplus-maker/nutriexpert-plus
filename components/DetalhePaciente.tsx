@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
+  FileDown,
+  FileText,
   Apple,
   ArrowLeft,
   ClipboardList,
@@ -49,7 +51,7 @@ import { contextoCicloDaAnalise, resumoContextoCiclo } from "@/lib/ciclo";
 
 const ABAS = [
   { id: "geral", rotulo: "Visão geral", Icone: LayoutDashboard },
-  { id: "exames", rotulo: "Exames", Icone: FileSearch },
+  { id: "exames", rotulo: "Exames e Relatórios", Icone: FileSearch },
   { id: "anamnese", rotulo: "Anamnese", Icone: ClipboardList },
   { id: "prontuario", rotulo: "Prontuário", Icone: Activity },
   { id: "prescricoes", rotulo: "Prescrições", Icone: Pill },
@@ -171,10 +173,23 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
           <button type="button" className="botao-secundario" onClick={() => setAba("anamnese")}>
             <Send size={16} aria-hidden /> Enviar anamnese
           </button>
-          <Link className="botao-primario" href={`/nova-analise?paciente=${paciente.id}`}>
+          {analises[0] && (
+            <Link className="botao-primario" href={`/analises/${analises[0].id}`}>
+              <FileText size={17} aria-hidden /> Abrir relatório
+            </Link>
+          )}
+          <Link className="botao-secundario" href={`/nova-analise?paciente=${paciente.id}`}>
             <Plus size={17} aria-hidden /> Nova Análise
           </Link>
         </span>
+      </div>
+
+      <div className="aviso guia-relatorio" role="note">
+        <p>
+          <strong>Relatórios ficam aqui:</strong> aba <strong>Exames e Relatórios</strong>{" "}
+          → <strong>Abrir relatório</strong>. Para corrigir marcador ou texto, use{" "}
+          <strong>Editar</strong> na mesma linha.
+        </p>
       </div>
 
       {erro && (
@@ -249,7 +264,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
             <div className="paciente-tabela-wrap">
               <table className="paciente-tabela">
                 <thead>
-                  <tr><th>Tipo de exame</th><th>Data</th><th>Status</th><th>Ações</th></tr>
+                  <tr><th>Relatório / exame</th><th>Data</th><th>Status</th><th>Ações</th></tr>
                 </thead>
                 <tbody>
                   {analises.map((analise) => (
@@ -287,8 +302,14 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                       </td>
                       <td>
                         <span className="card-acoes-botoes">
-                          <Link className="botao-secundario" href={`/analises/${analise.id}`}>
-                            Ver resultado
+                          <Link className="botao-primario" href={`/analises/${analise.id}`}>
+                            <FileText size={15} aria-hidden /> Abrir relatório
+                          </Link>
+                          <Link className="botao-secundario" href={`/analises/${analise.id}?editar=1`}>
+                            <Pencil size={15} aria-hidden /> Editar
+                          </Link>
+                          <Link className="botao-secundario" href={`/analises/${analise.id}?pdf=1`}>
+                            <FileDown size={15} aria-hidden /> Baixar PDF
                           </Link>
                           <button
                             type="button"

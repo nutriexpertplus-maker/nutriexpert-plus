@@ -878,3 +878,12 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .laudo-fila-erro { display: block; color: var(--erro-texto); margin-top: .25rem; }
 .coleta-secao { margin-bottom: 1rem; }
 .coleta-secao h4 { color: var(--verde-escuro); margin: 1rem 0 .5rem; }
+
+/* Relatório simples: guia, edição em abas e tabela de marcadores */
+.guia-relatorio { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.guia-relatorio p { margin: 0; flex: 1 1 320px; }
+.relatorio-editar-tabela { min-width: 860px; }
+.relatorio-editar-tabela input, .relatorio-editar-tabela select { width: 100%; min-width: 90px; padding: .5rem .6rem; border: 1px solid var(--borda); border-radius: 10px; font: inherit; background: #fff; }
+@media screen {
+  .relatorio-so-impressao { display: none; }
+}

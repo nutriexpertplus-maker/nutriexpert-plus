@@ -67,7 +67,9 @@ export const SECOES_RELATORIO_MODELO = [
   { id: "alertas", titulo: "Resumo clínico e principais alertas" },
   { id: "analise_integrada", titulo: "Análise integrada: exames e anamnese" },
   { id: "pontos_medica", titulo: "Pontos prioritários para conduta e encaminhamento" },
-  { id: "sugestoes_suplementacao", titulo: "Sugestões de suplementação para sua avaliação" },
+  { id: "sugestoes_suplementacao", titulo: "Suplementação oral para sua avaliação" },
+  { id: "injetaveis", titulo: "Injetáveis para sua avaliação" },
+  { id: "peptideos", titulo: "Peptídeos para sua avaliação" },
   { id: "plano_alimentar", titulo: "Plano alimentar" },
   { id: "reavaliacao", titulo: "Reavaliação" },
 ] as const;
@@ -423,11 +425,27 @@ export function gerarRelatorioModelo(params: {
       analise_integrada: linhasIntegrada.join("\n"),
       pontos_medica: textoMedica,
       sugestoes_suplementacao: textoSugestoes,
+      injetaveis:
+        "Escreva aqui os injetáveis que você decidir avaliar, com objetivo e cuidados. O sistema não gera protocolo nem dose automaticamente.",
+      peptideos:
+        "Escreva aqui os peptídeos que você decidir avaliar, com objetivo e cuidados. O sistema não gera protocolo nem dose automaticamente.",
       plano_alimentar: textoPlano,
       reavaliacao:
         "Defina aqui o prazo de reavaliação laboratorial e quais marcadores repetir. O sistema não fixa prazo automaticamente.",
     },
   };
+}
+
+/** Completa relatório salvo antigo com seções novas, sem apagar texto. */
+export function preencherSecoesRelatorio(
+  secoes: Partial<SecoesRelatorioModelo> | null | undefined,
+  base: SecoesRelatorioModelo,
+): SecoesRelatorioModelo {
+  const completas = { ...base };
+  for (const { id } of SECOES_RELATORIO_MODELO) {
+    if (typeof secoes?.[id] === "string") completas[id] = secoes[id] as string;
+  }
+  return completas;
 }
 
 /** Seções que ela editou em relação à base gerada. */

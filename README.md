@@ -229,6 +229,16 @@ Tudo nas contas da proprietária do sistema.
   Configurações, guardados por usuária na própria conta Supabase.
   Sem diagnóstico, sem meta sem fonte, sem prescrição automática.
   Registro em `docs/relatorio-modelo-editavel.md`.
+- **Relatório simples e fácil de encontrar** (30/12/2026): guia
+  clique a clique, botão **Abrir relatório** no cartão em Pacientes,
+  no topo da ficha, na aba **Exames e Relatórios** (Abrir/Editar/
+  Baixar PDF) e em **Relatórios recentes** no Dashboard. Primeira
+  tela é o relatório direto; edição em abas Marcadores | Resumo |
+  Plano Alimentar | Suplementação | Injetáveis | Peptídeos, marcador
+  editável (valor/unidade/referência/classificação) e detalhes
+  técnicos em segundo plano. Registro em
+  `docs/relatorio-simples-facil.md`; testes em
+  `scripts/testar-relatorio-simples.mjs`.
 - **Plano alimentar a partir dos usuais** (aprovado em 23/12/2026):
   anamnese alimentar (refeições usuais, alimentos frequentes, gostos,
   aversões, alergias/intolerâncias, orçamento, quem cozinha, onde
