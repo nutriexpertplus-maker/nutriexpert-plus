@@ -18,7 +18,7 @@ const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
  * Conferência → Relatório), cruzando exame com anamnese.
  */
 export default function NovaAnalise() {
-  const [selecionados, setSelecionados] = useState<string[]>(["exame"]);
+  const [selecionados, setSelecionados] = useState<string[]>([]);
   function alternar(id: string) {
     setSelecionados((atual) =>
       atual.includes(id) ? atual.filter((s) => s !== id) : [...atual, id],
@@ -30,7 +30,7 @@ export default function NovaAnalise() {
         <div>
           <h2 id="nova-analise-titulo">Nova Análise / Protocolo</h2>
           <p>
-            Selecione o que deseja gerar ou analisar. A análise cruza o exame com a
+            Selecione o que deseja gerar ou analisar — pode marcar mais de um. A análise cruza o exame com a
             anamnese e a história clínica da pessoa.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function NovaAnalise() {
       <div className="painel-rodape">
         <span>
           {selecionados.length === 0
-            ? "Selecione ao menos um serviço para continuar."
+            ? "Marque ao menos um serviço (pode ser mais de um) para continuar."
             : `Tipo de envio: ${selecionados.map(rotuloServico).join("; ")}`}
         </span>
         {selecionados.length === 0 ? (

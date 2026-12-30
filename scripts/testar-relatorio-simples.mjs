@@ -67,5 +67,33 @@ for (const aba of ["Marcadores", "Resumo", "Plano Alimentar", "Suplementação",
 ok(relatorio.includes("Salvar") && relatorio.includes("CLASSIFICACOES_RESULTADO"), "marcador editável com classificação");
 ok(!readFileSync(`${raiz}components/RelatorioModelo.tsx`, "utf8").includes("window.confirm"), "sem confirmação nativa");
 
+
+// Serviços da Nova Análise: sempre visíveis e seções por serviço.
+const faseB = require(`${destino}/lib/fase-b.js`);
+ok(faseB.SERVICOS_ANALISE.length === 4, "quatro serviços");
+ok(
+  faseB.SERVICOS_ANALISE.map((s) => s.titulo).join("|") ===
+    "Análise de Exame Laboratorial|Plano Alimentar + Suplementação Oral|Suplementação Injetável|Peptídeos",
+  "títulos dos serviços como no print",
+);
+ok(faseB.normalizarServicos(["peptideos", "exame", "exame", "x"]).join(",") === "exame,peptideos", "serviços normalizados sem repetir");
+ok(modelo.secoesDoRelatorio(["exame"]).join(",") === "alertas,analise_integrada,pontos_medica,reavaliacao", "só exame: seções do exame");
+ok(modelo.secoesDoRelatorio(["plano", "injetavel", "peptideos"]).join(",") === "sugestoes_suplementacao,injetaveis,peptideos,plano_alimentar", "plano+injetável+peptídeos: seções deles");
+ok(modelo.secoesDoRelatorio([]).length === modelo.SECOES_RELATORIO_MODELO.length, "análise antiga sem serviço mantém tudo");
+
+const fluxo = readFileSync(`${raiz}components/FluxoNovaAnalise.tsx`, "utf8");
+ok(fluxo.includes("useState<Etapa>(1)"), "Nova Análise sempre começa nos Serviços");
+ok(!fluxo.includes("pacienteInicialId ? 2 : 1"), "vindo da ficha não pula os Serviços");
+ok(fluxo.includes("Voltar e trocar os serviços"), "trocar serviços de qualquer etapa");
+ok(fluxo.includes("Antes de gerar: marque ao menos um serviço"), "sem serviço pergunta antes de gerar");
+const pagina = readFileSync(`${raiz}app/nova-analise/page.tsx`, "utf8");
+ok(!pagina.includes('["exame"]'), "sem serviço pré-marcado escondido");
+const dash = readFileSync(`${raiz}app/dashboard/page.tsx`, "utf8");
+ok(
+  dash.indexOf('parte="contadores"') < dash.indexOf("<NovaAnalise") &&
+    dash.indexOf("<NovaAnalise") < dash.indexOf('parte="listas"'),
+  "Dashboard: contadores, Nova Análise em destaque, relatórios recentes",
+);
+
 if (falhas) { console.error(`${falhas} falha(s)`); process.exit(1); }
 console.log("Todos os testes do relatório simples passaram.");

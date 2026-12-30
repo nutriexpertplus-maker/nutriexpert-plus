@@ -75,6 +75,29 @@ export const SECOES_RELATORIO_MODELO = [
 ] as const;
 
 export type SecaoRelatorioModelo = (typeof SECOES_RELATORIO_MODELO)[number]["id"];
+
+/** Seções que cada serviço escolhido coloca no relatório. */
+export const SECOES_POR_SERVICO: Record<string, SecaoRelatorioModelo[]> = {
+  exame: ["alertas", "analise_integrada", "pontos_medica", "reavaliacao"],
+  plano: ["sugestoes_suplementacao", "plano_alimentar"],
+  injetavel: ["injetaveis"],
+  peptideos: ["peptideos"],
+};
+
+/**
+ * Seções do relatório conforme os serviços marcados, na ordem do
+ * modelo. Análise antiga sem serviço marcado mantém todas, para
+ * nenhum texto já salvo sumir.
+ */
+export function secoesDoRelatorio(
+  servicos: readonly string[] | null | undefined,
+): SecaoRelatorioModelo[] {
+  const escolhidos = (servicos ?? []).filter((id) => id in SECOES_POR_SERVICO);
+  if (escolhidos.length === 0)
+    return SECOES_RELATORIO_MODELO.map((s) => s.id);
+  const incluidas = new Set(escolhidos.flatMap((id) => SECOES_POR_SERVICO[id]));
+  return SECOES_RELATORIO_MODELO.map((s) => s.id).filter((id) => incluidas.has(id));
+}
 export type SecoesRelatorioModelo = Record<SecaoRelatorioModelo, string>;
 
 export type EmissaoRelatorioModelo = {

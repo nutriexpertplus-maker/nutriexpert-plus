@@ -331,7 +331,15 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       </div>
 
       <div className="abas paciente-abas nao-imprimir" role="tablist" aria-label="Relatório e edição">
-        {ABAS_RELATORIO.map((item) => (
+        {ABAS_RELATORIO.filter(
+          (item) =>
+            analise.servicos.length === 0 ||
+            (item.id !== "plano" && item.id !== "suplementacao" && item.id !== "injetaveis" && item.id !== "peptideos") ||
+            (item.id === "plano" && analise.servicos.includes("plano")) ||
+            (item.id === "suplementacao" && analise.servicos.includes("plano")) ||
+            (item.id === "injetaveis" && analise.servicos.includes("injetavel")) ||
+            (item.id === "peptideos" && analise.servicos.includes("peptideos")),
+        ).map((item) => (
           <button
             key={item.id}
             type="button"

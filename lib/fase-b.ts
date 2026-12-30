@@ -156,7 +156,7 @@ export const SERVICOS_ANALISE = [
   {
     id: "exame",
     titulo: "Análise de Exame Laboratorial",
-    texto: "Lançar os resultados e ler com olhar funcional, cruzando com a anamnese.",
+    texto: "Envie um exame em PDF ou foto e leia com olhar funcional, cruzando com a anamnese.",
   },
   {
     id: "plano",
@@ -166,17 +166,23 @@ export const SERVICOS_ANALISE = [
   {
     id: "injetavel",
     titulo: "Suplementação Injetável",
-    texto: "Protocolos injetáveis organizados por paciente.",
+    texto: "Protocolo de suplementação injetável personalizado.",
   },
   {
     id: "peptideos",
     titulo: "Peptídeos",
-    texto: "Protocolos com peptídeos e monitoramento.",
+    texto: "Protocolos com peptídeos personalizados e monitoramento.",
   },
 ] as const;
 
 export function rotuloServico(id: string): string {
   return SERVICOS_ANALISE.find((s) => s.id === id)?.titulo ?? id;
+}
+
+/** Só serviços conhecidos, sem repetir, na ordem dos cartões. */
+export function normalizarServicos(ids: readonly string[] | null | undefined): string[] {
+  const pedidos = new Set(ids ?? []);
+  return SERVICOS_ANALISE.map((s) => s.id).filter((id) => pedidos.has(id));
 }
 
 export function anamneseCompleta(anamnese: Partial<Anamnese> | null | undefined): Anamnese {

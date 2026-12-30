@@ -15,9 +15,11 @@ export default function DashboardPage() {
         funcional, cruzando resultado e história clínica.
       </p>
 
-      <DashboardResumo />
+      <DashboardResumo parte="contadores" />
 
       <NovaAnalise />
+
+      <DashboardResumo parte="listas" />
 
       <section className="painel">
         <h2>

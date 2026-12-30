@@ -10,6 +10,7 @@ import {
   preencherSecoesRelatorio,
   limparTextoParaPdf,
   montarMensagemCompartilhamento,
+  secoesDoRelatorio,
   secoesEditadasManualmente,
   SECOES_RELATORIO_MODELO,
   type ConfigDocumento,
@@ -118,6 +119,10 @@ export default function RelatorioModelo(props: Props) {
     peptideos: ["peptideos"],
   };
   const mostrarEditor = aba !== "relatorio" && aba !== "marcadores" && aba !== "detalhes";
+  // Só as seções dos serviços marcados entram no relatório/PDF.
+  const secoesIncluidas = secoesDoRelatorio(props.analise.servicos);
+  const mostrarExame =
+    props.analise.servicos.length === 0 || props.analise.servicos.includes("exame");
   const coletas = gerado.comparativo.coletas;
 
   function montarSalvo(
@@ -252,8 +257,10 @@ export default function RelatorioModelo(props: Props) {
           </div>
         )}
 
-        {SECOES_RELATORIO_MODELO.filter((secao) =>
-          (secoesDaAba[aba] ?? []).includes(secao.id),
+        {SECOES_RELATORIO_MODELO.filter(
+          (secao) =>
+            (secoesDaAba[aba] ?? []).includes(secao.id) &&
+            secoesIncluidas.includes(secao.id),
         ).map((secao) => (
           <label className="filtro relatorio-modelo-secao" key={secao.id}>
             <span>
@@ -359,11 +366,14 @@ export default function RelatorioModelo(props: Props) {
           </p>
         </header>
 
+        {mostrarExame && (
         <section className="relatorio-secao">
           <h3>1. Resumo clínico e principais alertas</h3>
           <div className="relatorio-alertas">{paragrafos(secoes.alertas)}</div>
         </section>
+        )}
 
+        {mostrarExame && (
         <section className="relatorio-secao">
           <h3>2. Evolução laboratorial comparativa</h3>
           <div className="relatorio-tabela-wrap">
@@ -420,11 +430,14 @@ export default function RelatorioModelo(props: Props) {
             </p>
           )}
         </section>
+        )}
 
-        {SECOES_RELATORIO_MODELO.filter((secao) => secao.id !== "alertas").map((secao, indice) => (
+        {SECOES_RELATORIO_MODELO.filter(
+          (secao) => secao.id !== "alertas" && secoesIncluidas.includes(secao.id),
+        ).map((secao, indice) => (
           <section key={secao.id} className="relatorio-secao">
             <h3>
-              {indice + 3}. {secao.titulo}
+              {indice + (mostrarExame ? 3 : 1)}. {secao.titulo}
             </h3>
             {paragrafos(secoes[secao.id as SecaoRelatorioModelo])}
           </section>

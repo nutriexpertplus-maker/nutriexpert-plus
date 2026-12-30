@@ -16,7 +16,11 @@ import { carregarResumoDashboard } from "@/lib/fase-b-dados";
  * da usuária logada), histórico de análises e pacientes recentes.
  * Sem sessão de dados ou com erro, mostra o estado honesto.
  */
-export default function DashboardResumo() {
+export default function DashboardResumo({
+  parte = "tudo",
+}: {
+  parte?: "contadores" | "listas" | "tudo";
+}) {
   const [pacientes, setPacientes] = useState<Paciente[] | null>(null);
   const [analises, setAnalises] = useState<Analise[]>([]);
   const [erro, setErro] = useState<string | null>(null);
@@ -59,6 +63,7 @@ export default function DashboardResumo() {
 
   return (
     <>
+      {parte !== "listas" && (
       <div className="cartoes">
         {cartoes.map(({ rotulo, valor, Icone }) => (
           <div className="cartao" key={rotulo}>
@@ -70,7 +75,10 @@ export default function DashboardResumo() {
           </div>
         ))}
       </div>
+      )}
 
+      {parte !== "contadores" && (
+      <>
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">
           <p>Não foi possível carregar pacientes e análises: {erro}</p>
@@ -150,6 +158,8 @@ export default function DashboardResumo() {
           </Link>
         </section>
       </div>
+      </>
+      )}
     </>
   );
 }

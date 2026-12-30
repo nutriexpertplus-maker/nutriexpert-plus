@@ -298,7 +298,9 @@ export default function FluxoNovaAnalise({
   pacienteInicialId?: string;
 }) {
   const router = useRouter();
-  const [etapa, setEtapa] = useState<Etapa>(pacienteInicialId ? 2 : 1);
+  // Sempre começa nos Serviços, mesmo vindo da ficha da paciente:
+// foi entrando por lá que a proprietária não viu as 4 opções.
+  const [etapa, setEtapa] = useState<Etapa>(1);
   const [servicos, setServicos] = useState<string[]>(
     servicosIniciais.filter((id) => SERVICOS_ANALISE.some((s) => s.id === id)),
   );
@@ -571,7 +573,9 @@ export default function FluxoNovaAnalise({
       !rascunho.pacienteId ||
       pacientes === null ||
       pacientes.some((p) => p.id === rascunho.pacienteId);
-    setEtapa(pacienteExiste ? rascunho.etapa : 2);
+    setEtapa(
+      rascunho.servicos.length === 0 ? 1 : pacienteExiste ? rascunho.etapa : 2,
+    );
     if (!pacienteExiste) {
       setErro(
         "O paciente deste rascunho não foi encontrado nos cadastros: escolha o paciente para continuar — as coletas e decisões foram mantidas.",
@@ -631,6 +635,8 @@ export default function FluxoNovaAnalise({
     rascunhoIdRef.current = novoIdRascunho();
     setRascunhosDisponiveis([]);
     setDecisaoRascunhoPendente(false);
+    setServicos([]);
+    setEtapa(1);
     setRascunhoSalvoEm(null);
     setRascunhoNoSupabase(false);
   }
@@ -936,6 +942,13 @@ export default function FluxoNovaAnalise({
 
   async function gerarRelatorio() {
     if (!paciente) return;
+    if (servicos.length === 0) {
+      setErro(
+        "Antes de gerar: marque ao menos um serviço — Análise de Exame, Plano Alimentar + Suplementação Oral, Injetável ou Peptídeos. Pode marcar mais de um.",
+      );
+      setEtapa(1);
+      return;
+    }
     if (bloqueios.length) {
       setErro(`Ainda falta: ${bloqueios.map((b) => b.mensagem).join(" ")}`);
       irParaBloqueio(bloqueios[0]);
@@ -1107,7 +1120,11 @@ export default function FluxoNovaAnalise({
                   <strong>
                     {rascunho.pacienteNome ?? "Paciente ainda não escolhido"}
                   </strong>{" "}
-                  · rascunho salvo às {horaDoRascunho(rascunho.atualizado_em)} ·{" "}
+                  · rascunho salvo às {horaDoRascunho(rascunho.atualizado_em)} ·
+                  serviços:{" "}
+                  {rascunho.servicos.map(rotuloServico).join("; ") ||
+                    "nenhum marcado ainda"}{" "}
+                  ·{" "}
                   {resumo.coletas} coleta(s) · {resumo.resultados} resultado(s)
                   lançado(s)
                   {resumo.pendentes
@@ -1165,9 +1182,25 @@ export default function FluxoNovaAnalise({
         </div>
       )}
 
+      {etapa > 1 && (
+        <div className="aviso" role="note">
+          <p>
+            <strong>Serviços escolhidos:</strong>{" "}
+            {servicos.map(rotuloServico).join("; ") || "nenhum marcado ainda"}.{" "}
+            <button
+              type="button"
+              className="link-acao"
+              onClick={() => setEtapa(1)}
+            >
+              Voltar e trocar os serviços
+            </button>
+          </p>
+        </div>
+      )}
+
       {etapa === 1 && (
         <>
-          <p className="descricao">Selecione o que deseja gerar ou analisar:</p>
+          <p className="descricao">Selecione o que deseja gerar ou analisar — pode marcar mais de um:</p>
           <div className="servicos">
             {SERVICOS_ANALISE.map((servico) => {
               const Icone = ICONES_SERVICO[servico.id] ?? FlaskConical;
@@ -1204,7 +1237,7 @@ export default function FluxoNovaAnalise({
           <div className="painel-rodape">
             <span>
               {servicos.length === 0
-                ? "Selecione ao menos um serviço para continuar."
+                ? "Marque ao menos um serviço (pode ser mais de um) para continuar."
                 : `${servicos.length} serviço(s) selecionado(s): ${servicos.map(rotuloServico).join("; ")}`}
             </span>
             <button
@@ -1858,7 +1891,10 @@ export default function FluxoNovaAnalise({
             relatório modelo. Nada é salvo sem a sua confirmação.
           </p>
           <p className="descricao">
-            Serviços: {servicos.map(rotuloServico).join("; ") || "nenhum marcado"}.
+            Serviços: {servicos.map(rotuloServico).join("; ") || "nenhum marcado"}.{" "}
+            <button type="button" className="link-acao" onClick={() => setEtapa(1)}>
+              Trocar os serviços
+            </button>
           </p>
           <PainelBloqueios
             bloqueios={bloqueios}
