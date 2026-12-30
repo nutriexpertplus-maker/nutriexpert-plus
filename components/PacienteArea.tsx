@@ -6,7 +6,7 @@ import { Copy, Download, Pencil, Plus, Printer, Trash2, X } from "lucide-react";
 import {
   formatarData,
   formatarNumero,
-  rotuloServico,
+  rotulosServicos,
   type Analise,
   type Paciente,
   type ResultadoAnalise,
@@ -280,7 +280,7 @@ export function PacienteProntuario(props: Props) {
                 <option value="">Nenhum</option>
                 {props.analises.map((analise) => (
                   <option key={analise.id} value={analise.id}>
-                    Análise de {formatarData(analise.data_coleta ?? analise.created_at)} — {analise.servicos.map(rotuloServico).join("; ") || "sem serviço"}
+                    Análise de {formatarData(analise.data_coleta ?? analise.created_at)} — {rotulosServicos(analise.servicos).join("; ") || "sem serviço"}
                   </option>
                 ))}
               </select>
@@ -462,7 +462,7 @@ export function PacientePrescricoes(props: Props) {
             ))}
             {props.analises.map((analise) => (
               <tr key={analise.id}>
-                <td>Relatório de análise — {analise.servicos.map(rotuloServico).join("; ") || "exame"}</td>
+                <td>Relatório de análise — {rotulosServicos(analise.servicos).join("; ") || "exame"}</td>
                 <td><span className="selo">Do exame</span></td>
                 <td>{formatarData(analise.data_coleta ?? analise.created_at)}</td>
                 <td>{analise.status === "concluido" ? "Concluída" : "Rascunho"}</td>

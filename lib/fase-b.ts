@@ -62,6 +62,10 @@ export type Anamnese = {
   relatorios_conjuntos?: RelatorioConjuntoSalvo[];
   /** Padrão de leitura aprendido por laboratório (sem valores). */
   perfis_leitura_laboratorios?: PerfilLeituraLaboratorio[];
+  /** Objetivos marcados mais recentemente para a paciente. */
+  objetivos_paciente?: string[];
+  /** Objetivos marcados em cada análise individual, por analise_id. */
+  objetivos_analises?: Record<string, string[]>;
   edicoes_resultados?: Record<
     string,
     { referencia_texto?: string; classificacao?: string }
@@ -92,6 +96,8 @@ export type ChaveAnamneseResumida = Exclude<
   | "rascunho_nova_analise"
   | "relatorios_conjuntos"
   | "perfis_leitura_laboratorios"
+  | "objetivos_paciente"
+  | "objetivos_analises"
   | "edicoes_resultados"
 >;
 
@@ -161,37 +167,105 @@ export type ResultadoLancado = {
   unidade: string;
 };
 
+/**
+ * Cinco itens separados (redesenho de 30/12/2026): Plano Alimentar
+ * e Suplementação Oral não são mais um item só. Análises e
+ * rascunhos antigos guardam o id "plano", que significava os dois
+ * juntos; `normalizarServicos` expande esse id legado para os dois
+ * itens novos, sem apagar nem esconder nada do que já foi gerado.
+ */
 export const SERVICOS_ANALISE = [
   {
     id: "exame",
     titulo: "Análise de Exame Laboratorial",
-    texto: "Envie um exame em PDF ou foto e leia com olhar funcional, cruzando com a anamnese.",
+    texto: "Um exame por vez, conferido item a item.",
   },
   {
-    id: "plano",
-    titulo: "Plano Alimentar + Suplementação Oral",
-    texto: "Plano alimentar com suplementação oral, a partir do exame e da história clínica.",
+    id: "plano_alimentar",
+    titulo: "Plano Alimentar",
+    texto: "Plano a partir dos alimentos usuais.",
+  },
+  {
+    id: "suplementacao_oral",
+    titulo: "Suplementação Oral",
+    texto: "Sugestões orais para a sua avaliação.",
   },
   {
     id: "injetavel",
     titulo: "Suplementação Injetável",
-    texto: "Protocolo de suplementação injetável personalizado.",
+    texto: "Protocolo injetável personalizado.",
   },
   {
     id: "peptideos",
     titulo: "Peptídeos",
-    texto: "Protocolos com peptídeos personalizados e monitoramento.",
+    texto: "Peptídeos personalizados e monitoramento.",
   },
 ] as const;
 
+export type ServicoAnaliseId = (typeof SERVICOS_ANALISE)[number]["id"];
+
+/** Id legado: antes de 30/12/2026, "plano" era plano + oral juntos. */
+export const SERVICO_LEGADO_PLANO = "plano";
+
 export function rotuloServico(id: string): string {
+  if (id === SERVICO_LEGADO_PLANO) return "Plano Alimentar + Suplementação Oral";
   return SERVICOS_ANALISE.find((s) => s.id === id)?.titulo ?? id;
 }
 
 /** Só serviços conhecidos, sem repetir, na ordem dos cartões. */
 export function normalizarServicos(ids: readonly string[] | null | undefined): string[] {
   const pedidos = new Set(ids ?? []);
+  if (pedidos.has(SERVICO_LEGADO_PLANO)) {
+    pedidos.add("plano_alimentar");
+    pedidos.add("suplementacao_oral");
+  }
   return SERVICOS_ANALISE.map((s) => s.id).filter((id) => pedidos.has(id));
+}
+
+/** Rótulos já separados: o item legado aparece como os dois itens. */
+export function rotulosServicos(ids: readonly string[] | null | undefined): string[] {
+  return normalizarServicos(ids).map(rotuloServico);
+}
+
+/**
+ * Objetivos marcáveis da paciente (lista pedida por ela em
+ * 30/12/2026, do tipo da tela de referência, em palavras nossas).
+ * Marcar objetivo orienta a leitura e o relatório; não prescreve.
+ */
+export const OBJETIVOS_PACIENTE = [
+  { id: "perda-de-peso", rotulo: "Perda de peso" },
+  { id: "ganho-de-massa-magra", rotulo: "Ganho de massa magra" },
+  { id: "definicao-muscular", rotulo: "Definição muscular" },
+  { id: "manutencao-de-peso", rotulo: "Manutenção de peso" },
+  { id: "performance-esportiva", rotulo: "Performance esportiva" },
+  { id: "saude-geral-longevidade", rotulo: "Saúde geral e longevidade" },
+  { id: "controle-glicemico", rotulo: "Controle glicêmico" },
+  { id: "saude-intestinal", rotulo: "Saúde intestinal" },
+  { id: "desinflamacao", rotulo: "Desinflamação" },
+  { id: "energia-disposicao", rotulo: "Energia e disposição" },
+  { id: "imunidade", rotulo: "Imunidade" },
+  { id: "saude-hormonal", rotulo: "Saúde hormonal" },
+  { id: "melhora-do-sono", rotulo: "Melhora do sono" },
+  { id: "saude-mental-cognitiva", rotulo: "Saúde mental e cognitiva" },
+  { id: "detoxificacao", rotulo: "Detoxificação" },
+  { id: "saude-cardiovascular", rotulo: "Saúde cardiovascular" },
+  { id: "antienvelhecimento", rotulo: "Antienvelhecimento" },
+  { id: "saude-da-pele", rotulo: "Saúde da pele" },
+  { id: "saude-capilar", rotulo: "Saúde capilar" },
+  { id: "fertilidade", rotulo: "Fertilidade" },
+] as const;
+
+export function normalizarObjetivos(ids: readonly string[] | null | undefined): string[] {
+  const pedidos = new Set(ids ?? []);
+  return OBJETIVOS_PACIENTE.map((o) => o.id).filter((id) => pedidos.has(id));
+}
+
+export function rotuloObjetivo(id: string): string {
+  return OBJETIVOS_PACIENTE.find((o) => o.id === id)?.rotulo ?? id;
+}
+
+export function rotulosObjetivos(ids: readonly string[] | null | undefined): string[] {
+  return normalizarObjetivos(ids).map(rotuloObjetivo);
 }
 
 export function anamneseCompleta(anamnese: Partial<Anamnese> | null | undefined): Anamnese {
@@ -282,6 +356,12 @@ export function prepararPaciente(dados: DadosPaciente): DadosPaciente {
         : {}),
       ...(dados.anamnese.edicoes_resultados
         ? { edicoes_resultados: dados.anamnese.edicoes_resultados }
+        : {}),
+      ...(dados.anamnese.objetivos_paciente
+        ? { objetivos_paciente: normalizarObjetivos(dados.anamnese.objetivos_paciente) }
+        : {}),
+      ...(dados.anamnese.objetivos_analises
+        ? { objetivos_analises: dados.anamnese.objetivos_analises }
         : {}),
     } as Anamnese,
   };
@@ -481,15 +561,19 @@ export function gerarTextoRelatorio(params: {
   laboratorio: string | null;
   itens: ItemRelatorio[];
   contextoCiclo?: ContextoCicloAnalise | null;
+  objetivos?: string[];
 }): string {
-  const { paciente, servicos, dataColeta, laboratorio, itens, contextoCiclo } = params;
+  const { paciente, servicos, dataColeta, laboratorio, itens, contextoCiclo, objetivos } = params;
   const linhas: string[] = [];
   linhas.push(`Análise laboratorial — ${paciente.nome}`);
   const contexto = [
     dataColeta ? `Coleta em ${formatarData(dataColeta)}` : null,
     laboratorio ? `Laboratório: ${laboratorio}` : null,
     servicos.length
-      ? `Serviços: ${servicos.map(rotuloServico).join("; ")}`
+      ? `Itens: ${rotulosServicos(servicos).join("; ")}`
+      : null,
+    objetivos?.length
+      ? `Objetivos: ${rotulosObjetivos(objetivos).join("; ")}`
       : null,
   ].filter(Boolean);
   if (contexto.length) linhas.push(contexto.join(" · "));

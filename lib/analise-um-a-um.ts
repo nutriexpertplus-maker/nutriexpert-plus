@@ -192,7 +192,12 @@ export function resumoFilaUmAUum(coletas: ColetaTrabalho[]): {
 export type RelatorioConjuntoSalvo = {
   id: string;
   analise_ids: string[];
+  /** Itens que ela escolheu gerar neste conjunto (cinco itens). */
   servicos: string[];
+  /** Objetivos marcados para este relatório temporal. */
+  objetivos?: string[];
+  /** Anamnese já aplicada/registrada quando o conjunto nasceu. */
+  anamnese_registrada?: boolean;
   criado_em: string;
   atualizado_em: string;
   /** updated_at de cada análise na geração, p/ detectar correção depois. */
@@ -203,6 +208,8 @@ export function criarRelatorioConjunto(params: {
   id: string;
   analises: Analise[];
   servicos: string[];
+  objetivos?: string[];
+  anamneseRegistrada?: boolean;
   agora?: string;
 }): RelatorioConjuntoSalvo {
   const agora = params.agora ?? new Date().toISOString();
@@ -210,6 +217,8 @@ export function criarRelatorioConjunto(params: {
     id: params.id,
     analise_ids: params.analises.map((a) => a.id),
     servicos: params.servicos,
+    objetivos: params.objetivos ?? [],
+    anamnese_registrada: params.anamneseRegistrada ?? false,
     criado_em: agora,
     atualizado_em: agora,
     versoes_analises: Object.fromEntries(

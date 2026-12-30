@@ -61,7 +61,7 @@ const relatorio = readFileSync(`${raiz}components/RelatorioAnalise.tsx`, "utf8")
 ok(pacientes.includes("Abrir relatório") && pacientes.includes("Procurando um relatório?"), "Pacientes com Abrir relatório e guia");
 ok(detalhe.includes("Exames e Relatórios") && detalhe.includes("Baixar PDF"), "ficha aba Exames e Relatórios com PDF");
 ok(dashboard.includes("Relatórios recentes") && dashboard.includes("Abrir relatório"), "Dashboard relatórios recentes");
-for (const aba of ["Marcadores", "Resumo", "Plano Alimentar", "Suplementação", "Injetáveis", "Peptídeos"]) {
+for (const aba of ["Marcadores", "Resumo", "Plano Alimentar", "Suplementação Oral", "Injetáveis", "Peptídeos"]) {
   ok(relatorio.includes(`rotulo: "${aba}"`), `aba de edição ${aba}`);
 }
 ok(relatorio.includes("Salvar") && relatorio.includes("CLASSIFICACOES_RESULTADO"), "marcador editável com classificação");
@@ -70,22 +70,22 @@ ok(!readFileSync(`${raiz}components/RelatorioModelo.tsx`, "utf8").includes("wind
 
 // Serviços da Nova Análise: sempre visíveis e seções por serviço.
 const faseB = require(`${destino}/lib/fase-b.js`);
-ok(faseB.SERVICOS_ANALISE.length === 4, "quatro serviços");
+ok(faseB.SERVICOS_ANALISE.length === 5, "cinco itens separados");
 ok(
   faseB.SERVICOS_ANALISE.map((s) => s.titulo).join("|") ===
-    "Análise de Exame Laboratorial|Plano Alimentar + Suplementação Oral|Suplementação Injetável|Peptídeos",
-  "títulos dos serviços como no print",
+    "Análise de Exame Laboratorial|Plano Alimentar|Suplementação Oral|Suplementação Injetável|Peptídeos",
+  "títulos dos cinco itens",
 );
 ok(faseB.normalizarServicos(["peptideos", "exame", "exame", "x"]).join(",") === "exame,peptideos", "serviços normalizados sem repetir");
 ok(modelo.secoesDoRelatorio(["exame"]).join(",") === "alertas,analise_integrada,pontos_medica,reavaliacao", "só exame: seções do exame");
-ok(modelo.secoesDoRelatorio(["plano", "injetavel", "peptideos"]).join(",") === "sugestoes_suplementacao,injetaveis,peptideos,plano_alimentar", "plano+injetável+peptídeos: seções deles");
+ok(modelo.secoesDoRelatorio(["plano_alimentar", "suplementacao_oral", "injetavel", "peptideos"]).join(",") === "sugestoes_suplementacao,injetaveis,peptideos,plano_alimentar", "plano+injetável+peptídeos: seções deles");
 ok(modelo.secoesDoRelatorio([]).length === modelo.SECOES_RELATORIO_MODELO.length, "análise antiga sem serviço mantém tudo");
 
 const fluxo = readFileSync(`${raiz}components/FluxoNovaAnalise.tsx`, "utf8");
 ok(fluxo.includes("useState<Etapa>(1)"), "Nova Análise sempre começa nos Serviços");
 ok(!fluxo.includes("pacienteInicialId ? 2 : 1"), "vindo da ficha não pula os Serviços");
-ok(fluxo.includes("Voltar e trocar os serviços"), "trocar serviços de qualquer etapa");
-ok(fluxo.includes("Antes de gerar: marque ao menos um serviço"), "sem serviço pergunta antes de gerar");
+ok(fluxo.includes("Trocar itens"), "trocar itens de qualquer etapa");
+ok(fluxo.includes("Antes de gerar: marque ao menos um item"), "sem item pergunta antes de gerar");
 const pagina = readFileSync(`${raiz}app/nova-analise/page.tsx`, "utf8");
 ok(!pagina.includes('["exame"]'), "sem serviço pré-marcado escondido");
 const dash = readFileSync(`${raiz}app/dashboard/page.tsx`, "utf8");

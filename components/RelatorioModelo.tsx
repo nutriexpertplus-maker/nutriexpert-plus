@@ -230,13 +230,9 @@ export default function RelatorioModelo(props: Props) {
   return (
     <>
       {mostrarEditor && (
-      <section className="ficha-secao nao-imprimir" aria-labelledby="relatorio-modelo-titulo">
+      <section className="ficha-secao nao-imprimir fluxo-simples" aria-labelledby="relatorio-modelo-titulo">
         <h3 id="relatorio-modelo-titulo">Editar relatório</h3>
-        <p className="descricao">
-          Edite os textos do seu jeito — é exatamente isso que sai no PDF. A tabela vem
-          dos resultados confirmados. Fontes e detalhes técnicos ficam na aba Detalhes
-          técnicos, só na tela: não aparecem no relatório baixado.
-        </p>
+        <p className="descricao">Edite o texto. É isso que sai no PDF; fontes ficam só na tela.</p>
         <p className="form-dica">
           {versao > 0
             ? `Versão salva: ${versao}.`
@@ -359,7 +355,7 @@ export default function RelatorioModelo(props: Props) {
             {props.config.cabecalho_contato ? <span>{props.config.cabecalho_contato}</span> : null}
           </div>
           <p className="relatorio-olho">Avaliação clínica e nutricional integrada</p>
-          <h2>Relatório de Análise Laboratorial</h2>
+          <h2>{props.analises.length > 1 ? "Relatório descritivo temporal" : "Relatório de Análise Laboratorial"}</h2>
           <p className="relatorio-paciente">
             Paciente: <strong>{gerado.pacienteNome}</strong>
             {gerado.contextoPaciente ? ` · ${gerado.contextoPaciente}` : ""}
@@ -367,6 +363,10 @@ export default function RelatorioModelo(props: Props) {
           <p className="relatorio-periodo">
             {gerado.periodoTexto} · Emissão: {new Date().toLocaleDateString("pt-BR")}
           </p>
+          <p className="relatorio-periodo">Itens: {gerado.servicosTexto}</p>
+          {gerado.objetivosTexto ? (
+            <p className="relatorio-periodo">Objetivos: {gerado.objetivosTexto}</p>
+          ) : null}
         </header>
 
         {mostrarExame && (

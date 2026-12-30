@@ -135,6 +135,7 @@ export async function criarAnaliseComResultados(params: {
   dataColeta: string | null;
   laboratorio: string | null;
   servicos: string[];
+  objetivos?: string[];
   relatorioTexto: string;
   resultados: ResultadoLancado[];
   /** DUM/menopausa/não se aplica da análise (obrigatório p/ mulher). */
@@ -175,7 +176,7 @@ export async function criarAnaliseComResultados(params: {
     }
   }
 
-  if (params.contextoCiclo || params.auditoriasLaudo?.length) {
+  if (params.contextoCiclo || params.auditoriasLaudo?.length || params.objetivos?.length) {
     // A tabela analises não tem coluna jsonb: o contexto do ciclo
     // (DUM, dia, fase ou menopausa) e a auditoria do laudo
     // (extraído × confirmado) ficam no jsonb já existente
@@ -186,6 +187,13 @@ export async function criarAnaliseComResultados(params: {
       if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
       const analiseId = (analise as Analise).id;
       const anamnese: Record<string, unknown> = { ...(atual.anamnese ?? {}) };
+      if (params.objetivos?.length) {
+        anamnese.objetivos_paciente = params.objetivos;
+        anamnese.objetivos_analises = {
+          ...(atual.anamnese?.objetivos_analises ?? {}),
+          [analiseId]: params.objetivos,
+        };
+      }
       if (params.contextoCiclo) {
         const contexto = montarContextoCiclo({
           analiseId,

@@ -61,13 +61,13 @@ const PROIBIDOS =
   /fonte|provisóri|provisoria|provisorio|pendente|conferência|conferencia|a confirmar|quartil|critério|criterio/i;
 
 // ------------------------------------------------------------------
-// 1. Serviços: 4 opções, Nova Análise sempre começa neles, e cada
+// 1. Itens: 5 opções, Nova Análise sempre começa neles, e cada
 //    serviço marcado gera só as suas seções.
 // ------------------------------------------------------------------
-ok(faseB.SERVICOS_ANALISE.length === 4, "quatro serviços");
+ok(faseB.SERVICOS_ANALISE.length === 5, "cinco itens separados");
 ok(
-  faseB.SERVICOS_ANALISE.map((s) => s.id).join(",") === "exame,plano,injetavel,peptideos",
-  "ids dos serviços",
+  faseB.SERVICOS_ANALISE.map((s) => s.id).join(",") === "exame,plano_alimentar,suplementacao_oral,injetavel,peptideos",
+  "ids dos cinco itens",
 );
 ok(
   faseB.normalizarServicos(["peptideos", "exame", "exame", "x"]).join(",") === "exame,peptideos",
@@ -79,13 +79,15 @@ ok(
   "só exame: só seções do exame",
 );
 ok(
-  modelo.secoesDoRelatorio(["plano"]).join(",") === "sugestoes_suplementacao,plano_alimentar",
-  "só plano: suplementação oral + plano alimentar",
+  modelo.secoesDoRelatorio(["plano_alimentar"]).join(",") === "plano_alimentar" &&
+    modelo.secoesDoRelatorio(["suplementacao_oral"]).join(",") === "sugestoes_suplementacao" &&
+    modelo.secoesDoRelatorio(["plano"]).join(",") === "sugestoes_suplementacao,plano_alimentar",
+  "plano e oral separados; legado plano mantém os dois",
 );
 ok(modelo.secoesDoRelatorio(["injetavel"]).join(",") === "injetaveis", "só injetável: só injetáveis");
 ok(modelo.secoesDoRelatorio(["peptideos"]).join(",") === "peptideos", "só peptídeos: só peptídeos");
 ok(
-  modelo.secoesDoRelatorio(["exame", "plano"]).join(",") ===
+  modelo.secoesDoRelatorio(["exame", "plano_alimentar", "suplementacao_oral"]).join(",") ===
     "alertas,analise_integrada,pontos_medica,sugestoes_suplementacao,plano_alimentar,reavaliacao",
   "exame+plano: seções dos dois, sem injetáveis/peptídeos",
 );
@@ -100,7 +102,7 @@ ok(
 );
 const fluxoFonte = readFileSync(`${raiz}components/FluxoNovaAnalise.tsx`, "utf8");
 ok(fluxoFonte.includes("useState<Etapa>(1)"), "tela: Nova Análise sempre começa nos Serviços (etapa 1)");
-ok(fluxoFonte.includes("SERVICOS_ANALISE.map"), "tela: os 4 cartões vêm de SERVICOS_ANALISE");
+ok(fluxoFonte.includes("SERVICOS_ANALISE.map"), "tela: os 5 cartões vêm de SERVICOS_ANALISE");
 
 // ------------------------------------------------------------------
 // 2. Paciente fictícia + rascunho que guarda serviços/paciente/coletas.
@@ -492,7 +494,7 @@ ok(
 );
 const relatorioFonte = readFileSync(`${raiz}components/RelatorioAnalise.tsx`, "utf8");
 ok(
-  ["Relatório", "Marcadores", "Resumo", "Plano Alimentar", "Suplementação", "Injetáveis", "Peptídeos"]
+  ["Relatório", "Marcadores", "Resumo", "Plano Alimentar", "Suplementação Oral", "Injetáveis", "Peptídeos"]
     .every((aba) => relatorioFonte.includes(`rotulo: "${aba}"`)),
   "tela: abas de edição do relatório presentes",
 );

@@ -16,7 +16,9 @@ import {
   formatarNumero,
   idadeEmAnos,
   lerResultado,
-  rotuloServico,
+  normalizarServicos,
+  rotulosObjetivos,
+  rotulosServicos,
   type Analise,
   type Paciente,
   type ResultadoAnalise,
@@ -50,7 +52,7 @@ const ABAS_RELATORIO = [
   { id: "marcadores", rotulo: "Marcadores" },
   { id: "resumo", rotulo: "Resumo" },
   { id: "plano", rotulo: "Plano Alimentar" },
-  { id: "suplementacao", rotulo: "Suplementação" },
+  { id: "suplementacao", rotulo: "Suplementação Oral" },
   { id: "injetaveis", rotulo: "Injetáveis" },
   { id: "peptideos", rotulo: "Peptídeos" },
   { id: "detalhes", rotulo: "Detalhes técnicos" },
@@ -156,6 +158,11 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
     ["fora_laboratorial", "fora_normal", "fora_funcional", "faixa_pendente"].includes(item.leitura.situacao),
   );
   const queixasTexto = paciente?.anamnese?.queixas_principais?.trim() ?? "";
+  const servicosNorm = normalizarServicos(analise?.servicos);
+  const objetivosAnalise = rotulosObjetivos(
+    paciente?.anamnese?.objetivos_analises?.[analise?.id ?? ""] ??
+      paciente?.anamnese?.objetivos_paciente,
+  );
 
   if (analise === undefined) return <p className="descricao">Carregando relatório...</p>;
 
@@ -290,7 +297,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           <p className="descricao">
             Coleta em {formatarData(analise.data_coleta ?? analise.created_at)}
             {analise.laboratorio ? ` · ${analise.laboratorio}` : ""} ·{" "}
-            {analise.servicos.map(rotuloServico).join("; ") || "Sem serviço marcado"} ·{" "}
+            {rotulosServicos(analise.servicos).join("; ") || "Sem item marcado"} ·{" "}
             {analise.status === "concluido" ? "Concluída" : "Rascunho"}
           </p>
         </div>
@@ -299,10 +306,9 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         </span>
       </div>
 
-      <div className="aviso guia-relatorio nao-imprimir" role="note">
+      <div className="aviso guia-relatorio nao-imprimir fluxo-simples" role="note">
         <p>
-          <strong>Onde fica:</strong> {GUIA_RELATORIO.join(" → ")}. Este relatório fica
-          salvo na ficha da paciente — sair da tela não apaga nada.
+          Salvo no histórico da paciente{objetivosAnalise.length ? <> · Objetivos: {objetivosAnalise.join("; ")}</> : null}.
         </p>
         <span className="card-acoes-botoes">
           <button type="button" className="botao-primario" onClick={() => setAba("marcadores")}>
@@ -319,10 +325,10 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           (item) =>
             analise.servicos.length === 0 ||
             (item.id !== "plano" && item.id !== "suplementacao" && item.id !== "injetaveis" && item.id !== "peptideos") ||
-            (item.id === "plano" && analise.servicos.includes("plano")) ||
-            (item.id === "suplementacao" && analise.servicos.includes("plano")) ||
-            (item.id === "injetaveis" && analise.servicos.includes("injetavel")) ||
-            (item.id === "peptideos" && analise.servicos.includes("peptideos")),
+            (item.id === "plano" && servicosNorm.includes("plano_alimentar")) ||
+            (item.id === "suplementacao" && servicosNorm.includes("suplementacao_oral")) ||
+            (item.id === "injetaveis" && servicosNorm.includes("injetavel")) ||
+            (item.id === "peptideos" && servicosNorm.includes("peptideos")),
         ).map((item) => (
           <button
             key={item.id}

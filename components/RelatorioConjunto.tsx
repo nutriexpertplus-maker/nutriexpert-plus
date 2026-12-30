@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import RelatorioModelo from "@/components/RelatorioModelo";
-import type { Analise, Paciente, ResultadoAnalise } from "@/lib/fase-b";
+import { rotulosObjetivos, rotulosServicos, type Analise, type Paciente, type ResultadoAnalise } from "@/lib/fase-b";
 import {
   buscarConfigDocumento,
   buscarPaciente,
@@ -103,12 +103,13 @@ export default function RelatorioConjunto({
       <Link className="voltar" href={`/pacientes/${pacienteId}`}>
         <ArrowLeft size={17} aria-hidden /> Voltar para a ficha da paciente
       </Link>
-      <section className="painel nao-imprimir">
-        <h1>Análise completa e temporal</h1>
+      <section className="painel nao-imprimir fluxo-simples">
+        <h1>Relatório descritivo temporal</h1>
         <p className="descricao">
-          {selecionadas.length} exame(s) conferido(s) um a um, juntados pela sua
-          seleção. Edite os textos nas abas abaixo; a tabela evolutiva vem dos
-          resultados confirmados, sem corte e com a faixa sempre visível.
+          {selecionadas.length} exame(s) do histórico, juntados pela sua seleção.
+          Itens: {rotulosServicos(conjunto.servicos).join("; ") || "todos"}.
+          {conjunto.objetivos?.length ? <> Objetivos: {rotulosObjetivos(conjunto.objetivos).join("; ")}.</> : null}
+          {conjunto.anamnese_registrada ? " Anamnese correlacionada só pelas queixas." : ""}
         </p>
         {desatualizado && (
           <div className="aviso aviso-atencao" role="alert">
@@ -122,7 +123,7 @@ export default function RelatorioConjunto({
       </section>
       <RelatorioModelo
         paciente={paciente}
-        analise={{ ...maisRecente, servicos: conjunto.servicos }}
+        analise={{ ...maisRecente, servicos: conjunto.servicos, objetivos: conjunto.objetivos } as Analise}
         analises={selecionadas}
         resultados={resultados}
         config={config}

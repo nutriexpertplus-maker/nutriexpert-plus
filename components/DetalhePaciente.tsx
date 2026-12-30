@@ -32,10 +32,15 @@ import {
   PacienteVisaoGeral,
 } from "@/components/PacienteArea";
 import {
+  OBJETIVOS_PACIENTE,
+  SERVICOS_ANALISE,
   formatarData,
   idadeEmAnos,
+  normalizarObjetivos,
+  normalizarServicos,
   resumoAnamnese,
-  rotuloServico,
+  rotulosObjetivos,
+  rotulosServicos,
   type Analise,
   type Paciente,
   type ResultadoAnalise,
@@ -88,9 +93,15 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
   const [ocupado, setOcupado] = useState(false);
   const [aba, setAba] = useState<AbaId>("geral");
   const [selecionadas, setSelecionadas] = useState<string[]>([]);
+  const [itensConjunto, setItensConjunto] = useState<string[]>(["exame"]);
+  const [objetivosConjunto, setObjetivosConjunto] = useState<string[]>([]);
   const [avisoConjunto, setAvisoConjunto] = useState<string | null>(null);
 
   useEffect(() => {
+    const abaPedida = new URLSearchParams(window.location.search).get("aba");
+    if (abaPedida && ABAS.some((item) => item.id === abaPedida)) {
+      setAba(abaPedida as AbaId);
+    }
     let ativo = true;
     (async () => {
       try {
@@ -102,6 +113,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
         const listaResultados = await listarResultadosDeAnalises(lista.map((a) => a.id));
         if (!ativo) return;
         setPaciente(p);
+        setObjetivosConjunto(normalizarObjetivos(p?.anamnese?.objetivos_paciente));
         setAnalises(lista);
         setLinks(listaLinks);
         setResultados(listaResultados);
@@ -166,16 +178,31 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
       setAvisoConjunto("Marque ao menos dois exames analisados para gerar o relatório completo e temporal.");
       return;
     }
+    if (itensConjunto.length === 0) {
+      setAvisoConjunto("Marque ao menos um item para gerar: Exame, Plano Alimentar, Suplementação Oral, Injetável ou Peptídeos.");
+      return;
+    }
     const conjunto = criarRelatorioConjunto({
       id: `conjunto-${Date.now()}`,
       analises: escolhidas,
-      servicos: [...new Set(escolhidas.flatMap((a) => a.servicos))],
+      servicos: normalizarServicos(itensConjunto),
+      objetivos: normalizarObjetivos(objetivosConjunto),
+      anamneseRegistrada: anamneseRegistrada,
     });
     void salvarConjuntos(
       [...conjuntos, conjunto],
       "Relatório completo e temporal criado a partir da sua seleção, sem reconferir nada. Ele aparece logo abaixo, em Relatórios conjuntos.",
     );
   }
+
+  const anamneseRegistrada =
+    anamnese.length > 0 || links.some((link) => link.status === "aplicado");
+  const anamnesePendenteRevisao = links.some((link) => link.status === "respondido");
+  const textoAnamneseConjunto = anamnesePendenteRevisao
+    ? "Anamnese respondida pelo link e aguardando sua revisão na aba Anamnese. Aplique antes de gerar para ela entrar na correlação."
+    : anamneseRegistrada
+      ? "Anamnese registrada: só as queixas serão correlacionadas com os marcadores alterados."
+      : "Sem anamnese registrada ainda: o relatório sai só dos exames. Envie o link pela aba Anamnese quando quiser.";
 
   const propsArea = {
     paciente,
@@ -222,19 +249,15 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
               <FileText size={17} aria-hidden /> Abrir relatório
             </Link>
           )}
-          <Link className="botao-secundario" href={`/nova-analise?paciente=${paciente.id}`}>
-            <Plus size={17} aria-hidden /> Nova Análise
+          <Link className="botao-secundario" href={`/nova-analise?paciente=${paciente.id}&servicos=exame`}>
+            <Plus size={16} aria-hidden /> Analisar exame
           </Link>
         </span>
       </div>
 
-      <div className="aviso guia-relatorio" role="note">
-        <p>
-          <strong>Relatórios ficam aqui:</strong> aba <strong>Exames e Relatórios</strong>{" "}
-          → <strong>Abrir relatório</strong>. Para corrigir marcador ou texto, use{" "}
-          <strong>Editar</strong> na mesma linha.
-        </p>
-      </div>
+      <p className="form-dica guia-simples">
+        <strong>Analisar exame</strong> salva um por vez no histórico. Depois selecione os exames e gere o relatório temporal.
+      </p>
 
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">
@@ -290,25 +313,24 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
       )}
 
       {aba === "exames" && (
-        <section className="ficha-secao" aria-labelledby="historico-titulo">
+        <section className="ficha-secao fluxo-simples historico-simples" aria-labelledby="historico-titulo">
           <div className="meus-cabecalho">
             <h3 id="historico-titulo">
               <FileSearch size={19} aria-hidden /> Histórico de exames ({analises.length})
             </h3>
-            <Link className="botao-primario" href={`/nova-analise?paciente=${paciente.id}`}>
-              <Plus size={17} aria-hidden /> Nova Análise
+            <Link className="botao-primario" href={`/nova-analise?paciente=${paciente.id}&servicos=exame`}>
+              <Plus size={16} aria-hidden /> Analisar exame
             </Link>
           </div>
           {analises.length === 0 ? (
             <p>
-              Nenhuma análise ainda para esta pessoa. Comece pela Nova Análise: lançar os
-              resultados, conferir item a item e gerar o relatório.
+              Nenhum exame ainda. Toque em <strong>Analisar exame</strong>, confira um exame e ele aparece aqui.
             </p>
           ) : (
             <div className="paciente-tabela-wrap">
               <table className="paciente-tabela">
                 <thead>
-                  <tr><th>Juntar</th><th>Relatório / exame</th><th>Data</th><th>Cobertura da leitura</th><th>Status</th><th>Ações</th></tr>
+                  <tr><th>Juntar</th><th>Exame</th><th>Data</th><th>Cobertura</th><th>Status</th><th>Ações</th></tr>
                 </thead>
                 <tbody>
                   {analises.map((analise) => (
@@ -328,7 +350,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                         />
                       </td>
                       <td>
-                        {analise.servicos.map(rotuloServico).join(" + ") || "Análise laboratorial"}
+                        {rotulosServicos(analise.servicos).join(" + ") || "Análise de Exame Laboratorial"}
                         {analise.laboratorio ? (
                           <span className="composicao-nota"> · {analise.laboratorio}</span>
                         ) : null}
@@ -390,20 +412,52 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
           )}
           {analises.length > 0 && (
             <>
-              <div className="conjunto-selecao">
-                <span>
-                  {selecionadas.length} exame(s) marcado(s) para juntar. O relatório
-                  conjunto é um documento à parte: desfazer não apaga nenhuma análise
-                  individual.
-                </span>
-                <button type="button" className="botao-primario" disabled={ocupado} onClick={gerarConjunto}>
-                  Gerar análise completa e temporal
-                </button>
-                {selecionadas.length > 0 && (
-                  <button type="button" className="botao-secundario" onClick={() => setSelecionadas([])}>
-                    Limpar seleção
+              <div className="conjunto-montar">
+                <h4>Relatório descritivo temporal</h4>
+                <p className="form-dica">
+                  {selecionadas.length} exame(s) marcado(s). Escolha os itens e objetivos; desfazer depois não apaga nenhum exame do histórico.
+                </p>
+                <p className="form-dica">{textoAnamneseConjunto}</p>
+                <fieldset className="itens-conjunto">
+                  <legend>Itens para gerar</legend>
+                  <div className="objetivos-grade">
+                    {SERVICOS_ANALISE.map((servico) => (
+                      <label key={servico.id} className={`objetivo-chip${itensConjunto.includes(servico.id) ? " marcado" : ""}`}>
+                        <input
+                          type="checkbox"
+                          checked={itensConjunto.includes(servico.id)}
+                          onChange={(e) => setItensConjunto((atual) => e.target.checked ? [...atual, servico.id] : atual.filter((id) => id !== servico.id))}
+                        />
+                        {servico.titulo}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset className="itens-conjunto">
+                  <legend>Objetivos da paciente</legend>
+                  <div className="objetivos-grade">
+                    {OBJETIVOS_PACIENTE.map((objetivo) => (
+                      <label key={objetivo.id} className={`objetivo-chip${objetivosConjunto.includes(objetivo.id) ? " marcado" : ""}`}>
+                        <input
+                          type="checkbox"
+                          checked={objetivosConjunto.includes(objetivo.id)}
+                          onChange={(e) => setObjetivosConjunto((atual) => e.target.checked ? [...atual, objetivo.id] : atual.filter((id) => id !== objetivo.id))}
+                        />
+                        {objetivo.rotulo}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <span className="card-acoes-botoes">
+                  <button type="button" className="botao-primario" disabled={ocupado} onClick={gerarConjunto}>
+                    Gerar relatório temporal
                   </button>
-                )}
+                  {selecionadas.length > 0 && (
+                    <button type="button" className="botao-secundario" onClick={() => setSelecionadas([])}>
+                      Limpar seleção
+                    </button>
+                  )}
+                </span>
               </div>
               {avisoConjunto && (
                 <div className="aviso" role="status"><p>{avisoConjunto}</p></div>
@@ -424,7 +478,9 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                       .join(" · ");
                     return (
                       <li key={conjunto.id}>
-                        <strong>Completo e temporal</strong> — {datas}
+                        <strong>Temporal</strong> — {datas}
+                        {conjunto.servicos?.length ? <> · {rotulosServicos(conjunto.servicos).join(" + ")}</> : null}
+                        {conjunto.objetivos?.length ? <> · Objetivos: {rotulosObjetivos(conjunto.objetivos).join("; ")}</> : null}
                         {desatualizado
                           ? " · uma análise individual foi corrigida depois: regenere para atualizar, sem perder suas edições de texto."
                           : ""}

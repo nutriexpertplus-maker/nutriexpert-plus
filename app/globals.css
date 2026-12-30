@@ -960,3 +960,46 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
 .foto-funcional-cartao { border: 1px solid var(--borda); border-radius: 14px; padding: .9rem 1rem; background: #fff; }
 .foto-funcional-cartao h4 { margin: 0 0 .3rem; color: var(--verde-escuro); display: flex; gap: .45rem; align-items: center; }
 .foto-funcional-cartao p { margin: .35rem 0; }
+
+/* Redesenho simples 30/12/2026: fontes menores e menos poluição
+   em Nova Análise, histórico da paciente e relatório. Escopo
+   fechado nestas telas; bibliotecas e fichas não mudam. */
+.fluxo-simples { padding: 1rem; font-size: .9rem; }
+.fluxo-simples h1 { font-size: 1.35rem; margin: 0 0 .25rem; }
+.fluxo-simples h2 { font-size: 1.05rem; }
+.fluxo-simples h3, .fluxo-simples h4 { font-size: .95rem; margin: 0 0 .5rem; color: var(--verde-escuro); }
+.fluxo-simples .descricao, .fluxo-simples p { font-size: .88rem; line-height: 1.45; }
+.fluxo-simples .form-dica { font-size: .82rem; line-height: 1.4; margin: .3rem 0 .6rem; }
+.fluxo-simples .passo { font-size: .82rem; }
+.fluxo-simples .servicos { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: .8rem 0; }
+.fluxo-simples .servico { padding: .75rem; border-radius: 12px; gap: .3rem; }
+.fluxo-simples .servico strong { font-size: .92rem; line-height: 1.3; }
+.fluxo-simples .servico span { font-size: .8rem; line-height: 1.35; }
+.fluxo-simples .botao-primario, .fluxo-simples .botao-secundario { font-size: .86rem; padding: .5rem .8rem; }
+.fluxo-simples .aviso { padding: .7rem .85rem; font-size: .88rem; }
+.fluxo-simples .ficha-secao { padding: .85rem; margin-bottom: .8rem; }
+.fluxo-simples .ficha-lista, .fluxo-simples .historico-lista { font-size: .88rem; line-height: 1.45; }
+.objetivos-grade { display: flex; flex-wrap: wrap; gap: .4rem; }
+.objetivo-chip { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--borda); border-radius: 999px; padding: .32rem .65rem; font-size: .83rem; cursor: pointer; background: #fff; }
+.objetivo-chip.marcado { border-color: var(--verde); background: var(--menta); color: var(--verde-escuro); font-weight: 650; }
+.objetivo-chip input { accent-color: var(--verde); margin: 0; }
+.anamnese-recolhida summary { cursor: pointer; font-weight: 650; color: var(--verde-escuro); font-size: .9rem; }
+.historico-simples .paciente-tabela { min-width: 560px; font-size: .86rem; }
+.historico-simples .paciente-tabela th { font-size: .78rem; padding: .45rem .5rem; }
+.historico-simples .paciente-tabela td { padding: .5rem; }
+.historico-simples .cobertura-exame { font-size: .8rem; }
+.conjunto-montar { border: 1px solid var(--borda); border-radius: 12px; padding: .85rem; margin-top: .8rem; background: var(--verde-fundo); }
+.itens-conjunto { border: 0; padding: 0; margin: .6rem 0; }
+.itens-conjunto legend { font-weight: 700; font-size: .86rem; color: var(--verde-escuro); margin-bottom: .4rem; }
+.guia-simples { margin: .2rem 0 .8rem; }
+.relatorio-impressao { font-size: .9rem; line-height: 1.55; padding: 1.6rem; }
+.relatorio-cabecalho h2 { font-size: 1.45rem; }
+.relatorio-secao { margin-top: 1.25rem; }
+.relatorio-secao h3 { font-size: 1rem; margin-bottom: .5rem; }
+.relatorio-tabela { font-size: .82rem; }
+.relatorio-tabela th, .relatorio-tabela td { padding: .38rem .55rem; }
+.relatorio-alertas { padding: .75rem .9rem; }
+@media (max-width: 640px) {
+  .fluxo-simples { padding: .8rem; }
+  .fluxo-simples .servicos { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}

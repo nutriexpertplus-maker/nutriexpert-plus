@@ -9,6 +9,7 @@ import {
   Check,
   FlaskConical,
   Pencil,
+  Pill,
   Plus,
   RotateCcw,
   Salad,
@@ -44,6 +45,7 @@ import {
 } from "@/lib/ciclo";
 import FormularioPaciente from "@/components/FormularioPaciente";
 import {
+  OBJETIVOS_PACIENTE,
   SERVICOS_ANALISE,
   analisarNumero,
   avisoValorAbsurdo,
@@ -51,9 +53,12 @@ import {
   gerarTextoRelatorio,
   idadeEmAnos,
   lerResultado,
+  normalizarObjetivos,
+  normalizarServicos,
   resumoAnamnese,
   secoesAnamnesePreenchidas,
-  rotuloServico,
+  rotulosObjetivos,
+  rotulosServicos,
   type Paciente,
   type ResultadoLancado,
 } from "@/lib/fase-b";
@@ -84,7 +89,8 @@ import { coberturaDaColeta, resumoFilaUmAUum } from "@/lib/analise-um-a-um";
 
 const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
   exame: FlaskConical,
-  plano: Salad,
+  plano_alimentar: Salad,
+  suplementacao_oral: Pill,
   injetavel: Syringe,
   peptideos: Sparkles,
 };
@@ -303,9 +309,8 @@ export default function FluxoNovaAnalise({
   // Sempre começa nos Serviços, mesmo vindo da ficha da paciente:
 // foi entrando por lá que a proprietária não viu as 4 opções.
   const [etapa, setEtapa] = useState<Etapa>(1);
-  const [servicos, setServicos] = useState<string[]>(
-    servicosIniciais.filter((id) => SERVICOS_ANALISE.some((s) => s.id === id)),
-  );
+  const [servicos, setServicos] = useState<string[]>(normalizarServicos(servicosIniciais));
+  const [objetivos, setObjetivos] = useState<string[]>([]);
   const [pacientes, setPacientes] = useState<Paciente[] | null>(null);
   const [pacienteId, setPacienteId] = useState(pacienteInicialId ?? "");
   const [buscaPaciente, setBuscaPaciente] = useState("");
@@ -413,6 +418,7 @@ export default function FluxoNovaAnalise({
         null,
       etapa,
       servicos,
+      objetivos,
       coletaAtivaId: coletaAtivaOverride ?? coletaAtivaId,
       coletas: coletasOverride ?? coletas,
       buscaMarcador,
@@ -529,6 +535,7 @@ export default function FluxoNovaAnalise({
     gerando,
     etapa,
     servicos,
+    objetivos,
     pacienteId,
     paciente,
     coletas,
@@ -559,9 +566,8 @@ export default function FluxoNovaAnalise({
   function continuarRascunho(rascunho: RascunhoNovaAnalise) {
     decisaoRascunhoTomadaRef.current = true;
     rascunhoIdRef.current = rascunho.id;
-    setServicos(
-      rascunho.servicos.filter((id) => SERVICOS_ANALISE.some((s) => s.id === id)),
-    );
+    setServicos(normalizarServicos(rascunho.servicos));
+    setObjetivos(normalizarObjetivos(rascunho.objetivos));
     setPacienteId(rascunho.pacienteId ?? "");
     setColetas(rascunho.coletas);
     setColetaAtivaId(
@@ -643,6 +649,7 @@ export default function FluxoNovaAnalise({
     setRascunhosDisponiveis([]);
     setDecisaoRascunhoPendente(false);
     setServicos([]);
+    setObjetivos([]);
     setEtapa(1);
     setRascunhoSalvoEm(null);
     setRascunhoNoSupabase(false);
@@ -678,6 +685,7 @@ export default function FluxoNovaAnalise({
 
   function selecionarPaciente(p: Paciente) {
     setPacienteId(p.id);
+    setObjetivos(normalizarObjetivos(p.anamnese?.objetivos_paciente));
     // Se a anamnese completa já diz menopausa, a caixinha nasce
     // marcada em cada coleta — ela pode trocar antes de concluir.
     const situacaoAnamnese = p.anamnese?.completa?.respostas?.situacao_ciclo;
@@ -728,6 +736,12 @@ export default function FluxoNovaAnalise({
     });
     if (novas[0]) setColetaAtivaId(novas[0].id);
     setErro(null);
+  }
+
+  function alternarObjetivo(id: string) {
+    setObjetivos((atual) =>
+      atual.includes(id) ? atual.filter((o) => o !== id) : [...atual, id],
+    );
   }
 
   function alternarServico(id: string) {
@@ -952,7 +966,7 @@ export default function FluxoNovaAnalise({
     if (!paciente) return;
     if (servicos.length === 0) {
       setErro(
-        "Antes de gerar: marque ao menos um serviço — Análise de Exame, Plano Alimentar + Suplementação Oral, Injetável ou Peptídeos. Pode marcar mais de um.",
+        "Antes de gerar: marque ao menos um item — Exame, Plano Alimentar, Suplementação Oral, Injetável ou Peptídeos.",
       );
       setEtapa(1);
       return;
@@ -998,7 +1012,8 @@ export default function FluxoNovaAnalise({
           .filter((item) => item !== null);
         const texto = gerarTextoRelatorio({
           paciente,
-          servicos,
+          servicos: normalizarServicos(servicos),
+          objetivos,
           dataColeta: grupo.dataColeta,
           laboratorio: grupo.laboratorio,
           itens,
@@ -1008,7 +1023,8 @@ export default function FluxoNovaAnalise({
           pacienteId: paciente.id,
           dataColeta: grupo.dataColeta,
           laboratorio: grupo.laboratorio,
-          servicos,
+          servicos: normalizarServicos(servicos),
+          objetivos,
           relatorioTexto: texto,
           resultados: grupo.resultados,
           contextoCiclo:
@@ -1070,7 +1086,9 @@ export default function FluxoNovaAnalise({
         );
         await salvarRascunhoNovaAnalise(paciente.id, null).catch(() => undefined);
         pacienteRascunhoSupabaseRef.current = null;
-        router.push(`/analises/${ultimaAnaliseId}`);
+        // Exame analisado entra no histórico da paciente: é lá que
+        // ela sobe o próximo e depois junta os que quiser.
+        router.push(`/pacientes/${paciente.id}?aba=exames`);
       }
     } catch (e) {
       // Não deixa lote pela metade: apaga as análises já criadas.
@@ -1089,19 +1107,14 @@ export default function FluxoNovaAnalise({
   const anamnesePaciente = paciente ? resumoAnamnese(paciente.anamnese) : [];
 
   return (
-    <section className="painel" aria-labelledby="nova-analise-fluxo-titulo">
+    <section className="painel fluxo-simples" aria-labelledby="nova-analise-fluxo-titulo">
       <div className="painel-cabecalho">
         <div>
           <h1 id="nova-analise-fluxo-titulo">Nova Análise / Protocolo</h1>
-          <p>
-            Um exame por vez: anexe, confira item a item com a cobertura visível e
-            gere o relatório daquele exame. Vários de uma vez entram como fila,
-            conferindo um a um — depois, na ficha da paciente, você junta os que
-            quiser no relatório completo e temporal.
-          </p>
+          <p>Um exame por vez. Ele entra no histórico da paciente; depois você junta os que quiser.</p>
         </div>
         <ol className="passos" aria-label="Etapas">
-          {["Serviços", "Paciente", "Exame", "Conferência"].map((rotulo, indice) => (
+          {["Itens", "Paciente", "Exame", "Conferência"].map((rotulo, indice) => (
             <li
               key={rotulo}
               className={`passo${etapa === indice + 1 ? " ativo" : ""}`}
@@ -1128,14 +1141,7 @@ export default function FluxoNovaAnalise({
       {rascunhoSalvoEm && !decisaoRascunhoPendente && (
         <p className="nota-honesta" role="status">
           <strong>Rascunho salvo às {horaDoRascunho(rascunhoSalvoEm)}</strong>
-          {rascunhoNoSupabase
-            ? " — neste navegador e no seu Supabase."
-            : pacienteId
-              ? " — neste navegador (o Supabase é tentado de novo na próxima alteração)."
-              : " — neste navegador; escolha o paciente para salvar também no seu Supabase."}{" "}
-          Pode recarregar ou fechar e continuar depois, de onde parou. O arquivo
-          original do laudo não fica guardado; os itens já lidos e as suas
-          decisões, sim.
+          {rascunhoNoSupabase ? " — navegador e Supabase." : " — neste navegador."} Pode fechar e continuar depois.
         </p>
       )}
 
@@ -1156,8 +1162,8 @@ export default function FluxoNovaAnalise({
                     {rascunho.pacienteNome ?? "Paciente ainda não escolhido"}
                   </strong>{" "}
                   · rascunho salvo às {horaDoRascunho(rascunho.atualizado_em)} ·
-                  serviços:{" "}
-                  {rascunho.servicos.map(rotuloServico).join("; ") ||
+                  itens:{" "}
+                  {rotulosServicos(rascunho.servicos).join("; ") ||
                     "nenhum marcado ainda"}{" "}
                   ·{" "}
                   {resumo.coletas} coleta(s) · {resumo.resultados} resultado(s)
@@ -1220,14 +1226,15 @@ export default function FluxoNovaAnalise({
       {etapa > 1 && (
         <div className="aviso" role="note">
           <p>
-            <strong>Serviços escolhidos:</strong>{" "}
-            {servicos.map(rotuloServico).join("; ") || "nenhum marcado ainda"}.{" "}
+            <strong>Itens:</strong>{" "}
+            {rotulosServicos(servicos).join("; ") || "nenhum marcado ainda"}
+            {objetivos.length ? <> · <strong>Objetivos:</strong> {rotulosObjetivos(objetivos).join("; ")}</> : null}.{" "}
             <button
               type="button"
               className="link-acao"
               onClick={() => setEtapa(1)}
             >
-              Voltar e trocar os serviços
+              Trocar itens
             </button>
           </p>
         </div>
@@ -1235,7 +1242,7 @@ export default function FluxoNovaAnalise({
 
       {etapa === 1 && (
         <>
-          <p className="descricao">Selecione o que deseja gerar ou analisar — pode marcar mais de um:</p>
+          <p className="descricao">O que você quer gerar? Pode marcar mais de um:</p>
           <div className="servicos">
             {SERVICOS_ANALISE.map((servico) => {
               const Icone = ICONES_SERVICO[servico.id] ?? FlaskConical;
@@ -1248,7 +1255,7 @@ export default function FluxoNovaAnalise({
                   aria-pressed={ativo}
                   onClick={() => alternarServico(servico.id)}
                 >
-                  <Icone size={26} aria-hidden />
+                  <Icone size={20} aria-hidden />
                   <strong>{servico.titulo}</strong>
                   <span>{servico.texto}</span>
                   {ativo && (
@@ -1260,20 +1267,12 @@ export default function FluxoNovaAnalise({
               );
             })}
           </div>
-          <div className="aviso aviso-integrativa" role="note">
-            <p>
-              <strong>Aviso sobre a análise laboratorial:</strong> a leitura é feita com
-              base na Saúde Integrativa, utilizando os quartis como ferramenta de leitura
-              posicional — e não só as referências laboratoriais tradicionais. Faixa
-              funcional só aparece onde você já definiu com fonte; nos demais marcadores,
-              a leitura usa a integrativa provisória rotulada quando houver; sem ela, diz “faixa funcional pendente”, sem inventar ideal.
-            </p>
-          </div>
+          <p className="form-dica">Leitura integrativa primeiro; sem ela, a melhor referência normal dos livros.</p>
           <div className="painel-rodape">
             <span>
               {servicos.length === 0
-                ? "Marque ao menos um serviço (pode ser mais de um) para continuar."
-                : `${servicos.length} serviço(s) selecionado(s): ${servicos.map(rotuloServico).join("; ")}`}
+                ? "Marque ao menos um item para continuar."
+                : `${servicos.length} item(ns): ${rotulosServicos(servicos).join("; ")}`}
             </span>
             <button
               type="button"
@@ -1292,7 +1291,7 @@ export default function FluxoNovaAnalise({
           <div className="meus-cabecalho">
             <div>
               <h2>Paciente</h2>
-              <p>Escolha quem já está cadastrado ou cadastre agora, com a anamnese resumida.</p>
+              <p>Escolha a paciente e marque os objetivos dela.</p>
             </div>
             <button type="button" className="botao-secundario" onClick={() => setCadastrando(true)}>
               <Plus size={16} aria-hidden /> Cadastrar paciente
@@ -1336,13 +1335,30 @@ export default function FluxoNovaAnalise({
           )}
 
           {paciente && (
-            <section className="ficha-secao" aria-labelledby="anamnese-resumo-titulo">
-              <h3 id="anamnese-resumo-titulo">Anamnese resumida de {paciente.nome}</h3>
+            <section className="ficha-secao objetivos-secao" aria-labelledby="objetivos-titulo">
+              <h3 id="objetivos-titulo">Objetivos de {paciente.nome}</h3>
+              <p className="form-dica">Marque um ou mais. Eles orientam a leitura e entram no relatório.</p>
+              <div className="objetivos-grade">
+                {OBJETIVOS_PACIENTE.map((objetivo) => (
+                  <label key={objetivo.id} className={`objetivo-chip${objetivos.includes(objetivo.id) ? " marcado" : ""}`}>
+                    <input
+                      type="checkbox"
+                      checked={objetivos.includes(objetivo.id)}
+                      onChange={() => alternarObjetivo(objetivo.id)}
+                    />
+                    {objetivo.rotulo}
+                  </label>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {paciente && (
+            <details className="ficha-secao anamnese-recolhida">
+              <summary>Anamnese de {paciente.nome} — {anamnesePaciente.length || secoesAnamnesePreenchidas(paciente.anamnese).length ? "registrada, toque para ver" : "ainda não registrada"}</summary>
               {anamnesePaciente.length === 0 && secoesAnamnesePreenchidas(paciente.anamnese).length === 0 ? (
                 <p>
-                  Anamnese ainda não registrada. Você pode seguir e preencher depois na
-                  ficha do paciente — o relatório cruza o exame com a história clínica
-                  quando ela estiver registrada.
+                  Ainda não registrada. Dá para seguir e preencher depois, ou enviar o link de anamnese pela ficha da paciente.
                 </p>
               ) : (
                 <>
@@ -1364,12 +1380,12 @@ export default function FluxoNovaAnalise({
                 </dl>
                 </>
               )}
-            </section>
+            </details>
           )}
 
           <div className="painel-rodape">
             <button type="button" className="botao-secundario" onClick={() => setEtapa(1)}>
-              <ArrowLeft size={16} aria-hidden /> Voltar: Serviços
+              <ArrowLeft size={16} aria-hidden /> Voltar: Itens
             </button>
             <button
               type="button"
@@ -1386,23 +1402,16 @@ export default function FluxoNovaAnalise({
       {etapa === 3 && paciente && (
         <>
           <h2>Exames de {paciente.nome}</h2>
-          <p className="descricao">
-            Analise <strong>um exame por vez</strong>: a conferência aberta é só do exame
-            selecionado, com a cobertura dele na tela — o que leu, o que não reconheceu e
-            o que era esperado e não apareceu. Anexar vários continua como atalho: eles
-            formam uma fila e você confere um a um, em sequência. Também dá para lançar
-            à mão, no exame selecionado.
-          </p>
+          <p className="descricao">Anexe <strong>um exame</strong> e confira. Vários entram em fila, um a um. Também dá para lançar à mão.</p>
           <p className="form-dica" role="status">{resumoFilaUmAUum(coletas).texto}</p>
           {ultimoGerado && (
             <div className="aviso" role="status">
               <p>
-                Exame “{ultimoGerado.titulo}” analisado e salvo.{" "}
-                <Link className="link-acao" href={`/analises/${ultimoGerado.id}`}>
-                  Abrir o relatório dele
+                Exame “{ultimoGerado.titulo}” salvo no histórico.{" "}
+                <Link className="link-acao" href={`/pacientes/${paciente.id}?aba=exames`}>
+                  Ver no histórico
                 </Link>{" "}
-                — ou continue conferindo o próximo da fila, abaixo. Nada do restante se
-                perdeu.
+                ou continue o próximo da fila.
               </p>
             </div>
           )}
@@ -1978,17 +1987,12 @@ export default function FluxoNovaAnalise({
       {etapa === 4 && paciente && (
         <>
           <h2>Conferência item a item</h2>
+          <p className="descricao">Confira e salve <strong>um exame por vez</strong> no histórico de {paciente.nome}. Nada é salvo sem sua confirmação.</p>
           <p className="descricao">
-            Confira cada exame de <strong>{paciente.nome}</strong> e gere{" "}
-            <strong>um por vez</strong>: cada um vira uma análise individual datada, com
-            o relatório dele. Depois, na ficha da paciente, você seleciona os que quiser
-            juntar no relatório completo e temporal — sem reconferir nada. Nada é salvo
-            sem a sua confirmação.
-          </p>
-          <p className="descricao">
-            Serviços: {servicos.map(rotuloServico).join("; ") || "nenhum marcado"}.{" "}
+            Itens: {rotulosServicos(servicos).join("; ") || "nenhum marcado"}
+            {objetivos.length ? ` · Objetivos: ${rotulosObjetivos(objetivos).join("; ")}` : ""}.{" "}
             <button type="button" className="link-acao" onClick={() => setEtapa(1)}>
-              Trocar os serviços
+              Trocar itens
             </button>
           </p>
           <PainelBloqueios
@@ -2070,8 +2074,7 @@ export default function FluxoNovaAnalise({
                 )}
                 <div className="painel-rodape">
                   <span>
-                    {grupo.resultados.length} resultado(s) neste exame. Gerar salva só
-                    ele; o restante da fila continua guardado.
+                    {grupo.resultados.length} resultado(s). Salvar guarda só este exame no histórico.
                   </span>
                   <button
                     type="button"
@@ -2081,7 +2084,7 @@ export default function FluxoNovaAnalise({
                   >
                     {gerando
                       ? "Salvando este exame..."
-                      : "Gerar análise deste exame"}
+                      : "Salvar exame no histórico"}
                   </button>
                 </div>
               </section>
@@ -2109,12 +2112,7 @@ export default function FluxoNovaAnalise({
                   : `Gerar todos um a um (${agrupadas.length} exame(s))`}
             </button>
           </div>
-          <p className="nota-honesta">
-            Cada relatório nasce como rascunho editável por você, cruzando os resultados
-            daquele exame com a anamnese. A comparação entre datas nasce depois, do
-            relatório conjunto que você montar na ficha da paciente. Sugestões de ativos
-            e protocolos são para a sua avaliação — nunca prescrição automática.
-          </p>
+          <p className="nota-honesta">Depois, no histórico, selecione os exames e gere o relatório temporal com os itens que quiser.</p>
         </>
       )}
 

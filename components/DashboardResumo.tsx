@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CalendarCheck2, Clock3, FileSearch, FileText, Users } from "lucide-react";
 import {
   formatarData,
-  rotuloServico,
+  rotulosServicos,
   type Analise,
   type Paciente,
 } from "@/lib/fase-b";
@@ -137,7 +137,7 @@ export default function DashboardResumo({
                     </Link>
                     <span className="composicao-nota">
                       {" "}
-                      · {analise.servicos.map(rotuloServico).join("; ") || "Análise"} ·{" "}
+                      · {rotulosServicos(analise.servicos).join("; ") || "Análise"} ·{" "}
                       {analise.status === "concluido" ? "Concluído" : "Rascunho"}
                     </span>
                   </span>

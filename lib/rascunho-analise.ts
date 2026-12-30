@@ -32,6 +32,8 @@ export type RascunhoNovaAnalise = {
   pacienteNome: string | null;
   etapa: 1 | 2 | 3 | 4;
   servicos: string[];
+  /** Objetivos marcados da paciente; rascunho antigo não tinha. */
+  objetivos?: string[];
   coletaAtivaId: string;
   /**
    * Coletas completas: arquivos já lidos (conferência item a item
@@ -172,6 +174,9 @@ export function interpretarRascunho(valor: unknown): RascunhoNovaAnalise | null 
     etapa: ([1, 2, 3, 4].includes(etapaBruta) ? etapaBruta : 1) as 1 | 2 | 3 | 4,
     servicos: lista(bruto.servicos).filter(
       (servico): servico is string => typeof servico === "string",
+    ),
+    objetivos: lista(bruto.objetivos).filter(
+      (objetivo): objetivo is string => typeof objetivo === "string",
     ),
     coletaAtivaId: texto(bruto.coletaAtivaId, coletas[0].id),
     coletas,

@@ -10,7 +10,10 @@ import {
   formatarNumero,
   idadeEmAnos,
   lerResultado,
-  rotuloServico,
+  normalizarObjetivos,
+  normalizarServicos,
+  rotulosObjetivos,
+  rotulosServicos,
   type Analise,
   type Paciente,
   type ResultadoAnalise,
@@ -86,9 +89,13 @@ export type SecaoRelatorioModelo = (typeof SECOES_RELATORIO_MODELO)[number]["id"
 /** Seções que cada serviço escolhido coloca no relatório. */
 export const SECOES_POR_SERVICO: Record<string, SecaoRelatorioModelo[]> = {
   exame: ["alertas", "analise_integrada", "pontos_medica", "reavaliacao"],
-  plano: ["sugestoes_suplementacao", "plano_alimentar"],
+  plano_alimentar: ["plano_alimentar"],
+  suplementacao_oral: ["sugestoes_suplementacao"],
   injetavel: ["injetaveis"],
   peptideos: ["peptideos"],
+  // Legado: "plano" era plano + oral juntos; análise antiga
+  // continua mostrando as duas seções, nada some.
+  plano: ["sugestoes_suplementacao", "plano_alimentar"],
 };
 
 /**
@@ -99,7 +106,7 @@ export const SECOES_POR_SERVICO: Record<string, SecaoRelatorioModelo[]> = {
 export function secoesDoRelatorio(
   servicos: readonly string[] | null | undefined,
 ): SecaoRelatorioModelo[] {
-  const escolhidos = (servicos ?? []).filter((id) => id in SECOES_POR_SERVICO);
+  const escolhidos = normalizarServicos(servicos);
   // Sem serviço nenhum marcado (análise antiga) mantém todas; com
   // serviço marcado mas desconhecido, nenhuma seção é liberada —
   // mostrar tudo seria entregar o que ela não escolheu.
@@ -148,6 +155,7 @@ export type RelatorioModeloGerado = {
   contextoPaciente: string;
   periodoTexto: string;
   servicosTexto: string;
+  objetivosTexto: string;
   comparativo: ComparativoCompleto;
   gruposTabela: { grupo: string; linhas: LinhaTabelaModelo[] }[];
   secoesBase: SecoesRelatorioModelo;
@@ -634,7 +642,12 @@ export function gerarRelatorioModelo(params: {
     pacienteNome: paciente.nome,
     contextoPaciente,
     periodoTexto,
-    servicosTexto: analise.servicos.map(rotuloServico).join("; ") || "Sem serviço marcado",
+    servicosTexto: rotulosServicos(analise.servicos).join("; ") || "Sem item marcado",
+    objetivosTexto: rotulosObjetivos(
+      (analise as { objetivos?: string[] }).objetivos ??
+        paciente.anamnese?.objetivos_analises?.[analise.id] ??
+        paciente.anamnese?.objetivos_paciente,
+    ).join("; "),
     comparativo,
     gruposTabela,
     secoesBase: {

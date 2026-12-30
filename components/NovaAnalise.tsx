@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, FlaskConical, Salad, Sparkles, Syringe } from "lucide-react";
+import { ArrowRight, Check, FlaskConical, Pill, Salad, Sparkles, Syringe } from "lucide-react";
 import { SERVICOS_ANALISE, rotuloServico } from "@/lib/fase-b";
 
 const ICONES_SERVICO: Record<string, typeof FlaskConical> = {
   exame: FlaskConical,
-  plano: Salad,
+  plano_alimentar: Salad,
+  suplementacao_oral: Pill,
   injetavel: Syringe,
   peptideos: Sparkles,
 };
@@ -25,14 +26,11 @@ export default function NovaAnalise() {
     );
   }
   return (
-    <section className="painel" aria-labelledby="nova-analise-titulo">
+    <section className="painel fluxo-simples" aria-labelledby="nova-analise-titulo">
       <div className="painel-cabecalho">
         <div>
           <h2 id="nova-analise-titulo">Nova Análise / Protocolo</h2>
-          <p>
-            Selecione o que deseja gerar ou analisar — pode marcar mais de um. A análise cruza o exame com a
-            anamnese e a história clínica da pessoa.
-          </p>
+          <p>Marque o que quer gerar. Pode ser mais de um item.</p>
         </div>
         <ol className="passos" aria-label="Etapas">
           <li className="passo ativo"><span>1</span> Serviços</li>
@@ -52,7 +50,7 @@ export default function NovaAnalise() {
               aria-pressed={ativo}
               onClick={() => alternar(servico.id)}
             >
-              <Icone size={26} aria-hidden />
+              <Icone size={20} aria-hidden />
               <strong>{servico.titulo}</strong>
               <span>{servico.texto}</span>
               {ativo && (
@@ -64,18 +62,12 @@ export default function NovaAnalise() {
           );
         })}
       </div>
-      <div className="aviso aviso-integrativa" role="note">
-        <p>
-          <strong>Aviso sobre a análise laboratorial:</strong> a leitura é feita com base
-          na Saúde Integrativa, utilizando os quartis como ferramenta de leitura
-          posicional — e não só as referências laboratoriais tradicionais.
-        </p>
-      </div>
+      <p className="form-dica">Leitura integrativa primeiro; sem ela, a melhor referência normal dos livros.</p>
       <div className="painel-rodape">
         <span>
           {selecionados.length === 0
             ? "Marque ao menos um serviço (pode ser mais de um) para continuar."
-            : `Tipo de envio: ${selecionados.map(rotuloServico).join("; ")}`}
+            : `Itens: ${selecionados.map(rotuloServico).join("; ")}`}
         </span>
         {selecionados.length === 0 ? (
           <button type="button" className="botao-primario" disabled>
