@@ -62,3 +62,22 @@ no estilo de análise do caderno. A anamnese completa continua na
 ficha da paciente. `limparTextoParaPdf` também barra as linhas de
 dump em relatório antigo. Teste de ausência em
 `scripts/testar-relatorio-modelo.mjs`.
+
+## Conduta pronta e anamnese fora (30/12/2026, noite)
+
+Correção da proprietária: saiu "alinhar conduta com a equipe
+médica" e equivalentes (encaminhamento, rodapé de acompanhamento
+profissional, "a definir na avaliação"). A seção virou **Conduta
+proposta**: para cada marcador fora da faixa, direção de correção,
+suportes relacionados do sistema e reavaliação — pronta para a
+avaliação dela, sem deixar para o médico. Quando o sistema tiver
+perfil médico, a conduta segue o perfil de quem gera.
+
+A palavra anamnese também não aparece mais no relatório: saiu a
+frase do cabeçalho do conjunto e o objetivo registrado do plano;
+fica só a correlação queixas × marcadores alterados.
+`limparTextoRelatorio` varre relatório antigo ao abrir e ao
+regenerar — dump e frase saem, edição manual dela e correlação
+ficam, sem reintroduzir. Testes de ausência em
+`scripts/testar-relatorio-modelo.mjs` e
+`scripts/testar-relatorio-conjunto-resultados.mjs`.

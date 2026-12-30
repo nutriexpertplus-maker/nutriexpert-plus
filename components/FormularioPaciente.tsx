@@ -173,8 +173,8 @@ export default function FormularioPaciente({
 
         <h3 className="meus-secao-titulo">Anamnese resumida</h3>
         <p className="form-dica">
-          A análise cruza o exame com esta história clínica: queixas, medicamentos,
-          suplementos e objetivo aparecem no relatório para a sua avaliação.
+          Esta história fica na ficha. No relatório, só as queixas são
+          correlacionadas com os marcadores alterados.
         </p>
         <div className="form-grade">
           {CAMPOS_ANAMNESE.map((campoAnamnese) => (

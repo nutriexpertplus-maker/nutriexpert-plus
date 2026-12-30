@@ -487,8 +487,7 @@ export default function RelatorioModelo(props: Props) {
 
         <footer className="relatorio-assinatura">
           <p className="relatorio-nota">
-            Este relatório apoia a avaliação clínica e não substitui o acompanhamento
-            profissional.
+            Conduta proposta para avaliação da profissional responsável.
           </p>
           <div className="relatorio-linha-assinatura" />
           <strong>{props.config.profissional_nome || props.config.cabecalho_nome}</strong>

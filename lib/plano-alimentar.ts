@@ -859,7 +859,7 @@ export function textoEliminacaoReintroducao(plano: PlanoAlimentarSalvo): string 
   }
   if (elim.observacao.trim()) linhas.push(`- Observação: ${elim.observacao.trim()}`);
   linhas.push(
-    "- Alimento com alergia conhecida só volta com avaliação profissional. As decisões acima são as registradas na consulta, sem prescrição automática.",
+    "- Alimento com alergia conhecida só volta na reintrodução combinada e registrada na consulta.",
   );
   return linhas.join("\n");
 }
@@ -877,10 +877,6 @@ export function textoPlanoAlimentar(
   const blocoEliminacao = textoEliminacaoReintroducao(normalizado);
   if (!comItens.length && !blocoEliminacao) return "";
   const linhas: string[] = [];
-  const anamnese = normalizado.anamnese;
-  if (anamnese.objetivo.trim()) {
-    linhas.push(`Objetivo registrado: ${anamnese.objetivo.trim()}.`);
-  }
   linhas.push(
     "Plano montado a partir dos alimentos usuais, com adições viáveis graduais e substituições por subgrupo, em porção equivalente.",
   );

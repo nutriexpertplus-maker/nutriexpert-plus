@@ -28,7 +28,7 @@ Na tela da análise (`/analises/[id]`), abaixo do relatório da coleta:
    a tabela vem dos dados e não é editável.
 4. **Análise integrada: exames e anamnese** — anamnese resumida e saúde da mulher
    cruzadas com queixas, contagem de tendências e razões.
-5. **Pontos prioritários para conduta e encaminhamento** — fora da faixa
+5. **Conduta proposta** — fora da faixa, pronta para avaliação dela
    laboratorial, tendência em piora e medicamentos em uso, sem
    sugerir ajuste de prescrição.
 6. **Sugestões de suplementação para avaliação dela** — ativos e

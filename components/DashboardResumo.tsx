@@ -124,7 +124,7 @@ export default function DashboardResumo({
           ) : analises.length === 0 ? (
             <p>
               Nenhuma análise ainda. Na Nova Análise você lança os resultados, confere item
-              a item e gera o relatório cruzando exame e anamnese.
+              a item e gera o relatório correlacionando as queixas com os marcadores alterados.
             </p>
           ) : (
             <ul className="ficha-lista historico-lista">

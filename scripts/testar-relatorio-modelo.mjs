@@ -42,6 +42,8 @@ for (const nome of [
 const {
   gerarRelatorioModelo,
   limparTextoParaPdf,
+  limparTextoRelatorio,
+  SECOES_RELATORIO_MODELO,
   preencherSecoesRelatorio,
   mesclarRegeneracao,
   montarMensagemCompartilhamento,
@@ -187,6 +189,60 @@ conferir(
     JSON.stringify(modelo.secoesBase),
   ),
   JSON.stringify(modelo.secoesBase),
+);
+conferir(
+  "conduta pronta para avaliação dela, sem deixar para o médico",
+  modelo.secoesBase.pontos_medica.includes("Conduta proposta para sua avaliação") &&
+    modelo.secoesBase.pontos_medica.includes("Vitamina D") &&
+    !/alinhar conduta|equipe médica|encaminhamento/i.test(JSON.stringify(modelo.secoesBase)) &&
+    SECOES_RELATORIO_MODELO.find((secao) => secao.id === "pontos_medica").titulo ===
+      "Conduta proposta",
+  modelo.secoesBase.pontos_medica,
+);
+conferir(
+  "palavra anamnese não aparece no relatório gerado",
+  !/anamnese/i.test(JSON.stringify(modelo.secoesBase)),
+  JSON.stringify(modelo.secoesBase),
+);
+const textoAntigoManual = [
+  "Texto manual dela, preservar.",
+  "Anamnese resumida:",
+  "Queixas principais: dump antigo",
+  "História clínica: dump antigo",
+  "Medicamentos em uso: dump antigo",
+  "",
+  "- **Vitamina D:** 32 ng/mL (faixa 50–70 ng/mL) — alinhar conduta com a equipe médica.",
+  "As queixas relatadas (cansaço fictício) conversam com os marcadores alterados.",
+].join("\n");
+const textoAntigoLimpo = limparTextoRelatorio(textoAntigoManual);
+conferir(
+  "relatório antigo: dump e frase saem, manual e correlação ficam",
+  textoAntigoLimpo.includes("Texto manual dela, preservar.") &&
+    textoAntigoLimpo.includes("conduta proposta para sua avaliação") &&
+    textoAntigoLimpo.includes("queixas relatadas") &&
+    !/anamnese|dump antigo|alinhar conduta|equipe médica/i.test(textoAntigoLimpo),
+  textoAntigoLimpo,
+);
+const antigoAberto = preencherSecoesRelatorio(
+  { ...modelo.secoesBase, analise_integrada: textoAntigoManual },
+  modelo.secoesBase,
+  modelo.secoesBase,
+);
+conferir(
+  "abrir antigo limpa seção editada sem apagar o resto dela",
+  antigoAberto.analise_integrada === textoAntigoLimpo,
+  antigoAberto.analise_integrada,
+);
+const antigoRegenerado = mesclarRegeneracao(
+  { ...modelo.secoesBase, analise_integrada: textoAntigoManual },
+  modelo.secoesBase,
+  modelo.secoesBase,
+);
+conferir(
+  "regenerar não reintroduz dump nem frase, preservando manual",
+  antigoRegenerado.secoes.analise_integrada === textoAntigoLimpo &&
+    antigoRegenerado.preservadas.includes("analise_integrada"),
+  antigoRegenerado.secoes.analise_integrada,
 );
 conferir(
   "sugestões limpas, sem texto de sistema",

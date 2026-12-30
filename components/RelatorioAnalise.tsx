@@ -35,6 +35,7 @@ import {
 } from "@/lib/fase-b-dados";
 import {
   CONFIG_DOCUMENTO_PADRAO,
+  limparTextoRelatorio,
   type ConfigDocumento,
 } from "@/lib/relatorio-modelo";
 import { buscarMarcador, textoFaixaAnalise } from "@/lib/marcadores";
@@ -90,7 +91,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         if (!ativo) return;
         setAnalise(encontrada);
         if (!encontrada) return;
-        setTexto(encontrada.relatorio_texto ?? "");
+        setTexto(limparTextoRelatorio(encontrada.relatorio_texto ?? ""));
         const [p, lista, config] = await Promise.all([
           buscarPaciente(encontrada.paciente_id),
           listarResultados(encontrada.id),

@@ -76,7 +76,7 @@ export function normalizarConfigDocumento(
 export const SECOES_RELATORIO_MODELO = [
   { id: "alertas", titulo: "Resumo clínico e principais alertas" },
   { id: "analise_integrada", titulo: "Análise integrada" },
-  { id: "pontos_medica", titulo: "Pontos para conduta e encaminhamento" },
+  { id: "pontos_medica", titulo: "Conduta proposta" },
   { id: "sugestoes_suplementacao", titulo: "Suplementação oral" },
   { id: "injetaveis", titulo: "Injetáveis" },
   { id: "peptideos", titulo: "Peptídeos" },
@@ -264,19 +264,52 @@ export const TERMOS_FORA_DO_PDF = [
   "saúde da mulher (anamnese",
   "anamnese resumida",
   "anamnese completa",
+  // Correção 30/12/2026: conduta pronta para avaliação dela, sem
+  // deixar para o médico; anamnese nunca aparece no relatório —
+  // só a correlação queixas × marcadores alterados.
+  "alinhar conduta",
+  "equipe médica",
+  "equipe medica",
+  "encaminhamento",
+  "anamnese",
 ] as const;
+
+/**
+ * Limpa texto de relatório (novo, antigo ao abrir ou regenerado):
+ * remove dump/resumo de anamnese e a frase de deixar a conduta
+ * para o médico, preservando o restante — inclusive edição manual
+ * dela. A correlação queixas × marcadores alterados fica.
+ */
+export function limparTextoRelatorio(texto: string): string {
+  const linhas: string[] = [];
+  let pulandoBlocoAnamnese = false;
+  for (const linhaOriginal of texto.split("\n")) {
+    let linha = linhaOriginal
+      .replace(/\s*[—-]\s*alinhar conduta com a equipe médica\.?/gi, " — conduta proposta para sua avaliação.")
+      .replace(/alinhar conduta com a equipe médica/gi, "conduta proposta para sua avaliação")
+      .replace(/alinhar conduta com a equipe medica/gi, "conduta proposta para sua avaliação")
+      .replace(/pontos para conduta e encaminhamento/gi, "Conduta proposta")
+      .replace(/sem pontos de encaminhamento nesta coleta\.?/gi, "Sem marcadores fora da faixa para conduta nesta coleta.");
+    const baixa = linha.toLowerCase().trim();
+    if (/^(anamnese( resumida| completa)?|resumo da anamnese)\s*:?\s*$/.test(baixa)) {
+      pulandoBlocoAnamnese = true;
+      continue;
+    }
+    if (pulandoBlocoAnamnese) {
+      if (!baixa) { pulandoBlocoAnamnese = false; continue; }
+      // Linha de correlação encerra o bloco e fica.
+      if (!/queixas relatadas|queixas e marcadores/.test(baixa)) continue;
+      pulandoBlocoAnamnese = false;
+    }
+    if (TERMOS_FORA_DO_PDF.some((termo) => baixa.includes(termo))) continue;
+    linhas.push(linha);
+  }
+  return linhas.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 
 /** Remove linhas técnicas de um texto antes de imprimir/baixar. */
 export function limparTextoParaPdf(texto: string): string {
-  return texto
-    .split("\n")
-    .filter((linha) => {
-      const baixa = linha.toLowerCase();
-      return !TERMOS_FORA_DO_PDF.some((termo) => baixa.includes(termo));
-    })
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  return limparTextoRelatorio(texto);
 }
 
 function nomeComUnidade(nome: string, unidade: string): string {
@@ -609,15 +642,31 @@ export function gerarRelatorioModelo(params: {
     linhasIntegrada.push("Sem marcadores alterados para correlacionar nesta coleta.");
   }
 
-  // ---- Pontos para conduta e encaminhamento ----
+  // ---- Conduta proposta, pronta para avaliação dela ----
+  // Material e referências do sistema bastam para propor a conduta;
+  // nada é deixado para o médico. Quando o sistema tiver perfil
+  // médico, a conduta segue o perfil de quem gera (30/12/2026).
   const pontosMedica: string[] = atencao.map((item) => {
     const valor = item.resultado.valor as number;
     const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
-    return `- **${item.marcador.nome}:** ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}) — alinhar conduta com a equipe médica.`;
+    const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
+    const direcao =
+      posicao.texto === "Abaixo"
+        ? "elevar em direção à faixa"
+        : "reduzir em direção à faixa";
+    const suportes = item.marcador.ativos_relacionados
+      .map((ativoId) => buscarAtivo(ativoId))
+      .filter((ativo) => ativo !== undefined)
+      .slice(0, 3)
+      .map((ativo) => ativo.nome);
+    const suporte = suportes.length
+      ? `, com suporte de ${suportes.join(", ")}`
+      : "";
+    return `- **${item.marcador.nome}:** ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}), ${posicao.texto.toLowerCase()} da faixa. Conduta proposta para sua avaliação: ${direcao}${suporte} e reavaliar na próxima coleta.`;
   });
   const textoMedica = pontosMedica.length
     ? pontosMedica.join("\n")
-    : "Sem pontos de encaminhamento nesta coleta.";
+    : "Sem marcadores fora da faixa para conduta nesta coleta.";
 
   // ---- Sugestões de suplementação, sem dose automática ----
   // Ordenadas pela pirâmide de prioridades (Gabriel de Carvalho,
@@ -667,7 +716,27 @@ export function gerarRelatorioModelo(params: {
     ...[...sugestoes.values()].slice(0, 12),
   ];
   const textoSugestoes =
-    montarSugestoesPiramide(itensSugestoes) || "A definir na avaliação.";
+    montarSugestoesPiramide(itensSugestoes) || "Sem sugestão oral a partir dos marcadores desta coleta.";
+
+  const sugestoesPorVia = (via: string): string => {
+    const linhas: string[] = [];
+    const vistos = new Set<string>();
+    for (const item of atencao.length ? atencao : itensAtuais) {
+      for (const ativoId of item.marcador.ativos_relacionados) {
+        const ativo = buscarAtivo(ativoId);
+        if (ativo && ativo.via === via && !vistos.has(ativo.id)) {
+          vistos.add(ativo.id);
+          linhas.push(
+            `- **${ativo.nome}** (${rotuloVia(ativo.via).toLowerCase()}) — ${item.marcador.nome}. Conduta proposta para sua avaliação.`,
+          );
+        }
+      }
+    }
+    return (
+      linhas.slice(0, 12).join("\n") ||
+      `Sem sugestão ${via === "injetavel" ? "injetável" : "de peptídeo"} a partir dos marcadores desta coleta.`
+    );
+  };
 
   const planoMontado = textoPlanoAlimentar(paciente.anamnese?.plano_alimentar);
   const textoPlano = planoMontado
@@ -713,8 +782,8 @@ export function gerarRelatorioModelo(params: {
       analise_integrada: linhasIntegrada.join("\n"),
       pontos_medica: textoMedica,
       sugestoes_suplementacao: textoSugestoes,
-      injetaveis: "A definir na avaliação.",
-      peptideos: "A definir na avaliação.",
+      injetaveis: sugestoesPorVia("injetavel"),
+      peptideos: sugestoesPorVia("peptideo"),
       plano_alimentar: textoPlano,
       reavaliacao:
         "Repetir os marcadores em atenção na próxima coleta, em prazo definido na consulta.",
@@ -734,11 +803,14 @@ export function preencherSecoesRelatorio(
 ): SecoesRelatorioModelo {
   const completas = { ...base };
   for (const { id } of SECOES_RELATORIO_MODELO) {
+    completas[id] = limparTextoRelatorio(completas[id]);
     const salva = secoes?.[id];
     if (typeof salva !== "string") continue;
     const baseSalva = secoesBaseSalvas?.[id];
     if (typeof baseSalva === "string" && salva === baseSalva) continue;
-    completas[id] = salva;
+    // Edição manual dela fica, sem reintroduzir anamnese nem a
+    // frase de deixar a conduta para o médico.
+    completas[id] = limparTextoRelatorio(salva);
   }
   return completas;
 }
@@ -764,8 +836,9 @@ export function mesclarRegeneracao(
   const secoes = { ...novaBase };
   const preservadas: SecaoRelatorioModelo[] = [];
   for (const { id } of SECOES_RELATORIO_MODELO) {
+    secoes[id] = limparTextoRelatorio(secoes[id]);
     if ((atual[id] ?? "") !== (baseAnterior[id] ?? "")) {
-      secoes[id] = atual[id];
+      secoes[id] = limparTextoRelatorio(atual[id]);
       preservadas.push(id);
     }
   }

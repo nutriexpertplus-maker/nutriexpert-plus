@@ -163,9 +163,9 @@ conferir("texto com reintrodução um a um, sintomas e decisão",
 conferir("texto com rotação e orientações de base editáveis",
   /Rotação de proteínas/.test(texto) && /Hidratação:/.test(texto) &&
   /Sono:/.test(texto) && /Janela alimentar:/.test(texto) && /Comida de verdade:/.test(texto));
-conferir("texto limpo para PDF: sem fonte do curso nem prescrição automática",
-  !/Gabriel|curso|provisóri|pendente/i.test(texto) &&
-  /sem prescrição automática/.test(texto) && /alergia conhecida só volta/.test(texto));
+conferir("texto limpo para PDF: sem fonte do curso nem deixar conduta para outro",
+  !/Gabriel|curso|provisóri|pendente|avaliação profissional|equipe médica/i.test(texto) &&
+  /alergia conhecida só volta na reintrodução combinada/.test(texto));
 
 // Eliminação configurada sem refeições ainda gera seção do relatório.
 const soElim = normalizarPlano({ modo: "eliminacao_reintroducao", eliminacao: elim, refeicoes: [] });

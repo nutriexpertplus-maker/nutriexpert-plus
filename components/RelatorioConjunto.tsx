@@ -115,7 +115,6 @@ export default function RelatorioConjunto({
           {selecionadas.length} exame(s) do histórico, juntados pela sua seleção.
           Itens: {rotulosServicos(conjunto.servicos).join("; ") || "todos"}.
           {conjunto.objetivos?.length ? <> Objetivos: {rotulosObjetivos(conjunto.objetivos).join("; ")}.</> : null}
-          {conjunto.anamnese_registrada ? " Anamnese correlacionada só pelas queixas." : ""}
         </p>
         {semResultados.length > 0 && (
           <div className="aviso aviso-atencao" role="alert">

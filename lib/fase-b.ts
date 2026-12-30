@@ -279,7 +279,7 @@ export function secoesAnamnesePreenchidas(
   return progressoAnamnese(anamnese?.completa).secoes.filter((secao) => secao.respondidas > 0);
 }
 
-/** Linhas preenchidas da anamnese, para resumo na tela e no relatório. */
+/** Linhas preenchidas da anamnese, só para resumo na ficha — nunca no relatório. */
 export function resumoAnamnese(
   anamnese: Partial<Anamnese> | null | undefined,
 ): { rotulo: string; texto: string }[] {
@@ -632,7 +632,7 @@ export function gerarTextoRelatorio(params: {
   }
   linhas.push("");
   linhas.push(
-    "Observações: leitura com olhar funcional (Saúde Integrativa e quartis como leitura posicional), sem substituir a avaliação clínica. Ativos e protocolos relacionados na tela são sugestões para avaliação, não prescrição automática.",
+    "Conduta proposta para sua avaliação a partir dos marcadores alterados e das referências do sistema; ativos e protocolos relacionados na tela entram como suporte dessa conduta.",
   );
   return linhas.join("\n");
 }
