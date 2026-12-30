@@ -196,6 +196,11 @@ export default function DetalheMeuProtocolo({
                                 .join(" · ")}
                             </span>
                           )}
+                          {item.alternativa && (
+                            <span className="selo">
+                              Alternativa OU: {item.alternativa} — escolha uma e apague as outras
+                            </span>
+                          )}
                           {item.observacao && (
                             <span className="composicao-nota">{item.observacao}</span>
                           )}

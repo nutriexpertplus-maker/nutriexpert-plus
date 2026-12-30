@@ -64,3 +64,14 @@ Pendências dela: criar a cópia e conferir doses item a item,
 resolver o Intest Booster, validar os blocos como fases, decidir
 fichas novas para os comerciais e só depois, se quiser, virar
 protocolo oficial. Local, sem push/deploy nesta etapa.
+
+## Atualização 30/12/2026 — caderno de fórmulas
+
+Com o caderno "Sugestões de Fórmulas" do mesmo autor, aprovado por
+ela, o modelo foi completado: comerciais ligados às fichas novas
+marcadas com indicação declarada pelo autor/fornecedor, alternativas
+"OU" como escolha editável por bloco, bloco 5 de coadjuvantes
+declarados e sinergias declaradas com fonte. O Intest Booster foi
+conferido no caderno, não aparece lá e a divergência segue aberta,
+sem dose presumida. Detalhe, polivitamínicos por público e Lipodetox
+em `docs/murilo-formulas-polivitaminico-lipodetox.md`.

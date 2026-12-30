@@ -42,7 +42,7 @@ conferir("nome exato definido por ela", NOME_MODELO_MURILO === "Modulação Inte
 conferir("modelo válido para salvar", validarMeuProtocolo(MODELO_MURILO_INTESTINAL).length === 0);
 
 const blocos = [...new Set(MODELO_MURILO_INTESTINAL.ativos.map((a) => a.bloco))];
-conferir("quatro blocos", blocos.length === 4, blocos.join(" | "));
+conferir("cinco blocos (com coadjuvantes declarados)", blocos.length === 5, blocos.join(" | "));
 
 const ligados = MODELO_MURILO_INTESTINAL.ativos.filter((a) => a.ativo_id);
 conferir(
@@ -58,12 +58,46 @@ conferir(
   semFicha.every((a) => /sem ficha/i.test(a.observacao ?? "")),
   semFicha.map((a) => a.nome).join(","),
 );
-for (const comercial of ["Biointestil", "Microbiomex", "Intense", "IBS Care", "Stomazinc"]) {
+for (const comercial of ["Intense", "Stomazinc"]) {
   conferir(
-    `${comercial} presente e sem ficha`,
+    `${comercial} presente e sem ficha (não aparece no caderno)`,
     semFicha.some((a) => a.nome === comercial),
   );
 }
+for (const [nome, id] of [
+  ["Biointestil", "biointestil"],
+  ["Microbiomex", "microbiomex"],
+  ["IBS Care", "ibs-care"],
+  ["Ganoderma lucidum", "ganoderma-lucidum"],
+  ["Betaína HCl", "betaina-hcl"],
+  ["EpiCor", "epicor"],
+  ["Wellmune", "wellmune"],
+  ["BioSil", "biosil"],
+  ["Exsynutriment", "exsynutriment"],
+  ["Nutricolin", "nutricolin"],
+  ["Pool de BIO-MAMPs", "pool-bio-mamps"],
+]) {
+  conferir(
+    `${nome} ligado à ficha ${id}`,
+    MODELO_MURILO_INTESTINAL.ativos.some(
+      (a) => a.nome === nome && a.ativo_id === id,
+    ),
+  );
+}
+const gruposAlternativa = new Map();
+for (const a of MODELO_MURILO_INTESTINAL.ativos) {
+  if (!a.alternativa) continue;
+  gruposAlternativa.set(a.alternativa, [
+    ...(gruposAlternativa.get(a.alternativa) ?? []),
+    a.nome,
+  ]);
+}
+conferir(
+  "alternativas OU como escolha editável por bloco (5 grupos)",
+  gruposAlternativa.size === 5 &&
+    [...gruposAlternativa.values()].every((g) => g.length >= 2),
+  [...gruposAlternativa.keys()].join(" | "),
+);
 
 const booster = MODELO_MURILO_INTESTINAL.ativos.filter((a) =>
   a.nome.startsWith("Intest Booster"),
@@ -72,6 +106,13 @@ conferir("Intest Booster duplicado mantido (2 entradas)", booster.length === 2);
 conferir(
   "divergência do Intest Booster visível nas duas",
   booster.every((a) => /DIVERGÊNCIA PARA VOCÊ RESOLVER/.test(a.observacao ?? "")),
+);
+conferir(
+  "Intest Booster conferido no caderno e divergência segue aberta",
+  booster.every((a) =>
+    /não aparece lá/.test(a.observacao ?? "") &&
+    /nada foi presumido/.test(a.observacao ?? ""),
+  ),
 );
 
 conferir(
@@ -90,6 +131,11 @@ const preparado = prepararParaSalvar(copiaModeloMurilo());
 conferir(
   "bloco e observação sobrevivem ao salvar",
   preparado.ativos.every((a) => a.bloco && a.observacao),
+);
+conferir(
+  "alternativa OU sobrevive ao salvar",
+  preparado.ativos.filter((a) => a.alternativa).length ===
+    MODELO_MURILO_INTESTINAL.ativos.filter((a) => a.alternativa).length,
 );
 
 const linhaMarcador = sugestaoMuriloRelatorio({

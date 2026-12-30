@@ -229,6 +229,11 @@ export default function FormularioMeuProtocolo({
                   )
                 )}
                 {item.bloco && <span className="selo">{item.bloco}</span>}
+                {item.alternativa && (
+                  <span className="selo">
+                    Alternativa OU: {item.alternativa} — escolha uma e apague as outras
+                  </span>
+                )}
                 {item.observacao && (
                   <span className="composicao-nota">{item.observacao}</span>
                 )}

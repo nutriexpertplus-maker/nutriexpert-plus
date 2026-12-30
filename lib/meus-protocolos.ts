@@ -33,6 +33,12 @@ export type ItemMeuProtocolo = {
   bloco?: string;
   /** Nota do item: sem ficha, divergência a resolver, cuidado etc. */
   observacao?: string;
+  /**
+   * Grupo de alternativas "OU" dentro do bloco (ex.: "silício orgânico
+   * comercial"): itens com o mesmo grupo são escolha editável dela —
+   * manter o que escolher e apagar os demais na cópia.
+   */
+  alternativa?: string;
 };
 
 /** Linha de public.meus_protocolos (campos de texto podem vir null). */
@@ -124,6 +130,9 @@ export function prepararParaSalvar(dados: DadosMeuProtocolo): DadosMeuProtocolo 
         ...(item.bloco?.trim() ? { bloco: item.bloco.trim() } : {}),
         ...(item.observacao?.trim()
           ? { observacao: item.observacao.trim() }
+          : {}),
+        ...(item.alternativa?.trim()
+          ? { alternativa: item.alternativa.trim() }
           : {}),
       })),
     modo_uso: dados.modo_uso.trim(),

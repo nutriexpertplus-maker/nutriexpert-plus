@@ -344,6 +344,25 @@
    ],
    "injetaveis_sem_interacao_apos": 40,
    "nota": "Tipo próprio incompatibilidade_mescla na Sinergia das apresentações injetáveis; pares já registrados em texto nas fichas não foram duplicados."
+  },
+  "murilo_formulas_2026_12_30": {
+   "fonte": "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026.",
+   "fichas_novas_marcadas": [
+    "epicor",
+    "biointestil",
+    "microbiomex",
+    "ibs-care",
+    "ganoderma-lucidum",
+    "pool-bio-mamps",
+    "biosil",
+    "siliciumax",
+    "pectina",
+    "goma-guar",
+    "espinheira-santa",
+    "betaina-hcl",
+    "genisteina"
+   ],
+   "nota": "Descrição/indicação declaradas pelo autor/fornecedor, não evidência do sistema; doses não copiadas (dose a conferir). Wellmune, Exsynutriment e Nutricolin já tinham ficha e foram ligados sem duplicar; BioSil entrou como ficha própria marcada, relacionada ao Nutricolin/Exsynutriment/silício orgânico."
   }
  },
  "ativos": [
@@ -10291,7 +10310,9 @@
      "Cafeína e L-carnitina (gasto energético e oxidação de gordura)",
      "Berberina, cromo e inositol (controle glicêmico/metabólico)",
      "Fibras (saciedade) e probióticos (eixo intestino-metabolismo)",
-     "Análogos de GLP-1 / canetas emagrecedoras (coadjuvante)"
+     "Análogos de GLP-1 / canetas emagrecedoras (coadjuvante)",
+     "Morosil + Cactin — combinação declarada no caderno do Murilo Pereira no Lipodetox (Cacti-Nea, com Altilix); sinergia declarada pelo autor/fornecedor, não evidência do sistema.",
+     "Morosil + Altilix — combinação declarada no caderno do Murilo Pereira no Lipodetox (com Cacti-Nea); sinergia declarada pelo autor/fornecedor, não evidência do sistema."
     ],
     "mecanismo": "Os compostos bioativos (antocianinas - especialmente cianidina-3-glicosídeo, ácidos hidroxicinâmicos, flavanonas e ácido ascórbico) modulam a adipogênese e o acúmulo de gordura, reduzindo a expansão dos adipócitos e o estresse oxidativo. Em modelos, reduz a lipogênese e melhora marcadores metabólicos, traduzindo-se em redução de peso, circunferência de cintura e quadril em humanos.",
     "pesquisas": [
@@ -25884,6 +25905,665 @@
     "tabela_titulacao": [],
     "pendencias": [],
     "notas_importacao": []
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "epicor",
+   "nome": "EpiCor",
+   "apelidos": [
+    "Epicor",
+    "EpiCor (fermentado de Saccharomyces cerevisiae)"
+   ],
+   "via": "oral",
+   "categoria": "Ativo patenteado",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "epicor",
+   "substancia_nome": "EpiCor",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [
+    "beta-glucana",
+    "wellmune"
+   ],
+   "ficha": {
+    "descricao_curta": "Fermentado de levedura (beta-glucanas e micronutrientes) citado como protetor do intestino delgado no caderno do Murilo.",
+    "o_que_e": "Ativo comercial obtido da fermentação de Saccharomyces cerevisiae; segundo o autor/fornecedor, reúne beta-glucanas, vitaminas, aminoácidos, minerais e antioxidantes. No caderno entra no bloco de protetores do intestino delgado (beta-glucanas), como alternativa ao Wellmune.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: suporte ao sistema imunológico",
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: uso também por vegetarianos e veganos, segundo o fornecedor"
+    ],
+    "observacoes": "Ficha nova marcada a partir do caderno do Murilo Pereira. Dose a conferir por você — não copiada. Alternativa OU ao Wellmune no modelo de modulação intestinal: escolher um.",
+    "contraindicacoes": "A revisar por você; cautela em alergia a levedura e em imunossupressão, gestação e amamentação sem avaliação.",
+    "sinergias": [
+     "EpiCor + Wellmune — alternativas OU declaradas no caderno do Murilo Pereira no bloco de beta-glucanas (escolher uma); combinação declarada pelo autor, não evidência do sistema."
+    ],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Fermentado de Saccharomyces cerevisiae (beta-glucanas)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "biointestil",
+   "nome": "Biointestil",
+   "apelidos": [
+    "BIOintestil",
+    "Biointestil (óleo essencial de Cymbopogon martinii)"
+   ],
+   "via": "oral",
+   "categoria": "Ativo patenteado",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "biointestil",
+   "substancia_nome": "Biointestil",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Comercial citado no caderno do Murilo para SIBO e como coadjuvante na fibromialgia.",
+    "o_que_e": "Produto comercial que o caderno do Murilo Pereira coloca no tratamento da SIBO (supercrescimento bacteriano no intestino delgado), associado ao ômega 3, e também como coadjuvante na fibromialgia, associado a NAC e cloridrato de betaína. O caderno não detalha composição nem mecanismo nesta ficha.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: uso declarado na SIBO, associado ao ômega 3",
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: uso declarado como coadjuvante na fibromialgia"
+    ],
+    "observacoes": "Ficha nova marcada: comercial sem ficha até aqui, completado com a indicação declarada no caderno. Dose, tempo e composição a conferir por você — nada copiado como prescrição.",
+    "contraindicacoes": "A revisar por você; cautela em gestação, amamentação e uso de anticoagulantes/medicamentos contínuos sem avaliação.",
+    "sinergias": [
+     "Biointestil + Ômega 3 — combinação declarada no caderno do Murilo Pereira para SIBO; sinergia declarada pelo autor, não evidência do sistema.",
+     "Biointestil + N-AcetilCisteína — combinação declarada no caderno do Murilo Pereira como coadjuvante na fibromialgia (com cloridrato de betaína); sinergia declarada pelo autor, não evidência do sistema."
+    ],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Produto comercial (composição a conferir)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "microbiomex",
+   "nome": "Microbiomex",
+   "apelidos": [
+    "Microbiomex (extrato de Citrus sinensis)"
+   ],
+   "via": "oral",
+   "categoria": "Ativo patenteado",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "microbiomex",
+   "substancia_nome": "Microbiomex",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Extrato de Citrus sinensis citado como prebiótico flavobiótico e precursor de butirato no caderno do Murilo.",
+    "o_que_e": "Segundo o autor/fornecedor, extrato de Citrus sinensis normalizado em hesperidina e iso-naringina, colocado no bloco de intestino grosso, precursores de butirato, recomposição da microbiota e reparo do epitélio intestinal.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: antioxidante e precursor de butirato",
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: melhora declarada da esteatose hepática",
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: melhora declarada da produção de GLP-1"
+    ],
+    "observacoes": "Ficha nova marcada: comercial sem ficha até aqui, completado com a descrição declarada no caderno. Dose e tempo a conferir por você — não copiados.",
+    "contraindicacoes": "A revisar por você; cautela em gestação, amamentação e medicamentos contínuos sem avaliação.",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Extrato de Citrus sinensis (flavonoides)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ibs-care",
+   "nome": "IBS Care",
+   "apelidos": [
+    "IBS Care (recomposição da microbiota)"
+   ],
+   "via": "oral",
+   "categoria": "Ativo patenteado",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "ibs-care",
+   "substancia_nome": "IBS Care",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Comercial citado como alternativa de recomposição da microbiota no caderno do Murilo.",
+    "o_que_e": "Produto comercial que o caderno do Murilo Pereira oferece como alternativa OU ao pool de cepas probióticas na recomposição da microbiota. O caderno não detalha composição nesta ficha.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: recomposição da microbiota, como alternativa ao pool de cepas"
+    ],
+    "observacoes": "Ficha nova marcada: comercial sem ficha até aqui. Composição e dose a conferir por você — não copiadas. No modelo, é escolha editável: pool de cepas OU IBS Care.",
+    "contraindicacoes": "A revisar por você; cautela em imunossupressão, gestação e amamentação sem avaliação.",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Produto comercial (composição a conferir)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "ganoderma-lucidum",
+   "nome": "Ganoderma lucidum",
+   "apelidos": [
+    "Ganoderma",
+    "Reishi",
+    "Cogumelo reishi"
+   ],
+   "via": "oral",
+   "categoria": "Fitoterapico",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "ganoderma-lucidum",
+   "substancia_nome": "Ganoderma lucidum",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Cogumelo citado como prebiótico funcional no caderno do Murilo.",
+    "o_que_e": "Cogumelo medicinal que o caderno do Murilo Pereira coloca como prebiótico funcional, no bloco de intestino grosso, precursores de butirato e recomposição da microbiota.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: prebiótico funcional, no bloco de recomposição da microbiota"
+    ],
+    "observacoes": "Ficha nova marcada: estava sem ficha no modelo de modulação intestinal. Dose a conferir por você — não copiada.",
+    "contraindicacoes": "A revisar por você; cautela com anticoagulantes, imunossupressores, gestação e amamentação sem avaliação.",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Cogumelo medicinal (beta-glucanas e triterpenos)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "pool-bio-mamps",
+   "nome": "Pool de BIO-MAMPs",
+   "apelidos": [
+    "BIO-MAMPs",
+    "Pool de BIO-MAMP´s"
+   ],
+   "via": "oral",
+   "categoria": "Ativo patenteado",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "pool-bio-mamps",
+   "substancia_nome": "Pool de BIO-MAMPs",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Comercial citado como coadjuvante em doenças autoimunes no caderno do Murilo.",
+    "o_que_e": "Produto comercial que o caderno do Murilo Pereira coloca como coadjuvante em doenças autoimunes, com apresentação para crianças e para adultos. O caderno não detalha composição nesta ficha.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: coadjuvante declarado em doenças autoimunes"
+    ],
+    "observacoes": "Ficha nova marcada. Dose por público e tempo a conferir por você — não copiados. Doença autoimune pede acompanhamento médico; isto não substitui tratamento.",
+    "contraindicacoes": "A revisar por você; cautela em imunossupressão, gestação, amamentação e uso pediátrico sem avaliação.",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Produto comercial (composição a conferir)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "biosil",
+   "nome": "BioSil",
+   "apelidos": [
+    "BioSil (ácido ortossilícico estabilizado em colina)",
+    "ch-OSA"
+   ],
+   "via": "oral",
+   "categoria": "Ativo patenteado",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "biosil",
+   "substancia_nome": "BioSil",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [
+    "nutricolin",
+    "exsynutriment",
+    "silicio-organico"
+   ],
+   "ficha": {
+    "descricao_curta": "Silício orgânico comercial citado para reparo intestinal no caderno do Murilo, alternativa ao Exsynutriment e ao Nutricolin.",
+    "o_que_e": "Ácido ortossilícico estabilizado em colina, mesma família do Nutricolin (que já cita BioSil como análogo internacional) e do Exsynutriment. No caderno entra no reparo intestinal, como alternativa OU entre os três silícios orgânicos comerciais.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: reparo intestinal, no bloco de silício orgânico do caderno"
+    ],
+    "observacoes": "Ficha nova marcada, ligada às fichas de Nutricolin, Exsynutriment e silício orgânico sem fundir. Dose a conferir por você — não copiada. No modelo: escolher um dos três.",
+    "contraindicacoes": "A revisar por você; cautela em gestação e amamentação sem avaliação.",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Ácido ortossilícico estabilizado em colina (ch-OSA)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "siliciumax",
+   "nome": "Siliciumax",
+   "apelidos": [
+    "SILICIUMAX"
+   ],
+   "via": "oral",
+   "categoria": "Ativo patenteado",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "siliciumax",
+   "substancia_nome": "Siliciumax",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [
+    "silicio-organico"
+   ],
+   "ficha": {
+    "descricao_curta": "Comercial da fórmula de reparo do epitélio intestinal do caderno do Murilo, com glutamina e glicina.",
+    "o_que_e": "Produto comercial que o caderno do Murilo Pereira coloca na fórmula para reparo do epitélio intestinal, associado a glutamina e glicina. O caderno não detalha composição nesta ficha.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: reparo do epitélio intestinal, associado a glutamina e glicina"
+    ],
+    "observacoes": "Ficha nova marcada. Dose e composição a conferir por você — não copiadas.",
+    "contraindicacoes": "A revisar por você; cautela em gestação e amamentação sem avaliação.",
+    "sinergias": [
+     "Siliciumax + Glutamina — combinação declarada no caderno do Murilo Pereira na fórmula de reparo do epitélio intestinal (com glicina); sinergia declarada pelo autor, não evidência do sistema."
+    ],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Produto comercial (composição a conferir)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "pectina",
+   "nome": "Pectina",
+   "apelidos": [
+    "Pectina (fibra prebiótica)"
+   ],
+   "via": "oral",
+   "categoria": "Nutraceutico",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "pectina",
+   "substancia_nome": "Pectina",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Fibra prebiótica das fibras juntas do caderno do Murilo, para estímulo à produção de butirato.",
+    "o_que_e": "Fibra solúvel fermentável que o caderno do Murilo Pereira combina com inulina, goma acácia e goma guar no bloco de fibras prebióticas.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: estímulo declarado à produção de butirato, com as demais fibras"
+    ],
+    "observacoes": "Ficha nova marcada. Dose a conferir por você — não copiada. Fibra pede água e distância de medicamentos.",
+    "contraindicacoes": "A revisar por você; cautela em obstrução intestinal e com medicamentos contínuos (distanciar a tomada).",
+    "sinergias": [
+     "Pectina + Inulina — fibras prebióticas juntas declaradas no caderno do Murilo Pereira para estímulo à produção de butirato; sinergia declarada pelo autor, não evidência do sistema."
+    ],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Fibra solúvel fermentável",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "goma-guar",
+   "nome": "Goma guar",
+   "apelidos": [
+    "Goma guar (fibra prebiótica)"
+   ],
+   "via": "oral",
+   "categoria": "Nutraceutico",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "goma-guar",
+   "substancia_nome": "Goma guar",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Fibra prebiótica das fibras juntas do caderno do Murilo, para estímulo à produção de butirato.",
+    "o_que_e": "Fibra solúvel que o caderno do Murilo Pereira combina com inulina, pectina e goma acácia no bloco de fibras prebióticas.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: estímulo declarado à produção de butirato, com as demais fibras"
+    ],
+    "observacoes": "Ficha nova marcada. Dose a conferir por você — não copiada. Fibra pede água e distância de medicamentos.",
+    "contraindicacoes": "A revisar por você; cautela em obstrução intestinal, disfagia e com medicamentos contínuos (distanciar a tomada).",
+    "sinergias": [
+     "Goma guar + Inulina — fibras prebióticas juntas declaradas no caderno do Murilo Pereira para estímulo à produção de butirato; sinergia declarada pelo autor, não evidência do sistema."
+    ],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Fibra solúvel",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "espinheira-santa",
+   "nome": "Espinheira-santa",
+   "apelidos": [
+    "Espinheira Santa",
+    "Maytenus ilicifolia"
+   ],
+   "via": "oral",
+   "categoria": "Fitoterapico",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "espinheira-santa",
+   "substancia_nome": "Espinheira-santa",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Planta citada para digestão e proteção gástrica no caderno do Murilo, em extrato seco ou tintura.",
+    "o_que_e": "Planta que o caderno do Murilo Pereira coloca no bloco de melhora da digestão e efeito detox, em extrato seco ou na tintura com guaçatonga e alecrim, como alternativas OU.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: estímulo declarado à mucina e proteção gástrica"
+    ],
+    "observacoes": "Ficha nova marcada: a tintura do modelo estava sem ficha. Forma e dose a conferir por você — não copiadas.",
+    "contraindicacoes": "A revisar por você; cautela em gestação (uso tradicional contraindicado), amamentação e medicamentos contínuos.",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Fitoterápico (Maytenus ilicifolia)",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "betaina-hcl",
+   "nome": "Betaína HCl",
+   "apelidos": [
+    "Cloridrato de betaína",
+    "Betaine HCl"
+   ],
+   "via": "oral",
+   "categoria": "Nutraceutico",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "betaina-hcl",
+   "substancia_nome": "Betaína HCl",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Citada no modelo de modulação intestinal e, no caderno do Murilo, como coadjuvante na fibromialgia com Biointestil e NAC.",
+    "o_que_e": "Forma ácida da betaína usada como apoio à acidez gástrica e à digestão de proteínas; no caderno do Murilo Pereira entra na combinação declarada para fibromialgia.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: apoio declarado à digestão, na combinação da fibromialgia"
+    ],
+    "observacoes": "Ficha nova marcada: estava sem ficha no modelo. Dose a conferir por você — não copiada.",
+    "contraindicacoes": "Não combina com úlcera/gastrite ativa nem com inibidor de bomba de prótons sem avaliação; cautela em gestação e amamentação. A revisar por você.",
+    "sinergias": [
+     "Betaína HCl + Biointestil — combinação declarada no caderno do Murilo Pereira como coadjuvante na fibromialgia (com NAC); sinergia declarada pelo autor, não evidência do sistema."
+    ],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Cloridrato de betaína",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
+   },
+   "protocolos_mencionados": []
+  },
+  {
+   "id": "genisteina",
+   "nome": "Genisteína",
+   "apelidos": [
+    "Genistein",
+    "Isoflavona de soja (genisteína)"
+   ],
+   "via": "oral",
+   "categoria": "Nutraceutico",
+   "dose_tipica": "Dose a conferir — não copiada do caderno de fórmulas.",
+   "evidencia": "",
+   "meia_vida": "Não informada na fonte — a conferir.",
+   "completude": "incompleta",
+   "substancia_id": "genisteina",
+   "substancia_nome": "Genisteína",
+   "selos": [
+    "ficha_incompleta",
+    "conferencia_pendente"
+   ],
+   "componentes": [],
+   "relacoes": [],
+   "ficha": {
+    "descricao_curta": "Isoflavona da fórmula de estímulo à lipólise do caderno do Murilo, com curcumina, resveratrol, EGCG e piperina.",
+    "o_que_e": "Isoflavona presente na soja, que o caderno do Murilo Pereira combina na fórmula declarada de estímulo à lipólise e redução de gordura abdominal.",
+    "beneficios": [
+     "Indicação declarada pelo autor/fornecedor, não evidência do sistema: estímulo declarado à lipólise, na combinação do caderno"
+    ],
+    "observacoes": "Ficha nova marcada. Dose a conferir por você — não copiada.",
+    "contraindicacoes": "A revisar por você; cautela em gestação, amamentação, histórico de câncer hormônio-dependente e terapia hormonal sem avaliação.",
+    "sinergias": [],
+    "mecanismo": "",
+    "pesquisas": [],
+    "referencias_status": "Fonte: Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026. Descrição e indicação são declaradas pelo autor/fornecedor; referências a revisar por você.",
+    "interacoes": [],
+    "interacoes_status": "Nenhuma interação documentada nesta ficha nova — a revisar por você.",
+    "reconstituicao": "",
+    "classificacao": "Isoflavona",
+    "dose_por_indicacao": [],
+    "linha_tempo_resultados": [],
+    "tabela_titulacao": [],
+    "pendencias": [
+     "Ficha nova marcada: conferir descrição, dose, contraindicações e se a indicação declarada entra na sua prática."
+    ],
+    "notas_importacao": [
+     "Caderno Sugestões de Fórmulas — Modulação Intestinal, do Murilo Pereira (material de farmácia de manipulação associada, BioPhormula), aprovado pela proprietária em 30/12/2026."
+    ]
    },
    "protocolos_mencionados": []
   }

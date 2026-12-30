@@ -22,6 +22,10 @@ import {
   copiaModeloGabriel,
 } from "@/lib/modelos-gabriel-carvalho";
 import {
+  MODELOS_MURILO_FORMULAS,
+  copiaModeloMuriloFormulas,
+} from "@/lib/modelos-murilo-formulas";
+import {
   atualizarMeuProtocolo,
   criarMeuProtocolo,
   desfavoritarProtocolo,
@@ -175,11 +179,11 @@ export default function MeusProtocolos({
         </div>
         <h2>{NOME_MODELO_MURILO}</h2>
         <p className="ativo-descricao">
-          Quatro blocos — reduzir carga microbiana, digestão e proteção
-          gástrica, reparar barreira e repovoar a microbiota. Ativos com
-          ficha entram ligados; comerciais sem ficha ficam marcados e o
-          Intest Booster duplicado aparece como divergência para você
-          resolver. Doses entram na sua conferência.
+          Blocos de modulação intestinal completados com o caderno de
+          fórmulas do Murilo: comerciais ligados às fichas novas marcadas,
+          alternativas OU para você escolher por bloco e coadjuvantes
+          declarados. O Intest Booster duplicado segue como divergência
+          para você resolver. Doses entram na sua conferência.
         </p>
         <div className="card-acoes">
           {copiaModeloExistente ? (
@@ -204,6 +208,52 @@ export default function MeusProtocolos({
           )}
         </div>
       </article>
+
+      {MODELOS_MURILO_FORMULAS.map(({ nome, resumo, modelo }) => {
+        const copiaExistente = personalizados?.find((p) => p.nome === nome);
+        return (
+          <article
+            key={nome}
+            className="ativo-card"
+            style={{ marginBottom: "1.2rem" }}
+          >
+            <div className="ativo-card-topo">
+              <span className="selo selo-categoria">Modelo editável</span>
+              <span className="selo">Suplementação Oral</span>
+            </div>
+            <h2>{nome}</h2>
+            <p className="ativo-descricao">{resumo}</p>
+            <div className="card-acoes">
+              {copiaExistente ? (
+                <Link
+                  className="link-acao"
+                  href={`/bibliotecas/protocolos/meus/${copiaExistente.id}`}
+                >
+                  <ScrollText size={16} aria-hidden /> Abrir minha cópia
+                  editável
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="botao-primario"
+                  onClick={() =>
+                    void criarCopiaModelo(
+                      nome,
+                      copiaModeloMuriloFormulas(modelo),
+                    )
+                  }
+                  disabled={criandoModelo !== null || carregando}
+                >
+                  <Plus size={16} aria-hidden />
+                  {criandoModelo === nome
+                    ? "Criando..."
+                    : "Criar minha cópia editável"}
+                </button>
+              )}
+            </div>
+          </article>
+        );
+      })}
 
       {MODELOS_GABRIEL_CARVALHO.map(({ nome, resumo, modelo }) => {
         const copiaExistente = personalizados?.find((p) => p.nome === nome);
