@@ -19,6 +19,11 @@ import { buscarMarcador, faixaAnalisePara, type Marcador } from "@/lib/marcadore
 import { contextoCicloDaAnalise } from "@/lib/ciclo";
 import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
 import { sugestaoMuriloRelatorio } from "@/lib/modelo-murilo-intestinal";
+import {
+  camadaDaSugestao,
+  montarSugestoesPiramide,
+  type CamadaPiramide,
+} from "@/lib/modelos-gabriel-carvalho";
 import { linhasSistemasAlterados } from "@/lib/matriz-sistemas";
 import { linhasCorrelacaoQrm } from "@/lib/qrm";
 
@@ -549,15 +554,27 @@ export function gerarRelatorioModelo(params: {
     : "Sem pontos de encaminhamento nesta coleta.";
 
   // ---- Sugestões de suplementação, sem dose automática ----
-  const sugestoes = new Map<string, string>();
+  // Ordenadas pela pirâmide de prioridades (Gabriel de Carvalho,
+  // lote 3): base → sensibilidades/intestino/detox → inflamação/
+  // mitocôndria/estresse oxidativo → metilação/B/vitaminas/minerais.
+  // A pirâmide só ordena a leitura; quem decide e monta é ela.
+  const sugestoes = new Map<
+    string,
+    { camada: CamadaPiramide; linha: string }
+  >();
   for (const item of atencao.length ? atencao : itensAtuais) {
     for (const ativoId of item.marcador.ativos_relacionados) {
       const ativo = buscarAtivo(ativoId);
       if (ativo && !sugestoes.has(ativo.id)) {
-        sugestoes.set(
-          ativo.id,
-          `- **${ativo.nome}** (${rotuloVia(ativo.via).toLowerCase()}) — ${item.marcador.nome}.`,
-        );
+        sugestoes.set(ativo.id, {
+          camada: camadaDaSugestao({
+            ativoId: ativo.id,
+            ativoNome: ativo.nome,
+            marcadorGrupo: item.marcador.grupo,
+            marcadorId: item.marcador.id,
+          }),
+          linha: `- **${ativo.nome}** (${rotuloVia(ativo.via).toLowerCase()}) — ${item.marcador.nome}.`,
+        });
       }
     }
   }
@@ -577,13 +594,14 @@ export function gerarRelatorioModelo(params: {
     funcionamentoIntestinal: textoResposta("funcionamento_intestinal"),
     detalheIntestino: textoResposta("detalhe_intestino"),
   });
-  const linhasSugestoes = [
-    ...(linhaMurilo ? [linhaMurilo] : []),
+  const itensSugestoes = [
+    ...(linhaMurilo
+      ? [{ camada: 2 as CamadaPiramide, linha: linhaMurilo }]
+      : []),
     ...[...sugestoes.values()].slice(0, 12),
   ];
-  const textoSugestoes = linhasSugestoes.length
-    ? linhasSugestoes.join("\n")
-    : "A definir na avaliação.";
+  const textoSugestoes =
+    montarSugestoesPiramide(itensSugestoes) || "A definir na avaliação.";
 
   const planoMontado = textoPlanoAlimentar(paciente.anamnese?.plano_alimentar);
   const textoPlano = planoMontado

@@ -118,6 +118,19 @@ Tudo nas contas da proprietária do sistema.
   dose, só com marcador/queixa intestinal. Registro em
   `docs/murilo-modulacao-intestinal.md`; testes em
   `scripts/testar-murilo-intestinal.mjs`.
+  **Curso Gabriel de Carvalho, lote 3 — conduta (30/12/2026):**
+  pirâmide de prioridades ordenando as sugestões do relatório
+  (base alimentação/hidratação/sono/atividade/emoções →
+  sensibilidades/intestino/detox → inflamação/mitocôndria/estresse
+  oxidativo → metilação/complexo B/vitaminas/minerais), sem dose
+  nem prescrição automática; e cinco modelos editáveis de Meu
+  Protocolo no molde Murilo — Programa 6R, Suporte à
+  Detoxificação, Modulação da Inflamação, Suporte Mitocondrial e
+  Equilíbrio Adrenal (visão do curso) — ativos ligados às fichas,
+  sem ficha marcados, doses a conferir por ela, sem copiar
+  fórmulas/doses do curso. Registro em
+  `docs/gabriel-curso-lote3-conduta.md`; testes em
+  `scripts/testar-gabriel-lote3.mjs`.
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada

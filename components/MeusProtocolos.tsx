@@ -18,6 +18,10 @@ import {
   copiaModeloMurilo,
 } from "@/lib/modelo-murilo-intestinal";
 import {
+  MODELOS_GABRIEL_CARVALHO,
+  copiaModeloGabriel,
+} from "@/lib/modelos-gabriel-carvalho";
+import {
   atualizarMeuProtocolo,
   criarMeuProtocolo,
   desfavoritarProtocolo,
@@ -74,16 +78,16 @@ export default function MeusProtocolos({
     void carregar();
   }, [carregar]);
 
-  const [criandoModelo, setCriandoModelo] = useState(false);
+  const [criandoModelo, setCriandoModelo] = useState<string | null>(null);
   const copiaModeloExistente = personalizados?.find(
     (p) => p.nome === NOME_MODELO_MURILO,
   );
 
-  async function criarCopiaModeloMurilo() {
-    setCriandoModelo(true);
+  async function criarCopiaModelo(nome: string, dados: DadosMeuProtocolo) {
+    setCriandoModelo(nome);
     setErro("");
     try {
-      await criarMeuProtocolo(copiaModeloMurilo());
+      await criarMeuProtocolo(dados);
       await carregar();
     } catch (e) {
       setErro(
@@ -92,7 +96,7 @@ export default function MeusProtocolos({
           : "Não foi possível criar a cópia do modelo.",
       );
     } finally {
-      setCriandoModelo(false);
+      setCriandoModelo(null);
     }
   }
 
@@ -189,15 +193,60 @@ export default function MeusProtocolos({
             <button
               type="button"
               className="botao-primario"
-              onClick={() => void criarCopiaModeloMurilo()}
-              disabled={criandoModelo || carregando}
+              onClick={() => void criarCopiaModelo(NOME_MODELO_MURILO, copiaModeloMurilo())}
+              disabled={criandoModelo !== null || carregando}
             >
               <Plus size={16} aria-hidden />
-              {criandoModelo ? "Criando..." : "Criar minha cópia editável"}
+              {criandoModelo === NOME_MODELO_MURILO
+                ? "Criando..."
+                : "Criar minha cópia editável"}
             </button>
           )}
         </div>
       </article>
+
+      {MODELOS_GABRIEL_CARVALHO.map(({ nome, resumo, modelo }) => {
+        const copiaExistente = personalizados?.find((p) => p.nome === nome);
+        return (
+          <article
+            key={nome}
+            className="ativo-card"
+            style={{ marginBottom: "1.2rem" }}
+          >
+            <div className="ativo-card-topo">
+              <span className="selo selo-categoria">Modelo editável</span>
+              <span className="selo">Suplementação Oral</span>
+            </div>
+            <h2>{nome}</h2>
+            <p className="ativo-descricao">{resumo}</p>
+            <div className="card-acoes">
+              {copiaExistente ? (
+                <Link
+                  className="link-acao"
+                  href={`/bibliotecas/protocolos/meus/${copiaExistente.id}`}
+                >
+                  <ScrollText size={16} aria-hidden /> Abrir minha cópia
+                  editável
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="botao-primario"
+                  onClick={() =>
+                    void criarCopiaModelo(nome, copiaModeloGabriel(modelo))
+                  }
+                  disabled={criandoModelo !== null || carregando}
+                >
+                  <Plus size={16} aria-hidden />
+                  {criandoModelo === nome
+                    ? "Criando..."
+                    : "Criar minha cópia editável"}
+                </button>
+              )}
+            </div>
+          </article>
+        );
+      })}
 
       <h3 className="meus-secao-titulo">
         <FolderHeart size={18} aria-hidden /> Personalizados
