@@ -354,12 +354,12 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
       </div>
 
       {erro && (
-        <div className="aviso aviso-erro mensagem-erro" role="alert">
+        <div className="aviso aviso-erro mensagem-erro nao-imprimir" role="alert">
           <p>{erro}</p>
         </div>
       )}
       {aviso && (
-        <div className="aviso" role="status">
+        <div className="aviso nao-imprimir" role="status">
           <p>{aviso}</p>
         </div>
       )}

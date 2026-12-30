@@ -89,6 +89,18 @@ export type CamadasMarcador = {
     estado: string;
     utilizavel: boolean;
   }[];
+  referencia_normal_conferida: {
+    estado: string;
+    faixas_conferidas: {
+      fonte_id: string; fonte: string; pagina_pdf: number; texto_original: string;
+      min: number | null; max: number | null; limite: string | null; limite_valor: number | null;
+      unidade_original: string; contexto: string; utilizavel: boolean;
+      conversao: string | null; min_unidade_padrao: number | null;
+      max_unidade_padrao: number | null; limite_unidade_padrao: number | null;
+      observacao: string | null;
+    }[];
+    divergencias: string[]; pendencia: string | null;
+  } | null;
   referencia_normal_estado: string;
   integrativa: {
     candidatas: CandidataIntegrativa[];
@@ -96,7 +108,15 @@ export type CamadasMarcador = {
     divergencias: string[];
   };
   quartil: { direcao: DirecaoQuartil | null; estado: string | null; origem: string | null };
-  interpretacao: { estado: string; resumo: string | null; fontes: { fonte_id: string; fonte: string; uso: string }[] };
+  interpretacao: {
+    estado: string; resumo: string | null;
+    fontes: { fonte_id: string; fonte: string; uso: string }[];
+    texto?: {
+      o_que_avalia: string; leitura_baixo?: string; leitura_alto?: string;
+      leitura_negativo?: string; leitura_positivo?: string;
+      cuidados_interferencias: string; revisavel: boolean; status: string;
+    };
+  };
 };
 
 export type SituacaoMarcador =

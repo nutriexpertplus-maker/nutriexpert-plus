@@ -105,7 +105,10 @@ export function validarEdicaoResultado(edicao: EdicaoResultado): {
     return { erro: "Classificação não reconhecida.", valor: null, valorTexto: null };
   }
   const numerico = analisarNumero(digitado);
-  const pareceNumero = /^-?\d+(?:[.,]\d+)?$/.test(digitado);
+  // Aceita milhar com decimal ("1.234,56"), como o analisarNumero.
+  const pareceNumero =
+    /^-?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(digitado) ||
+    /^-?\d+(?:[.,]\d+)?$/.test(digitado);
   if (pareceNumero) {
     if (numerico === null) {
       return { erro: "Valor numérico inválido.", valor: null, valorTexto: null };

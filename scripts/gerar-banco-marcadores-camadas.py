@@ -143,6 +143,13 @@ def main():
     livros = json.loads((FONTES / "livros-exames-candidatos.json").read_text())
     ryuza = json.loads((FONTES / "ryuza-valores-ideais-candidatos.json").read_text())
     sara = json.loads((FONTES / "sara-candidatos.json").read_text())
+    conferencia = json.loads((FONTES / "referencia-normal-conferida.json").read_text())
+    interpretacao = json.loads((FONTES / "interpretacao-marcadores.json").read_text())
+    interpretacao_por_id = {
+        mid: item
+        for grupo in interpretacao["grupos"].values()
+        for mid, item in grupo.items()
+    }
 
     entradas = {}
     ordem = []
@@ -163,6 +170,7 @@ def main():
                 "catalogo_ids_fundidos": [],
             },
             "referencia_normal_livros": [],
+            "referencia_normal_conferida": None,
             "referencia_normal_estado": "pendente_de_conferencia",
             "integrativa": {"candidatas": [], "governante": None, "divergencias": []},
             "quartil": {
@@ -396,6 +404,30 @@ def main():
         elif entrada["camadas"]["referencia_normal_livros"]:
             entrada["camadas"]["referencia_normal_estado"] = "presenca_sem_faixa_extraida"
 
+    # --- Referência normal conferida na página (83 dos 92) ---
+    for mid, conf in conferencia["marcadores"].items():
+        if mid not in entradas:
+            continue
+        cam = entradas[mid]["camadas"]
+        cam["referencia_normal_conferida"] = conf
+        utilizaveis = [f for f in conf["faixas_conferidas"] if f["utilizavel"]]
+        if utilizaveis:
+            cam["referencia_normal_estado"] = (
+                "conferida_utilizavel_com_divergencias" if conf.get("divergencias")
+                else "conferida_utilizavel"
+            )
+        else:
+            cam["referencia_normal_estado"] = "conferida_sem_faixa_utilizavel_pendente"
+
+    # --- Interpretação alto/baixo em síntese própria (92/92) ---
+    for mid, item in interpretacao_por_id.items():
+        if mid not in entradas:
+            continue
+        interp = entradas[mid]["camadas"]["interpretacao"]
+        interp["estado"] = "aguardando_revisao"
+        interp["resumo"] = item["o_que_avalia"]
+        interp["texto"] = item
+
     # --- Base integrativa provisória governando com rótulo ---
     # Ryuza livro (hemograma) tem prioridade provisória sobre a tabela;
     # divergência continua registrada nas candidatas.
@@ -554,7 +586,17 @@ def main():
         "com_faixa_decidida": sum(
             1 for e in lista if e["faixa_governante"] and e["faixa_governante"]["estado"] == "decidida"
         ),
-        "referencia_normal_utilizavel": 0,
+        "referencia_normal_utilizavel": sum(
+            1 for e in lista
+            if e["camadas"].get("referencia_normal_conferida")
+            and any(f["utilizavel"] for f in e["camadas"]["referencia_normal_conferida"]["faixas_conferidas"])
+        ),
+        "referencia_normal_conferida_83": len(conferencia["marcadores"]),
+        "referencia_normal_pendente_unidade_padrao": sum(
+            1 for c in conferencia["marcadores"].values()
+            if not any(f["utilizavel"] for f in c["faixas_conferidas"])
+        ),
+        "interpretacao_92": len(interpretacao_por_id),
         "referencia_normal_candidata": sum(
             1 for e in lista if e["camadas"]["referencia_normal_estado"].startswith(("candidata", "divergente"))
         ),

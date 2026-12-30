@@ -93,7 +93,10 @@ export function secoesDoRelatorio(
   servicos: readonly string[] | null | undefined,
 ): SecaoRelatorioModelo[] {
   const escolhidos = (servicos ?? []).filter((id) => id in SECOES_POR_SERVICO);
-  if (escolhidos.length === 0)
+  // Sem serviço nenhum marcado (análise antiga) mantém todas; com
+  // serviço marcado mas desconhecido, nenhuma seção é liberada —
+  // mostrar tudo seria entregar o que ela não escolheu.
+  if ((servicos ?? []).length === 0)
     return SECOES_RELATORIO_MODELO.map((s) => s.id);
   const incluidas = new Set(escolhidos.flatMap((id) => SECOES_POR_SERVICO[id]));
   return SECOES_RELATORIO_MODELO.map((s) => s.id).filter((id) => incluidas.has(id));
@@ -213,19 +216,21 @@ export function posicaoLimpa(
  */
 export const TERMOS_FORA_DO_PDF = [
   "provisóri",
+  "provisori",
   "pendente",
   "pendência",
+  "pendencia",
   "candidata",
   "conferência",
+  "conferencia",
   "a confirmar",
   "aguardando sua revisão",
   "aguardando a sua revisão",
-  "critério:",
-  "fonte:",
-  "sem fonte",
+  "critério",
+  "criterio",
+  "fonte",
   "referência impressa",
   "faixa governando",
-  "integrativa provisória",
   "ryuza",
   "sara health",
   "quartil",
@@ -340,7 +345,32 @@ export function gerarRelatorioModelo(params: {
   for (const [marcadorId, lista] of porMarcador) {
     if (jaNaTabela.has(marcadorId)) continue;
     const marcador = buscarMarcador(marcadorId);
-    if (!marcador) continue;
+    if (!marcador) {
+      // Resultado confirmado cujo marcador saiu do banco: o número
+      // não some do relatório em silêncio — entra com o id e sem faixa.
+      const valores: LinhaTabelaModelo["valores"] = {};
+      for (const resultado of lista) {
+        valores[resultado.analise_id] = {
+          texto:
+            resultado.valor !== null
+              ? formatarNumero(resultado.valor)
+              : (resultado.valor_texto ?? "—"),
+          classe: "neutro",
+        };
+      }
+      const grupo = gruposMap.get("Outros") ?? [];
+      grupo.push({
+        marcadorId,
+        nome: nomeComUnidade(marcadorId, lista[0]?.unidade ?? ""),
+        unidade: lista[0]?.unidade ?? "",
+        faixaTexto: "—",
+        valores,
+        leitura: "—",
+        classeLeitura: "neutro",
+      });
+      gruposMap.set("Outros", grupo);
+      continue;
+    }
     const valores: LinhaTabelaModelo["valores"] = {};
     let ultimaPosicao: { texto: string; classe: ClasseValorRelatorio } = {
       texto: "—",
@@ -372,6 +402,15 @@ export function gerarRelatorioModelo(params: {
     const grupo = gruposMap.get(marcador.grupo) ?? [];
     grupo.push(linha);
     gruposMap.set(marcador.grupo, grupo);
+  }
+  const edicoes = paciente.anamnese?.edicoes_resultados ?? {};
+  for (const grupo of gruposMap.values()) {
+    for (const linha of grupo) {
+      const atual = atuais.find((r) => r.marcador_id === linha.marcadorId);
+      const edicao = atual ? edicoes[atual.id] : undefined;
+      if (edicao?.referencia_texto?.trim()) linha.faixaTexto = edicao.referencia_texto.trim();
+      if (edicao?.classificacao?.trim()) linha.leitura = edicao.classificacao.trim();
+    }
   }
   const ordemGrupos = comparativo.grupos.map((g) => g.grupo);
   const gruposTabela = [...gruposMap.entries()]
@@ -453,6 +492,17 @@ export function gerarRelatorioModelo(params: {
         .map((p) => `${formatarData(p.data)}: ${formatarNumero(p.valor)}`)
         .join(" → ");
       linhasIntegrada.push(`- **${razao.nome}:** ${pontos}.`);
+    }
+  }
+  if (atencao.length) {
+    linhasIntegrada.push("", "Leitura dos pontos de atenção:");
+    for (const item of atencao.slice(0, 12)) {
+      const texto = item.marcador.camadas?.interpretacao?.texto;
+      if (!texto) continue;
+      const valor = item.resultado.valor as number;
+      const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
+      const leitura = posicao.texto === "Abaixo" ? texto.leitura_baixo : texto.leitura_alto;
+      if (leitura) linhasIntegrada.push(`- **${item.marcador.nome}:** ${leitura}`);
     }
   }
   if (!linhasIntegrada.length) {

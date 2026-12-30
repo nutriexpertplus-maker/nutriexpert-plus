@@ -446,7 +446,7 @@ export function textoPlanoAlimentar(
     linhas.push(`Objetivo registrado: ${anamnese.objetivo.trim()}.`);
   }
   linhas.push(
-    "Plano montado a partir dos alimentos usuais, com adições viáveis graduais e substituições por subgrupo (porção equivalente e critério ao lado).",
+    "Plano montado a partir dos alimentos usuais, com adições viáveis graduais e substituições por subgrupo, em porção equivalente.",
   );
   for (const refeicao of comItens) {
     linhas.push("", `${refeicao.nome}${refeicao.horario ? ` (${refeicao.horario})` : ""}:`);
@@ -495,7 +495,7 @@ export function textoPlanoAlimentar(
   }
   linhas.push(
     "",
-    "Sem meta calórica automática: qualquer meta de energia/macros é decisão da profissional, com fonte, registrada à parte.",
+    "Sem meta calórica automática: qualquer meta de energia/macros é decisão da profissional, registrada à parte.",
   );
   return linhas.join("\n");
 }

@@ -95,10 +95,31 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
         ) : (
           <>
             <p className="dose-legenda">
-              Faixas extraídas perto do nome são candidatas: só viram referência utilizável
-              depois de conferidas na página, com unidade e contexto. Estado:{" "}
-              {camadas.referencia_normal_estado.replaceAll("_", " ")}.
+              Estado: {camadas.referencia_normal_estado.replaceAll("_", " ")}. Só faixa
+              conferida na página é utilizável; divergência entre livros fica visível aqui,
+              nunca no relatório baixado.
             </p>
+            {camadas.referencia_normal_conferida && (
+              <>
+                <ul className="ficha-lista">
+                  {camadas.referencia_normal_conferida.faixas_conferidas.map((f, i) => (
+                    <li key={i}>
+                      <strong>{f.fonte}</strong> — pág. PDF {f.pagina_pdf}: {f.texto_original}
+                      {f.contexto && <> ({f.contexto})</>}
+                      {f.utilizavel ? " — utilizável" : " — não utilizável"}
+                      {f.conversao && <>; conversão: {f.conversao}</>}
+                      {f.observacao && <>; {f.observacao}</>}
+                    </li>
+                  ))}
+                </ul>
+                {camadas.referencia_normal_conferida.divergencias.map((d) => (
+                  <p className="nota-honesta" key={d}>{d}</p>
+                ))}
+                {camadas.referencia_normal_conferida.pendencia && (
+                  <p className="nota-honesta">{camadas.referencia_normal_conferida.pendencia}</p>
+                )}
+              </>
+            )}
             <ul className="ficha-lista">
               {camadas.referencia_normal_livros.map((livro, indice) => (
                 <li key={`${livro.fonte_id}-${indice}`}>
@@ -167,7 +188,7 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
         </section>
       )}
 
-      {camadas.interpretacao.fontes.length > 0 && (
+      {(camadas.interpretacao.texto || camadas.interpretacao.fontes.length > 0) && (
         <section className="ficha-secao" aria-labelledby="camada-interpretacao">
           <h3 id="camada-interpretacao">Interpretação e cuidados</h3>
           <ul className="ficha-lista">
@@ -177,9 +198,18 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
               </li>
             ))}
           </ul>
+          {camadas.interpretacao.texto && (
+            <ul className="ficha-lista">
+              <li><strong>O que avalia:</strong> {camadas.interpretacao.texto.o_que_avalia}</li>
+              {camadas.interpretacao.texto.leitura_baixo && <li><strong>Baixo:</strong> {camadas.interpretacao.texto.leitura_baixo}</li>}
+              {camadas.interpretacao.texto.leitura_alto && <li><strong>Alto:</strong> {camadas.interpretacao.texto.leitura_alto}</li>}
+              {camadas.interpretacao.texto.leitura_negativo && <li><strong>Negativo:</strong> {camadas.interpretacao.texto.leitura_negativo}</li>}
+              {camadas.interpretacao.texto.leitura_positivo && <li><strong>Positivo:</strong> {camadas.interpretacao.texto.leitura_positivo}</li>}
+              <li><strong>Cuidados:</strong> {camadas.interpretacao.texto.cuidados_interferencias}</li>
+            </ul>
+          )}
           <p className="dose-legenda">
-            Síntese alto/baixo entra grupo a grupo, revisada por você, antes de virar
-            texto de relatório.
+            Síntese própria aguardando a sua revisão grupo a grupo.
           </p>
         </section>
       )}
