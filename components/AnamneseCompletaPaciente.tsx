@@ -4,10 +4,11 @@ import { useMemo, useState } from "react";
 import { ClipboardList, Save } from "lucide-react";
 import {
   SECOES_ANAMNESE,
-  limparRespostasAnamnese,
   progressoAnamnese,
   type RespostaAnamnese,
 } from "@/lib/anamnese";
+import { limparRespostasQuestionario, pontuarDirigidos, pontuarQrm } from "@/lib/qrm";
+import { BlocoDirigidos, BlocoQrm } from "@/components/QuestionariosQrm";
 import { resumoDerivadoDasRespostas } from "@/lib/anamnese-link";
 import PerguntasAnamnese from "@/components/PerguntasAnamnese";
 import {
@@ -43,6 +44,11 @@ export default function AnamneseCompletaPaciente({
     [respostas],
   );
   const secao = SECOES_ANAMNESE.find((item) => item.id === secaoAtiva) ?? SECOES_ANAMNESE[0];
+  const qrm = useMemo(() => pontuarQrm(respostas), [respostas]);
+  const dirigidosRespondidos = useMemo(
+    () => pontuarDirigidos(respostas).filter((d) => d.respondido).length,
+    [respostas],
+  );
 
   function definir(id: string, valor: RespostaAnamnese) {
     setSalvo(false);
@@ -54,7 +60,7 @@ export default function AnamneseCompletaPaciente({
     setSalvando(true);
     setErro(null);
     try {
-      const limpas = limparRespostasAnamnese(respostas);
+      const limpas = limparRespostasQuestionario(respostas);
       const resumoAtual = anamneseCompleta(paciente.anamnese);
       const derivado = resumoDerivadoDasRespostas(limpas);
       const anamnese = {
@@ -115,6 +121,25 @@ export default function AnamneseCompletaPaciente({
       </div>
 
       <div className="abas anamnese-abas" role="tablist" aria-label="Seções da anamnese">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={secaoAtiva === "qrm"}
+          className={secaoAtiva === "qrm" ? "aba ativa" : "aba"}
+          onClick={() => setSecaoAtiva("qrm")}
+        >
+          QRM pontuado ({qrm.respondidos}/{qrm.totalItens}
+          {qrm.respondido ? ` · ${qrm.total} pts` : ""})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={secaoAtiva === "dirigidos"}
+          className={secaoAtiva === "dirigidos" ? "aba ativa" : "aba"}
+          onClick={() => setSecaoAtiva("dirigidos")}
+        >
+          Questionários dirigidos ({dirigidosRespondidos}/5)
+        </button>
         {SECOES_ANAMNESE.map((item) => {
           const dadosSecao = progresso.secoes.find((s) => s.id === item.id);
           return (
@@ -132,9 +157,23 @@ export default function AnamneseCompletaPaciente({
         })}
       </div>
 
-      <h4 className="anamnese-secao-titulo">{secao.titulo}</h4>
-      <p className="form-dica">{secao.descricao}</p>
-      <PerguntasAnamnese secao={secao} respostas={respostas} aoDefinir={definir} />
+      {secaoAtiva === "qrm" ? (
+        <>
+          <h4 className="anamnese-secao-titulo">QRM — rastreamento metabólico pontuado</h4>
+          <BlocoQrm respostas={respostas} aoDefinir={definir} />
+        </>
+      ) : secaoAtiva === "dirigidos" ? (
+        <>
+          <h4 className="anamnese-secao-titulo">Questionários dirigidos (opcionais)</h4>
+          <BlocoDirigidos respostas={respostas} aoDefinir={definir} />
+        </>
+      ) : (
+        <>
+          <h4 className="anamnese-secao-titulo">{secao.titulo}</h4>
+          <p className="form-dica">{secao.descricao}</p>
+          <PerguntasAnamnese secao={secao} respostas={respostas} aoDefinir={definir} />
+        </>
+      )}
 
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">

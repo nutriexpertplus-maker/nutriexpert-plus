@@ -940,3 +940,19 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .relatorio-tabela .relatorio-grupo-linha { border: none; padding: .4rem 0; }
   .relatorio-tabela .relatorio-grupo-linha td { display: block; }
 }
+
+/* QRM pontuado, questionários dirigidos e foto funcional (lote 2 Gabriel) */
+.qrm-resumo { margin: .8rem 0 1rem; }
+.qrm-cargas { list-style: none; margin: .4rem 0; padding: 0; display: grid; gap: .35rem; max-width: 560px; }
+.qrm-cargas li { display: grid; grid-template-columns: minmax(140px, 1fr) 2fr auto; gap: .7rem; align-items: center; }
+.qrm-carga-destaque { font-weight: 700; color: var(--verde-escuro); }
+.qrm-barra { height: 8px; background: var(--menta); border-radius: 999px; overflow: hidden; display: block; }
+.qrm-barra span { display: block; height: 100%; background: var(--verde); }
+.qrm-carga-destaque .qrm-barra span { background: var(--verde-escuro); }
+.qrm-secao { border-top: 1px solid var(--borda); padding-top: .6rem; margin-top: .8rem; }
+.qrm-dirigido { border: 1px solid var(--borda); border-radius: 14px; padding: .8rem 1rem; margin: .7rem 0; background: #fff; }
+.qrm-dirigido summary { cursor: pointer; font-weight: 700; color: var(--verde-escuro); }
+.foto-funcional-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .9rem; }
+.foto-funcional-cartao { border: 1px solid var(--borda); border-radius: 14px; padding: .9rem 1rem; background: #fff; }
+.foto-funcional-cartao h4 { margin: 0 0 .3rem; color: var(--verde-escuro); display: flex; gap: .45rem; align-items: center; }
+.foto-funcional-cartao p { margin: .35rem 0; }

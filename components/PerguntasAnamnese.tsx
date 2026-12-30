@@ -49,6 +49,30 @@ export default function PerguntasAnamnese({
         />
       );
     }
+    if (pergunta.tipo === "pontuacao_qrm") {
+      const valor = typeof resposta === "string" ? resposta : "";
+      const rotulos = ["Nunca ou raramente", "Às vezes, leve", "Às vezes, forte", "Frequente, leve", "Frequente, forte"];
+      return (
+        <span className="anamnese-opcoes" role="radiogroup" aria-label={pergunta.rotulo}>
+          {rotulos.map((rotulo, indice) => {
+            const ativa = valor === String(indice);
+            return (
+              <button
+                key={rotulo}
+                type="button"
+                role="radio"
+                aria-checked={ativa}
+                title={rotulo}
+                className={ativa ? "anamnese-chip anamnese-chip-ativo" : "anamnese-chip"}
+                onClick={() => aoDefinir(pergunta.id, ativa ? "" : String(indice))}
+              >
+                {indice} · {rotulo}
+              </button>
+            );
+          })}
+        </span>
+      );
+    }
     if (pergunta.tipo === "escala") {
       const valor = typeof resposta === "string" ? resposta : "";
       return (

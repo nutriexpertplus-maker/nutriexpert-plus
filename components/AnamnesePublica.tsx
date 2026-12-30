@@ -8,6 +8,19 @@ import {
   type RespostaAnamnese,
 } from "@/lib/anamnese";
 import PerguntasAnamnese from "@/components/PerguntasAnamnese";
+import { pontuarDirigidos, pontuarQrm } from "@/lib/qrm";
+import { BlocoDirigidos, BlocoQrm } from "@/components/QuestionariosQrm";
+
+/**
+ * Ordem da página pública: QRM pontuado primeiro (antes da
+ * consulta, como no curso), depois as seções da anamnese completa
+ * e, por último, os questionários dirigidos opcionais.
+ */
+const ETAPAS_PUBLICAS = [
+  { id: "qrm", titulo: "QRM pontuado" },
+  ...SECOES_ANAMNESE.map((secao) => ({ id: secao.id, titulo: secao.titulo })),
+  { id: "dirigidos", titulo: "Questionários dirigidos (opcionais)" },
+];
 
 /**
  * Página pública do link de anamnese: o paciente preenche sem login,
@@ -79,8 +92,16 @@ export default function AnamnesePublica({ token }: { token: string }) {
     () => progressoAnamnese({ versao: 1, respostas }),
     [respostas],
   );
-  const secao = SECOES_ANAMNESE[secaoIndice];
-  const ultimaSecao = secaoIndice === SECOES_ANAMNESE.length - 1;
+  const etapa = ETAPAS_PUBLICAS[secaoIndice];
+  const secao = SECOES_ANAMNESE.find((item) => item.id === etapa.id);
+  const ultimaSecao = secaoIndice === ETAPAS_PUBLICAS.length - 1;
+  const qrm = useMemo(() => pontuarQrm(respostas), [respostas]);
+  const dirigidosRespondidos = useMemo(
+    () => pontuarDirigidos(respostas).filter((d) => d.respondido).length,
+    [respostas],
+  );
+  const algumaResposta =
+    progresso.respondidas > 0 || qrm.respondidos > 0 || dirigidosRespondidos > 0;
 
   function definir(id: string, valor: RespostaAnamnese) {
     setErro(null);
@@ -96,7 +117,7 @@ export default function AnamnesePublica({ token }: { token: string }) {
   }
 
   async function enviar() {
-    if (progresso.respondidas === 0) {
+    if (!algumaResposta) {
       setErro("Responda ao menos uma pergunta antes de enviar.");
       return;
     }
@@ -163,8 +184,10 @@ export default function AnamnesePublica({ token }: { token: string }) {
         o que você preencher fica salvo neste aparelho até o envio.
       </p>
       <p className="descricao">
-        {progresso.respondidas} de {progresso.total} perguntas respondidas
-        ({progresso.percentual}%)
+        {progresso.respondidas} de {progresso.total} perguntas da anamnese
+        respondidas ({progresso.percentual}%)
+        {qrm.respondido ? ` · QRM: ${qrm.respondidos}/${qrm.totalItens} itens` : ""}
+        {dirigidosRespondidos ? ` · ${dirigidosRespondidos} questionário(s) dirigido(s)` : ""}
       </p>
       <div
         className="anamnese-progresso"
@@ -178,8 +201,15 @@ export default function AnamnesePublica({ token }: { token: string }) {
       </div>
 
       <div className="abas anamnese-abas" role="tablist" aria-label="Seções da anamnese">
-        {SECOES_ANAMNESE.map((item, indice) => {
+        {ETAPAS_PUBLICAS.map((item, indice) => {
           const dadosSecao = progresso.secoes.find((s) => s.id === item.id);
+          const secaoAnamnese = SECOES_ANAMNESE.find((s) => s.id === item.id);
+          const contador =
+            item.id === "qrm"
+              ? `${qrm.respondidos}/${qrm.totalItens}`
+              : item.id === "dirigidos"
+                ? `${dirigidosRespondidos}/5`
+                : `${dadosSecao?.respondidas ?? 0}/${secaoAnamnese?.perguntas.length ?? 0}`;
           return (
             <button
               key={item.id}
@@ -189,17 +219,25 @@ export default function AnamnesePublica({ token }: { token: string }) {
               className={secaoIndice === indice ? "aba ativa" : "aba"}
               onClick={() => setSecaoIndice(indice)}
             >
-              {item.titulo} ({dadosSecao?.respondidas ?? 0}/{item.perguntas.length})
+              {item.titulo} ({contador})
             </button>
           );
         })}
       </div>
 
       <h3 className="anamnese-secao-titulo">
-        Seção {secaoIndice + 1} de {SECOES_ANAMNESE.length}: {secao.titulo}
+        Etapa {secaoIndice + 1} de {ETAPAS_PUBLICAS.length}: {etapa.titulo}
       </h3>
-      <p className="form-dica">{secao.descricao}</p>
-      <PerguntasAnamnese secao={secao} respostas={respostas} aoDefinir={definir} />
+      {etapa.id === "qrm" ? (
+        <BlocoQrm respostas={respostas} aoDefinir={definir} />
+      ) : etapa.id === "dirigidos" ? (
+        <BlocoDirigidos respostas={respostas} aoDefinir={definir} />
+      ) : secao ? (
+        <>
+          <p className="form-dica">{secao.descricao}</p>
+          <PerguntasAnamnese secao={secao} respostas={respostas} aoDefinir={definir} />
+        </>
+      ) : null}
 
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">
@@ -221,7 +259,7 @@ export default function AnamnesePublica({ token }: { token: string }) {
             type="button"
             className="botao-primario"
             onClick={() =>
-              setSecaoIndice((indice) => Math.min(SECOES_ANAMNESE.length - 1, indice + 1))
+              setSecaoIndice((indice) => Math.min(ETAPAS_PUBLICAS.length - 1, indice + 1))
             }
             disabled={enviando}
           >

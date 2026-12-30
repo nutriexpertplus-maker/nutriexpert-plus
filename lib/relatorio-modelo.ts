@@ -20,6 +20,7 @@ import { contextoCicloDaAnalise } from "@/lib/ciclo";
 import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
 import { sugestaoMuriloRelatorio } from "@/lib/modelo-murilo-intestinal";
 import { linhasSistemasAlterados } from "@/lib/matriz-sistemas";
+import { linhasCorrelacaoQrm } from "@/lib/qrm";
 
 /**
  * Relatório modelo editável — Fase 3 do relatório comparativo,
@@ -494,6 +495,17 @@ export function gerarRelatorioModelo(params: {
       "Leitura por sistemas funcionais:",
       ...linhasSistemasAlterados(atencao),
     );
+  }
+  // Correlação queixa × marcador alterado (lote 2 do curso
+  // Gabriel): seções do QRM com maior carga cruzadas com os
+  // alterados do mesmo sistema funcional. Texto limpo para o PDF.
+  const correlacaoQrm = linhasCorrelacaoQrm(
+    paciente.anamnese?.completa?.respostas,
+    atencao,
+  );
+  if (correlacaoQrm.length) {
+    if (linhasIntegrada.length) linhasIntegrada.push("");
+    linhasIntegrada.push("Queixas e marcadores no mesmo sistema:", ...correlacaoQrm);
   }
   const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
   if (queixas && atencao.length) {

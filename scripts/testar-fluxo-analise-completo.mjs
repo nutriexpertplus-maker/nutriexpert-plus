@@ -18,7 +18,7 @@ cpSync(`${raiz}data/ativos.json`, `${destino}/data/ativos.json`);
 const ts = createRequire(import.meta.url)("typescript");
 for (const nome of [
   "texto", "quartis", "marcadores", "ativos", "anamnese", "paciente-area",
-  "ciclo", "fase-b", "comparativo", "plano-alimentar", "meus-protocolos", "modelo-murilo-intestinal", "matriz-sistemas", "relatorio-modelo",
+  "ciclo", "fase-b", "comparativo", "plano-alimentar", "meus-protocolos", "modelo-murilo-intestinal", "matriz-sistemas", "qrm", "relatorio-modelo",
   "relatorio-simples", "laudo-ocr", "laudo-pdf", "laudo-lote",
   "rascunho-analise",
 ]) {

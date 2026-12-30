@@ -19,7 +19,8 @@ export type TipoPerguntaAnamnese =
   | "escolha_unica"
   | "multipla_escolha"
   | "sim_nao"
-  | "escala";
+  | "escala"
+  | "pontuacao_qrm";
 
 export type PerguntaAnamnese = {
   id: string;
@@ -27,7 +28,7 @@ export type PerguntaAnamnese = {
   tipo: TipoPerguntaAnamnese;
   opcoes?: string[];
   dica?: string;
-  origem: "prints_detalhe" | "prints_aba" | "resumo_existente" | "plano_alimentar";
+  origem: "prints_detalhe" | "prints_aba" | "resumo_existente" | "plano_alimentar" | "gabriel_curso";
 };
 
 export type SecaoAnamnese = {

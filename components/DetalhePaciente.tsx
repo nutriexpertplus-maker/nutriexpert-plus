@@ -22,6 +22,7 @@ import {
 import FormularioPaciente from "@/components/FormularioPaciente";
 import AnamneseCompletaPaciente from "@/components/AnamneseCompletaPaciente";
 import AnamneseLinkPaciente from "@/components/AnamneseLinkPaciente";
+import { FotoFuncionalPaciente } from "@/components/QuestionariosQrm";
 import ComparativoPaciente from "@/components/ComparativoPaciente";
 import PlanoAlimentarPaciente from "@/components/PlanoAlimentarPaciente";
 import {
@@ -499,6 +500,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
             paciente={paciente}
             aoSalvar={setPaciente}
           />
+          <FotoFuncionalPaciente paciente={paciente} analises={analises} resultados={resultados} />
           <AnamneseLinkPaciente paciente={paciente} aoSalvar={setPaciente} />
         </>
       )}

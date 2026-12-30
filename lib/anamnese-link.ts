@@ -1,11 +1,15 @@
 import {
   SECOES_ANAMNESE,
-  limparRespostasAnamnese,
   respostaPreenchida,
   textoResposta,
   type PerguntaAnamnese,
   type RespostaAnamnese,
 } from "./anamnese";
+import {
+  SECOES_QUESTIONARIOS,
+  limparRespostasQuestionario,
+  textoRespostaQuestionario,
+} from "./qrm";
 
 /**
  * Link público de anamnese: lógica pura compartilhada entre a ficha
@@ -111,8 +115,13 @@ export function primeiroNome(nomeCompleto: string): string {
   return nomeCompleto.trim().split(/\s+/)[0] ?? "";
 }
 
+// Anamnese completa + QRM pontuado + questionários dirigidos
+// (lote 2 do curso Gabriel): o link público vale igual para todos,
+// com a mesma revisão antes de aplicar.
+const TODAS_SECOES = [...SECOES_ANAMNESE, ...SECOES_QUESTIONARIOS];
+
 const PERGUNTAS_POR_ID = new Map<string, PerguntaAnamnese>(
-  SECOES_ANAMNESE.flatMap((secao) =>
+  TODAS_SECOES.flatMap((secao) =>
     secao.perguntas.map((pergunta) => [pergunta.id, pergunta] as const),
   ),
 );
@@ -164,7 +173,11 @@ export function validarRespostasPublicas(entrada: unknown): ResultadoValidacaoRe
     const texto = valor.trim();
     if (!texto) continue;
 
-    if (pergunta.tipo === "escala") {
+    if (pergunta.tipo === "pontuacao_qrm") {
+      if (!/^[0-4]$/.test(texto)) {
+        return { ok: false, erro: `Pontuação inválida em "${pergunta.rotulo}".` };
+      }
+    } else if (pergunta.tipo === "escala") {
       if (!/^(10|[0-9])$/.test(texto)) {
         return { ok: false, erro: `Escala inválida em "${pergunta.rotulo}".` };
       }
@@ -192,7 +205,7 @@ export function validarRespostasPublicas(entrada: unknown): ResultadoValidacaoRe
   if (Object.keys(respostas).length === 0) {
     return { ok: false, erro: "Responda ao menos uma pergunta antes de enviar." };
   }
-  return { ok: true, respostas: limparRespostasAnamnese(respostas) };
+  return { ok: true, respostas: limparRespostasQuestionario(respostas) };
 }
 
 /**
@@ -210,7 +223,7 @@ export function mesclarRespostasAnamnese(
       mescladas[id] = resposta;
     }
   }
-  return limparRespostasAnamnese(mescladas);
+  return limparRespostasQuestionario(mescladas);
 }
 
 /**
@@ -247,13 +260,16 @@ export function respostasPorSecao(
   respostas: Record<string, RespostaAnamnese> | null | undefined,
 ): { titulo: string; itens: { rotulo: string; texto: string }[] }[] {
   const dados = respostas ?? {};
-  return SECOES_ANAMNESE.map((secao) => ({
+  return TODAS_SECOES.map((secao) => ({
     titulo: secao.titulo,
     itens: secao.perguntas
       .filter((pergunta) => respostaPreenchida(dados[pergunta.id]))
       .map((pergunta) => ({
         rotulo: pergunta.rotulo,
-        texto: textoResposta(dados[pergunta.id]),
+        texto:
+          pergunta.tipo === "pontuacao_qrm"
+            ? textoRespostaQuestionario(pergunta, dados[pergunta.id])
+            : textoResposta(dados[pergunta.id]),
       })),
   })).filter((secao) => secao.itens.length > 0);
 }

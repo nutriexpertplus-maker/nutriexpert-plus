@@ -23,7 +23,7 @@ for (const nome of [
   "fase-b",
   "comparativo",
   "plano-alimentar",
-  "meus-protocolos", "modelo-murilo-intestinal", "matriz-sistemas", "relatorio-modelo",
+  "meus-protocolos", "modelo-murilo-intestinal", "matriz-sistemas", "qrm", "relatorio-modelo",
 ]) {
   const fonte = readFileSync(`${raiz}lib/${nome}.ts`, "utf8");
   const saida = ts
