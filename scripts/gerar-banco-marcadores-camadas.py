@@ -103,15 +103,18 @@ def parse_por_sexo(texto, unidade_padrao):
     return variantes if len(variantes) == 2 else []
 
 
-def candidata(fonte_id, fonte, texto, unidade, contexto="", governante=False, motivo=""):
+def candidata(fonte_id, fonte, texto, unidade, contexto="", governante=False, motivo="",
+              min_explicito="parse", max_explicito="parse", variantes_explicitas=None, pagina_pdf=None):
     faixa = parse_faixa(texto, unidade) if texto else None
-    variantes = parse_por_sexo(texto, unidade) if texto else []
+    variantes = variantes_explicitas if variantes_explicitas is not None else (
+        parse_por_sexo(texto, unidade) if texto else [])
     return {
         "fonte_id": fonte_id,
         "fonte": fonte,
         "texto_original": texto,
-        "min": faixa["min"] if faixa and not variantes else None,
-        "max": faixa["max"] if faixa and not variantes else None,
+        "pagina_pdf": pagina_pdf,
+        "min": (faixa["min"] if faixa and not variantes else None) if min_explicito == "parse" else min_explicito,
+        "max": (faixa["max"] if faixa and not variantes else None) if max_explicito == "parse" else max_explicito,
         "unidade": unidade,
         "variantes_por_sexo": variantes,
         "contexto": contexto,
@@ -146,6 +149,11 @@ def main():
     conferencia = json.loads((FONTES / "referencia-normal-conferida.json").read_text())
     interpretacao = json.loads((FONTES / "interpretacao-marcadores.json").read_text())
     calixto = json.loads((FONTES / "calixto-lima-completo.json").read_text())
+    gabriel = json.loads((FONTES / "gabriel-carvalho-valores-ideais.json").read_text())
+    gabriel_por_id = {}
+    for item in gabriel["itens"]:
+        if item["marcador_id"]:
+            gabriel_por_id.setdefault(item["marcador_id"], []).append(item)
     interpretacao_por_id = {
         mid: item
         for grupo in interpretacao["grupos"].values()
@@ -525,7 +533,7 @@ def main():
         return f"H {m.group(2)}; M {m.group(1)}" if m else texto
 
     for marcador_id, entrada in entradas.items():
-        if marcador_id not in analise_ids:
+        if marcador_id not in analise_ids and marcador_id not in gabriel_por_id:
             continue
         unidade = entrada["unidade_padrao"]
         candidatas = []
@@ -561,6 +569,9 @@ def main():
                 "ryuza_tabela_adulta", "Ryuza Gonçalves — tabela adulta de valores ideais",
                 item["ideal_candidato"], unidade, contexto=item.get("contexto", ""),
                 governante=False,
+                # "sérico >96 até 115": piso e teto explícitos no texto.
+                min_explicito=96 if marcador_id == "zinco" else "parse",
+                max_explicito=115 if marcador_id == "zinco" else "parse",
             )
             if governante is None and not incompativel and (
                 cand["min"] is not None or cand["max"] is not None or cand["variantes_por_sexo"]
@@ -597,7 +608,30 @@ def main():
                     unidade, contexto="Só criança/adolescente; nunca governa leitura adulta.",
                 ))
 
-        # Gabriel de Carvalho: olhar de interpretação, sem faixa numérica.
+        # Gabriel de Carvalho — tabela de valores ideais (integrativa):
+        # governa rotulada onde é a única integrativa utilizável; onde
+        # já há provisória/decidida, candidata com divergência visível.
+        for item in gabriel_por_id.get(marcador_id, []):
+            cand = candidata(
+                gabriel["fonte"]["id"], gabriel["fonte"]["titulo"],
+                item["ideal_texto"], item["unidade"] or unidade,
+                contexto=item["contexto"], governante=False,
+                min_explicito=item["min"], max_explicito=item["max"],
+                variantes_explicitas=item["variantes_por_sexo"],
+                pagina_pdf=item["pagina_pdf"],
+            )
+            numerica = cand["min"] is not None or cand["max"] is not None or cand["variantes_por_sexo"]
+            if governante is None and item["governavel"] and numerica:
+                cand["governante_provisoria"] = True
+                cand["estado"] = "provisoria_governando"
+                cand["escolha_provisoria_motivo"] = (
+                    "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa "
+                    "utilizável deste marcador; governa rotulada e trocável na sua revisão."
+                )
+                governante = governante_de(cand)
+            candidatas.append(cand)
+
+        # Gabriel de Carvalho (slides): olhar de interpretação.
         if any(l["fonte_id"] == "gabriel-carvalho" for l in entrada["camadas"]["referencia_normal_livros"]):
             entrada["camadas"]["interpretacao"]["fontes"].append(
                 {"fonte_id": "gabriel-carvalho", "fonte": LIVROS["gabriel-carvalho"],
@@ -605,10 +639,17 @@ def main():
             )
 
         divergencias = []
-        textos = [c["texto_original"] for c in candidatas if c["fonte_id"] != "ryuza_pediatrico"]
-        if len(set(textos)) > 1:
+        def assinatura(c):
+            if c["variantes_por_sexo"]:
+                return tuple(sorted((v["sexo"], v["min"], v["max"]) for v in c["variantes_por_sexo"]))
+            if c["min"] is not None or c["max"] is not None:
+                return (c["min"], c["max"])
+            return None
+        numericas = [c for c in candidatas if c["fonte_id"] != "ryuza_pediatrico" and assinatura(c) is not None]
+        if len({assinatura(c) for c in numericas}) > 1 and len({c["fonte_id"] for c in numericas}) > 1:
             divergencias.append(
-                "Fontes integrativas divergem: " + " × ".join(textos) +
+                "Fontes integrativas divergem: " +
+                " × ".join(f"{c['fonte'].split(' — ')[0]}: {c['texto_original']}" for c in numericas) +
                 ". A provisória governando está rotulada e é trocável na sua revisão."
             )
         entrada["camadas"]["integrativa"] = {
@@ -663,6 +704,16 @@ def main():
         "calixto_completo_padroes": len(calixto["padroes"]),
         "calixto_completo_divergencias": len(calixto["divergencias"]),
         "calixto_complementares_candidatos": len(calixto["complementares_candidatos"]),
+        "gabriel_itens": len(gabriel["itens"]),
+        "gabriel_dos_92": len({i["marcador_id"] for i in gabriel["itens"]
+                               if i["marcador_id"] in analise_ids}),
+        "gabriel_catalogo_itens": sum(1 for i in gabriel["itens"]
+                                      if i["marcador_id"] and i["marcador_id"] not in analise_ids),
+        "gabriel_novos_sem_identidade": sum(1 for i in gabriel["itens"] if not i["marcador_id"]),
+        "gabriel_razoes": len(gabriel["razoes"]),
+        "gabriel_governando": sum(
+            1 for e in lista if e["faixa_governante"]
+            and e["faixa_governante"]["fonte_id"] == gabriel["fonte"]["id"]),
         "referencia_normal_candidata": sum(
             1 for e in lista if e["camadas"]["referencia_normal_estado"].startswith(("candidata", "divergente"))
         ),
@@ -684,6 +735,7 @@ def main():
             {"id": "ryuza_pediatrico", "titulo": "Ryuza Gonçalves — guia pediátrico", "tipo": "integrativa_contexto_separado", "versao": 1, "estado": "candidata"},
             {"id": "sara_health", "titulo": "SARA Health — faixas funcionais (dez/2026)", "tipo": "integrativa", "versao": 1, "estado": "candidata_divergencia_visivel"},
             {"id": "gabriel-carvalho", "titulo": LIVROS["gabriel-carvalho"], "tipo": "interpretacao", "versao": 1, "estado": "candidata"},
+            {"id": gabriel["fonte"]["id"], "titulo": gabriel["fonte"]["titulo"], "tipo": "integrativa", "versao": 1, "estado": "provisoria_governando_com_rotulo"},
             {"id": calixto["fonte"]["id"], "titulo": calixto["fonte"]["titulo"], "tipo": calixto["fonte"]["tipo"], "versao": 1, "estado": calixto["fonte"]["estado"]},
             *[
                 {"id": livro_id, "titulo": titulo, "tipo": "referencia_normal_livro", "versao": 1,
@@ -694,6 +746,8 @@ def main():
         ],
         "novos_classificados": novos_classificados,
         "calixto_complementares_candidatos": calixto["complementares_candidatos"],
+        "gabriel_novos_candidatos": [i for i in gabriel["itens"] if not i["marcador_id"]],
+        "gabriel_razoes": gabriel["razoes"],
         "calixto_anexos": calixto["anexos"],
         "importacao_fontes_futuras": {
             "descricao": (

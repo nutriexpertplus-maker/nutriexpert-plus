@@ -39,7 +39,7 @@ Gabriel de Carvalho como interpretação) · decisão dela.
 
 ## Integrativa provisória governando
 
-37 marcadores com faixa provisória governando alertas, barrinha,
+57 marcadores com faixa provisória governando (37 Ryuza/SARA + 20 Gabriel de Carvalho como única integrativa utilizável; ver `docs/gabriel-carvalho-valores-ideais.md`) alertas, barrinha,
 comparativo e relatório, sempre com o rótulo "integrativa
 provisória, aguardando sua revisão" e a fonte. Escolha provisória
 declarada e trocável: no hemograma, Ryuza livro antes da tabela e
@@ -76,7 +76,7 @@ automaticamente.
 ## Pendências dela
 
 Publicar (aprovação) e testar logada; conferir referência normal
-dos livros em lotes (começar pelos 83 dos 92); revisar as 37
+dos livros em lotes (começar pelos 83 dos 92); revisar as 57
 provisórias grupo a grupo (hemograma primeiro); decidir os 27
 novos; anexar o material integrativo completo quando conseguir.
 Calixto-Lima obra completa encaixado em 30/12/2026 como camada

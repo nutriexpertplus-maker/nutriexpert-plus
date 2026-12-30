@@ -26,8 +26,8 @@
    "Título IgM anti-Candida albicans"
   ],
   "nao_casados_livros": [],
-  "com_faixa_governante": 38,
-  "com_provisoria_governando": 37,
+  "com_faixa_governante": 58,
+  "com_provisoria_governando": 57,
   "com_faixa_decidida": 1,
   "referencia_normal_utilizavel": 73,
   "referencia_normal_conferida_83": 83,
@@ -37,6 +37,12 @@
   "calixto_completo_padroes": 13,
   "calixto_completo_divergencias": 5,
   "calixto_complementares_candidatos": 9,
+  "gabriel_itens": 107,
+  "gabriel_dos_92": 47,
+  "gabriel_catalogo_itens": 42,
+  "gabriel_novos_sem_identidade": 18,
+  "gabriel_razoes": 9,
+  "gabriel_governando": 20,
   "referencia_normal_candidata": 186
  },
  "fontes": [
@@ -81,6 +87,13 @@
    "tipo": "interpretacao",
    "versao": 1,
    "estado": "candidata"
+  },
+  {
+   "id": "gabriel_carvalho_tabela_ideais",
+   "titulo": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+   "tipo": "integrativa",
+   "versao": 1,
+   "estado": "provisoria_governando_com_rotulo"
   },
   {
    "id": "calixto-lima-completo",
@@ -573,6 +586,302 @@
    "nota": "Par de leitura com zinco; identidade atual junta sérico e urinário, sem fusão forçada."
   }
  ],
+ "gabriel_novos_candidatos": [
+  {
+   "nome": "Saturação de transferrina",
+   "marcador_id": null,
+   "pagina_pdf": 1,
+   "perfil": "Hemograma/leucograma",
+   "ideal_texto": "25–40%",
+   "unidade": "%",
+   "min": 25,
+   "max": 40,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Transferrina livre",
+   "marcador_id": null,
+   "pagina_pdf": 1,
+   "perfil": "Hemograma/leucograma",
+   "ideal_texto": "sem valor ideal na tabela (só referência 212–360 mg/dL)",
+   "unidade": "mg/dL",
+   "min": null,
+   "max": null,
+   "variantes_por_sexo": [],
+   "governavel": false,
+   "contexto": "Sem ideal: não governa. Candidato novo."
+  },
+  {
+   "nome": "TIBC (capacidade total de ligação de ferro)",
+   "marcador_id": null,
+   "pagina_pdf": 1,
+   "perfil": "Hemograma/leucograma",
+   "ideal_texto": "300–400 µg/dL",
+   "unidade": "µg/dL",
+   "min": 300,
+   "max": 400,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Holotranscobalamina",
+   "marcador_id": null,
+   "pagina_pdf": 1,
+   "perfil": "Hemograma/leucograma",
+   "ideal_texto": ">60 pmol/L",
+   "unidade": "pmol/L",
+   "min": 60,
+   "max": null,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "TTG insulina 1h após 75g",
+   "marcador_id": null,
+   "pagina_pdf": 2,
+   "perfil": "Perfil metabólico/cardiovascular",
+   "ideal_texto": "até 50 µUI/mL",
+   "unidade": "µIU/mL",
+   "min": null,
+   "max": 50,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "TTG insulina 2h após 75g",
+   "marcador_id": null,
+   "pagina_pdf": 2,
+   "perfil": "Perfil metabólico/cardiovascular",
+   "ideal_texto": "até 25 µUI/mL",
+   "unidade": "µIU/mL",
+   "min": null,
+   "max": 25,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Lp-PLA2",
+   "marcador_id": null,
+   "pagina_pdf": 2,
+   "perfil": "Perfil metabólico/cardiovascular",
+   "ideal_texto": "<201 ng/mL",
+   "unidade": "ng/mL",
+   "min": null,
+   "max": 201,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "LDL oxidado",
+   "marcador_id": null,
+   "pagina_pdf": 2,
+   "perfil": "Perfil metabólico/cardiovascular",
+   "ideal_texto": "H <30; M <45 EU/mL",
+   "unidade": "EU/mL",
+   "min": null,
+   "max": null,
+   "variantes_por_sexo": [
+    {
+     "sexo": "masculino",
+     "min": null,
+     "max": 30,
+     "unidade": "EU/mL"
+    },
+    {
+     "sexo": "feminino",
+     "min": null,
+     "max": 45,
+     "unidade": "EU/mL"
+    }
+   ],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Mieloperoxidase",
+   "marcador_id": null,
+   "pagina_pdf": 3,
+   "perfil": "Perfil metabólico/cardiovascular",
+   "ideal_texto": "<470 pmol/L (risco baixo)",
+   "unidade": "pmol/L",
+   "min": null,
+   "max": 470,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Iodo no plasma",
+   "marcador_id": null,
+   "pagina_pdf": 3,
+   "perfil": "Perfil tireoidiano",
+   "ideal_texto": "sem valor ideal na tabela (?)",
+   "unidade": "µg/L",
+   "min": null,
+   "max": null,
+   "variantes_por_sexo": [],
+   "governavel": false,
+   "contexto": "Sem ideal: não governa. Candidato novo."
+  },
+  {
+   "nome": "Iodo salivar",
+   "marcador_id": null,
+   "pagina_pdf": 3,
+   "perfil": "Perfil tireoidiano",
+   "ideal_texto": "294–536 µg/L",
+   "unidade": "µg/L",
+   "min": 294,
+   "max": 536,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Cálcio urinário",
+   "marcador_id": null,
+   "pagina_pdf": 4,
+   "perfil": "Adrenal/cálcio/minerais e vitaminas",
+   "ideal_texto": "vale a relação Ca/creatinina",
+   "unidade": "",
+   "min": null,
+   "max": null,
+   "variantes_por_sexo": [],
+   "governavel": false,
+   "contexto": "Sem faixa própria: não governa. Candidato novo."
+  },
+  {
+   "nome": "Creatinina urinária",
+   "marcador_id": null,
+   "pagina_pdf": 4,
+   "perfil": "Adrenal/cálcio/minerais e vitaminas",
+   "ideal_texto": "vale a relação Ca/creatinina",
+   "unidade": "",
+   "min": null,
+   "max": null,
+   "variantes_por_sexo": [],
+   "governavel": false,
+   "contexto": "Sem faixa própria: não governa. Candidato novo."
+  },
+  {
+   "nome": "Densidade urinária",
+   "marcador_id": null,
+   "pagina_pdf": 5,
+   "perfil": "Metais tóxicos/urina/saúde intestinal",
+   "ideal_texto": "1005–1010",
+   "unidade": "",
+   "min": 1005,
+   "max": 1010,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Índice de Simpson (microbiota)",
+   "marcador_id": null,
+   "pagina_pdf": 5,
+   "perfil": "Metais tóxicos/urina/saúde intestinal",
+   "ideal_texto": ">7 (microbiota rica)",
+   "unidade": "índice",
+   "min": 7,
+   "max": null,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Indicador de riqueza (microbiota)",
+   "marcador_id": null,
+   "pagina_pdf": 5,
+   "perfil": "Metais tóxicos/urina/saúde intestinal",
+   "ideal_texto": ">400 espécies",
+   "unidade": "espécies",
+   "min": 400,
+   "max": null,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Razão Firmicutes/Bacteroidetes",
+   "marcador_id": null,
+   "pagina_pdf": 5,
+   "perfil": "Metais tóxicos/urina/saúde intestinal",
+   "ideal_texto": "0,7–1",
+   "unidade": "índice",
+   "min": 0.7,
+   "max": 1,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  },
+  {
+   "nome": "Índice Firmicutes + Bacteroidetes",
+   "marcador_id": null,
+   "pagina_pdf": 5,
+   "perfil": "Metais tóxicos/urina/saúde intestinal",
+   "ideal_texto": "85–95%",
+   "unidade": "%",
+   "min": 85,
+   "max": 95,
+   "variantes_por_sexo": [],
+   "governavel": true,
+   "contexto": "Sem identidade no banco: candidato novo."
+  }
+ ],
+ "gabriel_razoes": [
+  {
+   "nome": "Relação neutrófilos/linfócitos",
+   "ideal_texto": "1–1,5",
+   "pagina_pdf": 1
+  },
+  {
+   "nome": "Relação colesterol total/HDL",
+   "ideal_texto": "<3,3",
+   "pagina_pdf": 2
+  },
+  {
+   "nome": "Relação triglicerídeos/HDL",
+   "ideal_texto": "H <1,38; M <1,15",
+   "pagina_pdf": 2
+  },
+  {
+   "nome": "Relação LDL/HDL",
+   "ideal_texto": "<2,3",
+   "pagina_pdf": 2
+  },
+  {
+   "nome": "Relação ApoB/ApoA1",
+   "ideal_texto": "H <0,69; M <0,59",
+   "pagina_pdf": 2
+  },
+  {
+   "nome": "Relação T3 total/T3 reverso",
+   "ideal_texto": "=6",
+   "pagina_pdf": 3
+  },
+  {
+   "nome": "Relação T3 livre/T4 livre",
+   "ideal_texto": ">0,31 ou >3,1 ou >31 conforme unidade",
+   "pagina_pdf": 3
+  },
+  {
+   "nome": "Relação 1,25(OH)D/25(OH)D",
+   "ideal_texto": ">1,5",
+   "pagina_pdf": 4
+  },
+  {
+   "nome": "Relação cálcio/creatinina urinária",
+   "ideal_texto": "<0,1 má absorção/ingestão; >0,2 perda aumentada",
+   "pagina_pdf": 4
+  }
+ ],
  "calixto_anexos": [
   {
    "id": "anexo-1-interferentes-preparo",
@@ -907,6 +1216,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "31–35 g/dL",
+       "pagina_pdf": null,
        "min": 31.0,
        "max": 35.0,
        "unidade": "g/dL",
@@ -920,6 +1230,7 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "H 31–35 g/dL; M 32–35 g/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "g/dL",
@@ -941,6 +1252,20 @@
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "31–35 g/dL",
+       "pagina_pdf": 1,
+       "min": 31,
+       "max": 35,
+       "unidade": "g/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Unidade impressa deformada na tabela; conferir.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -957,7 +1282,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
      },
      "divergencias": [
-      "Fontes integrativas divergem: 31–35 g/dL × H 31–35 g/dL; M 32–35 g/dL. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: 31–35 g/dL × SARA Health: H 31–35 g/dL; M 32–35 g/dL × Gabriel de Carvalho: 31–35 g/dL. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -1323,6 +1648,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "27–33 pg",
+       "pagina_pdf": null,
        "min": 27.0,
        "max": 33.0,
        "unidade": "pg",
@@ -1336,6 +1662,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "27–33 pg",
+       "pagina_pdf": null,
        "min": 27.0,
        "max": 33.0,
        "unidade": "pg",
@@ -1349,6 +1676,7 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "H 27–33 pg; M 28–32 pg",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "pg",
@@ -1370,6 +1698,20 @@
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "27–33 pg",
+       "pagina_pdf": 1,
+       "min": 27,
+       "max": 33,
+       "unidade": "pg",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -1386,7 +1728,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: 27–33 pg × 27–33 pg × H 27–33 pg; M 28–32 pg. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: 27–33 pg × Ryuza Gonçalves: 27–33 pg × SARA Health: H 27–33 pg; M 28–32 pg × Gabriel de Carvalho: 27–33 pg. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -1864,6 +2206,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "H 42–48%; M 38,5–46%",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "%",
@@ -1890,6 +2233,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "H 42–48%; M 39–47%",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "%",
@@ -1916,6 +2260,7 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "H 42–48%; M 39–46%",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "%",
@@ -1934,6 +2279,33 @@
         }
        ],
        "contexto": "Conferir unidade/espécime; material de plataforma.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "H 42–48%; M 39–47%",
+       "pagina_pdf": 1,
+       "min": null,
+       "max": null,
+       "unidade": "%",
+       "variantes_por_sexo": [
+        {
+         "sexo": "masculino",
+         "min": 42,
+         "max": 48,
+         "unidade": "%"
+        },
+        {
+         "sexo": "feminino",
+         "min": 39,
+         "max": 47,
+         "unidade": "%"
+        }
+       ],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -1966,7 +2338,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: H 42–48%; M 38,5–46% × H 42–48%; M 39–47% × H 42–48%; M 39–46%. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: H 42–48%; M 38,5–46% × Ryuza Gonçalves: H 42–48%; M 39–47% × SARA Health: H 42–48%; M 39–46% × Gabriel de Carvalho: H 42–48%; M 39–47%. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -2551,6 +2923,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "H 14–16; M 12,5–15,5 g/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "g/dL",
@@ -2577,6 +2950,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "H 14–16; M 13,5–15,5 g/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "g/dL",
@@ -2603,6 +2977,7 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "H 14–16 g/dL; M 13,5–15,5",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "g/dL",
@@ -2629,11 +3004,39 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "0–2 anos: 0–6m 10,5–14; 6–24m 10,5–13,5; funcional após 1 ano >11,5 g/dL; 2–6 anos: 11,5–13,5; funcional >12; 6–12 anos: 11,5–14,5; funcional 12–14; 12–18 anos: meninas 12–15; meninos 13–17",
+       "pagina_pdf": null,
        "min": 0.0,
        "max": 2.0,
        "unidade": "g/dL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "H 14–16; M 13,5–15,5 g/dL",
+       "pagina_pdf": 1,
+       "min": null,
+       "max": null,
+       "unidade": "g/dL",
+       "variantes_por_sexo": [
+        {
+         "sexo": "masculino",
+         "min": 14,
+         "max": 16,
+         "unidade": "g/dL"
+        },
+        {
+         "sexo": "feminino",
+         "min": 13.5,
+         "max": 15.5,
+         "unidade": "g/dL"
+        }
+       ],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -2666,7 +3069,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: H 14–16; M 12,5–15,5 g/dL × H 14–16; M 13,5–15,5 g/dL × H 14–16 g/dL; M 13,5–15,5. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: H 14–16; M 12,5–15,5 g/dL × Ryuza Gonçalves: H 14–16; M 13,5–15,5 g/dL × SARA Health: H 14–16 g/dL; M 13,5–15,5 × Gabriel de Carvalho: H 14–16; M 13,5–15,5 g/dL. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -3256,6 +3659,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "H 4,5–5,9; M 4,0–5,0 milhões/mm³",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "milhões/mm³",
@@ -3282,6 +3686,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "H 4,5–6,0; M 4,0–5,5 milhões/mm³",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "milhões/mm³",
@@ -3300,6 +3705,33 @@
         }
        ],
        "contexto": "por sexo; igual à referência impressa",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "H 4,5–6,0; M 4,0–5,5 milhões/mm³",
+       "pagina_pdf": 1,
+       "min": null,
+       "max": null,
+       "unidade": "milhões/mm³",
+       "variantes_por_sexo": [
+        {
+         "sexo": "masculino",
+         "min": 4.5,
+         "max": 6.0,
+         "unidade": "milhões/mm³"
+        },
+        {
+         "sexo": "feminino",
+         "min": 4.0,
+         "max": 5.5,
+         "unidade": "milhões/mm³"
+        }
+       ],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -3332,7 +3764,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: H 4,5–5,9; M 4,0–5,0 milhões/mm³ × H 4,5–6,0; M 4,0–5,5 milhões/mm³. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: H 4,5–5,9; M 4,0–5,0 milhões/mm³ × Ryuza Gonçalves: H 4,5–6,0; M 4,0–5,5 milhões/mm³ × Gabriel de Carvalho: H 4,5–6,0; M 4,0–5,5 milhões/mm³. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -3544,6 +3976,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "<13%",
+       "pagina_pdf": null,
        "min": null,
        "max": 13.0,
        "unidade": "%",
@@ -3557,6 +3990,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "11,5–13%",
+       "pagina_pdf": null,
        "min": 11.5,
        "max": 13.0,
        "unidade": "%",
@@ -3570,11 +4004,26 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "H 11,5–13%",
+       "pagina_pdf": null,
        "min": 11.5,
        "max": 13.0,
        "unidade": "%",
        "variantes_por_sexo": [],
        "contexto": "Conferir unidade/espécime; material de plataforma.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "11,5–13%",
+       "pagina_pdf": 1,
+       "min": 11.5,
+       "max": 13,
+       "unidade": "%",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -3594,7 +4043,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: <13% × 11,5–13% × H 11,5–13%. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: <13% × Ryuza Gonçalves: 11,5–13% × SARA Health: H 11,5–13% × Gabriel de Carvalho: 11,5–13%. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -3938,6 +4387,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "85–95 fL",
+       "pagina_pdf": null,
        "min": 85.0,
        "max": 95.0,
        "unidade": "fL",
@@ -3951,6 +4401,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "88–92 fL",
+       "pagina_pdf": null,
        "min": 88.0,
        "max": 92.0,
        "unidade": "fL",
@@ -3964,11 +4415,26 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "88–92 fL",
+       "pagina_pdf": null,
        "min": 88.0,
        "max": 92.0,
        "unidade": "fL",
        "variantes_por_sexo": [],
        "contexto": "Conferir unidade/espécime; material de plataforma.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "88–92 fL",
+       "pagina_pdf": 1,
+       "min": 88,
+       "max": 92,
+       "unidade": "fL",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -3988,7 +4454,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: 85–95 fL × 88–92 fL × 88–92 fL. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: 85–95 fL × Ryuza Gonçalves: 88–92 fL × SARA Health: 88–92 fL × Gabriel de Carvalho: 88–92 fL. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -4558,6 +5024,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "<0,5%",
+       "pagina_pdf": null,
        "min": null,
        "max": 0.5,
        "unidade": "%",
@@ -4571,11 +5038,26 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "<0,5%",
+       "pagina_pdf": null,
        "min": null,
        "max": 0.5,
        "unidade": "%",
        "variantes_por_sexo": [],
        "contexto": "Conferir unidade/espécime; material de plataforma.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<0,5%",
+       "pagina_pdf": 1,
+       "min": null,
+       "max": 0.5,
+       "unidade": "%",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -5088,6 +5570,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "1–2%",
+       "pagina_pdf": null,
        "min": 1.0,
        "max": 2.0,
        "unidade": "%",
@@ -5101,8 +5584,23 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "<1%",
+       "pagina_pdf": null,
        "min": null,
        "max": 1.0,
+       "unidade": "%",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<1%",
+       "pagina_pdf": 1,
+       "min": null,
+       "max": 1,
        "unidade": "%",
        "variantes_por_sexo": [],
        "contexto": "",
@@ -5125,7 +5623,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: 1–2% × <1%. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: 1–2% × Ryuza Gonçalves: <1% × Gabriel de Carvalho: <1%. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -5628,6 +6126,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "3.600–6.000/mm³",
+       "pagina_pdf": null,
        "min": 3600.0,
        "max": 6000.0,
        "unidade": "/mm³",
@@ -5641,6 +6140,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "4.000–6.500/mm³",
+       "pagina_pdf": null,
        "min": 4000.0,
        "max": 6500.0,
        "unidade": "/mm³",
@@ -5654,6 +6154,7 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "4.000–6.500/mm³",
+       "pagina_pdf": null,
        "min": 4000.0,
        "max": 6500.0,
        "unidade": "/mm³",
@@ -5667,11 +6168,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "0–2 anos: 6.000–17.000/mm³; 2–6 anos: 5.000–15.000; 6–12 anos: 5.000–13.000",
+       "pagina_pdf": null,
        "min": 0.0,
        "max": 2.0,
        "unidade": "/mm³",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "4.000–6.500/mm³",
+       "pagina_pdf": 1,
+       "min": 4000,
+       "max": 6500,
+       "unidade": "/mm³",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -5691,7 +6207,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: 3.600–6.000/mm³ × 4.000–6.500/mm³ × 4.000–6.500/mm³. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: 3.600–6.000/mm³ × Ryuza Gonçalves: 4.000–6.500/mm³ × SARA Health: 4.000–6.500/mm³ × Gabriel de Carvalho: 4.000–6.500/mm³. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -6096,6 +6612,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "25–35%",
+       "pagina_pdf": null,
        "min": 25.0,
        "max": 35.0,
        "unidade": "%",
@@ -6109,6 +6626,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "25–35%",
+       "pagina_pdf": null,
        "min": 25.0,
        "max": 35.0,
        "unidade": "%",
@@ -6122,11 +6640,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "0–2 anos: 40–60%; 2–6 anos: 30–60%; 6–12 anos: 25–40%",
+       "pagina_pdf": null,
        "min": 0.0,
        "max": 2.0,
        "unidade": "%",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "25–35%",
+       "pagina_pdf": 1,
+       "min": 25,
+       "max": 35,
+       "unidade": "%",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -6828,6 +7361,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "3–8%",
+       "pagina_pdf": null,
        "min": 3.0,
        "max": 8.0,
        "unidade": "%",
@@ -6841,11 +7375,26 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "3–8%",
+       "pagina_pdf": null,
        "min": 3.0,
        "max": 8.0,
        "unidade": "%",
        "variantes_por_sexo": [],
        "contexto": "Conferir unidade/espécime; material de plataforma.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "3–8%",
+       "pagina_pdf": 1,
+       "min": 3,
+       "max": 8,
+       "unidade": "%",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -7068,6 +7617,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "45–55%",
+       "pagina_pdf": null,
        "min": 45.0,
        "max": 55.0,
        "unidade": "%",
@@ -7076,6 +7626,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "45–55%",
+       "pagina_pdf": 1,
+       "min": 45,
+       "max": 55,
+       "unidade": "%",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -7896,6 +8460,7 @@
        "fonte_id": "ryuza_livro_vol1",
        "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
        "texto_original": "150.000–250.000/mm³",
+       "pagina_pdf": null,
        "min": 150000.0,
        "max": 250000.0,
        "unidade": "/mm³",
@@ -7909,6 +8474,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "250.000–300.000/mm³",
+       "pagina_pdf": null,
        "min": 250000.0,
        "max": 300000.0,
        "unidade": "/mm³",
@@ -7922,6 +8488,7 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
        "texto_original": "H 250.000–300.000/mm³; M 180.000–300.000/mm³",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "/mm³",
@@ -7943,6 +8510,20 @@
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "250.000–300.000/mm³",
+       "pagina_pdf": 1,
+       "min": 250000,
+       "max": 300000,
+       "unidade": "/mm³",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -7959,7 +8540,7 @@
       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
      },
      "divergencias": [
-      "Fontes integrativas divergem: 150.000–250.000/mm³ × 250.000–300.000/mm³ × H 250.000–300.000/mm³; M 180.000–300.000/mm³. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: 150.000–250.000/mm³ × Ryuza Gonçalves: 250.000–300.000/mm³ × SARA Health: H 250.000–300.000/mm³; M 180.000–300.000/mm³ × Gabriel de Carvalho: 250.000–300.000/mm³. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -8885,6 +9466,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "<100 mg/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": 100.0,
        "unidade": "mg/dL",
@@ -8898,11 +9480,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "6–18 anos: <100 mg/dL",
+       "pagina_pdf": null,
        "min": 6.0,
        "max": 18.0,
        "unidade": "mg/dL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<100 mg/dL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 100,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Tabela traz também faixas de risco.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -9601,6 +10198,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "<200 mg/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": 200.0,
        "unidade": "mg/dL",
@@ -9609,6 +10207,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<200 mg/dL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 200,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -10363,6 +10975,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "H 50–73; M 60–93 mg/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "mg/dL",
@@ -10389,11 +11002,39 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "6–18 anos: >45 mg/dL",
+       "pagina_pdf": null,
        "min": 6.0,
        "max": 18.0,
        "unidade": "mg/dL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "H 50–73; M 60–93 mg/dL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": null,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [
+        {
+         "sexo": "masculino",
+         "min": 50,
+         "max": 73,
+         "unidade": "mg/dL"
+        },
+        {
+         "sexo": "feminino",
+         "min": 60,
+         "max": 93,
+         "unidade": "mg/dL"
+        }
+       ],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -10775,6 +11416,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "5–9 µmol/L",
+       "pagina_pdf": null,
        "min": 5.0,
        "max": 9.0,
        "unidade": "µmol/L",
@@ -10783,6 +11425,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "5–9 µmol/L",
+       "pagina_pdf": 1,
+       "min": 5,
+       "max": 9,
+       "unidade": "µmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -11200,6 +11856,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "<100 mg/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": 100.0,
        "unidade": "mg/dL",
@@ -11213,11 +11870,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "6–18 anos: <90 mg/dL",
+       "pagina_pdf": null,
        "min": 6.0,
        "max": 18.0,
        "unidade": "mg/dL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<100 mg/dL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 100,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -11780,6 +12452,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "75–90 mg/dL",
+       "pagina_pdf": null,
        "min": 75.0,
        "max": 90.0,
        "unidade": "mg/dL",
@@ -11793,11 +12466,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "2–18 anos: 70–95 mg/dL",
+       "pagina_pdf": null,
        "min": 2.0,
        "max": 18.0,
        "unidade": "mg/dL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "75–90 mg/dL",
+       "pagina_pdf": 2,
+       "min": 75,
+       "max": 90,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Jejum; nota separada para diabetes na tabela.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -12363,6 +13051,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "<5,4%",
+       "pagina_pdf": null,
        "min": null,
        "max": 5.4,
        "unidade": "%",
@@ -12371,6 +13060,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<5,4%",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 5.4,
+       "unidade": "%",
+       "variantes_por_sexo": [],
+       "contexto": "Nota separada para diabetes (<6,5%).",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -12847,6 +13550,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "<6, máximo 11 µUI/mL",
+       "pagina_pdf": null,
        "min": null,
        "max": 6.0,
        "unidade": "µIU/mL",
@@ -12860,11 +13564,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "2–18 anos: <8 µUI/mL",
+       "pagina_pdf": null,
        "min": 2.0,
        "max": 18.0,
        "unidade": "µIU/mL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<6, máximo 11 µUI/mL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": null,
+       "unidade": "µIU/mL",
+       "variantes_por_sexo": [],
+       "contexto": "Dois limites (ideal e máximo): ambíguo, não governa até ela decidir.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -13537,6 +14256,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "H <4,9; M <3,9 mg/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "mg/dL",
@@ -13558,6 +14278,33 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "H <4,9; M <3,9 mg/dL",
+       "pagina_pdf": 3,
+       "min": null,
+       "max": null,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [
+        {
+         "sexo": "masculino",
+         "min": null,
+         "max": 4.9,
+         "unidade": "mg/dL"
+        },
+        {
+         "sexo": "feminino",
+         "min": null,
+         "max": 3.9,
+         "unidade": "mg/dL"
+        }
+       ],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -14615,6 +15362,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "máximo 1,2 mg/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "mg/dL",
@@ -14623,9 +15371,35 @@
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "máximo 1,2 mg/dL",
+       "pagina_pdf": 3,
+       "min": null,
+       "max": 1.2,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
       }
      ],
-     "governante": null,
+     "governante": {
+      "min": null,
+      "max": 1.2,
+      "unidade": "mg/dL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "máximo 1,2 mg/dL",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -14694,7 +15468,19 @@
      ]
     }
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 1.2,
+    "unidade": "mg/dL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "máximo 1,2 mg/dL",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "fosfatase-alcalina",
@@ -15025,6 +15811,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": ">50 U/L",
+       "pagina_pdf": null,
        "min": 50.0,
        "max": null,
        "unidade": "U/L",
@@ -15033,6 +15820,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": ">50 U/L",
+       "pagina_pdf": 3,
+       "min": 50,
+       "max": null,
+       "unidade": "U/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -15393,6 +16194,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "10–20 U/L",
+       "pagina_pdf": null,
        "min": 10.0,
        "max": 20.0,
        "unidade": "U/L",
@@ -15401,6 +16203,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "10–20 U/L",
+       "pagina_pdf": 3,
+       "min": 10,
+       "max": 20,
+       "unidade": "U/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -15765,6 +16581,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "10–20 U/L",
+       "pagina_pdf": null,
        "min": 10.0,
        "max": 20.0,
        "unidade": "U/L",
@@ -15778,11 +16595,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "12–18 anos: <30 U/L",
+       "pagina_pdf": null,
        "min": 12.0,
        "max": 18.0,
        "unidade": "U/L",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "10–20 U/L",
+       "pagina_pdf": 3,
+       "min": 10,
+       "max": 20,
+       "unidade": "U/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -16127,6 +16959,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "10–20 U/L",
+       "pagina_pdf": null,
        "min": 10.0,
        "max": 20.0,
        "unidade": "U/L",
@@ -16140,11 +16973,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "12–18 anos: <30 U/L",
+       "pagina_pdf": null,
        "min": 12.0,
        "max": 18.0,
        "unidade": "U/L",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "10–20 U/L",
+       "pagina_pdf": 3,
+       "min": 10,
+       "max": 20,
+       "unidade": "U/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -16618,11 +17466,26 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "4 g/dL",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "g/dL",
        "variantes_por_sexo": [],
        "contexto": "valor-ponto, sem faixa Unidade/valor ambíguo: não governa até conferência.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "4 g/dL",
+       "pagina_pdf": 3,
+       "min": null,
+       "max": null,
+       "unidade": "g/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Valor-ponto, sem faixa: não governa.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -17781,6 +18644,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "0,8–1,2 mg/dL",
+       "pagina_pdf": null,
        "min": 0.8,
        "max": 1.2,
        "unidade": "mg/dL",
@@ -17789,6 +18653,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "0,8–1,2 mg/dL",
+       "pagina_pdf": 4,
+       "min": 0.8,
+       "max": 1.2,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Proporcional à massa magra.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -18319,6 +19197,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "35–45 mg/dL",
+       "pagina_pdf": null,
        "min": 35.0,
        "max": 45.0,
        "unidade": "mg/dL",
@@ -18327,6 +19206,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "35–45 mg/dL",
+       "pagina_pdf": 3,
+       "min": 35,
+       "max": 45,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Proporcional à ingestão de proteínas.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -19170,6 +20063,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "9,3–10,2 mg/dL",
+       "pagina_pdf": null,
        "min": 9.3,
        "max": 10.2,
        "unidade": "mg/dL",
@@ -19178,6 +20072,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "9,3–10,2 mg/dL",
+       "pagina_pdf": 4,
+       "min": 9.3,
+       "max": 10.2,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -19597,6 +20505,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "2,06–2,3 mg/dL",
+       "pagina_pdf": null,
        "min": 2.06,
        "max": 2.3,
        "unidade": "mg/dL",
@@ -19610,11 +20519,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "6–12 anos: 2,0–2,4 mg/dL",
+       "pagina_pdf": null,
        "min": 6.0,
        "max": 12.0,
        "unidade": "mg/dL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "2,06–2,3 mg/dL",
+       "pagina_pdf": 4,
+       "min": 2.06,
+       "max": 2.3,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Outra linha da mesma página traz >2,1 mg/dL: divergência interna sinalizada.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -20025,11 +20949,26 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "ponto médio da referência",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "mEq/L",
        "variantes_por_sexo": [],
        "contexto": "qualitativo",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "ponto médio da referência",
+       "pagina_pdf": 4,
+       "min": null,
+       "max": null,
+       "unidade": "mEq/L",
+       "variantes_por_sexo": [],
+       "contexto": "Qualitativo: não governa como faixa.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -20432,11 +21371,26 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "ponto médio da referência",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "mEq/L",
        "variantes_por_sexo": [],
        "contexto": "qualitativo",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "ponto médio da referência",
+       "pagina_pdf": 4,
+       "min": null,
+       "max": null,
+       "unidade": "mEq/L",
+       "variantes_por_sexo": [],
+       "contexto": "Qualitativo: não governa como faixa.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -20807,8 +21761,9 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "sérico >96 até 115 µg/dL",
-       "min": 96.0,
-       "max": null,
+       "pagina_pdf": null,
+       "min": 96,
+       "max": 115,
        "unidade": "µg/dL",
        "variantes_por_sexo": [],
        "contexto": "há também sangue total e hemácia: espécime a definir",
@@ -20820,6 +21775,7 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "2–6 anos: sérico 80–120 µg/dL (resumo)",
+       "pagina_pdf": null,
        "min": 2.0,
        "max": 6.0,
        "unidade": "µg/dL",
@@ -20828,11 +21784,25 @@
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": ">96 até 115 µg/dL",
+       "pagina_pdf": 4,
+       "min": 96,
+       "max": 115,
+       "unidade": "µg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Tabela traz também sangue total (>6,5 mg/dL) e hemácia (10–11 mg/dL): espécime sérico é o do marcador.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
-      "min": 96.0,
-      "max": null,
+      "min": 96,
+      "max": 115,
       "unidade": "µg/dL",
       "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
       "fonte_id": "ryuza_tabela_adulta",
@@ -20917,8 +21887,8 @@
     }
    },
    "faixa_governante": {
-    "min": 96.0,
-    "max": null,
+    "min": 96,
+    "max": 115,
     "unidade": "µg/dL",
     "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
     "fonte_id": "ryuza_tabela_adulta",
@@ -21343,6 +22313,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "50–150 ng/mL, ideal >70",
+       "pagina_pdf": null,
        "min": 50.0,
        "max": 150.0,
        "unidade": "ng/mL",
@@ -21356,11 +22327,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "0–2 anos: 30–70 ng/mL; 2–6 anos: 30–80; 6–12 anos: 40–100; 12–18 anos: menina menstruada 50–120; menino 50–150",
+       "pagina_pdf": null,
        "min": 0.0,
        "max": 2.0,
        "unidade": "ng/mL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "50–150 ng/mL, ideal >70",
+       "pagina_pdf": 1,
+       "min": 50,
+       "max": 150,
+       "unidade": "ng/mL",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -22360,6 +23346,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "500–900",
+       "pagina_pdf": null,
        "min": 500.0,
        "max": 900.0,
        "unidade": "pg/mL",
@@ -22373,11 +23360,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "todas:  >500 pg/mL",
+       "pagina_pdf": null,
        "min": 500.0,
        "max": null,
        "unidade": "pg/mL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "500–900 pg/mL",
+       "pagina_pdf": 1,
+       "min": 500,
+       "max": 900,
+       "unidade": "pg/mL",
+       "variantes_por_sexo": [],
+       "contexto": "Unidade impressa deformada; esperado pg/mL, conferir.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -22722,6 +23724,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": ">1 mg/dL",
+       "pagina_pdf": null,
        "min": 1.0,
        "max": null,
        "unidade": "mg/dL",
@@ -22730,6 +23733,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": ">1 mg/dL",
+       "pagina_pdf": 4,
+       "min": 1,
+       "max": null,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -23173,6 +24190,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "40–60 ng/mL",
+       "pagina_pdf": null,
        "min": 40.0,
        "max": 60.0,
        "unidade": "ng/mL",
@@ -23186,6 +24204,7 @@
        "fonte_id": "sara_health",
        "fonte": "SARA Health — faixas funcionais (dez/2026)",
        "texto_original": ">50 ng/mL",
+       "pagina_pdf": null,
        "min": 50.0,
        "max": null,
        "unidade": "ng/mL",
@@ -23199,11 +24218,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "0–12 anos: 40–60 ng/mL; 12–18 anos: 40–70; protocolos/metas: 50–60 (divergência interna)",
+       "pagina_pdf": null,
        "min": 0.0,
        "max": 12.0,
        "unidade": "ng/mL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "40–60 ng/mL",
+       "pagina_pdf": 4,
+       "min": 40,
+       "max": 60,
+       "unidade": "ng/mL",
+       "variantes_por_sexo": [],
+       "contexto": "Diverge da faixa decidida pela proprietária (50–70), que manda.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -23223,7 +24257,7 @@
       "escolha_provisoria_motivo": "Faixa já decidida pela proprietária; manda acima de qualquer provisória."
      },
      "divergencias": [
-      "Fontes integrativas divergem: 40–60 ng/mL × >50 ng/mL. A provisória governando está rotulada e é trocável na sua revisão."
+      "Fontes integrativas divergem: Ryuza Gonçalves: 40–60 ng/mL × SARA Health: >50 ng/mL × Gabriel de Carvalho: 40–60 ng/mL. A provisória governando está rotulada e é trocável na sua revisão."
      ]
     },
     "quartil": {
@@ -23597,6 +24631,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "10–17 ng/mL",
+       "pagina_pdf": null,
        "min": 10.0,
        "max": 17.0,
        "unidade": "ng/mL",
@@ -23605,6 +24640,20 @@
        "estado": "provisoria_governando",
        "governante_provisoria": true,
        "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "10–17 ng/mL",
+       "pagina_pdf": 1,
+       "min": 10,
+       "max": 17,
+       "unidade": "ng/mL",
+       "variantes_por_sexo": [],
+       "contexto": "Repete na p. 4 com o mesmo ideal.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
       }
      ],
      "governante": {
@@ -23850,11 +24899,26 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "negativo, abaixo do corte do laboratório",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "UI/mL",
        "variantes_por_sexo": [],
        "contexto": "qualitativo",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "negativo, abaixo do corte do laboratório",
+       "pagina_pdf": 3,
+       "min": null,
+       "max": null,
+       "unidade": "UI/mL",
+       "variantes_por_sexo": [],
+       "contexto": "Qualitativo: não governa como faixa.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -24032,11 +25096,26 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "negativo, abaixo do corte do laboratório",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "UI/mL",
        "variantes_por_sexo": [],
        "contexto": "qualitativo",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "negativo, abaixo do corte do laboratório",
+       "pagina_pdf": 3,
+       "min": null,
+       "max": null,
+       "unidade": "UI/mL",
+       "variantes_por_sexo": [],
+       "contexto": "Qualitativo: não governa como faixa.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -24337,11 +25416,26 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "120–160 ng/dL",
+       "pagina_pdf": null,
        "min": 120.0,
        "max": 160.0,
        "unidade": "ng/mL",
        "variantes_por_sexo": [],
        "contexto": "unidade conferir Unidade/valor ambíguo: não governa até conferência.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "120–160 ng/dL",
+       "pagina_pdf": 3,
+       "min": 120,
+       "max": 160,
+       "unidade": "ng/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Unidade da tabela (ng/dL) difere da unidade padrão do marcador (ng/mL): não governa até conferência.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -24665,6 +25759,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "0,9–1,3 ng/dL",
+       "pagina_pdf": null,
        "min": 0.9,
        "max": 1.3,
        "unidade": "ng/dL",
@@ -24678,11 +25773,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "todas: terço superior da referência (qualitativo)",
+       "pagina_pdf": null,
        "min": null,
        "max": null,
        "unidade": "ng/dL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "0,9–1,3 ng/dL",
+       "pagina_pdf": 3,
+       "min": 0.9,
+       "max": 1.3,
+       "unidade": "ng/dL",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -25186,6 +26296,7 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "1–2,5 mUI/L",
+       "pagina_pdf": null,
        "min": 1.0,
        "max": 2.5,
        "unidade": "µIU/mL",
@@ -25199,11 +26310,26 @@
        "fonte_id": "ryuza_pediatrico",
        "fonte": "Ryuza Gonçalves — guia pediátrico (contexto separado)",
        "texto_original": "0–2 anos: 1–3 mUI/L (resumo); 2–18 anos: 1–2,5",
+       "pagina_pdf": null,
        "min": 0.0,
        "max": 2.0,
        "unidade": "µIU/mL",
        "variantes_por_sexo": [],
        "contexto": "Só criança/adolescente; nunca governa leitura adulta.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "1–2,5 mUI/L",
+       "pagina_pdf": 3,
+       "min": 1,
+       "max": 2.5,
+       "unidade": "µIU/mL",
+       "variantes_por_sexo": [],
+       "contexto": "",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -25825,11 +26951,26 @@
        "fonte_id": "ryuza_tabela_adulta",
        "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
        "texto_original": "sérico ao acordar 10–20",
+       "pagina_pdf": null,
        "min": 10.0,
        "max": 20.0,
        "unidade": "µg/dL",
        "variantes_por_sexo": [],
        "contexto": "unidade/contexto conferir; há também cortisol salivar por horário Unidade/valor ambíguo: não governa até conferência.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "10–20 (unidade impressa mg/dL)",
+       "pagina_pdf": 4,
+       "min": 10,
+       "max": 20,
+       "unidade": "µg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Unidade impressa errada (esperado µg/dL) e contexto ao acordar: não governa até conferência.",
        "estado": "candidata_aguardando_revisao",
        "governante_provisoria": false,
        "escolha_provisoria_motivo": ""
@@ -31673,7 +32814,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<220 (unidade impressa mmol/L)",
+       "pagina_pdf": 1,
+       "min": null,
+       "max": 220,
+       "unidade": "nmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "Unidade impressa implausível (esperado nmol/L): não governa até conferência.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -32964,8 +34120,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": ">15 µg/mL",
+       "pagina_pdf": 2,
+       "min": 15,
+       "max": null,
+       "unidade": "µg/mL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 15,
+      "max": null,
+      "unidade": "µg/mL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": ">15 µg/mL",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -32980,7 +34163,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 15,
+    "max": null,
+    "unidade": "µg/mL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": ">15 µg/mL",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-adrenal-anticorpo",
@@ -33839,7 +35034,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<2 µg/L",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": 2,
+       "unidade": "µg/L",
+       "variantes_por_sexo": [],
+       "contexto": "Identidade junta sérico/urinário (urina <10 µg/g): não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -36466,7 +37676,49 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "candidata_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "H >130; M >145 mg/dL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": null,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [
+        {
+         "sexo": "masculino",
+         "min": 130,
+         "max": null,
+         "unidade": "mg/dL"
+        },
+        {
+         "sexo": "feminino",
+         "min": 145,
+         "max": null,
+         "unidade": "mg/dL"
+        }
+       ],
+       "contexto": "Identidade do catálogo junta ApoA1 e ApoB: não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<100 mg/dL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 100,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Identidade do catálogo junta ApoA1 e ApoB: não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -36738,7 +37990,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<5 µg/g de creatinina",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": 5,
+       "unidade": "µg/g de creatinina",
+       "variantes_por_sexo": [],
+       "contexto": "Identidade junta sangue/urina; sangue sem ideal (?): não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -38004,7 +39271,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "candidata_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "terço superior da referência",
+       "pagina_pdf": 4,
+       "min": null,
+       "max": null,
+       "unidade": "a confirmar no laudo",
+       "variantes_por_sexo": [],
+       "contexto": "Qualitativo: não governa como faixa.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -40001,7 +41283,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<0,13 µg/L",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": 0.13,
+       "unidade": "µg/L",
+       "variantes_por_sexo": [],
+       "contexto": "Identidade junta sangue/urina (urina <0,14 µg/g): não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -40124,8 +41421,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "1,1–1,25 mmol/L (4,55–5,12 mg/dL)",
+       "pagina_pdf": 4,
+       "min": 1.1,
+       "max": 1.25,
+       "unidade": "mmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 1.1,
+      "max": 1.25,
+      "unidade": "mmol/L",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "1,1–1,25 mmol/L (4,55–5,12 mg/dL)",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -40136,11 +41460,29 @@
     "interpretacao": {
      "estado": "pendente_revisao",
      "resumo": null,
-     "fontes": []
+     "fontes": [
+      {
+       "fonte_id": "gabriel-carvalho",
+       "fonte": "Gabriel de Carvalho — Interpretação de Exames Laboratoriais (slides)",
+       "uso": "Olhar funcional/integrado e padrões de leitura; não é faixa numérica."
+      }
+     ]
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 1.1,
+    "max": 1.25,
+    "unidade": "mmol/L",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "1,1–1,25 mmol/L (4,55–5,12 mg/dL)",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-calcitonina",
@@ -43740,8 +45082,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<3 µg/dL",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": 3,
+       "unidade": "µg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Referência impressa em µg/L diverge da unidade do ideal: conferir.",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 3,
+      "unidade": "µg/dL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<3 µg/dL",
+      "contexto": "Referência impressa em µg/L diverge da unidade do ideal: conferir.",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -43756,7 +45125,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 3,
+    "unidade": "µg/dL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<3 µg/dL",
+    "contexto": "Referência impressa em µg/L diverge da unidade do ideal: conferir.",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-chumbo-urinario",
@@ -43798,8 +45179,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<7,5 µg/g de creatinina",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": 7.5,
+       "unidade": "µg/g de creatinina",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 7.5,
+      "unidade": "µg/g de creatinina",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<7,5 µg/g de creatinina",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -43814,7 +45222,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 7.5,
+    "unidade": "µg/g de creatinina",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<7,5 µg/g de creatinina",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-ciclosporina",
@@ -45907,7 +47327,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "H 80–110; M 90–125 µg/dL",
+       "pagina_pdf": 4,
+       "min": null,
+       "max": null,
+       "unidade": "µg/dL",
+       "variantes_por_sexo": [
+        {
+         "sexo": "masculino",
+         "min": 80,
+         "max": 110,
+         "unidade": "µg/dL"
+        },
+        {
+         "sexo": "feminino",
+         "min": 90,
+         "max": 125,
+         "unidade": "µg/dL"
+        }
+       ],
+       "contexto": "Identidade do catálogo junta sérico e urinário e há cobre hemácia (60–70): não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -46195,8 +47643,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": ">1 µmol/L",
+       "pagina_pdf": 3,
+       "min": 1,
+       "max": null,
+       "unidade": "µmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 1,
+      "max": null,
+      "unidade": "µmol/L",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": ">1 µmol/L",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -46211,7 +47686,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 1,
+    "max": null,
+    "unidade": "µmol/L",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": ">1 µmol/L",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-cofator-ii-da-heparina-atividade",
@@ -47320,7 +48807,64 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "17,7–25,7 nmol/L",
+       "pagina_pdf": 4,
+       "min": 17.7,
+       "max": 25.7,
+       "unidade": "nmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "Faixa por horário de coleta: candidata com contexto, não governa sem o horário.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "13,1–18,3 nmol/L",
+       "pagina_pdf": 4,
+       "min": 13.1,
+       "max": 18.3,
+       "unidade": "nmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "Faixa por horário de coleta: candidata com contexto, não governa sem o horário.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "3,0–5,5 nmol/L",
+       "pagina_pdf": 4,
+       "min": 3.0,
+       "max": 5.5,
+       "unidade": "nmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "Faixa por horário de coleta: candidata com contexto, não governa sem o horário.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "1,0–1,9 nmol/L",
+       "pagina_pdf": 4,
+       "min": 1.0,
+       "max": 1.9,
+       "unidade": "nmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "Faixa por horário de coleta: candidata com contexto, não governa sem o horário.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -48373,7 +49917,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "2,5–3,5 µg/L",
+       "pagina_pdf": 4,
+       "min": 2.5,
+       "max": 3.5,
+       "unidade": "µg/L",
+       "variantes_por_sexo": [],
+       "contexto": "Identidade junta sérico/urinário; urina <5 µg/L na tabela: não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -54855,8 +56414,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<250 mg/dL (risco baixo)",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 250,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Estratos de risco na tabela: 250–400 médio, >400 alto.",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 250,
+      "unidade": "mg/dL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<250 mg/dL (risco baixo)",
+      "contexto": "Estratos de risco na tabela: 250–400 médio, >400 alto.",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -54867,11 +56453,29 @@
     "interpretacao": {
      "estado": "pendente_revisao",
      "resumo": null,
-     "fontes": []
+     "fontes": [
+      {
+       "fonte_id": "gabriel-carvalho",
+       "fonte": "Gabriel de Carvalho — Interpretação de Exames Laboratoriais (slides)",
+       "uso": "Olhar funcional/integrado e padrões de leitura; não é faixa numérica."
+      }
+     ]
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 250,
+    "unidade": "mg/dL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<250 mg/dL (risco baixo)",
+    "contexto": "Estratos de risco na tabela: 250–400 médio, >400 alto.",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-fibrose-cistica-estudo-genetico",
@@ -55464,7 +57068,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<0,5 µg/g de creatinina",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": 0.5,
+       "unidade": "µg/g de creatinina",
+       "variantes_por_sexo": [],
+       "contexto": "Identidade junta sérico/urinário: não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -59351,8 +60970,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<10 mm na 1ª hora",
+       "pagina_pdf": 1,
+       "min": null,
+       "max": 10,
+       "unidade": "mm/h",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 10,
+      "unidade": "mm/h",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<10 mm na 1ª hora",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -59367,7 +61013,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 10,
+    "unidade": "mm/h",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<10 mm na 1ª hora",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-hepatite-a-hav-total-igg-e-igm",
@@ -62207,8 +63865,49 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "candidata_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<1",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 1,
+       "unidade": "índice",
+       "variantes_por_sexo": [],
+       "contexto": "Índice calculado (insulina × glicose/405).",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "ao redor de 100; 167–175 em insulinorresistentes",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": null,
+       "unidade": "índice",
+       "variantes_por_sexo": [],
+       "contexto": "Contexto restrito e valor-ponto: não governa.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 1,
+      "unidade": "índice",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<1",
+      "contexto": "Índice calculado (insulina × glicose/405).",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -62219,11 +63918,29 @@
     "interpretacao": {
      "estado": "pendente_revisao",
      "resumo": null,
-     "fontes": []
+     "fontes": [
+      {
+       "fonte_id": "gabriel-carvalho",
+       "fonte": "Gabriel de Carvalho — Interpretação de Exames Laboratoriais (slides)",
+       "uso": "Olhar funcional/integrado e padrões de leitura; não é faixa numérica."
+      }
+     ]
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 1,
+    "unidade": "índice",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<1",
+    "contexto": "Índice calculado (insulina × glicose/405).",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-homocistina-pesquisa-na-urina",
@@ -65286,8 +67003,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "294–536 µg/g de creatinina",
+       "pagina_pdf": 3,
+       "min": 294,
+       "max": 536,
+       "unidade": "µg/g de creatinina",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 294,
+      "max": 536,
+      "unidade": "µg/g de creatinina",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "294–536 µg/g de creatinina",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -65302,7 +67046,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 294,
+    "max": 536,
+    "unidade": "µg/g de creatinina",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "294–536 µg/g de creatinina",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-isospora-belli-pesquisa",
@@ -67622,8 +69378,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<15 mg/dL (risco baixo)",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 15,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Estratos: 15–30 médio, >30 alto.",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 15,
+      "unidade": "mg/dL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<15 mg/dL (risco baixo)",
+      "contexto": "Estratos: 15–30 médio, >30 alto.",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -67638,7 +69421,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 15,
+    "unidade": "mg/dL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<15 mg/dL (risco baixo)",
+    "contexto": "Estratos: 15–30 médio, >30 alto.",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-liquido-amniotico-espectrofotometria",
@@ -68735,7 +70530,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "20–25 µg/L",
+       "pagina_pdf": 4,
+       "min": 20,
+       "max": 25,
+       "unidade": "µg/L",
+       "variantes_por_sexo": [],
+       "contexto": "Espécime da tabela (sangue total) difere do catálogo (soro/urina): não governa até conferência.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -69100,7 +70910,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<2,88 µg/L",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": 2.88,
+       "unidade": "µg/L",
+       "variantes_por_sexo": [],
+       "contexto": "Identidade junta sérico/urinário (urina <1 µg/g): não governa item combinado.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -70352,8 +72177,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<8 mg/g de creatinina (ideal zero)",
+       "pagina_pdf": 3,
+       "min": null,
+       "max": 8,
+       "unidade": "mg/g de creatinina",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 8,
+      "unidade": "mg/g de creatinina",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<8 mg/g de creatinina (ideal zero)",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -70368,7 +72220,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 8,
+    "unidade": "mg/g de creatinina",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<8 mg/g de creatinina (ideal zero)",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-microdelecao-22q11-2-fish",
@@ -72457,7 +74321,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "pendente_de_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "sem valor ideal na tabela (?)",
+       "pagina_pdf": 5,
+       "min": null,
+       "max": null,
+       "unidade": "µg/L",
+       "variantes_por_sexo": [],
+       "contexto": "Sem ideal: não governa.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -74376,8 +76255,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "25–40 pg/mL",
+       "pagina_pdf": 4,
+       "min": 25,
+       "max": 40,
+       "unidade": "pg/mL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 25,
+      "max": 40,
+      "unidade": "pg/mL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "25–40 pg/mL",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -74392,7 +76298,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 25,
+    "max": 40,
+    "unidade": "pg/mL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "25–40 pg/mL",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-parvovirus-b19-anticorpos-igg-e-igm",
@@ -75413,8 +77331,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "6,6–7,5",
+       "pagina_pdf": 5,
+       "min": 6.6,
+       "max": 7.5,
+       "unidade": "pH",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 6.6,
+      "max": 7.5,
+      "unidade": "pH",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "6,6–7,5",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -75429,7 +77374,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 6.6,
+    "max": 7.5,
+    "unidade": "pH",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "6,6–7,5",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-piocitos-pesquisa-e-contagem",
@@ -77086,8 +79043,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "<10 pmol/L",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 10,
+       "unidade": "pmol/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": null,
+      "max": 10,
+      "unidade": "pmol/L",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "<10 pmol/L",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -77102,7 +79086,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": null,
+    "max": 10,
+    "unidade": "pmol/L",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "<10 pmol/L",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-procalcitonina",
@@ -77732,7 +79728,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "0,1–0,7 mg/dL = risco baixo (estratos até >3,9)",
+       "pagina_pdf": 3,
+       "min": 0.1,
+       "max": 0.7,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Unidade impressa questionável frente ao uso corrente em mg/L: não governa até conferência.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -81358,8 +83369,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "120–180 µg/L",
+       "pagina_pdf": 4,
+       "min": 120,
+       "max": 180,
+       "unidade": "µg/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 120,
+      "max": 180,
+      "unidade": "µg/L",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "120–180 µg/L",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -81370,11 +83408,29 @@
     "interpretacao": {
      "estado": "pendente_revisao",
      "resumo": null,
-     "fontes": []
+     "fontes": [
+      {
+       "fonte_id": "gabriel-carvalho",
+       "fonte": "Gabriel de Carvalho — Interpretação de Exames Laboratoriais (slides)",
+       "uso": "Olhar funcional/integrado e padrões de leitura; não é faixa numérica."
+      }
+     ]
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 120,
+    "max": 180,
+    "unidade": "µg/L",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "120–180 µg/L",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-serotonina-5-hidroxi-triptamina",
@@ -83451,8 +85507,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "3–3,4 pg/mL",
+       "pagina_pdf": 3,
+       "min": 3,
+       "max": 3.4,
+       "unidade": "pg/mL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 3,
+      "max": 3.4,
+      "unidade": "pg/mL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "3–3,4 pg/mL",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -83467,7 +85550,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 3,
+    "max": 3.4,
+    "unidade": "pg/mL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "3–3,4 pg/mL",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-t3-retencao",
@@ -83602,8 +85697,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "0,1–0,25 ng/mL",
+       "pagina_pdf": 3,
+       "min": 0.1,
+       "max": 0.25,
+       "unidade": "ng/mL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 0.1,
+      "max": 0.25,
+      "unidade": "ng/mL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "0,1–0,25 ng/mL",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -83618,7 +85740,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 0.1,
+    "max": 0.25,
+    "unidade": "ng/mL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "0,1–0,25 ng/mL",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-t4-total",
@@ -83688,7 +85822,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "1,5–2,5 (unidade impressa mUI/L)",
+       "pagina_pdf": 3,
+       "min": 1.5,
+       "max": 2.5,
+       "unidade": "a confirmar no laudo",
+       "variantes_por_sexo": [],
+       "contexto": "Unidade/valor incompatíveis com T4 total corrente: não governa até conferência.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -84421,8 +86570,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "candidata_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "8–13 ng/mL, ótimo 11,5",
+       "pagina_pdf": 3,
+       "min": 8,
+       "max": 13,
+       "unidade": "ng/mL",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 8,
+      "max": 13,
+      "unidade": "ng/mL",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": "8–13 ng/mL, ótimo 11,5",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -84437,7 +86613,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 8,
+    "max": 13,
+    "unidade": "ng/mL",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": "8–13 ng/mL, ótimo 11,5",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-tiroquinase-musculo-especifica-musk-anticorpo",
@@ -87813,8 +90001,35 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "divergente_entre_livros_pendente_conferencia",
     "integrativa": {
-     "candidatas": [],
-     "governante": null,
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": ">0,5 mg/L (terço superior)",
+       "pagina_pdf": 4,
+       "min": 0.5,
+       "max": null,
+       "unidade": "mg/L",
+       "variantes_por_sexo": [],
+       "contexto": "",
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+      }
+     ],
+     "governante": {
+      "min": 0.5,
+      "max": null,
+      "unidade": "mg/L",
+      "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+      "fonte_id": "gabriel_carvalho_tabela_ideais",
+      "estado": "provisoria",
+      "rotulo": "integrativa provisória, aguardando sua revisão",
+      "texto_original": ">0,5 mg/L (terço superior)",
+      "contexto": "",
+      "variantes_por_sexo": [],
+      "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+     },
      "divergencias": []
     },
     "quartil": {
@@ -87829,7 +90044,19 @@
     },
     "calixto_lima": null
    },
-   "faixa_governante": null
+   "faixa_governante": {
+    "min": 0.5,
+    "max": null,
+    "unidade": "mg/L",
+    "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+    "fonte_id": "gabriel_carvalho_tabela_ideais",
+    "estado": "provisoria",
+    "rotulo": "integrativa provisória, aguardando sua revisão",
+    "texto_original": ">0,5 mg/L (terço superior)",
+    "contexto": "",
+    "variantes_por_sexo": [],
+    "escolha_provisoria_motivo": "Escolha provisória declarada: Gabriel de Carvalho é a única integrativa utilizável deste marcador; governa rotulada e trocável na sua revisão."
+   }
   },
   {
    "id": "cat-vitamina-b1",
@@ -89369,7 +91596,22 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "1 a 1,5× o valor da 25(OH)D",
+       "pagina_pdf": 4,
+       "min": null,
+       "max": null,
+       "unidade": "a confirmar no laudo",
+       "variantes_por_sexo": [],
+       "contexto": "Relativo à 25(OH)D e marcador aguardando decisão: não governa.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },
@@ -89769,7 +92011,36 @@
     "referencia_normal_conferida": null,
     "referencia_normal_estado": "presenca_sem_faixa_extraida",
     "integrativa": {
-     "candidatas": [],
+     "candidatas": [
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "até 140 mg/dL",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": 140,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Marcador aguardando decisão dela: candidata, não governa.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      },
+      {
+       "fonte_id": "gabriel_carvalho_tabela_ideais",
+       "fonte": "Gabriel de Carvalho — Tabela de Valores Ideais de Exames Laboratoriais (5 páginas)",
+       "texto_original": "similar ao jejum",
+       "pagina_pdf": 2,
+       "min": null,
+       "max": null,
+       "unidade": "mg/dL",
+       "variantes_por_sexo": [],
+       "contexto": "Qualitativo; marcador aguardando decisão.",
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": ""
+      }
+     ],
      "governante": null,
      "divergencias": []
     },

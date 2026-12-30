@@ -165,5 +165,29 @@ conferir("fonte futura não toca faixa decidida nem aprovando",
   conferir("sem integrativa usa normal conferida rotulada", faixaBastoes?.tipo === "normal_livros" && faixaBastoes.min === 1 && faixaBastoes.max === 5 && /normal/.test(faixaBastoes.rotulo), JSON.stringify(faixaBastoes));
 }
 
+// Gabriel de Carvalho — tabela de valores ideais (integrativa).
+conferir("Gabriel: 107 itens, 47 dos 92, 18 novos sem identidade, 9 razões",
+  c.gabriel_itens === 107 && c.gabriel_dos_92 === 47 &&
+  c.gabriel_novos_sem_identidade === 18 && c.gabriel_razoes === 9 &&
+  BANCO_MARCADORES_DADOS.gabriel_novos_candidatos.length === 18);
+conferir("Gabriel governa onde é a única integrativa utilizável (20)",
+  c.gabriel_governando === 20 &&
+  buscarMarcador("bilirrubina-total").faixa_governante.fonte_id === "gabriel_carvalho_tabela_ideais" &&
+  buscarMarcador("bilirrubina-total").faixa_governante.max === 1.2 &&
+  buscarMarcador("cat-t3-livre").faixa_governante.min === 3 &&
+  buscarMarcador("cat-paratormonio-intacto-pth").faixa_governante.max === 40);
+conferir("Gabriel não troca provisória nem decidida; divergência visível",
+  plaquetas.faixa_governante.max === 250000 &&
+  plaquetas.camadas.integrativa.candidatas.some((cand) =>
+    cand.fonte_id === "gabriel_carvalho_tabela_ideais" && cand.max === 300000 && !cand.governante_provisoria) &&
+  vitD.faixa_governante.estado === "decidida" && vitD.faixa_governante.min === 50 &&
+  vitD.camadas.integrativa.candidatas.some((cand) =>
+    cand.fonte_id === "gabriel_carvalho_tabela_ideais" && cand.min === 40));
+conferir("Gabriel ambíguo/qualitativo não governa (insulina, albumina, T3 total, cortisol)",
+  ["insulina-basal", "albumina", "t3-total", "cortisol-basal"].every((id) =>
+    buscarMarcador(id).faixa_governante === null &&
+    buscarMarcador(id).camadas.integrativa.candidatas.some((cand) =>
+      cand.fonte_id === "gabriel_carvalho_tabela_ideais" && cand.pagina_pdf >= 1)));
+
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do banco de marcadores em camadas passaram.");
