@@ -337,14 +337,43 @@ export function gerarRelatorioModelo(params: {
   analise: Analise;
   analises: Analise[];
   resultados: ResultadoAnalise[];
+  /**
+   * Relatório gerado da seleção dela no histórico: TODAS as análises
+   * passadas entram, mesmo duas com a mesma data de coleta. Sem
+   * isto, o corte "até a atual" derrubava exame selecionado quando
+   * a mais recente empatava em data com outra (30/12/2026).
+   */
+  incluirTodasAnalises?: boolean;
 }): RelatorioModeloGerado {
   const { paciente, analise } = params;
-  const analises = analisesAteAtual(params.analises, analise);
+  const analises = params.incluirTodasAnalises
+    ? [...new Map(params.analises.map((a) => [a.id, a])).values()].sort(
+        (a, b) =>
+          dataAnalise(a).localeCompare(dataAnalise(b)) ||
+          a.created_at.localeCompare(b.created_at),
+      )
+    : analisesAteAtual(params.analises, analise);
   const ids = new Set(analises.map((a) => a.id));
   const resultados = params.resultados.filter((r) => ids.has(r.analise_id));
   const comparativo = montarComparativoCompleto({ paciente, analises, resultados });
 
-  const atuais = resultados.filter((r) => r.analise_id === analise.id);
+  // Leitura atual = resultado mais recente de CADA marcador entre as
+  // coletas incluídas. No temporal, marcador que só aparece num
+  // exame antigo continua analisado — não some porque a última
+  // coleta não o tem.
+  const ordemAnalise = new Map(analises.map((a, indice) => [a.id, indice]));
+  const maisRecentePorMarcador = new Map<string, ResultadoAnalise>();
+  for (const resultado of resultados) {
+    const anterior = maisRecentePorMarcador.get(resultado.marcador_id);
+    if (
+      !anterior ||
+      (ordemAnalise.get(resultado.analise_id) ?? -1) >=
+        (ordemAnalise.get(anterior.analise_id) ?? -1)
+    ) {
+      maisRecentePorMarcador.set(resultado.marcador_id, resultado);
+    }
+  }
+  const atuais = [...maisRecentePorMarcador.values()];
   const contextoCiclo = contextoCicloDaAnalise(
     paciente.anamnese?.ciclos_analises,
     analise.id,
@@ -481,7 +510,7 @@ export function gerarRelatorioModelo(params: {
       ? `Análise de ${totalMarcadoresPeriodo} marcadores em ${analises.length} coletas, com leitura integrada dos resultados.`
       : `Análise de ${totalMarcadoresPeriodo} marcadores desta coleta, com leitura integrada dos resultados.`;
   const textoAlertas = alertas.length
-    ? [introResumo, "", "Pontos de atenção:", ...alertas.slice(0, 10)].join("\n")
+    ? [introResumo, "", "Pontos de atenção:", ...alertas].join("\n")
     : `${introResumo}\n\nNenhum marcador fora da faixa nesta coleta.`;
 
   // ---- Análise integrada: só correlação queixas × alterados ----
@@ -536,16 +565,45 @@ export function gerarRelatorioModelo(params: {
       linhasIntegrada.push(`- **${razao.nome}:** ${pontos}.`);
     }
   }
-  if (atencao.length) {
-    linhasIntegrada.push("", "Leitura dos pontos de atenção:");
-    for (const item of atencao.slice(0, 12)) {
-      const texto = item.marcador.camadas?.interpretacao?.texto;
-      if (!texto) continue;
-      const valor = item.resultado.valor as number;
-      const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
-      const leitura = posicao.texto === "Abaixo" ? texto.leitura_baixo : texto.leitura_alto;
-      if (leitura) linhasIntegrada.push(`- **${item.marcador.nome}:** ${leitura}`);
+  // Marcador por marcador (formato que ela aprovou no caderno):
+  // valores por data, faixa que governa a leitura (integrativa
+  // primeiro; sem ela, normal conferida dos livros), tendência e,
+  // quando fora, a interpretação alto/baixo já cadastrada.
+  const linhasMarcadores: string[] = [];
+  for (const grupo of gruposTabela) {
+    for (const linha of grupo.linhas) {
+      const valoresTexto = comparativo.coletas
+        .filter((coleta) => linha.valores[coleta.analiseId])
+        .map(
+          (coleta) =>
+            `${formatarData(coleta.data)}: ${linha.valores[coleta.analiseId].texto}`,
+        )
+        .join(" → ");
+      if (!valoresTexto) continue;
+      const marcador = buscarMarcador(linha.marcadorId);
+      const itemAtual = itensAtuais.find((i) => i.marcador.id === linha.marcadorId);
+      const posicao =
+        itemAtual && itemAtual.resultado.valor !== null
+          ? posicaoLimpa(marcador as Marcador, itemAtual.resultado.valor, paciente.sexo)
+          : null;
+      let textoLinha = `- **${linha.nome}:** ${valoresTexto} (faixa ${linha.faixaTexto})`;
+      if (analises.length > 1 && linha.leitura !== "—")
+        textoLinha += ` — ${linha.leitura.toLowerCase()}`;
+      if (posicao && posicao.classe === "fora") {
+        textoLinha += `, ${posicao.texto.toLowerCase()} da faixa`;
+        const interpretacao = marcador?.camadas?.interpretacao?.texto;
+        const leitura =
+          posicao.texto === "Abaixo"
+            ? interpretacao?.leitura_baixo
+            : interpretacao?.leitura_alto;
+        if (leitura) textoLinha += `. ${leitura}`;
+      }
+      linhasMarcadores.push(`${textoLinha}.`);
     }
+  }
+  if (linhasMarcadores.length) {
+    if (linhasIntegrada.length) linhasIntegrada.push("");
+    linhasIntegrada.push("Marcador por marcador:", ...linhasMarcadores);
   }
   if (!linhasIntegrada.length) {
     linhasIntegrada.push("Sem marcadores alterados para correlacionar nesta coleta.");

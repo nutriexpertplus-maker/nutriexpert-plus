@@ -57,6 +57,7 @@ import {
   conjuntoDesatualizado,
   criarRelatorioConjunto,
   desfazerRelatorioConjunto,
+  examesSemResultados,
   regenerarRelatorioConjunto,
   type RelatorioConjuntoSalvo,
 } from "@/lib/analise-um-a-um";
@@ -180,6 +181,15 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
     }
     if (itensConjunto.length === 0) {
       setAvisoConjunto("Marque ao menos um item para gerar: Exame, Plano Alimentar, Suplementação Oral, Injetável ou Peptídeos.");
+      return;
+    }
+    // Nunca relatório vazio em silêncio: exame selecionado sem
+    // marcador lançado bloqueia a geração, nomeado um a um.
+    const semResultados = examesSemResultados(escolhidas, resultados);
+    if (semResultados.length) {
+      setAvisoConjunto(
+        `Ainda não dá para gerar: ${semResultados.map((b) => b.mensagem).join(" ")}`,
+      );
       return;
     }
     const conjunto = criarRelatorioConjunto({

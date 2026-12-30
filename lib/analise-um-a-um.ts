@@ -1,5 +1,5 @@
 import { buscarMarcador } from "@/lib/marcadores";
-import type { Analise, ResultadoAnalise } from "@/lib/fase-b";
+import { formatarData, type Analise, type ResultadoAnalise } from "@/lib/fase-b";
 import type { ColetaTrabalho } from "@/lib/laudo-lote";
 import type { AuditoriaLaudoAnalise, ItemAuditoriaLaudo } from "@/lib/laudo-pdf";
 
@@ -225,6 +225,28 @@ export function criarRelatorioConjunto(params: {
       params.analises.map((a) => [a.id, a.updated_at]),
     ),
   };
+}
+
+/**
+ * Bloqueio nomeado antes de gerar (30/12/2026): exame selecionado
+ * sem nenhum resultado salvo não vira relatório vazio em silêncio —
+ * a tela diz qual exame é e o que fazer. Lista vazia = pode gerar.
+ */
+export function examesSemResultados(
+  selecionadas: Analise[],
+  resultados: ResultadoAnalise[],
+): { analise: Analise; mensagem: string }[] {
+  const comResultado = new Set(resultados.map((r) => r.analise_id));
+  return selecionadas
+    .filter((analise) => !comResultado.has(analise.id))
+    .map((analise) => ({
+      analise,
+      mensagem:
+        `O exame de ${formatarData(analise.data_coleta ?? analise.created_at)}` +
+        `${analise.laboratorio ? ` (${analise.laboratorio})` : ""} está no histórico ` +
+        "sem nenhum marcador lançado, então não entra na análise. Abra esse exame, " +
+        "confira/lance os resultados — ou desmarque ele da seleção — e gere de novo.",
+    }));
 }
 
 /** Conjunto ficou desatualizado se alguma individual foi corrigida depois. */

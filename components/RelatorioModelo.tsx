@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FileDown, Mail, MessageCircle, RefreshCw, Save } from "lucide-react";
 import ConfigDocumentoForm from "@/components/ConfigDocumento";
 import { formatarData, type Analise, type Paciente, type ResultadoAnalise } from "@/lib/fase-b";
@@ -33,6 +33,8 @@ type Props = {
   abaEdicao?: string;
   /** Chave do texto salvo quando é relatório conjunto (não o individual). */
   relatorioId?: string;
+  /** Seleção do histórico: todas as análises passadas entram. */
+  incluirTodasAnalises?: boolean;
 };
 
 function textoComNegrito(texto: string) {
@@ -87,8 +89,15 @@ export default function RelatorioModelo(props: Props) {
         analise: props.analise,
         analises: props.analises,
         resultados: props.resultados,
+        incluirTodasAnalises: props.incluirTodasAnalises,
       }),
-    [props.paciente, props.analise, props.analises, props.resultados],
+    [
+      props.paciente,
+      props.analise,
+      props.analises,
+      props.resultados,
+      props.incluirTodasAnalises,
+    ],
   );
 
   const salvoInicial = useMemo(
@@ -111,6 +120,21 @@ export default function RelatorioModelo(props: Props) {
   const [aviso, setAviso] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [confirmandoDoZero, setConfirmandoDoZero] = useState(false);
+
+  // Texto acompanha os dados (correção 30/12/2026): se os
+  // resultados chegam/corrigem depois da primeira montagem, as
+  // seções não editadas recebem o texto novo — nunca fica o
+  // relatório vazio da montagem inicial. Edição manual é preservada.
+  const baseAplicadaRef = useRef(JSON.stringify(base));
+  useEffect(() => {
+    const novaBaseJson = JSON.stringify(gerado.secoesBase);
+    if (novaBaseJson === baseAplicadaRef.current) return;
+    baseAplicadaRef.current = novaBaseJson;
+    setSecoes((atual) => mesclarRegeneracao(atual, base, gerado.secoesBase).secoes);
+    setBase(gerado.secoesBase);
+    // `base` entra só como foto anterior da mescla.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gerado.secoesBase]);
 
   const editadas = secoesEditadasManualmente({ secoes, secoes_base: base });
   const aba = props.abaEdicao ?? "resumo";

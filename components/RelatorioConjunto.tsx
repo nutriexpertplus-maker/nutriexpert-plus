@@ -15,7 +15,7 @@ import {
   CONFIG_DOCUMENTO_PADRAO,
   type ConfigDocumento,
 } from "@/lib/relatorio-modelo";
-import { conjuntoDesatualizado } from "@/lib/analise-um-a-um";
+import { conjuntoDesatualizado, examesSemResultados } from "@/lib/analise-um-a-um";
 
 /**
  * Relatório completo e temporal: nasce da seleção de análises
@@ -45,17 +45,20 @@ export default function RelatorioConjunto({
           listarAnalises(pacienteId),
           buscarConfigDocumento().catch(() => CONFIG_DOCUMENTO_PADRAO),
         ]);
+        const conjunto = p?.anamnese?.relatorios_conjuntos?.find(
+          (c) => c.id === conjuntoId,
+        );
+        // Resultados ANTES de montar a tela (correção 30/12/2026):
+        // montar o relatório com a lista ainda vazia congelava o
+        // texto em "0 marcadores", mesmo com os exames salvos.
+        const todos = conjunto
+          ? await listarResultadosDeAnalises(conjunto.analise_ids)
+          : [];
         if (!ativo) return;
         setPaciente(p);
         setAnalises(lista);
         setConfig(cfg);
-        const conjunto = p?.anamnese?.relatorios_conjuntos?.find(
-          (c) => c.id === conjuntoId,
-        );
-        if (conjunto) {
-          const todos = await listarResultadosDeAnalises(conjunto.analise_ids);
-          if (ativo) setResultados(todos);
-        }
+        setResultados(todos);
       } catch (e) {
         if (!ativo) return;
         setErro(e instanceof Error ? e.message : "Não foi possível carregar o relatório conjunto.");
@@ -97,6 +100,9 @@ export default function RelatorioConjunto({
   }
 
   const desatualizado = conjuntoDesatualizado(conjunto, analises);
+  const semResultados = examesSemResultados(selecionadas, resultados);
+  const todosSemResultados =
+    selecionadas.length > 0 && semResultados.length === selecionadas.length;
 
   return (
     <>
@@ -111,6 +117,13 @@ export default function RelatorioConjunto({
           {conjunto.objetivos?.length ? <> Objetivos: {rotulosObjetivos(conjunto.objetivos).join("; ")}.</> : null}
           {conjunto.anamnese_registrada ? " Anamnese correlacionada só pelas queixas." : ""}
         </p>
+        {semResultados.length > 0 && (
+          <div className="aviso aviso-atencao" role="alert">
+            {semResultados.map((bloqueio) => (
+              <p key={bloqueio.analise.id}>{bloqueio.mensagem}</p>
+            ))}
+          </div>
+        )}
         {desatualizado && (
           <div className="aviso aviso-atencao" role="alert">
             <p>
@@ -121,17 +134,20 @@ export default function RelatorioConjunto({
           </div>
         )}
       </section>
+      {!todosSemResultados && (
       <RelatorioModelo
         paciente={paciente}
         analise={{ ...maisRecente, servicos: conjunto.servicos, objetivos: conjunto.objetivos } as Analise}
         analises={selecionadas}
         resultados={resultados}
+        incluirTodasAnalises
         config={config}
         aoSalvarConfig={setConfig}
         aoSalvarPaciente={setPaciente}
         abaEdicao="resumo"
         relatorioId={conjunto.id}
       />
+      )}
     </>
   );
 }
