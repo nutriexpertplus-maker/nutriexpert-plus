@@ -389,7 +389,7 @@ export function ConferenciaLaudo({
   return (
     <>
       <p className="form-dica">
-        {conferencia.length} item(ns) reconhecido(s) nos 92 marcadores
+        {conferencia.length} item(ns) reconhecido(s) no banco de marcadores
         {pendentes > 0
           ? ` · ${pendentes} aguardando sua decisão`
           : " · todos decididos"}

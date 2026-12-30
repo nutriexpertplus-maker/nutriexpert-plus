@@ -1,4 +1,4 @@
-import dados from "@/data/marcadores.json";
+import dadosBanco from "@/data/banco-marcadores-camadas.json";
 import {
   leituraDirecional,
   type ContextoCicloLeitura,
@@ -6,15 +6,18 @@ import {
 } from "@/lib/quartis";
 
 /**
- * Banco de marcadores laboratoriais (Fase A da análise de exames).
+ * Banco de marcadores em camadas (30/12/2026): identidade única
+ * fundindo os 92 de análise, o catálogo de 831, a presença nos 14
+ * livros e os 41 nomes novos (14 sinônimos, 27 candidatos; calcitriol sem alvo real no catálogo).
  *
  * Honestidade das faixas:
  * - referencia_relatorio é a faixa "ideal" impressa no relatório que a
- *   proprietária anexou, sem fonte — fica marcada "a confirmar" e não
- *   é faixa laboratorial nem funcional.
- * - faixa_laboratorial e faixa_funcional só existem onde ela já
- *   definiu (Vitamina D 30–100 × funcional 50–70 ng/mL). As demais
- *   aguardam definição clínica com fonte; nada é inventado.
+ *   proprietária anexou, sem fonte — marcada "a confirmar";
+ * - referência normal de livro é candidata até conferência na página;
+ * - integrativa conhecida governa como PROVISÓRIA rotulada
+ *   ("integrativa provisória, aguardando sua revisão"), por decisão
+ *   dela; a faixa já decidida (Vitamina D 50–70) manda acima dela;
+ * - faixa provisória por sexo só governa com o sexo conhecido.
  */
 export type Faixa = {
   min: number;
@@ -32,6 +35,75 @@ export type ReferenciaRelatorio = {
   esperado?: string;
   origem: string;
 };
+
+export type FaixaGovernante = {
+  min: number | null;
+  max: number | null;
+  unidade: string;
+  fonte: string;
+  fonte_id: string;
+  estado: "decidida" | "provisoria";
+  rotulo: string;
+  texto_original: string;
+  contexto: string;
+  variantes_por_sexo: { sexo: "masculino" | "feminino"; min: number | null; max: number | null; unidade: string }[];
+  escolha_provisoria_motivo: string;
+};
+
+export type CandidataIntegrativa = {
+  fonte_id: string;
+  fonte: string;
+  texto_original: string;
+  min: number | null;
+  max: number | null;
+  unidade: string;
+  variantes_por_sexo: FaixaGovernante["variantes_por_sexo"];
+  contexto: string;
+  estado: string;
+  governante_provisoria: boolean;
+  escolha_provisoria_motivo: string;
+};
+
+export type CamadasMarcador = {
+  identidade: {
+    amostra: string | null;
+    contextos: string[];
+    codigo_tuss: string | null;
+    frequencia: string | null;
+    resumo: string | null;
+    componentes_ids: string[];
+    variantes_ligadas_ids: string[];
+    origens: string[];
+    catalogo_ids_fundidos: string[];
+  };
+  referencia_normal_livros: {
+    fonte_id: string;
+    fonte: string;
+    paginas_pdf: number[];
+    faixas_candidatas: {
+      texto_original: string;
+      estado: string;
+      utilizavel: boolean;
+      conversao: { estado: string; valor_original: string; valor_convertido: string | null; motivo: string } | null;
+    }[];
+    estado: string;
+    utilizavel: boolean;
+  }[];
+  referencia_normal_estado: string;
+  integrativa: {
+    candidatas: CandidataIntegrativa[];
+    governante: FaixaGovernante | null;
+    divergencias: string[];
+  };
+  quartil: { direcao: DirecaoQuartil | null; estado: string | null; origem: string | null };
+  interpretacao: { estado: string; resumo: string | null; fontes: { fonte_id: string; fonte: string; uso: string }[] };
+};
+
+export type SituacaoMarcador =
+  | "analise_principal"
+  | "catalogo_expandido"
+  | "painel"
+  | "novo_aguardando_decisao";
 
 export type Marcador = {
   id: string;
@@ -56,12 +128,87 @@ export type Marcador = {
   direcao_quartil?: DirecaoQuartil;
   direcao_quartil_status?: string;
   direcao_quartil_origem?: string;
+  situacao: SituacaoMarcador;
+  camadas: CamadasMarcador;
+  faixa_governante: FaixaGovernante | null;
 };
 
-export const MARCADORES = (dados as { marcadores: Marcador[] }).marcadores;
+type DadosBanco = {
+  contagens: Record<string, unknown>;
+  fontes: { id: string; titulo: string; tipo: string; versao: number; estado: string }[];
+  novos_classificados: { nome: string; classificacao: string; alvo_ids: string[]; pendencia: string | null }[];
+  marcadores: Marcador[];
+};
+
+export const BANCO_MARCADORES_DADOS = dadosBanco as unknown as DadosBanco;
+export const BANCO_MARCADORES = BANCO_MARCADORES_DADOS.marcadores;
+/** Os 92 de análise principal, ids e histórico intactos. */
+export const MARCADORES = BANCO_MARCADORES.filter((m) => m.situacao === "analise_principal");
+/** Lançáveis manualmente: análise principal + catálogo expandido. */
+export const MARCADORES_LANCAVEIS = BANCO_MARCADORES.filter(
+  (m) => m.situacao === "analise_principal" || m.situacao === "catalogo_expandido",
+);
+/**
+ * Lote conferido do leitor de laudos: os 92 + catálogo presente nos
+ * livros (nome longo e único é exigido no parser) + sinônimos novos.
+ * Painel e candidato aguardando decisão nunca são reconhecidos.
+ */
+export const MARCADORES_RECONHECIVEIS_LAUDO = BANCO_MARCADORES.filter(
+  (m) =>
+    m.situacao === "analise_principal" ||
+    (m.situacao === "catalogo_expandido" &&
+      m.camadas.referencia_normal_livros.length > 0),
+);
 
 export function buscarMarcador(id: string): Marcador | undefined {
-  return MARCADORES.find((marcador) => marcador.id === id);
+  return BANCO_MARCADORES.find((marcador) => marcador.id === id);
+}
+
+export function rotuloSituacao(marcador: Marcador): string {
+  return marcador.situacao === "analise_principal"
+    ? "análise principal"
+    : marcador.situacao === "catalogo_expandido"
+      ? "catálogo expandido"
+      : marcador.situacao === "painel"
+        ? "painel"
+        : "novo aguardando decisão";
+}
+
+export type FaixaGovernanteResolvida = FaixaGovernante & { min: number | null; max: number | null };
+
+/** Resolve a governante; por sexo, só com o sexo conhecido. */
+export function faixaGovernantePara(
+  marcador: Marcador,
+  sexo?: string | null,
+): FaixaGovernanteResolvida | null {
+  const governante = marcador.faixa_governante;
+  if (!governante) return null;
+  if (governante.variantes_por_sexo.length > 0) {
+    const normalizado = (sexo ?? "").toLowerCase();
+    const chave = normalizado.startsWith("masc") || normalizado === "m" || normalizado === "homem"
+      ? "masculino"
+      : normalizado.startsWith("fem") || normalizado === "f" || normalizado === "mulher"
+        ? "feminino"
+        : null;
+    const variante = governante.variantes_por_sexo.find((v) => v.sexo === chave);
+    if (!variante) return null;
+    return { ...governante, min: variante.min, max: variante.max, unidade: variante.unidade };
+  }
+  return governante;
+}
+
+export function textoFaixaGovernante(marcador: Marcador, sexo?: string | null): string | null {
+  const governante = marcador.faixa_governante;
+  if (!governante) return null;
+  const resolvida = faixaGovernantePara(marcador, sexo);
+  const faixa = resolvida
+    ? resolvida.min !== null && resolvida.max !== null
+      ? `${formatar(resolvida.min)}–${formatar(resolvida.max)} ${resolvida.unidade}`
+      : resolvida.max !== null
+        ? `< ${formatar(resolvida.max)} ${resolvida.unidade}`
+        : `> ${formatar(resolvida.min as number)} ${resolvida.unidade}`
+    : governante.texto_original;
+  return `${faixa} (${governante.rotulo}; fonte: ${governante.fonte})`;
 }
 
 export type SegmentoBarra = {
@@ -106,6 +253,7 @@ export function lerValor(
   marcador: Marcador,
   valor: number,
   contextoCiclo?: ContextoCicloLeitura,
+  sexo?: string | null,
 ): LeituraValor | null {
   const unidade = marcador.unidade_padrao;
   const lab = marcador.faixa_laboratorial;
@@ -149,6 +297,43 @@ export function lerValor(
   }
 
   const ref = marcador.referencia_relatorio;
+  const governante = faixaGovernantePara(marcador, sexo);
+  if (governante && marcador.faixa_governante?.estado === "provisoria") {
+    const dentro =
+      (governante.min === null || valor >= governante.min) &&
+      (governante.max === null || valor <= governante.max);
+    const baseMin = governante.min ?? Math.min(0, valor, (governante.max as number) * 0.5);
+    const baseMax = governante.max ?? Math.max(valor, (governante.min as number) * 1.5, 1);
+    const amplitude = Math.max(baseMax - baseMin, Math.abs(baseMax) * 0.2, 1);
+    const escalaMin = Math.min(baseMin - amplitude * 0.6, valor);
+    const escalaMax = Math.max(baseMax + amplitude * 0.6, valor);
+    const quartil =
+      ref.tipo === "faixa" && ref.min !== undefined && ref.max !== undefined
+        ? quartilNaFaixa(valor, ref.min, ref.max)
+        : null;
+    return {
+      escalaMin,
+      escalaMax,
+      segmentos: (
+        [
+          { de: escalaMin, ate: baseMin, classe: "otimizar", rotulo: "Fora da integrativa provisória" },
+          { de: baseMin, ate: baseMax, classe: "funcional", rotulo: "Integrativa provisória" },
+          { de: baseMax, ate: escalaMax, classe: "otimizar", rotulo: "Fora da integrativa provisória" },
+        ] as SegmentoBarra[]
+      ).filter((segmento) => segmento.ate > segmento.de),
+      posicaoPct: Math.min(100, Math.max(0, ((valor - escalaMin) / (escalaMax - escalaMin)) * 100)),
+      titulo: dentro
+        ? "Dentro da integrativa provisória"
+        : "Fora da integrativa provisória",
+      texto: `O valor testado (${formatar(valor)} ${unidade}) está ${dentro ? "dentro" : "fora"} da faixa ${textoFaixaGovernante(marcador, sexo)}. Ela governa a leitura como provisória até a sua revisão; referência normal do laudo continua sendo a impressa no exame.`,
+      quartil,
+      textoDirecional: leituraDirecional(marcador, quartil, contextoCiclo),
+      rotuloFaixaBase:
+        ref.tipo === "faixa"
+          ? `Quartil dentro da referência impressa (${ref.texto})`
+          : "Sem quartil nesta leitura",
+    };
+  }
   if (ref.tipo === "faixa" && ref.min !== undefined && ref.max !== undefined) {
     const amplitude = ref.max - ref.min;
     const escalaMin = ref.min >= 0 ? Math.max(0, ref.min - amplitude * 0.6) : ref.min - amplitude * 0.6;

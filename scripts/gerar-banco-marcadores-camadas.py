@@ -1,0 +1,606 @@
+#!/usr/bin/env python3
+"""Gera data/banco-marcadores-camadas.json.
+
+Funde, sem duplicar identidade:
+- 92 marcadores de análise (ids e resultados existentes intactos);
+- catálogo Hermes Pardini de 831 exames (item ligado a 1 marcador
+  funde nele; painel com vários componentes continua painel);
+- presença/faixas candidatas dos 14 livros únicos (406 marcadores);
+- 41 nomes novos dos livros (sinônimo × candidato aguardando decisão);
+- base integrativa já conhecida (Ryuza livro/tabela/pediátrico, SARA,
+  Gabriel de Carvalho como interpretação), provisória governando com
+  rótulo por decisão da proprietária em 30/12/2026 — exceto a faixa
+  já decidida por ela (Vitamina D 50–70), que manda acima de tudo.
+
+Regras de honestidade:
+- faixa normal extraída de livro é candidata: só vira utilizável
+  depois de conferida na página (nenhuma nasce utilizável aqui);
+- Caquet em unidade europeia guarda o texto original, sem conversão
+  automática;
+- divergência entre fontes fica visível; a escolha provisória é
+  declarada e trocável, nunca silenciosa;
+- faixa por sexo só governa com o sexo conhecido na leitura.
+"""
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+FONTES = RAIZ / "data" / "fontes-marcadores"
+
+LIVROS = {
+    "wallach": "Wallach — Interpretação de Exames Laboratoriais, 10ª ed. (2016)",
+    "caquet": "René Caquet — 250 exames de laboratório, 12ª ed.",
+    "bolso": "Manual de Sobrevivência para Nutrição Clínica, 2ª ed.",
+    "maria-jose": "Maria José de Carvalho Costa — Interpretação de Exames Bioquímicos para o Nutricionista, 2ª ed.",
+    "calixto-lima": "Calixto-Lima & Reis — Interpretação de Exames Laboratoriais Aplicados à Nutrição Clínica (trecho)",
+    "cassia-bonar": "Cassia Bonar — curso de exames laboratoriais (slides)",
+    "apostila-ana-paula": "Apostila de Exames Laboratoriais / Avaliação Nutricional",
+    "karla-dantas": "Karla Jeane Dantas — Interpretação na Vivência Clínica do Nutricionista (slides)",
+    "apostila-monique": "Apostila de Exames Laboratoriais (tabelas por perfil)",
+    "hormonios": "Hormônios: guia de consulta rápida (2020)",
+    "artmed-hepaticos": "Artmed — Interpretação de Exames Hepáticos (2022)",
+    "gabriel-carvalho": "Gabriel de Carvalho — Interpretação de Exames Laboratoriais (slides)",
+    "gabriel-veiga": "Gabriel Veiga — Ebook Exames laboratoriais (2021)",
+    "urina-lais": "Laís Souza — Exames de Urina, parte 1 (slides)",
+}
+
+ROTULO_PROVISORIA = "integrativa provisória, aguardando sua revisão"
+ROTULO_DECIDIDA = "faixa funcional definida por você"
+
+
+def norm(texto):
+    texto = unicodedata.normalize("NFKD", str(texto or ""))
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", texto.lower()).strip()
+
+
+def slug(texto):
+    return norm(texto).replace(" ", "-")
+
+
+def numero(texto):
+    texto = texto.strip().replace(".", "").replace(",", ".") if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", texto.strip()) else texto.strip().replace(",", ".")
+    try:
+        return float(texto)
+    except ValueError:
+        return None
+
+
+def parse_faixa(texto, unidade_padrao):
+    """Extrai min/max de textos como '88–92 fL', '<100 mg/dL', '>50'.
+
+    Devolve None para valor-ponto/qualitativo/ambíguo — provisória
+    governando exige faixa ou limite inequívoco.
+    """
+    t = texto.replace("−", "-")
+    m = re.search(r"([<>≤≥])\s*([\d.,]+)", t)
+    faixa = re.search(r"([\d.,]+)\s*[–—-]\s*([\d.,]+)", t)
+    if faixa and not re.search(r"\bH\b.*\bM\b", t):
+        a, b = numero(faixa.group(1)), numero(faixa.group(2))
+        if a is not None and b is not None and b > a:
+            return {"min": a, "max": b, "unidade": unidade_padrao}
+    if m and not faixa:
+        valor = numero(m.group(2))
+        if valor is None:
+            return None
+        if m.group(1) in "<≤":
+            return {"min": None, "max": valor, "unidade": unidade_padrao}
+        return {"min": valor, "max": None, "unidade": unidade_padrao}
+    return None
+
+
+def parse_por_sexo(texto, unidade_padrao):
+    variantes = []
+    for sexo, rotulo in (("masculino", "H"), ("feminino", "M")):
+        m = re.search(rf"\b{rotulo}\s+([^;]+)", texto)
+        if not m:
+            continue
+        faixa = parse_faixa(m.group(1), unidade_padrao)
+        if faixa:
+            variantes.append({"sexo": sexo, **faixa})
+    return variantes if len(variantes) == 2 else []
+
+
+def candidata(fonte_id, fonte, texto, unidade, contexto="", governante=False, motivo=""):
+    faixa = parse_faixa(texto, unidade) if texto else None
+    variantes = parse_por_sexo(texto, unidade) if texto else []
+    return {
+        "fonte_id": fonte_id,
+        "fonte": fonte,
+        "texto_original": texto,
+        "min": faixa["min"] if faixa and not variantes else None,
+        "max": faixa["max"] if faixa and not variantes else None,
+        "unidade": unidade,
+        "variantes_por_sexo": variantes,
+        "contexto": contexto,
+        "estado": "provisoria_governando" if governante else "candidata_aguardando_revisao",
+        "governante_provisoria": governante,
+        "escolha_provisoria_motivo": motivo,
+    }
+
+
+def governante_de(cand, estado="provisoria"):
+    return {
+        "min": cand["min"],
+        "max": cand["max"],
+        "unidade": cand["unidade"],
+        "fonte": cand["fonte"],
+        "fonte_id": cand["fonte_id"],
+        "estado": estado,
+        "rotulo": ROTULO_DECIDIDA if estado == "decidida" else ROTULO_PROVISORIA,
+        "texto_original": cand["texto_original"],
+        "contexto": cand["contexto"],
+        "variantes_por_sexo": cand["variantes_por_sexo"],
+        "escolha_provisoria_motivo": cand["escolha_provisoria_motivo"],
+    }
+
+
+def main():
+    analise = json.loads((RAIZ / "data/marcadores.json").read_text())["marcadores"]
+    catalogo = json.loads((RAIZ / "data/catalogo-marcadores.json").read_text())["exames"]
+    livros = json.loads((FONTES / "livros-exames-candidatos.json").read_text())
+    ryuza = json.loads((FONTES / "ryuza-valores-ideais-candidatos.json").read_text())
+    sara = json.loads((FONTES / "sara-candidatos.json").read_text())
+
+    entradas = {}
+    ordem = []
+
+    def nova_entrada(base, situacao):
+        entrada = dict(base)
+        entrada["situacao"] = situacao
+        entrada["camadas"] = {
+            "identidade": {
+                "amostra": None,
+                "contextos": [],
+                "codigo_tuss": None,
+                "frequencia": None,
+                "resumo": None,
+                "componentes_ids": [],
+                "variantes_ligadas_ids": [],
+                "origens": [situacao],
+                "catalogo_ids_fundidos": [],
+            },
+            "referencia_normal_livros": [],
+            "referencia_normal_estado": "pendente_de_conferencia",
+            "integrativa": {"candidatas": [], "governante": None, "divergencias": []},
+            "quartil": {
+                "direcao": base.get("direcao_quartil"),
+                "estado": base.get("direcao_quartil_status"),
+                "origem": base.get("direcao_quartil_origem"),
+            },
+            "interpretacao": {"estado": "pendente_revisao", "resumo": None, "fontes": []},
+        }
+        entrada["faixa_governante"] = None
+        entradas[entrada["id"]] = entrada
+        ordem.append(entrada["id"])
+        return entrada
+
+    for m in analise:
+        nova_entrada(m, "analise_principal")
+
+    # Catálogo: 1 ligação funde no marcador; várias = painel; 0 = expandido.
+    catalogo_para_entrada = {}
+    paineis = 0
+    fundidos = 0
+    for exame in catalogo:
+        ligados = exame["marcadores_analise_ids"]
+        if len(ligados) == 1 and ligados[0] in entradas:
+            alvo = entradas[ligados[0]]
+            catalogo_para_entrada[exame["id"]] = alvo["id"]
+            fundidos += 1
+            ident = alvo["camadas"]["identidade"]
+            ident["catalogo_ids_fundidos"].append(exame["id"])
+            ident["origens"].append("catalogo_hermes_pardini")
+            ident["codigo_tuss"] = ident["codigo_tuss"] or exame["codigo_tuss"]
+            ident["frequencia"] = ident["frequencia"] or exame["frequencia"]
+            ident["resumo"] = ident["resumo"] or exame["resumo"]
+            if norm(exame["nome"]) != norm(alvo["nome"]) and exame["nome"] not in alvo["sinonimos"]:
+                alvo["sinonimos"].append(exame["nome"])
+            for sin in exame["sinonimos"]:
+                if sin not in alvo["sinonimos"]:
+                    alvo["sinonimos"].append(sin)
+            continue
+        situacao = "painel" if len(ligados) > 1 else "catalogo_expandido"
+        if situacao == "painel":
+            paineis += 1
+        entrada = nova_entrada(
+            {
+                "id": exame["id"],
+                "nome": exame["nome"],
+                "sinonimos": list(exame["sinonimos"]),
+                "grupo": exame["grupo"],
+                "unidade_padrao": "a confirmar no laudo",
+                "tipo_resultado": "quantitativo",
+                "referencia_relatorio": {
+                    "texto": "Referência normal pendente de conferência",
+                    "tipo": "texto",
+                    "origem": "Catálogo Hermes Pardini/livros: faixa só utilizável após conferência na página ou no laudo.",
+                },
+                "faixa_laboratorial": None,
+                "faixa_funcional": None,
+                "capitulo_livro_vol1": None,
+                "ativos_relacionados": [],
+                "categorias_protocolos_relacionadas": [],
+                "pendencias": list(exame["pendencias"]),
+            },
+            situacao,
+        )
+        ident = entrada["camadas"]["identidade"]
+        ident["codigo_tuss"] = exame["codigo_tuss"]
+        ident["frequencia"] = exame["frequencia"]
+        ident["resumo"] = exame["resumo"]
+        ident["componentes_ids"] = list(ligados)
+        ident["origens"] = ["catalogo_hermes_pardini"]
+        catalogo_para_entrada[exame["id"]] = entrada["id"]
+
+    # Índice por nome/sinônimo para casar livros e novos.
+    def indice_nomes():
+        indice = {}
+        for entrada in entradas.values():
+            for nome in [entrada["nome"], *entrada["sinonimos"]]:
+                indice.setdefault(norm(nome), []).append(entrada["id"])
+        return indice
+
+    indice = indice_nomes()
+    analise_ids = {m["id"] for m in analise}
+
+    def resolver(nome, preferir_analise=None):
+        candidatos = indice.get(norm(nome), [])
+        if not candidatos:
+            return None
+        if preferir_analise is True:
+            for cid in candidatos:
+                if cid in analise_ids:
+                    return cid
+        if preferir_analise is False:
+            for cid in candidatos:
+                if cid not in analise_ids:
+                    return cid
+        # Identidade principal primeiro; painel por último.
+        ordem_situacao = {"analise_principal": 0, "catalogo_expandido": 1, "novo_aguardando_decisao": 2, "painel": 3}
+        return sorted(candidatos, key=lambda cid: ordem_situacao[entradas[cid]["situacao"]])[0]
+
+    def registrar_livros(entrada, livros_do_marcador):
+        for livro_id, dados in livros_do_marcador.items():
+            faixas = []
+            for texto in dados.get("faixas", []):
+                conversao = None
+                if livro_id == "caquet" and re.search(r"\b[gm]g?/l\b", texto, re.IGNORECASE):
+                    conversao = {
+                        "estado": "pendente_conferencia",
+                        "valor_original": texto,
+                        "valor_convertido": None,
+                        "motivo": "Unidade europeia do Caquet: conversão só conferida, nunca automática.",
+                    }
+                faixas.append(
+                    {
+                        "texto_original": texto,
+                        "estado": "candidata_extraida",
+                        "utilizavel": False,
+                        "conversao": conversao,
+                    }
+                )
+            registro = {
+                "fonte_id": livro_id,
+                "fonte": LIVROS.get(livro_id, livro_id),
+                "paginas_pdf": [p for p in dados.get("paginas", []) if p is not None],
+                "faixas_candidatas": faixas,
+                "estado": "candidata_extraida" if faixas else "presenca_sem_faixa_extraida",
+                "utilizavel": False,
+            }
+            if registro not in entrada["camadas"]["referencia_normal_livros"]:
+                entrada["camadas"]["referencia_normal_livros"].append(registro)
+
+    presentes_livros = set()
+    presentes_analise_livros = set()
+    nao_casados = []
+    for item in livros["marcadores"]:
+        alvo_id = resolver(item["nome"], preferir_analise=item["status"] == "nos_92")
+        if not alvo_id:
+            nao_casados.append(item["nome"])
+            continue
+        entrada = entradas[alvo_id]
+        presentes_livros.add(alvo_id)
+        if item["status"] == "nos_92":
+            presentes_analise_livros.add(alvo_id)
+        if norm(item["nome"]) != norm(entrada["nome"]) and item["nome"] not in entrada["sinonimos"]:
+            entrada["sinonimos"].append(item["nome"])
+        registrar_livros(entrada, item["livros"])
+        if "livros_exames" not in entrada["camadas"]["identidade"]["origens"]:
+            entrada["camadas"]["identidade"]["origens"].append("livros_exames")
+
+    # 41 novos: sinônimo funde como nome alternativo; candidato vira
+    # entrada aguardando decisão dela (não lança nem reconhece ainda).
+    # Sinônimos cujo alvo no catálogo tem nome composto/variante:
+    # mapa manual conferido, sem fusão forçada de amostra/método.
+    mapa_sinonimos = {
+        "Apolipoproteína AI": ["cat-apolipoproteina-a-1-e-apolipoproteina-b"],
+        "Bicarbonatos": ["cat-reserva-alcalina-bicarbonato"],
+        "Catecolaminas": ["cat-catecolaminas-plasmaticas-fracoes"],
+        "Gonadotrofina coriônica humana": ["cat-hcg-beta"],
+        "Imunoglobulina IgM": ["cat-imunoglobulinas-iga-igg-igm-sangue"],
+        "Paratormônio": ["cat-paratormonio-intacto-pth"],
+        "Somatotrofina": ["cat-hormonio-do-crescimento-gh"],
+    }
+    novos_classificados = []
+    for item in livros["novos"]:
+        status = item["status"]
+        if status.startswith("sinonimo_de:") and item["nome"] != "Calcitriol":
+            alvo_nome = re.sub(r"\s*\([^)]*\)\s*$", "", status.split(":", 1)[1]).strip()
+            alvos = [a for a in mapa_sinonimos.get(item["nome"], []) if a in entradas]
+            for parte in ([] if alvos else alvo_nome.split("/")):
+                alvo_id = resolver(parte.strip())
+                if alvo_id and alvo_id not in alvos:
+                    alvos.append(alvo_id)
+            for alvo_id in alvos:
+                entrada = entradas[alvo_id]
+                if item["nome"] not in entrada["sinonimos"]:
+                    entrada["sinonimos"].append(item["nome"])
+                registrar_livros(entrada, item["livros"])
+                presentes_livros.add(alvo_id)
+            if len(alvos) > 1:
+                for alvo_id in alvos:
+                    entradas[alvo_id]["camadas"]["identidade"]["variantes_ligadas_ids"] = [
+                        outro for outro in alvos if outro != alvo_id
+                    ]
+            novos_classificados.append(
+                {"nome": item["nome"], "classificacao": "sinonimo", "alvo_ids": alvos,
+                 "pendencia": "Conferir amostra/método antes de tratar como sinônimo definitivo." if len(alvos) > 1 else None}
+            )
+        else:
+            novo_id = f"novo-{slug(item['nome'])}"
+            grupo = "Hormônios" if "hormonios" in item["livros"] else "Exames expandidos"
+            entrada = nova_entrada(
+                {
+                    "id": novo_id,
+                    "nome": item["nome"],
+                    "sinonimos": [],
+                    "grupo": grupo,
+                    "unidade_padrao": "a confirmar no laudo",
+                    "tipo_resultado": "quantitativo",
+                    "referencia_relatorio": {
+                        "texto": "Referência normal pendente de conferência",
+                        "tipo": "texto",
+                        "origem": "Nome encontrado nos livros; aguardando decisão de entrada no banco.",
+                    },
+                    "faixa_laboratorial": None,
+                    "faixa_funcional": None,
+                    "capitulo_livro_vol1": None,
+                    "ativos_relacionados": [],
+                    "categorias_protocolos_relacionadas": [],
+                    "pendencias": ["Novo aguardando sua decisão: promover, manter no catálogo ou descartar."],
+                },
+                "novo_aguardando_decisao",
+            )
+            entrada["camadas"]["identidade"]["origens"] = ["livros_exames"]
+            registrar_livros(entrada, item["livros"])
+            presentes_livros.add(novo_id)
+            novos_classificados.append(
+                {"nome": item["nome"], "classificacao": "candidato_novo", "alvo_ids": [novo_id], "pendencia": None}
+            )
+            indice = indice_nomes()
+
+    # Divergência de referência normal entre livros: visível, sem escolha.
+    for entrada in entradas.values():
+        textos = {
+            faixa["texto_original"]
+            for livro in entrada["camadas"]["referencia_normal_livros"]
+            for faixa in livro["faixas_candidatas"]
+        }
+        if len(textos) > 1:
+            entrada["camadas"]["referencia_normal_estado"] = "divergente_entre_livros_pendente_conferencia"
+        elif textos:
+            entrada["camadas"]["referencia_normal_estado"] = "candidata_pendente_conferencia"
+        elif entrada["camadas"]["referencia_normal_livros"]:
+            entrada["camadas"]["referencia_normal_estado"] = "presenca_sem_faixa_extraida"
+
+    # --- Base integrativa provisória governando com rótulo ---
+    # Ryuza livro (hemograma) tem prioridade provisória sobre a tabela;
+    # divergência continua registrada nas candidatas.
+    livro_hemograma = {
+        "hemacias": "H 4,5–5,9; M 4,0–5,0 milhões/mm³",
+        "hemoglobina": "H 14–16; M 12,5–15,5 g/dL",
+        "hematocrito": "H 42–48%; M 38,5–46%",
+        "vcm": "85–95 fL",
+        "hcm": "27–33 pg",
+        "rdw": "<13%",
+        "leucocitos": "3.600–6.000/mm³",
+        "linfocitos": "25–35%",
+        "eosinofilos": "1–2%",
+        "plaquetas": "150.000–250.000/mm³",
+    }
+    tabela = {c["id"]: c for c in ryuza["candidatos_adulto"]}
+    sara_hemograma = {
+        "hemoglobina": "M 13,5–15,5; H 14–16 g/dL",
+        "hematocrito": "M 39–46%; H 42–48%",
+        "vcm": "88–92 fL",
+        "hcm": "M 28–32 pg; H 27–33 pg",
+        "chcm": "M 32–35 g/dL; H 31–35 g/dL",
+        "rdw": "H 11,5–13%",
+        "plaquetas": "M 180.000–300.000/mm³; H 250.000–300.000/mm³",
+        "leucocitos": "4.000–6.500/mm³",
+        "monocitos": "3–8%",
+        "basofilos": "<0,5%",
+    }
+    # SARA hemograma usa M/H invertido no texto original (M=mulher);
+    # normaliza para o padrão H/M das demais fontes sem mudar valores.
+    def sara_para_hm(texto):
+        m = re.search(r"M\s+([^;]+);\s*H\s+(.+)", texto)
+        return f"H {m.group(2)}; M {m.group(1)}" if m else texto
+
+    for marcador_id, entrada in entradas.items():
+        if marcador_id not in analise_ids:
+            continue
+        unidade = entrada["unidade_padrao"]
+        candidatas = []
+        governante = None
+
+        if entrada.get("faixa_funcional"):
+            f = entrada["faixa_funcional"]
+            governante = {
+                "min": f["min"], "max": f["max"], "unidade": f["unidade"],
+                "fonte": f["fonte"], "fonte_id": "decisao_proprietaria",
+                "estado": "decidida", "rotulo": ROTULO_DECIDIDA,
+                "texto_original": f"{f['min']}–{f['max']} {f['unidade']}",
+                "contexto": "", "variantes_por_sexo": [],
+                "escolha_provisoria_motivo": "Faixa já decidida pela proprietária; manda acima de qualquer provisória.",
+            }
+
+        if marcador_id in livro_hemograma:
+            cand = candidata(
+                "ryuza_livro_vol1", "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
+                livro_hemograma[marcador_id], unidade,
+                governante=governante is None,
+                motivo="Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão.",
+            )
+            candidatas.append(cand)
+            if governante is None and (cand["min"] is not None or cand["max"] is not None or cand["variantes_por_sexo"]):
+                governante = governante_de(cand)
+
+        if marcador_id in tabela:
+            item = tabela[marcador_id]
+            # Unidade incompatível/ambígua não governa: fica candidata.
+            incompativel = marcador_id in {"t3-total", "cortisol-basal", "insulina-basal", "albumina"}
+            cand = candidata(
+                "ryuza_tabela_adulta", "Ryuza Gonçalves — tabela adulta de valores ideais",
+                item["ideal_candidato"], unidade, contexto=item.get("contexto", ""),
+                governante=False,
+            )
+            if governante is None and not incompativel and (
+                cand["min"] is not None or cand["max"] is not None or cand["variantes_por_sexo"]
+            ):
+                cand["governante_provisoria"] = True
+                cand["estado"] = "provisoria_governando"
+                cand["escolha_provisoria_motivo"] = (
+                    "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa "
+                    "inicial; trocável na sua revisão grupo a grupo."
+                )
+                governante = governante_de(cand)
+            elif incompativel:
+                cand["contexto"] = (cand["contexto"] + " Unidade/valor ambíguo: não governa até conferência.").strip()
+            candidatas.append(cand)
+
+        if marcador_id in sara_hemograma:
+            cand = candidata(
+                "sara_health", "SARA Health — faixas funcionais (dez/2026, sem referência por marcador)",
+                sara_para_hm(sara_hemograma[marcador_id]), unidade,
+                contexto="Conferir unidade/espécime; material de plataforma.",
+            )
+            candidatas.append(cand)
+        if marcador_id == "vitamina-d3-25-hidroxi":
+            candidatas.append(candidata(
+                "sara_health", "SARA Health — faixas funcionais (dez/2026)",
+                ">50 ng/mL", unidade, contexto="Sem teto; não substitui a faixa decidida 50–70.",
+            ))
+
+        for ped in ryuza["candidatos_pediatrico_contexto_separado"]:
+            if ped["id"] == marcador_id:
+                candidatas.append(candidata(
+                    "ryuza_pediatrico", "Ryuza Gonçalves — guia pediátrico (contexto separado)",
+                    "; ".join(f"{k}: {v}" for k, v in ped["faixas_por_idade"].items()),
+                    unidade, contexto="Só criança/adolescente; nunca governa leitura adulta.",
+                ))
+
+        # Gabriel de Carvalho: olhar de interpretação, sem faixa numérica.
+        if any(l["fonte_id"] == "gabriel-carvalho" for l in entrada["camadas"]["referencia_normal_livros"]):
+            entrada["camadas"]["interpretacao"]["fontes"].append(
+                {"fonte_id": "gabriel-carvalho", "fonte": LIVROS["gabriel-carvalho"],
+                 "uso": "Olhar funcional/integrado e padrões de leitura; não é faixa numérica."}
+            )
+
+        divergencias = []
+        textos = [c["texto_original"] for c in candidatas if c["fonte_id"] != "ryuza_pediatrico"]
+        if len(set(textos)) > 1:
+            divergencias.append(
+                "Fontes integrativas divergem: " + " × ".join(textos) +
+                ". A provisória governando está rotulada e é trocável na sua revisão."
+            )
+        entrada["camadas"]["integrativa"] = {
+            "candidatas": candidatas,
+            "governante": governante,
+            "divergencias": divergencias,
+        }
+        entrada["faixa_governante"] = governante
+
+    sem_cobertura = [m["nome"] for m in analise if m["id"] not in presentes_analise_livros]
+    for m in analise:
+        if m["id"] not in presentes_analise_livros:
+            pend = "Sem cobertura nos 14 livros enviados: referência normal segue pendente de outra fonte."
+            if pend not in entradas[m["id"]]["pendencias"]:
+                entradas[m["id"]]["pendencias"].append(pend)
+
+    lista = [entradas[i] for i in ordem]
+    contagens = {
+        "analise_principal": sum(1 for e in lista if e["situacao"] == "analise_principal"),
+        "catalogo_expandido": sum(1 for e in lista if e["situacao"] == "catalogo_expandido"),
+        "painel": sum(1 for e in lista if e["situacao"] == "painel"),
+        "novo_aguardando_decisao": sum(1 for e in lista if e["situacao"] == "novo_aguardando_decisao"),
+        "total_identidades": len(lista),
+        "catalogo_original": len(catalogo),
+        "catalogo_fundido_em_marcador": fundidos,
+        "livros_marcadores_encontrados": livros["total_marcadores_encontrados"],
+        "livros_dos_92": livros["dos_92_encontrados"],
+        "livros_do_catalogo": livros["do_catalogo_encontrados"],
+        "novos_sinonimos": sum(1 for n in novos_classificados if n["classificacao"] == "sinonimo"),
+        "novos_candidatos": sum(1 for n in novos_classificados if n["classificacao"] == "candidato_novo"),
+        "sem_cobertura_livros_92": sem_cobertura,
+        "nao_casados_livros": nao_casados,
+        "com_faixa_governante": sum(1 for e in lista if e["faixa_governante"]),
+        "com_provisoria_governando": sum(
+            1 for e in lista if e["faixa_governante"] and e["faixa_governante"]["estado"] == "provisoria"
+        ),
+        "com_faixa_decidida": sum(
+            1 for e in lista if e["faixa_governante"] and e["faixa_governante"]["estado"] == "decidida"
+        ),
+        "referencia_normal_utilizavel": 0,
+        "referencia_normal_candidata": sum(
+            1 for e in lista if e["camadas"]["referencia_normal_estado"].startswith(("candidata", "divergente"))
+        ),
+    }
+
+    dados = {
+        "descricao": (
+            "Banco de marcadores em camadas: identidade única fundindo 92 de análise, "
+            "catálogo de 831, presença nos 14 livros e 41 nomes novos. Referência normal "
+            "de livro é candidata até conferência na página; integrativa conhecida é "
+            "provisória governando com rótulo, exceto faixa já decidida pela proprietária."
+        ),
+        "gerado_por": "scripts/gerar-banco-marcadores-camadas.py",
+        "contagens": contagens,
+        "fontes": [
+            {"id": "decisao_proprietaria", "titulo": "Decisão clínica da proprietária", "tipo": "integrativa_decidida", "versao": 1, "estado": "vigente"},
+            {"id": "ryuza_livro_vol1", "titulo": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1", "tipo": "integrativa", "versao": 1, "estado": "provisoria_governando_com_rotulo"},
+            {"id": "ryuza_tabela_adulta", "titulo": "Ryuza Gonçalves — tabela adulta de valores ideais", "tipo": "integrativa", "versao": 1, "estado": "provisoria_governando_com_rotulo"},
+            {"id": "ryuza_pediatrico", "titulo": "Ryuza Gonçalves — guia pediátrico", "tipo": "integrativa_contexto_separado", "versao": 1, "estado": "candidata"},
+            {"id": "sara_health", "titulo": "SARA Health — faixas funcionais (dez/2026)", "tipo": "integrativa", "versao": 1, "estado": "candidata_divergencia_visivel"},
+            {"id": "gabriel-carvalho", "titulo": LIVROS["gabriel-carvalho"], "tipo": "interpretacao", "versao": 1, "estado": "candidata"},
+            *[
+                {"id": livro_id, "titulo": titulo, "tipo": "referencia_normal_livro", "versao": 1,
+                 "estado": "candidata_pendente_conferencia"}
+                for livro_id, titulo in LIVROS.items()
+            ],
+            {"id": "hermes_pardini_2015_2016", "titulo": "Manual de Exames Hermes Pardini 2015/2016", "tipo": "catalogo", "versao": 1, "estado": "vigente"},
+        ],
+        "novos_classificados": novos_classificados,
+        "importacao_fontes_futuras": {
+            "descricao": (
+                "Material integrativo completo entra como fonte nova versionada: extração com "
+                "página/unidade/contexto, cruzamento por identidade, conferência de diferenças, "
+                "aprovação grupo a grupo; candidata antiga vira substituída sem apagar; faixa "
+                "decidida pela proprietária nunca troca automaticamente."
+            ),
+            "campos_fonte": ["id", "titulo", "autor", "edicao_ano", "arquivo", "data_entrada", "versao", "estado"],
+            "campos_item": ["marcador_id_ou_nome", "texto_original", "min", "max", "unidade", "contexto", "pagina_pdf"],
+            "estados_item": ["candidata", "provisoria_governando", "aprovada", "substituida", "divergente_da_decidida"],
+        },
+        "marcadores": lista,
+    }
+    destino = RAIZ / "data/banco-marcadores-camadas.json"
+    destino.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n")
+    print(json.dumps(contagens, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

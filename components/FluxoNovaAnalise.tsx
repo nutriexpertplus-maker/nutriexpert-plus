@@ -76,7 +76,7 @@ import {
   type ArmazenamentoRascunho,
   type RascunhoNovaAnalise,
 } from "@/lib/rascunho-analise";
-import { MARCADORES, buscarMarcador, type Marcador } from "@/lib/marcadores";
+import { MARCADORES_LANCAVEIS, buscarMarcador, rotuloSituacao, textoFaixaGovernante, type Marcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
 
@@ -644,7 +644,7 @@ export default function FluxoNovaAnalise({
   const sugestoesMarcador = useMemo(() => {
     const termo = normalizar(buscaMarcador);
     if (termo.length < 2 || marcadorEscolhido) return [];
-    return MARCADORES.filter((marcador) =>
+    return MARCADORES_LANCAVEIS.filter((marcador) =>
       normalizar(`${marcador.nome} ${marcador.sinonimos.join(" ")} ${marcador.grupo}`).includes(
         termo,
       ),
@@ -963,7 +963,7 @@ export default function FluxoNovaAnalise({
               ? {
                   marcador,
                   resultado,
-                  leitura: lerResultado(marcador, resultado, contextoPrevia),
+                  leitura: lerResultado(marcador, resultado, contextoPrevia, paciente.sexo),
                 }
               : null;
           })
@@ -1198,7 +1198,7 @@ export default function FluxoNovaAnalise({
               base na Saúde Integrativa, utilizando os quartis como ferramenta de leitura
               posicional — e não só as referências laboratoriais tradicionais. Faixa
               funcional só aparece onde você já definiu com fonte; nos demais marcadores,
-              o relatório diz “faixa funcional pendente”, sem inventar ideal.
+              a leitura usa a integrativa provisória rotulada quando houver; sem ela, diz “faixa funcional pendente”, sem inventar ideal.
             </p>
           </div>
           <div className="painel-rodape">
@@ -1575,7 +1575,7 @@ export default function FluxoNovaAnalise({
                     {coleta.resultados.map((resultado) => {
                       const marcador = buscarMarcador(resultado.marcador_id);
                       if (!marcador) return null;
-                      const leitura = lerResultado(marcador, resultado, contextoPrevia);
+                      const leitura = lerResultado(marcador, resultado, contextoPrevia, paciente?.sexo);
                       return (
                         <LinhaResultadoEditavel
                           key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}
@@ -1768,9 +1768,9 @@ export default function FluxoNovaAnalise({
                   >
                     <strong>{marcador.nome}</strong>
                     <span>
-                      {marcador.grupo} · {marcador.unidade_padrao}
-                      {marcador.faixa_funcional
-                        ? ` · faixa funcional ${marcador.faixa_funcional.min}–${marcador.faixa_funcional.max} ${marcador.faixa_funcional.unidade}`
+                      {marcador.grupo} · {rotuloSituacao(marcador)} · {marcador.unidade_padrao}
+                      {marcador.faixa_governante
+                        ? ` · ${textoFaixaGovernante(marcador, paciente?.sexo)}`
                         : " · faixa funcional pendente"}
                     </span>
                   </button>
@@ -1783,13 +1783,8 @@ export default function FluxoNovaAnalise({
                 <p>
                   <strong>{marcadorEscolhido.nome}</strong> · {marcadorEscolhido.grupo} ·
                   unidade {marcadorEscolhido.unidade_padrao}
-                  {marcadorEscolhido.faixa_funcional ? (
-                    <>
-                      {" "}
-                      · faixa funcional {marcadorEscolhido.faixa_funcional.min}–
-                      {marcadorEscolhido.faixa_funcional.max}{" "}
-                      {marcadorEscolhido.faixa_funcional.unidade}
-                    </>
+                  {marcadorEscolhido.faixa_governante ? (
+                    <> · {textoFaixaGovernante(marcadorEscolhido, paciente?.sexo)}</>
                   ) : (
                     <> · <span className="selo selo-incompleta">Faixa funcional pendente</span></>
                   )}
@@ -1911,7 +1906,7 @@ export default function FluxoNovaAnalise({
                   {grupo.resultados.map((resultado) => {
                     const marcador = buscarMarcador(resultado.marcador_id);
                     if (!marcador) return null;
-                    const leitura = lerResultado(marcador, resultado, contextoPrevia);
+                    const leitura = lerResultado(marcador, resultado, contextoPrevia, paciente?.sexo);
                     return (
                       <LinhaResultadoEditavel
                         key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}

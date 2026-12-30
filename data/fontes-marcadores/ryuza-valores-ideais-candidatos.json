@@ -1,0 +1,1007 @@
+{
+ "status": "candidatos integrativos para revisão da proprietária; provisórios governando com rótulo por decisão dela em 30/12/2026, exceto faixa já decidida",
+ "fontes": [
+  {
+   "descricao": "Tabela de valores ideais de exames laboratoriais, Dra. Ryuza Gonçalves, 5 páginas, adulto",
+   "nota_fonte": "referências de laboratórios locais e ABIM jan/2018; ideais embasados em prática clínica e artigos, sem citação por marcador"
+  },
+  {
+   "descricao": "Guia de valores ideais pediátricos, Dra. Ryuza Gonçalves, 22 páginas",
+   "nota_fonte": "sem referências citadas"
+  }
+ ],
+ "cobertura_adulta": {
+  "total_marcadores": 92,
+  "com_ideal_numerico": 42,
+  "com_criterio_qualitativo_ou_ponto": 5,
+  "sem_cobertura": 45
+ },
+ "cobertura_pediatrica_distintos": 17,
+ "por_grupo": {
+  "Hemograma — série vermelha": {
+   "total": 7,
+   "adulto_numerico": 7,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 1,
+   "sem_cobertura_adulta": []
+  },
+  "Hemograma — série branca": {
+   "total": 10,
+   "adulto_numerico": 6,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 2,
+   "sem_cobertura_adulta": [
+    "Bastões",
+    "Blastos",
+    "Metamielócitos",
+    "Mielócitos"
+   ]
+  },
+  "Plaquetas e coagulação": {
+   "total": 6,
+   "adulto_numerico": 1,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 0,
+   "sem_cobertura_adulta": [
+    "Atividade da protrombina",
+    "INR",
+    "Padrão do dia (TAP)",
+    "PTT (tempo de tromboplastina)",
+    "TAP (tempo de protrombina)"
+   ]
+  },
+  "Cardiovascular / lipídios": {
+   "total": 7,
+   "adulto_numerico": 5,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 3,
+   "sem_cobertura_adulta": [
+    "Colesterol não-HDL",
+    "Colesterol VLDL"
+   ]
+  },
+  "Perfil metabólico / glicêmico": {
+   "total": 6,
+   "adulto_numerico": 4,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 2,
+   "sem_cobertura_adulta": [
+    "Glicose estimada média",
+    "Peptídeo C"
+   ]
+  },
+  "Hepático": {
+   "total": 7,
+   "adulto_numerico": 5,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 2,
+   "sem_cobertura_adulta": [
+    "Bilirrubina direta",
+    "Bilirrubina indireta"
+   ]
+  },
+  "Proteínas": {
+   "total": 4,
+   "adulto_numerico": 0,
+   "adulto_qualitativo_ou_ponto": 1,
+   "pediatrico": 0,
+   "sem_cobertura_adulta": [
+    "Globulinas",
+    "Proteínas totais",
+    "Relação A/G"
+   ]
+  },
+  "Renal": {
+   "total": 2,
+   "adulto_numerico": 2,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 0,
+   "sem_cobertura_adulta": []
+  },
+  "Eletrólitos e minerais": {
+   "total": 6,
+   "adulto_numerico": 3,
+   "adulto_qualitativo_ou_ponto": 2,
+   "pediatrico": 2,
+   "sem_cobertura_adulta": [
+    "Cloretos (soro)"
+   ]
+  },
+  "Ferro / anemia": {
+   "total": 2,
+   "adulto_numerico": 1,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 1,
+   "sem_cobertura_adulta": [
+    "Ferro sérico"
+   ]
+  },
+  "Vitaminas": {
+   "total": 4,
+   "adulto_numerico": 4,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 2,
+   "sem_cobertura_adulta": []
+  },
+  "Tireoide": {
+   "total": 6,
+   "adulto_numerico": 3,
+   "adulto_qualitativo_ou_ponto": 2,
+   "pediatrico": 2,
+   "sem_cobertura_adulta": [
+    "TRAb (anticorpo antirreceptor de TSH)"
+   ]
+  },
+  "Hormônios": {
+   "total": 12,
+   "adulto_numerico": 1,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 0,
+   "sem_cobertura_adulta": [
+    "Androstenediona",
+    "DHEA-S (sulfato de dehidroepiandrosterona)",
+    "Di-hidrotestosterona (DHT)",
+    "Estradiol",
+    "Estrona",
+    "FSH (hormônio folículo-estimulante)",
+    "LH (hormônio luteinizante)",
+    "Progesterona",
+    "Prolactina",
+    "SHBG",
+    "Testosterona"
+   ]
+  },
+  "Intestino / fungos / imunidade": {
+   "total": 13,
+   "adulto_numerico": 0,
+   "adulto_qualitativo_ou_ponto": 0,
+   "pediatrico": 0,
+   "sem_cobertura_adulta": [
+    "Anticorpos IgA anti-Helicobacter pylori",
+    "Anticorpos IgM anti-Candida albicans",
+    "Calprotectina fecal",
+    "Candida albicans IgA, anticorpos anti",
+    "Candida albicans IgG, anticorpos anti",
+    "Enolase neuronal específica",
+    "Fator de necrose tumoral (TNF)",
+    "Helicobacter pylori IgG",
+    "IgE total",
+    "Indican, pesquisa",
+    "Pesquisa de fungos",
+    "Sangue oculto, pesquisa",
+    "Título IgM anti-Candida albicans"
+   ]
+  }
+ },
+ "candidatos_adulto": [
+  {
+   "id": "hemacias",
+   "nome": "Hemácias",
+   "grupo": "Hemograma — série vermelha",
+   "ideal_candidato": "H 4,5–6,0; M 4,0–5,5 milhões/mm³",
+   "contexto": "por sexo; igual à referência impressa",
+   "tipo": "numerico"
+  },
+  {
+   "id": "hemoglobina",
+   "nome": "Hemoglobina",
+   "grupo": "Hemograma — série vermelha",
+   "ideal_candidato": "H 14–16; M 13,5–15,5 g/dL",
+   "contexto": "por sexo",
+   "tipo": "numerico"
+  },
+  {
+   "id": "hematocrito",
+   "nome": "Hematócrito",
+   "grupo": "Hemograma — série vermelha",
+   "ideal_candidato": "H 42–48%; M 39–47%",
+   "contexto": "por sexo",
+   "tipo": "numerico"
+  },
+  {
+   "id": "vcm",
+   "nome": "VCM (volume corpuscular médio)",
+   "grupo": "Hemograma — série vermelha",
+   "ideal_candidato": "88–92 fL",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "hcm",
+   "nome": "HCM (hemoglobina corpuscular média)",
+   "grupo": "Hemograma — série vermelha",
+   "ideal_candidato": "27–33 pg",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "chcm",
+   "nome": "CHCM",
+   "grupo": "Hemograma — série vermelha",
+   "ideal_candidato": "31–35 g/dL",
+   "contexto": "unidade conferir no original",
+   "tipo": "numerico"
+  },
+  {
+   "id": "rdw",
+   "nome": "RDW",
+   "grupo": "Hemograma — série vermelha",
+   "ideal_candidato": "11,5–13%",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "leucocitos",
+   "nome": "Leucócitos",
+   "grupo": "Hemograma — série branca",
+   "ideal_candidato": "4.000–6.500/mm³",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "segmentados",
+   "nome": "Segmentados",
+   "grupo": "Hemograma — série branca",
+   "ideal_candidato": "45–55%",
+   "contexto": "neutrófilos em %",
+   "tipo": "numerico"
+  },
+  {
+   "id": "linfocitos",
+   "nome": "Linfócitos",
+   "grupo": "Hemograma — série branca",
+   "ideal_candidato": "25–35%",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "monocitos",
+   "nome": "Monócitos",
+   "grupo": "Hemograma — série branca",
+   "ideal_candidato": "3–8%",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "eosinofilos",
+   "nome": "Eosinófilos",
+   "grupo": "Hemograma — série branca",
+   "ideal_candidato": "<1%",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "basofilos",
+   "nome": "Basófilos",
+   "grupo": "Hemograma — série branca",
+   "ideal_candidato": "<0,5%",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "plaquetas",
+   "nome": "Plaquetas",
+   "grupo": "Plaquetas e coagulação",
+   "ideal_candidato": "250.000–300.000/mm³",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "colesterol-ldl",
+   "nome": "Colesterol LDL",
+   "grupo": "Cardiovascular / lipídios",
+   "ideal_candidato": "<100 mg/dL",
+   "contexto": "texto traz também faixas de risco; conferir formatação",
+   "tipo": "numerico"
+  },
+  {
+   "id": "colesterol-total",
+   "nome": "Colesterol total",
+   "grupo": "Cardiovascular / lipídios",
+   "ideal_candidato": "<200 mg/dL",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "hdl-colesterol",
+   "nome": "HDL-colesterol",
+   "grupo": "Cardiovascular / lipídios",
+   "ideal_candidato": "H 50–73; M 60–93 mg/dL",
+   "contexto": "por sexo",
+   "tipo": "numerico"
+  },
+  {
+   "id": "homocisteina",
+   "nome": "Homocisteína",
+   "grupo": "Cardiovascular / lipídios",
+   "ideal_candidato": "5–9 µmol/L",
+   "contexto": "unidade conferir",
+   "tipo": "numerico"
+  },
+  {
+   "id": "triglicerideos",
+   "nome": "Triglicerídeos",
+   "grupo": "Cardiovascular / lipídios",
+   "ideal_candidato": "<100 mg/dL",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "glicose",
+   "nome": "Glicose",
+   "grupo": "Perfil metabólico / glicêmico",
+   "ideal_candidato": "75–90 mg/dL",
+   "contexto": "jejum; nota separada para diabetes",
+   "tipo": "numerico"
+  },
+  {
+   "id": "hemoglobina-glicada-a1c",
+   "nome": "Hemoglobina glicada (A1c)",
+   "grupo": "Perfil metabólico / glicêmico",
+   "ideal_candidato": "<5,4%",
+   "contexto": "nota separada para diabetes",
+   "tipo": "numerico"
+  },
+  {
+   "id": "insulina-basal",
+   "nome": "Insulina basal",
+   "grupo": "Perfil metabólico / glicêmico",
+   "ideal_candidato": "<6, máximo 11 µUI/mL",
+   "contexto": "limite ambíguo; nota para diabetes",
+   "tipo": "numerico"
+  },
+  {
+   "id": "acido-urico",
+   "nome": "Ácido úrico",
+   "grupo": "Perfil metabólico / glicêmico",
+   "ideal_candidato": "H <4,9; M <3,9 mg/dL",
+   "contexto": "por sexo",
+   "tipo": "numerico"
+  },
+  {
+   "id": "bilirrubina-total",
+   "nome": "Bilirrubina total",
+   "grupo": "Hepático",
+   "ideal_candidato": "máximo 1,2 mg/dL",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "fosfatase-alcalina",
+   "nome": "Fosfatase alcalina",
+   "grupo": "Hepático",
+   "ideal_candidato": ">50 U/L",
+   "contexto": "sem teto",
+   "tipo": "numerico"
+  },
+  {
+   "id": "gama-gt",
+   "nome": "Gama GT",
+   "grupo": "Hepático",
+   "ideal_candidato": "10–20 U/L",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "tgo-ast",
+   "nome": "TGO (AST)",
+   "grupo": "Hepático",
+   "ideal_candidato": "10–20 U/L",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "tgp-alt",
+   "nome": "TGP (ALT)",
+   "grupo": "Hepático",
+   "ideal_candidato": "10–20 U/L",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "albumina",
+   "nome": "Albumina",
+   "grupo": "Proteínas",
+   "ideal_candidato": "4 g/dL",
+   "contexto": "valor-ponto, sem faixa",
+   "tipo": "ponto"
+  },
+  {
+   "id": "creatinina",
+   "nome": "Creatinina",
+   "grupo": "Renal",
+   "ideal_candidato": "0,8–1,2 mg/dL",
+   "contexto": "proporcional à massa magra",
+   "tipo": "numerico"
+  },
+  {
+   "id": "ureia-soro",
+   "nome": "Ureia (soro)",
+   "grupo": "Renal",
+   "ideal_candidato": "35–45 mg/dL",
+   "contexto": "relacionar à ingestão proteica",
+   "tipo": "numerico"
+  },
+  {
+   "id": "calcio-soro",
+   "nome": "Cálcio (soro)",
+   "grupo": "Eletrólitos e minerais",
+   "ideal_candidato": "9,3–10,2 mg/dL",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "magnesio",
+   "nome": "Magnésio",
+   "grupo": "Eletrólitos e minerais",
+   "ideal_candidato": "2,06–2,3 mg/dL",
+   "contexto": "aparece duas vezes na tabela",
+   "tipo": "numerico"
+  },
+  {
+   "id": "zinco",
+   "nome": "Zinco",
+   "grupo": "Eletrólitos e minerais",
+   "ideal_candidato": "sérico >96 até 115 µg/dL",
+   "contexto": "há também sangue total e hemácia: espécime a definir",
+   "tipo": "numerico"
+  },
+  {
+   "id": "potassio-sangue",
+   "nome": "Potássio (sangue)",
+   "grupo": "Eletrólitos e minerais",
+   "ideal_candidato": "ponto médio da referência",
+   "contexto": "qualitativo",
+   "tipo": "qualitativo"
+  },
+  {
+   "id": "sodio",
+   "nome": "Sódio",
+   "grupo": "Eletrólitos e minerais",
+   "ideal_candidato": "ponto médio da referência",
+   "contexto": "qualitativo",
+   "tipo": "qualitativo"
+  },
+  {
+   "id": "ferritina-serica",
+   "nome": "Ferritina sérica",
+   "grupo": "Ferro / anemia",
+   "ideal_candidato": "50–150 ng/mL, ideal >70",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "vitamina-b12",
+   "nome": "Vitamina B12",
+   "grupo": "Vitaminas",
+   "ideal_candidato": "500–900",
+   "contexto": "unidade impressa a conferir (esperado pg/mL)",
+   "tipo": "numerico"
+  },
+  {
+   "id": "vitamina-c",
+   "nome": "Vitamina C",
+   "grupo": "Vitaminas",
+   "ideal_candidato": ">1 mg/dL",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "vitamina-d3-25-hidroxi",
+   "nome": "Vitamina D3 25-hidroxi",
+   "grupo": "Vitaminas",
+   "ideal_candidato": "40–60 ng/mL",
+   "contexto": "diverge da faixa já definida 50–70",
+   "tipo": "numerico"
+  },
+  {
+   "id": "acido-folico",
+   "nome": "Ácido fólico",
+   "grupo": "Vitaminas",
+   "ideal_candidato": "10–17 ng/mL",
+   "contexto": "aparece duas vezes",
+   "tipo": "numerico"
+  },
+  {
+   "id": "t3-total",
+   "nome": "T3 total",
+   "grupo": "Tireoide",
+   "ideal_candidato": "120–160 ng/dL",
+   "contexto": "unidade conferir",
+   "tipo": "numerico"
+  },
+  {
+   "id": "t4-livre",
+   "nome": "T4 livre",
+   "grupo": "Tireoide",
+   "ideal_candidato": "0,9–1,3 ng/dL",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "tsh-ultrassensivel",
+   "nome": "TSH ultrassensível",
+   "grupo": "Tireoide",
+   "ideal_candidato": "1–2,5 mUI/L",
+   "contexto": "",
+   "tipo": "numerico"
+  },
+  {
+   "id": "anti-tpo",
+   "nome": "Anti-TPO (tireoperoxidase)",
+   "grupo": "Tireoide",
+   "ideal_candidato": "negativo, abaixo do corte do laboratório",
+   "contexto": "qualitativo",
+   "tipo": "qualitativo"
+  },
+  {
+   "id": "anticorpo-antitireoglobulina",
+   "nome": "Anticorpo antitireoglobulina",
+   "grupo": "Tireoide",
+   "ideal_candidato": "negativo, abaixo do corte do laboratório",
+   "contexto": "qualitativo",
+   "tipo": "qualitativo"
+  },
+  {
+   "id": "cortisol-basal",
+   "nome": "Cortisol basal",
+   "grupo": "Hormônios",
+   "ideal_candidato": "sérico ao acordar 10–20",
+   "contexto": "unidade/contexto conferir; há também cortisol salivar por horário",
+   "tipo": "numerico"
+  }
+ ],
+ "candidatos_pediatrico_contexto_separado": [
+  {
+   "id": "hemoglobina",
+   "nome": "Hemoglobina",
+   "grupo": "Hemograma — série vermelha",
+   "faixas_por_idade": {
+    "0–2 anos": "0–6m 10,5–14; 6–24m 10,5–13,5; funcional após 1 ano >11,5 g/dL",
+    "2–6 anos": "11,5–13,5; funcional >12",
+    "6–12 anos": "11,5–14,5; funcional 12–14",
+    "12–18 anos": "meninas 12–15; meninos 13–17"
+   }
+  },
+  {
+   "id": "leucocitos",
+   "nome": "Leucócitos",
+   "grupo": "Hemograma — série branca",
+   "faixas_por_idade": {
+    "0–2 anos": "6.000–17.000/mm³",
+    "2–6 anos": "5.000–15.000",
+    "6–12 anos": "5.000–13.000"
+   }
+  },
+  {
+   "id": "linfocitos",
+   "nome": "Linfócitos",
+   "grupo": "Hemograma — série branca",
+   "faixas_por_idade": {
+    "0–2 anos": "40–60%",
+    "2–6 anos": "30–60%",
+    "6–12 anos": "25–40%"
+   }
+  },
+  {
+   "id": "ferritina-serica",
+   "nome": "Ferritina sérica",
+   "grupo": "Ferro / anemia",
+   "faixas_por_idade": {
+    "0–2 anos": "30–70 ng/mL",
+    "2–6 anos": "30–80",
+    "6–12 anos": "40–100",
+    "12–18 anos": "menina menstruada 50–120; menino 50–150"
+   }
+  },
+  {
+   "id": "vitamina-d3-25-hidroxi",
+   "nome": "Vitamina D3 25-hidroxi",
+   "grupo": "Vitaminas",
+   "faixas_por_idade": {
+    "0–12 anos": "40–60 ng/mL",
+    "12–18 anos": "40–70",
+    "protocolos/metas": "50–60 (divergência interna)"
+   }
+  },
+  {
+   "id": "vitamina-b12",
+   "nome": "Vitamina B12",
+   "grupo": "Vitaminas",
+   "faixas_por_idade": {
+    "todas": " >500 pg/mL"
+   }
+  },
+  {
+   "id": "glicose",
+   "nome": "Glicose",
+   "grupo": "Perfil metabólico / glicêmico",
+   "faixas_por_idade": {
+    "2–18 anos": "70–95 mg/dL"
+   }
+  },
+  {
+   "id": "insulina-basal",
+   "nome": "Insulina basal",
+   "grupo": "Perfil metabólico / glicêmico",
+   "faixas_por_idade": {
+    "2–18 anos": "<8 µUI/mL"
+   }
+  },
+  {
+   "id": "tsh-ultrassensivel",
+   "nome": "TSH ultrassensível",
+   "grupo": "Tireoide",
+   "faixas_por_idade": {
+    "0–2 anos": "1–3 mUI/L (resumo)",
+    "2–18 anos": "1–2,5"
+   }
+  },
+  {
+   "id": "t4-livre",
+   "nome": "T4 livre",
+   "grupo": "Tireoide",
+   "faixas_por_idade": {
+    "todas": "terço superior da referência (qualitativo)"
+   }
+  },
+  {
+   "id": "triglicerideos",
+   "nome": "Triglicerídeos",
+   "grupo": "Cardiovascular / lipídios",
+   "faixas_por_idade": {
+    "6–18 anos": "<90 mg/dL"
+   }
+  },
+  {
+   "id": "hdl-colesterol",
+   "nome": "HDL-colesterol",
+   "grupo": "Cardiovascular / lipídios",
+   "faixas_por_idade": {
+    "6–18 anos": ">45 mg/dL"
+   }
+  },
+  {
+   "id": "colesterol-ldl",
+   "nome": "Colesterol LDL",
+   "grupo": "Cardiovascular / lipídios",
+   "faixas_por_idade": {
+    "6–18 anos": "<100 mg/dL"
+   }
+  },
+  {
+   "id": "magnesio",
+   "nome": "Magnésio",
+   "grupo": "Eletrólitos e minerais",
+   "faixas_por_idade": {
+    "6–12 anos": "2,0–2,4 mg/dL"
+   }
+  },
+  {
+   "id": "zinco",
+   "nome": "Zinco",
+   "grupo": "Eletrólitos e minerais",
+   "faixas_por_idade": {
+    "2–6 anos": "sérico 80–120 µg/dL (resumo)"
+   }
+  },
+  {
+   "id": "tgo-ast",
+   "nome": "TGO (AST)",
+   "grupo": "Hepático",
+   "faixas_por_idade": {
+    "12–18 anos": "<30 U/L"
+   }
+  },
+  {
+   "id": "tgp-alt",
+   "nome": "TGP (ALT)",
+   "grupo": "Hepático",
+   "faixas_por_idade": {
+    "12–18 anos": "<30 U/L"
+   }
+  }
+ ],
+ "sem_cobertura_adulta": [
+  {
+   "id": "bastoes",
+   "nome": "Bastões",
+   "grupo": "Hemograma — série branca"
+  },
+  {
+   "id": "blastos",
+   "nome": "Blastos",
+   "grupo": "Hemograma — série branca"
+  },
+  {
+   "id": "metamielocitos",
+   "nome": "Metamielócitos",
+   "grupo": "Hemograma — série branca"
+  },
+  {
+   "id": "mielocitos",
+   "nome": "Mielócitos",
+   "grupo": "Hemograma — série branca"
+  },
+  {
+   "id": "atividade-da-protrombina",
+   "nome": "Atividade da protrombina",
+   "grupo": "Plaquetas e coagulação"
+  },
+  {
+   "id": "inr",
+   "nome": "INR",
+   "grupo": "Plaquetas e coagulação"
+  },
+  {
+   "id": "padrao-do-dia-tap",
+   "nome": "Padrão do dia (TAP)",
+   "grupo": "Plaquetas e coagulação"
+  },
+  {
+   "id": "ptt",
+   "nome": "PTT (tempo de tromboplastina)",
+   "grupo": "Plaquetas e coagulação"
+  },
+  {
+   "id": "tap",
+   "nome": "TAP (tempo de protrombina)",
+   "grupo": "Plaquetas e coagulação"
+  },
+  {
+   "id": "colesterol-nao-hdl",
+   "nome": "Colesterol não-HDL",
+   "grupo": "Cardiovascular / lipídios"
+  },
+  {
+   "id": "colesterol-vldl",
+   "nome": "Colesterol VLDL",
+   "grupo": "Cardiovascular / lipídios"
+  },
+  {
+   "id": "glicose-estimada-media",
+   "nome": "Glicose estimada média",
+   "grupo": "Perfil metabólico / glicêmico"
+  },
+  {
+   "id": "peptideo-c",
+   "nome": "Peptídeo C",
+   "grupo": "Perfil metabólico / glicêmico"
+  },
+  {
+   "id": "bilirrubina-direta",
+   "nome": "Bilirrubina direta",
+   "grupo": "Hepático"
+  },
+  {
+   "id": "bilirrubina-indireta",
+   "nome": "Bilirrubina indireta",
+   "grupo": "Hepático"
+  },
+  {
+   "id": "globulinas",
+   "nome": "Globulinas",
+   "grupo": "Proteínas"
+  },
+  {
+   "id": "proteinas-totais",
+   "nome": "Proteínas totais",
+   "grupo": "Proteínas"
+  },
+  {
+   "id": "relacao-a-g",
+   "nome": "Relação A/G",
+   "grupo": "Proteínas"
+  },
+  {
+   "id": "cloretos-soro",
+   "nome": "Cloretos (soro)",
+   "grupo": "Eletrólitos e minerais"
+  },
+  {
+   "id": "ferro-serico",
+   "nome": "Ferro sérico",
+   "grupo": "Ferro / anemia"
+  },
+  {
+   "id": "trab",
+   "nome": "TRAb (anticorpo antirreceptor de TSH)",
+   "grupo": "Tireoide"
+  },
+  {
+   "id": "androstenediona",
+   "nome": "Androstenediona",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "dhea-s",
+   "nome": "DHEA-S (sulfato de dehidroepiandrosterona)",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "di-hidrotestosterona-dht",
+   "nome": "Di-hidrotestosterona (DHT)",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "estradiol",
+   "nome": "Estradiol",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "estrona",
+   "nome": "Estrona",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "fsh",
+   "nome": "FSH (hormônio folículo-estimulante)",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "lh",
+   "nome": "LH (hormônio luteinizante)",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "progesterona",
+   "nome": "Progesterona",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "prolactina",
+   "nome": "Prolactina",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "shbg",
+   "nome": "SHBG",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "testosterona",
+   "nome": "Testosterona",
+   "grupo": "Hormônios"
+  },
+  {
+   "id": "anticorpos-iga-anti-helicobacter-pylori",
+   "nome": "Anticorpos IgA anti-Helicobacter pylori",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "anticorpos-igm-anti-candida-albicans",
+   "nome": "Anticorpos IgM anti-Candida albicans",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "calprotectina-fecal",
+   "nome": "Calprotectina fecal",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "candida-albicans-iga-anticorpos-anti",
+   "nome": "Candida albicans IgA, anticorpos anti",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "candida-albicans-igg-anticorpos-anti",
+   "nome": "Candida albicans IgG, anticorpos anti",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "enolase-neuronal-especifica",
+   "nome": "Enolase neuronal específica",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "fator-de-necrose-tumoral-tnf",
+   "nome": "Fator de necrose tumoral (TNF)",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "helicobacter-pylori-igg",
+   "nome": "Helicobacter pylori IgG",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "ige-total",
+   "nome": "IgE total",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "indican-pesquisa",
+   "nome": "Indican, pesquisa",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "pesquisa-de-fungos",
+   "nome": "Pesquisa de fungos",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "sangue-oculto-pesquisa",
+   "nome": "Sangue oculto, pesquisa",
+   "grupo": "Intestino / fungos / imunidade"
+  },
+  {
+   "id": "titulo-igm-anti-candida-albicans",
+   "nome": "Título IgM anti-Candida albicans",
+   "grupo": "Intestino / fungos / imunidade"
+  }
+ ],
+ "comparacao_hemograma_livro_x_tabela": [
+  {
+   "marcador": "Eritrócitos",
+   "livro": "H 4,5–5,9; M 4,0–5,0",
+   "tabela": "H 4,5–6,0; M 4,0–5,5",
+   "relacao": "diverge: tabela mais larga, igual à referência"
+  },
+  {
+   "marcador": "Hemoglobina",
+   "livro": "H 14–16; M 12,5–15,5",
+   "tabela": "H 14–16; M 13,5–15,5",
+   "relacao": "confirma homens; diverge piso das mulheres"
+  },
+  {
+   "marcador": "Hematócrito",
+   "livro": "H 42–48; M 38,5–46",
+   "tabela": "H 42–48; M 39–47",
+   "relacao": "confirma homens; leve divergência mulheres"
+  },
+  {
+   "marcador": "VCM",
+   "livro": "85–95 fL",
+   "tabela": "88–92 fL",
+   "relacao": "complementa: tabela mais estreita"
+  },
+  {
+   "marcador": "HCM",
+   "livro": "27–33 pg",
+   "tabela": "27–33 pg",
+   "relacao": "confirma exato"
+  },
+  {
+   "marcador": "RDW",
+   "livro": "<13%",
+   "tabela": "11,5–13%",
+   "relacao": "confirma teto, acrescenta piso"
+  },
+  {
+   "marcador": "Leucócitos",
+   "livro": "3.600–6.000",
+   "tabela": "4.000–6.500",
+   "relacao": "diverge: faixa deslocada para cima"
+  },
+  {
+   "marcador": "Linfócitos",
+   "livro": "25–35%",
+   "tabela": "25–35%",
+   "relacao": "confirma exato"
+  },
+  {
+   "marcador": "Eosinófilos",
+   "livro": "1–2%",
+   "tabela": "<1%",
+   "relacao": "diverge"
+  },
+  {
+   "marcador": "Plaquetas",
+   "livro": "150.000–250.000",
+   "tabela": "250.000–300.000",
+   "relacao": "diverge forte: tabela começa no teto do livro"
+  },
+  {
+   "marcador": "CHCM, neutrófilos, monócitos, basófilos",
+   "livro": "sem faixa numérica",
+   "tabela": "CHCM 31–35; neutrófilos 45–55%; monócitos 3–8%; basófilos <0,5%",
+   "relacao": "complementa lacunas do livro"
+  }
+ ],
+ "alertas_qualidade": [
+  "Vitamina D adulta da tabela 40–60 diverge da faixa já definida no NutriExpert 50–70 e do ideal 60–80 do relatório anterior: decisão dela.",
+  "Unidades a conferir no original antes de registrar: B12, homocisteína, CHCM, T3 total, cortisol, zinco por espécime, cobre e metais (não estão nos 92).",
+  "Albumina ideal é valor-ponto (4), insulina <6/máximo 11 é ambíguo, potássio/sódio só ponto médio, anticorpos tireoidianos só negativo.",
+  "Pediátrico tem divergências internas: vitamina D 40–60 × metas 50–60 × adolescente 40–70; ferritina por idade × >50 base × >60 atenção; TSH lactente 1–3 × base 1–2,5.",
+  "Pediátrico mistura valores com checklist e protocolos com doses por peso: doses não entram no banco de marcadores."
+ ]
+}

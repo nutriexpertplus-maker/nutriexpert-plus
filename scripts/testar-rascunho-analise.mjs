@@ -8,7 +8,7 @@ const raiz = new URL("..", import.meta.url).pathname;
 const destino = "/tmp/nutriexpert-teste-rascunho";
 mkdirSync(`${destino}/lib`, { recursive: true });
 mkdirSync(`${destino}/data`, { recursive: true });
-cpSync(`${raiz}data/marcadores.json`, `${destino}/data/marcadores.json`);
+cpSync(`${raiz}data/banco-marcadores-camadas.json`, `${destino}/data/banco-marcadores-camadas.json`);
 
 const ts = createRequire(import.meta.url)("typescript");
 for (const nome of [

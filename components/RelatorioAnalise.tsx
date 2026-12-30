@@ -103,7 +103,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         .map((resultado) => {
           const marcador = buscarMarcador(resultado.marcador_id);
           return marcador
-            ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo) }
+            ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo, paciente?.sexo) }
             : null;
         })
         .filter((item) => item !== null)
@@ -112,7 +112,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
             ? a.marcador.nome.localeCompare(b.marcador.nome, "pt-BR")
             : a.marcador.grupo.localeCompare(b.marcador.grupo, "pt-BR"),
         ),
-    [resultados, contextoCiclo],
+    [resultados, contextoCiclo, paciente?.sexo],
   );
 
   const grupos = useMemo(() => {
@@ -308,10 +308,11 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
                     </strong>
                     <p className="card-texto">{leitura.titulo}</p>
                   </div>
-                  {marcador.faixa_funcional ? (
+                  {marcador.faixa_governante ? (
                     <span className="selo">
-                      Funcional {marcador.faixa_funcional.min}–{marcador.faixa_funcional.max}{" "}
-                      {marcador.faixa_funcional.unidade}
+                      {marcador.faixa_governante.estado === "decidida"
+                        ? `Funcional definida por você ${marcador.faixa_governante.texto_original}`
+                        : `Integrativa provisória ${marcador.faixa_governante.texto_original}`}
                     </span>
                   ) : (
                     <span className="selo selo-incompleta">Faixa funcional pendente</span>

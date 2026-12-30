@@ -9,7 +9,7 @@ const raiz = new URL("..", import.meta.url).pathname;
 const destino = "/tmp/nutriexpert-teste-laudo";
 mkdirSync(`${destino}/lib`, { recursive: true });
 mkdirSync(`${destino}/data`, { recursive: true });
-cpSync(`${raiz}data/marcadores.json`, `${destino}/data/marcadores.json`);
+cpSync(`${raiz}data/banco-marcadores-camadas.json`, `${destino}/data/banco-marcadores-camadas.json`);
 
 const ts = createRequire(import.meta.url)("typescript");
 for (const nome of ["texto", "quartis", "marcadores", "anamnese", "paciente-area", "ciclo", "fase-b", "laudo-ocr", "laudo-pdf", "laudo-lote"]) {
@@ -499,6 +499,19 @@ conferir("tela: confirmação de exclusão na própria tela, em dois toques",
 conferir("tela: retorno visual imediato e rascunho gravado na hora ao excluir",
   fonteFluxo.includes("avisoExclusaoColeta") &&
     fonteFluxo.includes("persistirRascunhoAgora(restantes, coletaAtivaNova)"));
+
+// Banco expandido em lote conferido: catálogo presente nos livros
+// reconhece com unidade do laudo preservada; nota não vira item.
+const expandido = analisarTextoLaudo(
+  "ACTH 32 pg/mL 10 - 60\nNota: o ACTH pode subir com estresse, valores acima de 100 pg/mL merecem atenção",
+);
+conferir("catálogo expandido reconhecido (ACTH) com unidade do laudo",
+  expandido.itens.some((i) => i.nome_extraido === "ACTH" && i.valor === 32 && i.unidade === "pg/mL"),
+  JSON.stringify(expandido.itens));
+conferir("catálogo expandido: aviso de unidade a conferir na conferência",
+  expandido.itens[0]?.observacoes?.some((o) => o.includes("catálogo expandido")));
+conferir("catálogo expandido: nota não vira segundo item",
+  expandido.itens.filter((i) => i.nome_extraido === "ACTH").length === 1);
 
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do parser do laudo e do OCR local passaram.");

@@ -39,6 +39,10 @@ export type MarcadorDirecao = {
   nome: string;
   direcao_quartil?: DirecaoQuartil;
   faixa_funcional?: { min: number; max: number; unidade: string } | null;
+  faixa_governante?: {
+    min: number | null; max: number | null; unidade: string;
+    estado: "decidida" | "provisoria"; rotulo: string; texto_original: string;
+  } | null;
 };
 
 /** Contexto mínimo do ciclo para a leitura direcional (ver lib/ciclo). */
@@ -100,8 +104,10 @@ export function leituraDirecional(
       : direcao === "inferior"
         ? "para este marcador você olha o quartil inferior"
         : "para este marcador você olha o meio da faixa";
-  const faixaManda = marcador.faixa_funcional
-    ? ` A faixa funcional que você definiu (${marcador.faixa_funcional.min}–${marcador.faixa_funcional.max} ${marcador.faixa_funcional.unidade}) continua mandando; o quartil é só leitura de posição.`
+  const faixaManda = marcador.faixa_governante
+    ? marcador.faixa_governante.estado === "decidida"
+      ? ` A faixa funcional que você definiu (${marcador.faixa_governante.texto_original}) continua mandando; o quartil é só leitura de posição.`
+      : ` A faixa ${marcador.faixa_governante.texto_original} governa como ${marcador.faixa_governante.rotulo}; o quartil é só leitura de posição.`
     : " É leitura de posição, não faixa funcional.";
   return `${base}; ${olhar} (${sugestao}).${faixaManda}`;
 }

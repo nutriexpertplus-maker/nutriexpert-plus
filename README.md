@@ -93,6 +93,19 @@ Tudo nas contas da proprietária do sistema.
   de análise ligados ao catálogo. Alternância Análise × Catálogo
   completo na mesma biblioteca, com busca, filtros e "carregar mais".
   Registro em `docs/fase-a2-catalogo-marcadores.md`.
+  **Banco em camadas (30/12/2026, local, aguardando aprovação para
+  publicar):** fusão sem duplicar em
+  `data/banco-marcadores-camadas.json` (900 identidades = 92 +
+  774 catálogo expandido + 7 painéis + 27 novos aguardando
+  decisão; 406 presentes nos livros dela), ficha em camadas
+  (identidade, referência normal dos livros candidata, integrativa,
+  decisão dela), 37 faixas integrativas provisórias governando com
+  o rótulo "integrativa provisória, aguardando sua revisão" e
+  Vitamina D 50–70 decidida mandando acima; busca única, Nova
+  Análise e leitor de laudos no banco expandido em lote conferido;
+  importador de fonte futura versionado sem apagar histórico.
+  Registro em `docs/banco-marcadores-camadas.md`; testes em
+  `scripts/testar-banco-marcadores.mjs`.
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada

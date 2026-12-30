@@ -16,7 +16,7 @@ import {
   type Paciente,
   type ResultadoAnalise,
 } from "@/lib/fase-b";
-import { buscarMarcador } from "@/lib/marcadores";
+import { buscarMarcador, textoFaixaGovernante } from "@/lib/marcadores";
 import { contextoCicloDaAnalise, saudeMulherAnamnese } from "@/lib/ciclo";
 import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
 
@@ -174,7 +174,7 @@ export function gerarRelatorioModelo(params: {
     .map((resultado) => {
       const marcador = buscarMarcador(resultado.marcador_id);
       return marcador
-        ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo) }
+        ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo, paciente.sexo) }
         : null;
     })
     .filter((item) => item !== null);
@@ -203,7 +203,7 @@ export function gerarRelatorioModelo(params: {
         paciente.anamnese?.ciclos_analises,
         resultado.analise_id,
       );
-      const leitura = lerResultado(marcador, resultado, ciclo);
+      const leitura = lerResultado(marcador, resultado, ciclo, paciente.sexo);
       valores[resultado.analise_id] = {
         texto:
           resultado.valor !== null
@@ -216,8 +216,8 @@ export function gerarRelatorioModelo(params: {
       marcadorId,
       nome: marcador.nome,
       unidade: marcador.unidade_padrao,
-      referenciaTexto: marcador.faixa_funcional
-        ? `Faixa funcional ${formatarNumero(marcador.faixa_funcional.min)}–${formatarNumero(marcador.faixa_funcional.max)} ${marcador.faixa_funcional.unidade} (definida por você; fonte: ${marcador.faixa_funcional.fonte})`
+      referenciaTexto: marcador.faixa_governante
+        ? `Faixa governando: ${textoFaixaGovernante(marcador, paciente.sexo)}`
         : `Referência impressa: ${marcador.referencia_relatorio.texto} (a confirmar)`,
       valores,
       tendencia:

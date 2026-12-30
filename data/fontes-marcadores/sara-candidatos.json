@@ -1,0 +1,57 @@
+{
+ "fonte": "SARA Health, edição dezembro/2026 (material de plataforma, sem referência por marcador)",
+ "aviso": "Candidatos integrativos; conferir unidade, espécime e plausibilidade marcador a marcador. Provisório governando com rótulo apenas onde a escolha provisória estiver declarada.",
+ "cobertura_92": {
+  "direta_ou_equivalente": 61,
+  "ambigua_DHEA_vs_DHEA_S": 1,
+  "sem_cobertura": 30,
+  "por_grupo": {
+   "serie_vermelha": "7/7",
+   "serie_branca": "7/10",
+   "plaquetas_coagulacao": "2/6",
+   "cardiovascular": "6/7",
+   "metabolico": "5/6",
+   "hepatico": "7/7",
+   "proteinas": "1/4",
+   "renal": "2/2",
+   "eletrolitos_minerais": "5/6",
+   "ferro": "2/2",
+   "vitaminas": "4/4",
+   "tireoide": "3/6",
+   "hormonios": "9/12 (+DHEA ambíguo)",
+   "intestino": "1/13"
+  }
+ },
+ "hemograma_sara_para_conferencia": {
+  "eritrocitos": "valor-ponto 5,5 (sem sexo) — não usar como faixa",
+  "hemoglobina": "M 13,5–15,5; H 14–16 g/dL",
+  "hematocrito": "M 39–46; H 42–48%",
+  "vcm": "88–92 fL",
+  "hcm": "M 28–32; H 27–33 pg",
+  "chcm": "M 32–35; H 31–35%",
+  "rdw": "M <11% (abaixo do piso da referência 11,5 — conferir); H 11,5–13%",
+  "plaquetas": "M 180–300 mil; H 250–300 mil",
+  "leucocitos": "4.000–6.500/mm3 (erro tipográfico 6.5000 em M/criança)",
+  "neutrofilos_segmentados": "4.000–6.500/mm3 absolutos (não %; conferir)",
+  "bastonetes": "0",
+  "linfocitos": "ponto 2.500 M / 2.800 H absolutos",
+  "eosinofilos": "<1 (unidade ausente; absoluto × % ambíguo)",
+  "monocitos": "3–8%",
+  "basofilos": "<0,5%",
+  "razao_neutrofilo_linfocito": "1–1,5"
+ },
+ "razoes_candidatas": {
+  "TG_HDL": "<1,8 (SARA); texto cita <2,0–2,5",
+  "LDL_HDL": "<2,3",
+  "CT_HDL": "<3,3",
+  "ApoB_ApoA1": "M <0,59; H <0,48",
+  "TGO_TGP": "1–1,3",
+  "neutrofilo_linfocito": "1–1,5 (SARA) × livro mediana 1,84/limiar 2,5"
+ },
+ "vitamina_d": "SARA >50 ng/mL sem teto; compatível com o piso da faixa dela 50–70, não substitui o teto",
+ "medicamentos_nutrientes": {
+  "medicamentos": 81,
+  "nutrientes": 18,
+  "uso": "alerta de vigilância na anamnese/relatório, nunca diagnóstico de carência nem conduta automática; conferir interações relevantes em fonte farmacológica antes de registrar"
+ }
+}

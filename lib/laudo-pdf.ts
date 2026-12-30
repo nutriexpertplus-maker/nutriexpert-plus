@@ -1,5 +1,5 @@
 import { analisarNumero, avisoValorAbsurdo } from "@/lib/fase-b";
-import { MARCADORES, buscarMarcador, type Marcador } from "@/lib/marcadores";
+import { MARCADORES_RECONHECIVEIS_LAUDO, buscarMarcador, type Marcador } from "@/lib/marcadores";
 import { normalizar } from "@/lib/texto";
 import { LIMITE_CONFIANCA_BAIXA, type OrigemLaudo } from "@/lib/laudo-ocr";
 
@@ -52,7 +52,7 @@ export type LaudoExtraido = {
   data_coleta: string | null;
   laboratorio: string | null;
   itens: ItemExtraidoLaudo[];
-  /** Linhas com cara de resultado que não casaram com os 92. */
+  /** Linhas com cara de resultado que não casaram com o banco. */
   nao_reconhecidos: string[];
   /** Notas, referências, duplicidades e menções sem estrutura de resultado. */
   descartados: MencaoDescartadaLaudo[];
@@ -244,7 +244,14 @@ function aliasesDoMarcador(marcador: Marcador): string[] {
 
 type AliasIndexado = { marcador: Marcador; alias: string; aliasNorm: string };
 
-const INDICE_ALIASES: AliasIndexado[] = MARCADORES.flatMap((marcador) =>
+const INDICE_ALIASES: AliasIndexado[] = MARCADORES_RECONHECIVEIS_LAUDO.flatMap((marcador) =>
+  // Lote conferido do catálogo expandido: só nome/sinônimo longo e
+  // específico entra no reconhecimento automático; nome curto ou
+  // genérico continua manual, para não voltar falso positivo.
+  marcador.situacao === "catalogo_expandido" &&
+  [marcador.nome, ...marcador.sinonimos].every((nome) => normalizar(nome).length < 8)
+    ? []
+    :
   aliasesDoMarcador(marcador).map((alias) => ({
     marcador,
     alias,
@@ -295,6 +302,10 @@ function fatorConversao(marcador: Marcador, unidadeOrigem: string): number | nul
   const origem = chaveUnidade(unidadeOrigem);
   const destino = chaveUnidade(marcador.unidade_padrao);
   if (origem === destino) return 1;
+  // Catálogo expandido ainda sem unidade padrão conferida: mantém
+  // valor e unidade exatamente como impressos no laudo, sem
+  // conversão inventada; a conferência item a item decide.
+  if (marcador.unidade_padrao.startsWith("a confirmar")) return 1;
 
   // Conversões específicas por marcador (fatores consagrados).
   const especificas: Record<string, number> = {
@@ -854,7 +865,11 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
           `Resultado impresso com sinal "${sinal}" no laudo: confira o limite antes de aceitar.`,
         );
       }
-      if (fator !== 1 || !unidadeEquivalente(unidadeOrigem, marcador.unidade_padrao)) {
+      if (marcador.unidade_padrao.startsWith("a confirmar")) {
+        observacoes.push(
+          `Marcador do catálogo expandido, ainda sem unidade padrão conferida: valor e unidade mantidos como impressos no laudo (${unidadeOrigem}) — confira antes de aceitar.`,
+        );
+      } else if (fator !== 1 || !unidadeEquivalente(unidadeOrigem, marcador.unidade_padrao)) {
         observacoes.push(
           `Unidade convertida de ${unidadeOrigem} para ${marcador.unidade_padrao}: ${formatarConvertido(valorBruto)} ${unidadeOrigem} = ${formatarConvertido(valor)} ${marcador.unidade_padrao}. Confira a conversão na conferência.`,
         );
@@ -891,7 +906,7 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
           trecho: linha,
           valor,
           valor_texto: null,
-          unidade: marcador.unidade_padrao,
+          unidade: marcador.unidade_padrao.startsWith("a confirmar") ? unidadeOrigem : marcador.unidade_padrao,
           referencia_laudo: referencia,
           observacoes: observacoes.length ? observacoes : undefined,
         },
@@ -902,8 +917,7 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
   // Bloco de exame, padrão comum nos laudos dela: título do exame
   // numa linha, Material/Método no meio e "Resultado: valor unidade"
   // algumas linhas depois (ou "Resultado...... valor" pontilhado,
-  // que o OCR lê com letras soltas). Só entra se o título for um dos
-  // 92, as linhas do meio forem de material/método/coleta e o
+  // que o OCR lê com letras soltas). Só entra se o título for do lote reconhecível, as linhas do meio forem de material/método/coleta e o
   // resultado trouxer valor com unidade compatível (ou inferida e
   // declarada, como no hemograma). Nota/referência não vira bloco.
   const RE_ROTULO_RESULTADO =
@@ -1042,7 +1056,11 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
           `Resultado impresso com sinal "${sinal}" no laudo: confira o limite antes de aceitar.`,
         );
       }
-      if (fator !== 1 || !unidadeEquivalente(unidadeOrigem, marcador.unidade_padrao)) {
+      if (marcador.unidade_padrao.startsWith("a confirmar")) {
+        observacoes.push(
+          `Marcador do catálogo expandido, ainda sem unidade padrão conferida: valor e unidade mantidos como impressos no laudo (${unidadeOrigem}) — confira antes de aceitar.`,
+        );
+      } else if (fator !== 1 || !unidadeEquivalente(unidadeOrigem, marcador.unidade_padrao)) {
         observacoes.push(
           `Unidade convertida de ${unidadeOrigem} para ${marcador.unidade_padrao}: ${formatarConvertido(valorBruto)} ${unidadeOrigem} = ${formatarConvertido(valor)} ${marcador.unidade_padrao}. Confira a conversão na conferência.`,
         );
@@ -1064,7 +1082,7 @@ export function analisarTextoLaudo(texto: string): LaudoExtraido {
           trecho,
           valor,
           valor_texto: null,
-          unidade: marcador.unidade_padrao,
+          unidade: marcador.unidade_padrao.startsWith("a confirmar") ? unidadeOrigem : marcador.unidade_padrao,
           referencia_laudo: referenciaAposResultado(restoAposUnidade, fator),
           observacoes: observacoes.length ? observacoes : undefined,
         },

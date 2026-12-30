@@ -1,4 +1,4 @@
-import { buscarMarcador, lerValor, type Marcador } from "@/lib/marcadores";
+import { buscarMarcador, faixaGovernantePara, lerValor, textoFaixaGovernante, type Marcador } from "@/lib/marcadores";
 import { calcularRazoes } from "@/lib/quartis";
 import { normalizar } from "@/lib/texto";
 import { progressoAnamnese, type AnamneseCompletaDados } from "@/lib/anamnese";
@@ -19,9 +19,10 @@ import {
  * resumida, lançamento manual e leitura do relatório.
  *
  * Regras de honestidade:
- * - faixa funcional só existe onde a proprietária definiu com fonte
- *   (hoje, Vitamina D); nos demais marcadores a leitura diz
- *   "faixa funcional pendente" e nunca inventa um ideal;
+ * - faixa decidida pela proprietária (Vitamina D 50–70) manda acima
+ *   de tudo; integrativa conhecida governa como provisória rotulada
+ *   ("integrativa provisória, aguardando sua revisão"); sem nenhuma
+ *   das duas, a leitura diz "faixa funcional pendente";
  * - quartil é leitura posicional dentro da faixa-base, rotulada
  *   como tal — não substitui a faixa funcional;
  * - ativos/protocolos relacionados são sugestão para avaliação
@@ -305,11 +306,12 @@ export function avisoValorAbsurdo(marcador: Marcador, valor: number): string | n
   const ref = marcador.referencia_relatorio;
   const teto =
     marcador.faixa_laboratorial?.max ??
+    marcador.faixa_governante?.max ??
     marcador.faixa_funcional?.max ??
     ref.max ??
     ref.valor;
   const piso =
-    marcador.faixa_laboratorial?.min ?? marcador.faixa_funcional?.min ?? ref.min;
+    marcador.faixa_laboratorial?.min ?? marcador.faixa_governante?.min ?? marcador.faixa_funcional?.min ?? ref.min;
   if (teto !== undefined && teto > 0 && valor > teto * 20) {
     return `Valor muito acima do esperado para ${marcador.nome} em ${marcador.unidade_padrao}: confira a unidade do laudo e a digitação.`;
   }
@@ -347,6 +349,7 @@ export function lerResultado(
   marcador: Marcador,
   resultado: { valor: number | null; valor_texto: string | null; unidade: string | null },
   contextoCiclo?: ContextoCicloAnalise | null,
+  sexo?: string | null,
 ): LeituraResultado {
   if (marcador.tipo_resultado !== "quantitativo" || resultado.valor === null) {
     const esperado =
@@ -366,9 +369,23 @@ export function lerResultado(
 
   const valor = resultado.valor;
   const unidade = resultado.unidade || marcador.unidade_padrao;
-  const leitura = lerValor(marcador, valor, contextoCiclo ?? null);
+  const leitura = lerValor(marcador, valor, contextoCiclo ?? null, sexo);
   const funcional = marcador.faixa_funcional;
   const laboratorial = marcador.faixa_laboratorial;
+  const governante = faixaGovernantePara(marcador, sexo);
+
+  if (governante && governante.estado === "provisoria") {
+    const dentro =
+      (governante.min === null || valor >= governante.min) &&
+      (governante.max === null || valor <= governante.max);
+    return {
+      situacao: dentro ? "dentro_funcional" : "fora_funcional",
+      titulo: leitura?.titulo ?? (dentro ? "Dentro da integrativa provisória" : "Fora da integrativa provisória"),
+      texto: `${formatarNumero(valor)} ${unidade}. Faixa governando a leitura: ${textoFaixaGovernante(marcador, sexo)}. Referência impressa no relatório: ${marcador.referencia_relatorio.texto} (a confirmar contra o laudo).`,
+      quartil: leitura?.quartil ?? null,
+      rotuloQuartil: leitura?.textoDirecional ?? null,
+    };
+  }
 
   if (funcional && laboratorial) {
     const dentroFuncional = valor >= funcional.min && valor <= funcional.max;
@@ -389,7 +406,7 @@ export function lerResultado(
   return {
     situacao: "faixa_pendente",
     titulo: "Faixa funcional pendente",
-    texto: `${formatarNumero(valor)} ${unidade}. Referência impressa no relatório: ${marcador.referencia_relatorio.texto} (a confirmar contra o laudo). Faixa funcional pendente: aguarda definição clínica com fonte — nenhuma leitura de ideal é inventada.`,
+    texto: `${formatarNumero(valor)} ${unidade}. Referência impressa no relatório: ${marcador.referencia_relatorio.texto} (a confirmar contra o laudo). ${marcador.faixa_governante ? `Há faixa integrativa provisória por sexo (${marcador.faixa_governante.texto_original}; ${marcador.faixa_governante.rotulo}), mas sem o sexo conhecido ela não governa esta leitura.` : "Faixa funcional pendente: aguarda definição clínica com fonte — nenhuma leitura de ideal é inventada."}`,
     quartil: leitura?.quartil ?? null,
     rotuloQuartil: leitura?.textoDirecional ?? null,
   };

@@ -1,5 +1,5 @@
 import type { Analise, Paciente, ResultadoAnalise } from "@/lib/fase-b";
-import { buscarMarcador, lerValor, type Marcador } from "@/lib/marcadores";
+import { buscarMarcador, faixaGovernantePara, lerValor, textoFaixaGovernante, type Marcador } from "@/lib/marcadores";
 import { calcularRazoes, ROTULO_DIRECAO, type DirecaoQuartil } from "@/lib/quartis";
 import {
   contextoCicloDaAnalise,
@@ -153,18 +153,25 @@ function rotuloCicloColeta(ciclo: ContextoCicloAnalise | null): string | null {
  * inferior: 1º, meio: 2º–3º) ou o lado certo de um limite impresso.
  * Null quando não há zona definível sem inventar.
  */
-function distanciaZona(marcador: Marcador, valor: number): number | null {
+function distanciaZona(marcador: Marcador, valor: number, sexo?: string | null): number | null {
   const direcao = marcador.direcao_quartil;
   if (!direcao || direcao === "nao_usar" || direcao === "depende_contexto") return null;
 
-  const funcional = marcador.faixa_funcional;
-  if (funcional) {
+  const funcional = faixaGovernantePara(marcador, sexo);
+  if (funcional && funcional.min !== null && funcional.max !== null) {
     const amplitude = funcional.max - funcional.min;
     if (amplitude <= 0) return null;
     if (valor < funcional.min) return (funcional.min - valor) / amplitude;
     if (valor > funcional.max) return (valor - funcional.max) / amplitude;
     return 0;
   }
+  if (funcional && funcional.max !== null && valor > funcional.max) {
+    return (valor - funcional.max) / Math.abs(funcional.max || 1);
+  }
+  if (funcional && funcional.min !== null && valor < funcional.min) {
+    return (funcional.min - valor) / Math.abs(funcional.min || 1);
+  }
+  if (funcional) return 0;
 
   const lab = marcador.faixa_laboratorial;
   const ref = marcador.referencia_relatorio;
@@ -203,20 +210,28 @@ function posicaoPonto(
   marcador: Marcador,
   valor: number,
   ciclo: ContextoCicloAnalise | null,
+  sexo?: string | null,
 ): { quartil: number | null; posicao: string | null; foraDaFaixa: boolean; quartilIndesejado: boolean } {
-  const leitura = lerValor(marcador, valor, ciclo);
+  const leitura = lerValor(marcador, valor, ciclo, sexo);
   const quartil = leitura?.quartil ?? null;
-  const funcional = marcador.faixa_funcional;
+  const funcional = faixaGovernantePara(marcador, sexo);
   const lab = marcador.faixa_laboratorial;
   let posicao: string | null = quartil ? `${quartil}º quartil` : null;
   let foraDaFaixa = false;
-  if (funcional && (valor < funcional.min || valor > funcional.max)) {
+  const foraGovernante =
+    funcional &&
+    ((funcional.min !== null && valor < funcional.min) ||
+      (funcional.max !== null && valor > funcional.max));
+  if (funcional && foraGovernante) {
     foraDaFaixa = true;
     posicao = lab && (valor < lab.min || valor > lab.max)
       ? "fora da faixa laboratorial"
-      : "fora da faixa funcional";
+      : funcional.estado === "provisoria"
+        ? "fora da integrativa provisória"
+        : "fora da faixa funcional";
   } else if (funcional) {
-    posicao = quartil ? `na faixa funcional · ${quartil}º quartil` : "na faixa funcional";
+    const rotuloDentro = funcional.estado === "provisoria" ? "na integrativa provisória" : "na faixa funcional";
+    posicao = quartil ? `${rotuloDentro} · ${quartil}º quartil` : rotuloDentro;
   } else if (!quartil && leitura) {
     posicao = leitura.titulo.toLowerCase();
   }
@@ -237,6 +252,7 @@ export function lerVariacao(
   marcador: Marcador,
   de: number,
   para: number,
+  sexo?: string | null,
 ): { absoluta: number; percentual: number | null; leitura: LeituraVariacao } {
   const absoluta = para - de;
   const percentual = de !== 0 ? (absoluta / Math.abs(de)) * 100 : null;
@@ -252,8 +268,8 @@ export function lerVariacao(
   if (absoluta === 0 || (percentual !== null && Math.abs(percentual) <= TOLERANCIA_ESTAVEL_PCT)) {
     return { absoluta, percentual, leitura: "estavel" };
   }
-  const distanciaDe = distanciaZona(marcador, de);
-  const distanciaPara = distanciaZona(marcador, para);
+  const distanciaDe = distanciaZona(marcador, de, sexo);
+  const distanciaPara = distanciaZona(marcador, para, sexo);
   if (distanciaDe !== null && distanciaPara !== null) {
     if (distanciaPara < distanciaDe) return { absoluta, percentual, leitura: "melhorou" };
     if (distanciaPara > distanciaDe) return { absoluta, percentual, leitura: "piorou" };
@@ -299,8 +315,9 @@ function montarVariacao(
   marcador: Marcador,
   de: PontoComparativo,
   para: PontoComparativo,
+  sexo?: string | null,
 ): VariacaoComparativo {
-  const variacao = lerVariacao(marcador, de.valor as number, para.valor as number);
+  const variacao = lerVariacao(marcador, de.valor as number, para.valor as number, sexo);
   return {
     deAnaliseId: de.analiseId,
     paraAnaliseId: para.analiseId,
@@ -363,7 +380,7 @@ export function montarComparativoCompleto(params: {
         const coleta = coletaPorId.get(resultado.analise_id) as ColetaComparativo;
         const posicao =
           marcador && resultado.valor !== null
-            ? posicaoPonto(marcador, resultado.valor, coleta.ciclo)
+            ? posicaoPonto(marcador, resultado.valor, coleta.ciclo, paciente.sexo)
             : { quartil: null, posicao: null, foraDaFaixa: false, quartilIndesejado: false };
         return {
           analiseId: resultado.analise_id,
@@ -380,12 +397,12 @@ export function montarComparativoCompleto(params: {
     const variacoes: VariacaoComparativo[] = [];
     if (marcador) {
       for (let i = 1; i < numericos.length; i++) {
-        variacoes.push(montarVariacao(marcador, numericos[i - 1], numericos[i]));
+        variacoes.push(montarVariacao(marcador, numericos[i - 1], numericos[i], paciente.sexo));
       }
     }
     const variacaoTotal =
       marcador && numericos.length >= 2
-        ? montarVariacao(marcador, numericos[0], numericos[numericos.length - 1])
+        ? montarVariacao(marcador, numericos[0], numericos[numericos.length - 1], paciente.sexo)
         : null;
 
     const alertas: string[] = [];
@@ -454,8 +471,8 @@ export function montarComparativoCompleto(params: {
       grupo,
       unidade: unidadePadrao,
       direcao: marcador?.direcao_quartil,
-      referenciaTexto: marcador?.faixa_funcional
-        ? `Faixa funcional ${formatar(marcador.faixa_funcional.min)}–${formatar(marcador.faixa_funcional.max)} ${marcador.faixa_funcional.unidade} (definida por você)`
+      referenciaTexto: marcador?.faixa_governante
+        ? `Faixa governando: ${textoFaixaGovernante(marcador, paciente.sexo)}`
         : marcador
           ? `Referência impressa: ${marcador.referencia_relatorio.texto} (a confirmar)`
           : "Sem referência cadastrada",

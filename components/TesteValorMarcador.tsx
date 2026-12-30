@@ -38,9 +38,11 @@ export default function TesteValorMarcador({ marcador }: { marcador: Marcador })
     <section className="ficha-secao" aria-labelledby="teste-valor-titulo">
       <h3 id="teste-valor-titulo">Testar um valor</h3>
       <p className="dose-legenda">
-        {marcador.faixa_funcional
+        {marcador.faixa_governante?.estado === "decidida"
           ? "Barrinha laboratorial × funcional, igual à demonstração da Vitamina D. É só um teste de leitura: nada é salvo e não é diagnóstico."
-          : "A faixa funcional ainda não foi definida para este marcador, então a barrinha usa só a referência impressa no relatório, a confirmar. É só um teste de leitura: nada é salvo e não é diagnóstico."}
+          : marcador.faixa_governante
+            ? "A barrinha usa a integrativa provisória governando com rótulo, aguardando sua revisão. É só um teste de leitura: nada é salvo e não é diagnóstico."
+            : "A faixa funcional ainda não foi definida para este marcador, então a barrinha usa só a referência impressa no relatório, a confirmar. É só um teste de leitura: nada é salvo e não é diagnóstico."}
       </p>
       <label className="filtro teste-valor-campo">
         <span>Valor em {marcador.unidade_padrao}</span>
