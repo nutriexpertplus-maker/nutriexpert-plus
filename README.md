@@ -239,6 +239,14 @@ Tudo nas contas da proprietária do sistema.
   técnicos em segundo plano. Registro em
   `docs/relatorio-simples-facil.md`; testes em
   `scripts/testar-relatorio-simples.mjs`.
+- **Relatório limpo e PDF sem poluição** (30/12/2026): desenho
+  refeito no padrão do relatório de exemplo dela, em verde —
+  cabeçalho discreto, caixa de alertas, tabela única marcador ×
+  datas × faixa × tendência com cor discreta, seções numeradas.
+  No PDF não saem fontes, provisória, pendente, conferência nem
+  avisos de sistema; fontes ficam só na aba Detalhes técnicos.
+  Relatório antigo não editado ganha o texto limpo sozinho.
+  Registro em `docs/relatorio-limpo-pdf.md`.
 - **Plano alimentar a partir dos usuais** (aprovado em 23/12/2026):
   anamnese alimentar (refeições usuais, alimentos frequentes, gostos,
   aversões, alergias/intolerâncias, orçamento, quem cozinha, onde

@@ -389,6 +389,22 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         )}
       </section>)}
 
+      {aba === "detalhes" && itens.length > 0 && (
+        <section className="ficha-secao nao-imprimir" aria-labelledby="fontes-relatorio-titulo">
+          <h3 id="fontes-relatorio-titulo">Fontes das faixas (só na tela, fora do PDF)</h3>
+          <ul className="ficha-lista">
+            {itens.map(({ marcador }) => (
+              <li key={marcador.id}>
+                <strong>{marcador.nome}:</strong>{" "}
+                {marcador.faixa_governante
+                  ? `${marcador.faixa_governante.texto_original} — ${marcador.faixa_governante.rotulo}; fonte: ${marcador.faixa_governante.fonte}.`
+                  : `sem faixa integrativa cadastrada; referência impressa ${marcador.referencia_relatorio.texto}, a confirmar contra o laudo.`}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {aba === "detalhes" && (contextoCiclo ||
         saudeMulher.length > 0 ||
         itens.some((item) => ehHormonioFeminino(item.marcador.id))) && (

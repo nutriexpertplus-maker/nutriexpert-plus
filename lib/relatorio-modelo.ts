@@ -16,7 +16,7 @@ import {
   type Paciente,
   type ResultadoAnalise,
 } from "@/lib/fase-b";
-import { buscarMarcador, textoFaixaGovernante } from "@/lib/marcadores";
+import { buscarMarcador, faixaGovernantePara, type Marcador } from "@/lib/marcadores";
 import { contextoCicloDaAnalise, saudeMulherAnamnese } from "@/lib/ciclo";
 import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
 
@@ -65,11 +65,11 @@ export function normalizarConfigDocumento(
 
 export const SECOES_RELATORIO_MODELO = [
   { id: "alertas", titulo: "Resumo clínico e principais alertas" },
-  { id: "analise_integrada", titulo: "Análise integrada: exames e anamnese" },
-  { id: "pontos_medica", titulo: "Pontos prioritários para conduta e encaminhamento" },
-  { id: "sugestoes_suplementacao", titulo: "Suplementação oral para sua avaliação" },
-  { id: "injetaveis", titulo: "Injetáveis para sua avaliação" },
-  { id: "peptideos", titulo: "Peptídeos para sua avaliação" },
+  { id: "analise_integrada", titulo: "Análise integrada" },
+  { id: "pontos_medica", titulo: "Pontos para conduta e encaminhamento" },
+  { id: "sugestoes_suplementacao", titulo: "Suplementação oral" },
+  { id: "injetaveis", titulo: "Injetáveis" },
+  { id: "peptideos", titulo: "Peptídeos" },
   { id: "plano_alimentar", titulo: "Plano alimentar" },
   { id: "reavaliacao", titulo: "Reavaliação" },
 ] as const;
@@ -95,15 +95,19 @@ export type RelatorioModeloSalvo = {
   emissoes?: EmissaoRelatorioModelo[];
 };
 
+export type ClasseValorRelatorio = "fora" | "limite" | "dentro" | "neutro";
+
 export type LinhaTabelaModelo = {
   marcadorId: string;
   nome: string;
   unidade: string;
-  referenciaTexto: string;
-  /** Valor formatado por analise_id; ausência vira "—" na tela. */
-  valores: Record<string, { texto: string; posicao: string | null }>;
-  tendencia: string;
-  alertas: string[];
+  /** Só os números da faixa, sem fonte nem rótulo técnico. */
+  faixaTexto: string;
+  /** Valor por analise_id; ausência vira "—" na tela. */
+  valores: Record<string, { texto: string; classe: ClasseValorRelatorio }>;
+  /** Leitura curta: tendência entre datas ou posição na faixa. */
+  leitura: string;
+  classeLeitura: ClasseValorRelatorio;
 };
 
 export type RelatorioModeloGerado = {
@@ -133,25 +137,140 @@ export function analisesAteAtual(analises: Analise[], atual: Analise): Analise[]
   return indice === -1 ? [atual] : ordenadas.slice(0, indice + 1);
 }
 
-function linhaDeComparativo(linha: LinhaComparativoCompleta): LinhaTabelaModelo {
+
+/** Limites numéricos da faixa que governa a leitura, sem fonte. */
+export function limitesFaixaLimpa(
+  marcador: Marcador,
+  sexo?: string | null,
+): { min: number | null; max: number | null; unidade: string } | null {
+  const governante = faixaGovernantePara(marcador, sexo);
+  if (governante) return { min: governante.min, max: governante.max, unidade: governante.unidade };
+  if (marcador.faixa_laboratorial) {
+    return { ...marcador.faixa_laboratorial };
+  }
+  const ref = marcador.referencia_relatorio;
+  if (ref.min !== undefined || ref.max !== undefined) {
+    return { min: ref.min ?? null, max: ref.max ?? null, unidade: marcador.unidade_padrao };
+  }
+  return null;
+}
+
+/** Faixa em números limpos para a tabela do relatório. */
+export function faixaLimpaTexto(marcador: Marcador, sexo?: string | null): string {
+  const limites = limitesFaixaLimpa(marcador, sexo);
+  if (limites) {
+    const unidade = limites.unidade ? ` ${limites.unidade}` : "";
+    if (limites.min !== null && limites.max !== null)
+      return `${formatarNumero(limites.min)}–${formatarNumero(limites.max)}${unidade}`;
+    if (limites.max !== null) return `< ${formatarNumero(limites.max)}${unidade}`;
+    if (limites.min !== null) return `> ${formatarNumero(limites.min)}${unidade}`;
+  }
+  if (marcador.faixa_governante?.texto_original) return marcador.faixa_governante.texto_original;
+  const texto = marcador.referencia_relatorio.texto?.trim() ?? "";
+  return texto && texto.length <= 40 ? texto : "—";
+}
+
+/** Posição curta do valor: abaixo, acima ou dentro da faixa. */
+export function posicaoLimpa(
+  marcador: Marcador,
+  valor: number,
+  sexo?: string | null,
+): { texto: string; classe: ClasseValorRelatorio } {
+  const limites = limitesFaixaLimpa(marcador, sexo);
+  if (!limites) return { texto: "—", classe: "neutro" };
+  if (limites.min !== null && valor < limites.min) return { texto: "Abaixo", classe: "fora" };
+  if (limites.max !== null && valor > limites.max) return { texto: "Acima", classe: "fora" };
+  return { texto: "Dentro", classe: "dentro" };
+}
+
+/**
+ * Termos técnicos que nunca saem no relatório baixado: fontes,
+ * conferência, provisória, pendência e afins ficam só na tela,
+ * na aba de detalhes. A proprietária pediu o PDF limpo.
+ */
+export const TERMOS_FORA_DO_PDF = [
+  "provisóri",
+  "pendente",
+  "pendência",
+  "candidata",
+  "conferência",
+  "a confirmar",
+  "aguardando sua revisão",
+  "aguardando a sua revisão",
+  "critério:",
+  "fonte:",
+  "sem fonte",
+  "referência impressa",
+  "faixa governando",
+  "integrativa provisória",
+  "ryuza",
+  "sara health",
+  "quartil",
+] as const;
+
+/** Remove linhas técnicas de um texto antes de imprimir/baixar. */
+export function limparTextoParaPdf(texto: string): string {
+  return texto
+    .split("\n")
+    .filter((linha) => {
+      const baixa = linha.toLowerCase();
+      return !TERMOS_FORA_DO_PDF.some((termo) => baixa.includes(termo));
+    })
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function nomeComUnidade(nome: string, unidade: string): string {
+  return unidade && !nome.toLowerCase().includes(unidade.toLowerCase())
+    ? `${nome} (${unidade})`
+    : nome;
+}
+
+function tendenciaCurta(linha: LinhaComparativoCompleta): { texto: string; classe: ClasseValorRelatorio } {
+  const variacao = linha.variacaoTotal;
+  if (!variacao) return { texto: "—", classe: "neutro" };
+  const pct =
+    variacao.percentual !== null
+      ? ` ${variacao.percentual > 0 ? "+" : ""}${formatarNumero(Math.round(variacao.percentual * 10) / 10)}%`
+      : "";
+  switch (variacao.leitura) {
+    case "melhorou":
+      return { texto: `Melhorou${pct}`, classe: "dentro" };
+    case "piorou":
+      return { texto: `Piorou${pct}`, classe: "fora" };
+    case "estavel":
+      return { texto: "Estável", classe: "neutro" };
+    default:
+      return { texto: pct.trim() || "—", classe: "neutro" };
+  }
+}
+
+function linhaDeComparativo(
+  linha: LinhaComparativoCompleta,
+  sexo?: string | null,
+): LinhaTabelaModelo {
+  const marcador = buscarMarcador(linha.marcadorId);
   const valores: LinhaTabelaModelo["valores"] = {};
   for (const ponto of linha.pontos) {
     valores[ponto.analiseId] = {
       texto:
-        ponto.valor !== null
-          ? `${formatarNumero(ponto.valor)}${ponto.unidade ? ` ${ponto.unidade}` : ""}`
-          : (ponto.valorTexto ?? "—"),
-      posicao: ponto.posicao,
+        ponto.valor !== null ? formatarNumero(ponto.valor) : (ponto.valorTexto ?? "—"),
+      classe:
+        ponto.valor !== null && marcador
+          ? posicaoLimpa(marcador, ponto.valor, sexo).classe
+          : "neutro",
     };
   }
+  const tendencia = tendenciaCurta(linha);
   return {
     marcadorId: linha.marcadorId,
-    nome: linha.nome,
+    nome: nomeComUnidade(linha.nome, linha.unidade),
     unidade: linha.unidade,
-    referenciaTexto: linha.referenciaTexto,
+    faixaTexto: marcador ? faixaLimpaTexto(marcador, sexo) : "—",
     valores,
-    tendencia: linha.variacaoTotal?.texto ?? "Sem dois valores numéricos para comparar.",
-    alertas: linha.alertas,
+    leitura: tendencia.texto,
+    classeLeitura: tendencia.classe,
   };
 }
 
@@ -186,7 +305,7 @@ export function gerarRelatorioModelo(params: {
   const gruposMap = new Map<string, LinhaTabelaModelo[]>();
   const jaNaTabela = new Set<string>();
   for (const grupo of comparativo.grupos) {
-    gruposMap.set(grupo.grupo, grupo.linhas.map(linhaDeComparativo));
+    gruposMap.set(grupo.grupo, grupo.linhas.map((l) => linhaDeComparativo(l, paciente.sexo)));
     for (const linha of grupo.linhas) jaNaTabela.add(linha.marcadorId);
   }
   const porMarcador = new Map<string, ResultadoAnalise[]>();
@@ -200,33 +319,32 @@ export function gerarRelatorioModelo(params: {
     const marcador = buscarMarcador(marcadorId);
     if (!marcador) continue;
     const valores: LinhaTabelaModelo["valores"] = {};
+    let ultimaPosicao: { texto: string; classe: ClasseValorRelatorio } = {
+      texto: "—",
+      classe: "neutro",
+    };
     for (const resultado of lista) {
-      const ciclo = contextoCicloDaAnalise(
-        paciente.anamnese?.ciclos_analises,
-        resultado.analise_id,
-      );
-      const leitura = lerResultado(marcador, resultado, ciclo, paciente.sexo);
+      const posicao =
+        resultado.valor !== null
+          ? posicaoLimpa(marcador, resultado.valor, paciente.sexo)
+          : { texto: "—", classe: "neutro" as ClasseValorRelatorio };
+      ultimaPosicao = posicao;
       valores[resultado.analise_id] = {
         texto:
           resultado.valor !== null
-            ? `${formatarNumero(resultado.valor)} ${resultado.unidade || marcador.unidade_padrao}`
+            ? formatarNumero(resultado.valor)
             : (resultado.valor_texto ?? "—"),
-        posicao: leitura.titulo || null,
+        classe: posicao.classe,
       };
     }
     const linha: LinhaTabelaModelo = {
       marcadorId,
-      nome: marcador.nome,
+      nome: nomeComUnidade(marcador.nome, marcador.unidade_padrao),
       unidade: marcador.unidade_padrao,
-      referenciaTexto: marcador.faixa_governante
-        ? `Faixa governando: ${textoFaixaGovernante(marcador, paciente.sexo)}`
-        : `Referência impressa: ${marcador.referencia_relatorio.texto} (a confirmar)`,
+      faixaTexto: faixaLimpaTexto(marcador, paciente.sexo),
       valores,
-      tendencia:
-        lista.length < 2
-          ? "Uma coleta no período — sem comparação entre datas ainda."
-          : "Sem dois valores numéricos para comparar.",
-      alertas: [],
+      leitura: ultimaPosicao.texto,
+      classeLeitura: ultimaPosicao.classe,
     };
     const grupo = gruposMap.get(marcador.grupo) ?? [];
     grupo.push(linha);
@@ -245,151 +363,123 @@ export function gerarRelatorioModelo(params: {
       linhas: linhas.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
     }));
 
-  // ---- Alertas prioritários, cada um com o critério visível ----
+  // ---- Resumo e alertas: frases curtas, sem técnica interna ----
+  const pioraramIds = new Set(comparativo.alertasPrioritarios.map((a) => a.marcadorId));
   const alertas: string[] = [];
-  for (const alerta of comparativo.alertasPrioritarios) {
+  const atencao = itensAtuais.filter((item) => {
+    if (item.resultado.valor === null) return false;
+    return posicaoLimpa(item.marcador, item.resultado.valor, paciente.sexo).classe === "fora";
+  });
+  for (const item of atencao) {
+    const valor = item.resultado.valor as number;
+    const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
+    const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
     alertas.push(
-      `- ${alerta.texto}\n  Critério: piorou na direção desejável entre a primeira e a última coleta e a última está fora da faixa definida ou no quartil oposto ao olhado.`,
+      `- **${item.marcador.nome}** ${posicao.texto.toLowerCase()} da faixa: ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)})${pioraramIds.has(item.marcador.id) ? ", em piora no período" : ""}.`,
     );
   }
-  for (const item of itensAtuais) {
-    if (item.leitura.situacao === "fora_laboratorial") {
-      alertas.push(
-        `- ${item.marcador.nome}: ${item.leitura.texto}\n  Critério: valor da coleta atual fora da faixa laboratorial cadastrada. Ponto de atenção, sem diagnóstico automático.`,
-      );
-    } else if (item.leitura.situacao === "fora_funcional") {
-      alertas.push(
-        `- ${item.marcador.nome}: ${item.leitura.texto}\n  Critério: dentro da faixa laboratorial, mas fora da faixa funcional definida por você.`,
-      );
+  for (const alerta of comparativo.alertasPrioritarios) {
+    if (!atencao.some((i) => i.marcador.id === alerta.marcadorId)) {
+      alertas.push(`- **${alerta.nome}** em piora no período.`);
     }
   }
-  const alertasComparabilidade = [
-    ...new Set(comparativo.grupos.flatMap((g) => g.linhas.flatMap((l) => l.alertas))),
-  ];
-  for (const alerta of alertasComparabilidade.slice(0, 6)) {
-    alertas.push(
-      `- Comparabilidade: ${alerta}\n  Critério: condição de coleta diferente ou salto que pede conferência antes de interpretar.`,
-    );
-  }
   const totalMarcadoresPeriodo = new Set(resultados.map((r) => r.marcador_id)).size;
-  const resumoPeriodo = `Período com ${analises.length} coleta(s) e ${totalMarcadoresPeriodo} marcador(es) confirmado(s) nos 92 do banco. A tabela evolutiva compara as datas; ausência de marcador numa coleta aparece como "—", nunca como valor inventado.`;
+  const introResumo =
+    analises.length > 1
+      ? `Análise de ${totalMarcadoresPeriodo} marcadores em ${analises.length} coletas, cruzada com a história clínica registrada.`
+      : `Análise de ${totalMarcadoresPeriodo} marcadores desta coleta, cruzada com a história clínica registrada.`;
   const textoAlertas = alertas.length
-    ? [resumoPeriodo, "", ...alertas].join("\n")
-    : `${resumoPeriodo}\n\nNenhum alerta prioritário pelos critérios do sistema nesta coleta (fora de faixa definida/laboratorial, piora na direção desejável ou problema de comparabilidade). Isso não substitui sua leitura clínica do conjunto.`;
+    ? [introResumo, "", "Pontos de atenção:", ...alertas.slice(0, 10)].join("\n")
+    : `${introResumo}\n\nNenhum marcador fora da faixa nesta coleta.`;
 
   // ---- Análise integrada cruzando anamnese ----
   const anamnese = resumoAnamnese(paciente.anamnese);
   const saudeMulher = saudeMulherAnamnese(paciente.anamnese?.completa);
   const linhasIntegrada: string[] = [];
   if (anamnese.length) {
-    linhasIntegrada.push("História clínica registrada:");
-    for (const linha of anamnese) linhasIntegrada.push(`- ${linha.rotulo}: ${linha.texto}`);
-  } else {
-    linhasIntegrada.push(
-      "Anamnese ainda não registrada — preencha na ficha para esta seção cruzar exame e história clínica.",
-    );
+    for (const linha of anamnese) linhasIntegrada.push(`- **${linha.rotulo}:** ${linha.texto}`);
   }
-  if (saudeMulher.length) {
-    linhasIntegrada.push("", "Saúde da mulher (anamnese completa):");
-    for (const linha of saudeMulher) linhasIntegrada.push(`- ${linha.rotulo}: ${linha.texto}`);
+  for (const linha of saudeMulher) {
+    linhasIntegrada.push(`- **${linha.rotulo}:** ${linha.texto}`);
   }
   const tendencias = comparativo.grupos.flatMap((g) => g.linhas);
   const melhoraram = tendencias.filter((l) => l.variacaoTotal?.leitura === "melhorou");
   const pioraram = tendencias.filter((l) => l.variacaoTotal?.leitura === "piorou");
   const estaveis = tendencias.filter((l) => l.variacaoTotal?.leitura === "estavel");
-  linhasIntegrada.push("", "Leitura do conjunto (tendência, não diagnóstico):");
-  linhasIntegrada.push(
-    `- ${itensAtuais.length} marcador(es) na coleta atual; ${tendencias.length} comparável(is) entre datas: ${melhoraram.length} melhorou(aram), ${pioraram.length} piorou(aram) e ${estaveis.length} estável(is) na direção desejável (direções sugeridas, aguardando sua revisão; estável = variação de até 5%).`,
-  );
-  if (melhoraram.length) {
-    linhasIntegrada.push(`- Melhoraram: ${melhoraram.map((l) => l.nome).join(", ")}.`);
-  }
-  if (pioraram.length) {
-    linhasIntegrada.push(`- Pioraram: ${pioraram.map((l) => l.nome).join(", ")}.`);
+  if (tendencias.length) {
+    linhasIntegrada.push(
+      "",
+      `Entre as datas, ${melhoraram.length} marcador(es) melhoraram, ${pioraram.length} pioraram e ${estaveis.length} ficaram estáveis.`,
+    );
+    if (melhoraram.length)
+      linhasIntegrada.push(`- **Melhoraram:** ${melhoraram.map((l) => l.nome).join(", ")}.`);
+    if (pioraram.length)
+      linhasIntegrada.push(`- **Pioraram:** ${pioraram.map((l) => l.nome).join(", ")}.`);
   }
   const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
-  const atencao = itensAtuais.filter((item) =>
-    ["fora_laboratorial", "fora_funcional"].includes(item.leitura.situacao),
-  );
   if (queixas && atencao.length) {
     linhasIntegrada.push(
-      `- Cruzando com as queixas (${queixas}), vale olhar com atenção: ${atencao.map((i) => i.marcador.nome).join(", ")}. A correlação clínica é sua; o sistema só organiza os dados.`,
+      "",
+      `Diante das queixas registradas (${queixas}), os marcadores que mais pedem atenção são: ${atencao.map((i) => i.marcador.nome).join(", ")}.`,
     );
   }
   if (comparativo.razoes.length) {
-    linhasIntegrada.push("", "Razões calculadas evoluindo por data (meta a definir por você, com fonte):");
+    linhasIntegrada.push("", "Razões calculadas:");
     for (const razao of comparativo.razoes) {
       const pontos = razao.pontos
         .map((p) => `${formatarData(p.data)}: ${formatarNumero(p.valor)}`)
         .join(" → ");
-      linhasIntegrada.push(`- ${razao.nome}: ${pontos}. ${razao.leitura}`);
+      linhasIntegrada.push(`- **${razao.nome}:** ${pontos}.`);
     }
+  }
+  if (!linhasIntegrada.length) {
+    linhasIntegrada.push("História clínica ainda não registrada nesta ficha.");
   }
 
-  // ---- Pontos para a equipe médica ----
-  const pontosMedica: string[] = [];
-  for (const item of itensAtuais) {
-    if (item.leitura.situacao === "fora_laboratorial") {
-      pontosMedica.push(
-        `- ${item.marcador.nome} fora da faixa laboratorial na coleta atual (${item.leitura.texto}) — alinhar investigação/conduta com a equipe médica.`,
-      );
-    }
-  }
-  for (const alerta of comparativo.alertasPrioritarios) {
-    pontosMedica.push(`- Tendência em piora: ${alerta.texto}`);
-  }
+  // ---- Pontos para conduta e encaminhamento ----
+  const pontosMedica: string[] = atencao.map((item) => {
+    const valor = item.resultado.valor as number;
+    const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
+    return `- **${item.marcador.nome}:** ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}) — alinhar conduta com a equipe médica.`;
+  });
   const medicamentos = anamneseCompleta(paciente.anamnese).medicamentos_em_uso.trim();
   if (medicamentos) {
-    pontosMedica.push(
-      `- Medicamentos em uso registrados na anamnese (${medicamentos}): qualquer ajuste é decisão médica — o sistema não sugere alterar prescrição.`,
-    );
+    pontosMedica.push(`- **Medicamentos em uso:** ${medicamentos}.`);
   }
   const textoMedica = pontosMedica.length
     ? pontosMedica.join("\n")
-    : "Nenhum ponto automático para a equipe médica pelos critérios do sistema. Acrescente aqui o que você quiser alinhar.";
+    : "Sem pontos de encaminhamento nesta coleta.";
 
   // ---- Sugestões de suplementação, sem dose automática ----
   const sugestoes = new Map<string, string>();
-  const categorias = new Set<string>();
   for (const item of atencao.length ? atencao : itensAtuais) {
     for (const ativoId of item.marcador.ativos_relacionados) {
       const ativo = buscarAtivo(ativoId);
       if (ativo && !sugestoes.has(ativo.id)) {
         sugestoes.set(
           ativo.id,
-          `- ${ativo.nome} (${rotuloVia(ativo.via).toLowerCase()}) — relacionado a ${item.marcador.nome}; avaliar na ficha do ativo.`,
+          `- **${ativo.nome}** (${rotuloVia(ativo.via).toLowerCase()}) — ${item.marcador.nome}.`,
         );
       }
     }
-    for (const categoria of item.marcador.categorias_protocolos_relacionadas) {
-      categorias.add(categoria);
-    }
   }
-  const textoSugestoes = [
-    "Sugestões para sua avaliação clínica — não é prescrição automática e nenhuma dose é gerada pelo sistema. Organize por horário/objetivo ao editar:",
-    ...(sugestoes.size
-      ? [...sugestoes.values()].slice(0, 12)
-      : ["- Nenhum ativo relacionado cadastrado para os marcadores desta coleta."]),
-    ...(categorias.size
-      ? [`- Categorias de protocolos relacionadas: ${[...categorias].join(", ")}.`]
-      : []),
-  ].join("\n");
+  const textoSugestoes = sugestoes.size
+    ? [...sugestoes.values()].slice(0, 12).join("\n")
+    : "A definir na avaliação.";
 
   const objetivo = anamneseCompleta(paciente.anamnese).objetivo.trim();
   const habitos = anamneseCompleta(paciente.anamnese).habitos_sono_intestino.trim();
   const planoMontado = textoPlanoAlimentar(paciente.anamnese?.plano_alimentar);
   const textoPlano = planoMontado
     ? [
-        habitos ? `Hábitos, sono e intestino registrados: ${habitos}.` : "",
+        habitos ? `Hábitos, sono e intestino: ${habitos}.` : "",
         planoMontado,
       ]
         .filter(Boolean)
         .join("\n\n")
     : [
-        objetivo ? `Objetivo registrado: ${objetivo}.` : "Objetivo ainda não registrado na anamnese.",
-        habitos ? `Hábitos, sono e intestino registrados: ${habitos}.` : "",
-        "",
-        "Monte o plano na aba Plano alimentar da ficha (a partir dos usuais, com substituições) ou escreva aqui do seu jeito:",
+        objetivo ? `Objetivo: ${objetivo}.` : "",
+        habitos ? `Hábitos, sono e intestino: ${habitos}.` : "",
         "- Café da manhã:",
         "- Almoço:",
         "- Lanche:",
@@ -425,25 +515,32 @@ export function gerarRelatorioModelo(params: {
       analise_integrada: linhasIntegrada.join("\n"),
       pontos_medica: textoMedica,
       sugestoes_suplementacao: textoSugestoes,
-      injetaveis:
-        "Escreva aqui os injetáveis que você decidir avaliar, com objetivo e cuidados. O sistema não gera protocolo nem dose automaticamente.",
-      peptideos:
-        "Escreva aqui os peptídeos que você decidir avaliar, com objetivo e cuidados. O sistema não gera protocolo nem dose automaticamente.",
+      injetaveis: "A definir na avaliação.",
+      peptideos: "A definir na avaliação.",
       plano_alimentar: textoPlano,
       reavaliacao:
-        "Defina aqui o prazo de reavaliação laboratorial e quais marcadores repetir. O sistema não fixa prazo automaticamente.",
+        "Repetir os marcadores em atenção na próxima coleta, em prazo definido na consulta.",
     },
   };
 }
 
-/** Completa relatório salvo antigo com seções novas, sem apagar texto. */
+/**
+ * Completa relatório salvo antigo com seções novas, sem apagar
+ * texto dela: seção igual à base antiga (não editada) recebe a
+ * base nova limpa; seção editada à mão fica como ela escreveu.
+ */
 export function preencherSecoesRelatorio(
   secoes: Partial<SecoesRelatorioModelo> | null | undefined,
   base: SecoesRelatorioModelo,
+  secoesBaseSalvas?: Partial<SecoesRelatorioModelo> | null,
 ): SecoesRelatorioModelo {
   const completas = { ...base };
   for (const { id } of SECOES_RELATORIO_MODELO) {
-    if (typeof secoes?.[id] === "string") completas[id] = secoes[id] as string;
+    const salva = secoes?.[id];
+    if (typeof salva !== "string") continue;
+    const baseSalva = secoesBaseSalvas?.[id];
+    if (typeof baseSalva === "string" && salva === baseSalva) continue;
+    completas[id] = salva;
   }
   return completas;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { FileDown, Mail, MessageCircle, RefreshCw, Save } from "lucide-react";
 import ConfigDocumentoForm from "@/components/ConfigDocumento";
 import { formatarData, type Analise, type Paciente, type ResultadoAnalise } from "@/lib/fase-b";
@@ -8,6 +8,7 @@ import {
   gerarRelatorioModelo,
   mesclarRegeneracao,
   preencherSecoesRelatorio,
+  limparTextoParaPdf,
   montarMensagemCompartilhamento,
   secoesEditadasManualmente,
   SECOES_RELATORIO_MODELO,
@@ -30,18 +31,42 @@ type Props = {
   abaEdicao?: string;
 };
 
+function textoComNegrito(texto: string) {
+  return texto.split(/(\*\*[^*]+\*\*)/g).map((parte, indice) =>
+    parte.startsWith("**") && parte.endsWith("**") ? (
+      <strong key={indice}>{parte.slice(2, -2)}</strong>
+    ) : (
+      parte
+    ),
+  );
+}
+
 function paragrafos(texto: string) {
-  return texto
-    .split("\n")
-    .map((linha) => linha.trimEnd())
-    .filter((linha, indice, todas) => linha.trim() || (indice > 0 && todas[indice - 1].trim()))
-    .map((linha, indice) =>
-      linha.trim() ? (
-        <p key={indice} className={linha.startsWith("- ") ? "relatorio-modelo-item" : undefined}>
-          {linha}
-        </p>
-      ) : null,
+  const linhas = limparTextoParaPdf(texto).split("\n");
+  const blocos: React.ReactNode[] = [];
+  let itens: string[] = [];
+  const fecharLista = () => {
+    if (!itens.length) return;
+    blocos.push(
+      <ul key={`lista-${blocos.length}`} className="relatorio-lista">
+        {itens.map((item, indice) => (
+          <li key={indice}>{textoComNegrito(item)}</li>
+        ))}
+      </ul>,
     );
+    itens = [];
+  };
+  linhas.forEach((linha, indice) => {
+    const limpa = linha.trim();
+    if (limpa.startsWith("- ")) {
+      itens.push(limpa.slice(2));
+      return;
+    }
+    fecharLista();
+    if (limpa) blocos.push(<p key={indice}>{textoComNegrito(limpa)}</p>);
+  });
+  fecharLista();
+  return blocos;
 }
 
 /**
@@ -73,11 +98,9 @@ export default function RelatorioModelo(props: Props) {
   );
 
   const [secoes, setSecoes] = useState<SecoesRelatorioModelo>(
-    preencherSecoesRelatorio(salvoInicial?.secoes, gerado.secoesBase),
+    preencherSecoesRelatorio(salvoInicial?.secoes, gerado.secoesBase, salvoInicial?.secoes_base),
   );
-  const [base, setBase] = useState<SecoesRelatorioModelo>(
-    preencherSecoesRelatorio(salvoInicial?.secoes_base, gerado.secoesBase),
-  );
+  const [base, setBase] = useState<SecoesRelatorioModelo>(gerado.secoesBase);
   const [versao, setVersao] = useState(salvoInicial?.versao ?? 0);
   const [emissoes, setEmissoes] = useState(salvoInicial?.emissoes ?? []);
   const [salvando, setSalvando] = useState(false);
@@ -202,11 +225,9 @@ export default function RelatorioModelo(props: Props) {
       <section className="ficha-secao nao-imprimir" aria-labelledby="relatorio-modelo-titulo">
         <h3 id="relatorio-modelo-titulo">Editar relatório</h3>
         <p className="descricao">
-          Formato dos seus relatórios de exemplo, gerado por regras sobre os números já
-          confirmados: alertas com critério visível, tabela evolutiva por sistema, análise
-          cruzando a anamnese, pontos para a equipe médica, sugestões sem dose automática,
-          plano alimentar e reavaliação. <strong>Os números da tabela são travados</strong> —
-          editar o texto não altera valor nenhum. Sem diagnóstico e sem meta sem fonte.
+          Edite os textos do seu jeito — é exatamente isso que sai no PDF. A tabela vem
+          dos resultados confirmados. Fontes e detalhes técnicos ficam na aba Detalhes
+          técnicos, só na tela: não aparecem no relatório baixado.
         </p>
         <p className="form-dica">
           {versao > 0
@@ -317,132 +338,105 @@ export default function RelatorioModelo(props: Props) {
       </section>
       )}
 
-      {/* Relatório simples na tela e no PDF, layout verde próprio. */}
-      <article className={`relatorio-impressao ${aba !== "relatorio" ? "relatorio-so-impressao" : ""}`} aria-label="Prévia imprimível do relatório modelo">
-        <header className="relatorio-impressao-cabecalho">
-          <div>
+      {/* Relatório limpo: idêntico na tela e no PDF baixado. */}
+      <article
+        className={`relatorio-impressao ${aba !== "relatorio" ? "relatorio-so-impressao" : ""}`}
+        aria-label="Relatório de análise laboratorial"
+      >
+        <header className="relatorio-cabecalho">
+          <div className="relatorio-marca">
             <strong>{props.config.cabecalho_nome}</strong>
-            <span>{props.config.cabecalho_subtitulo}</span>
             {props.config.cabecalho_contato ? <span>{props.config.cabecalho_contato}</span> : null}
           </div>
-          <span className="relatorio-impressao-selo">Relatório laboratorial</span>
+          <p className="relatorio-olho">Avaliação clínica e nutricional integrada</p>
+          <h2>Relatório de Análise Laboratorial</h2>
+          <p className="relatorio-paciente">
+            Paciente: <strong>{gerado.pacienteNome}</strong>
+            {gerado.contextoPaciente ? ` · ${gerado.contextoPaciente}` : ""}
+          </p>
+          <p className="relatorio-periodo">
+            {gerado.periodoTexto} · Emissão: {new Date().toLocaleDateString("pt-BR")}
+          </p>
         </header>
 
-        <section>
-          <h2>
-            {gerado.pacienteNome}
-            {gerado.contextoPaciente ? ` · ${gerado.contextoPaciente}` : ""}
-          </h2>
-          <p>
-            {gerado.periodoTexto} · Serviços: {gerado.servicosTexto} · Emitido em{" "}
-            {new Date().toLocaleDateString("pt-BR")}
-            {versao > 0 ? ` · versão ${versao}` : ""}
-          </p>
+        <section className="relatorio-secao">
+          <h3>1. Resumo clínico e principais alertas</h3>
+          <div className="relatorio-alertas">{paragrafos(secoes.alertas)}</div>
         </section>
 
-        <section>
-          <h3>1. Resumo e principais alertas</h3>
-          {paragrafos(secoes.alertas)}
-        </section>
-
-        <section>
-          <h3>2. Evolução dos exames por sistema</h3>
-          <p className="relatorio-impressao-nota">
-            Números vindos dos lançamentos confirmados; coleta sem o marcador aparece “—”.
-            Referência impressa está rotulada “a confirmar”; faixa funcional só onde foi
-            definida com fonte. Tendência é leitura de direção, não diagnóstico.
-          </p>
-          {gerado.gruposTabela.map((grupo) => (
-            <div key={grupo.grupo} className="relatorio-impressao-grupo">
-              <h4>{grupo.grupo}</h4>
-              <div className="paciente-tabela-wrap">
-                <table className="paciente-tabela relatorio-impressao-tabela">
-                  <thead>
-                    <tr>
-                      <th>Marcador</th>
-                      {coletas.map((coleta) => (
-                        <th key={coleta.analiseId}>
-                          {formatarData(coleta.data)}
-                          {coleta.laboratorio ? (
-                            <span className="composicao-nota"> · {coleta.laboratorio}</span>
-                          ) : null}
-                          {coleta.rotuloCiclo ? (
-                            <span className="composicao-nota">{coleta.rotuloCiclo}</span>
-                          ) : null}
-                        </th>
-                      ))}
-                      <th>Tendência</th>
+        <section className="relatorio-secao">
+          <h3>2. Evolução laboratorial comparativa</h3>
+          <div className="relatorio-tabela-wrap">
+            <table className="relatorio-tabela">
+              <thead>
+                <tr>
+                  <th>Marcador</th>
+                  {coletas.map((coleta) => (
+                    <th key={coleta.analiseId}>{formatarData(coleta.data)}</th>
+                  ))}
+                  <th>Faixa</th>
+                  <th>{coletas.length > 1 ? "Tendência" : "Leitura"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {gerado.gruposTabela.map((grupo) => (
+                  <React.Fragment key={grupo.grupo}>
+                    <tr className="relatorio-grupo-linha">
+                      <td colSpan={coletas.length + 3}>{grupo.grupo}</td>
                     </tr>
-                  </thead>
-                  <tbody>
                     {grupo.linhas.map((linha) => (
                       <tr key={linha.marcadorId}>
-                        <td>
-                          <strong>{linha.nome}</strong>
-                          <span className="composicao-nota">{linha.referenciaTexto}</span>
-                          {linha.alertas.map((alerta) => (
-                            <span key={alerta} className="comparativo-alerta-linha">
-                              {alerta}
-                            </span>
-                          ))}
-                        </td>
+                        <td className="relatorio-marcador">{linha.nome}</td>
                         {coletas.map((coleta) => {
                           const valor = linha.valores[coleta.analiseId];
                           return (
-                            <td key={coleta.analiseId}>
-                              {valor ? (
-                                <>
-                                  {valor.texto}
-                                  {valor.posicao ? (
-                                    <span className="composicao-nota">{valor.posicao}</span>
-                                  ) : null}
-                                </>
-                              ) : (
-                                "—"
-                              )}
+                            <td
+                              key={coleta.analiseId}
+                              className={valor ? `relatorio-valor-${valor.classe}` : undefined}
+                            >
+                              {valor ? valor.texto : "—"}
                             </td>
                           );
                         })}
-                        <td>{linha.tendencia}</td>
+                        <td className="relatorio-faixa">{linha.faixaTexto}</td>
+                        <td className={`relatorio-valor-${linha.classeLeitura}`}>{linha.leitura}</td>
                       </tr>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-          {gerado.comparativo.razoes.length > 0 && (
-            <>
-              <h4>Razões calculadas por data</h4>
-              <ul>
-                {gerado.comparativo.razoes.map((razao) => (
-                  <li key={razao.id}>
-                    {razao.nome}:{" "}
-                    {razao.pontos
-                      .map((p) => `${formatarData(p.data)} ${p.valor.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}`)
-                      .join(" → ")}
-                    . Meta a definir com fonte.
-                  </li>
+                  </React.Fragment>
                 ))}
-              </ul>
-            </>
+              </tbody>
+            </table>
+          </div>
+          {gerado.comparativo.razoes.length > 0 && (
+            <p className="relatorio-razoes">
+              {gerado.comparativo.razoes
+                .map(
+                  (razao) =>
+                    `${razao.nome}: ${razao.pontos
+                      .map((ponto) => ponto.valor.toLocaleString("pt-BR", { maximumFractionDigits: 2 }))
+                      .join(" → ")}`,
+                )
+                .join(" · ")}
+            </p>
           )}
         </section>
 
-        {SECOES_RELATORIO_MODELO.filter((s) => s.id !== "alertas").map((secao, indice) => (
-          <section key={secao.id}>
-            <h3>{indice + 3}. {secao.titulo}</h3>
+        {SECOES_RELATORIO_MODELO.filter((secao) => secao.id !== "alertas").map((secao, indice) => (
+          <section key={secao.id} className="relatorio-secao">
+            <h3>
+              {indice + 3}. {secao.titulo}
+            </h3>
             {paragrafos(secoes[secao.id as SecaoRelatorioModelo])}
           </section>
         ))}
 
-        <footer className="relatorio-impressao-assinatura">
-          <p>
-            Leitura com olhar funcional, sem substituir avaliação clínica nem diagnóstico
-            médico. Sugestões são para avaliação da profissional, sem dose automática.
+        <footer className="relatorio-assinatura">
+          <p className="relatorio-nota">
+            Este relatório apoia a avaliação clínica e não substitui o acompanhamento
+            profissional.
           </p>
-          <div className="relatorio-impressao-linha-assinatura" />
-          <strong>{props.config.profissional_nome || "Assinatura"}</strong>
+          <div className="relatorio-linha-assinatura" />
+          <strong>{props.config.profissional_nome || props.config.cabecalho_nome}</strong>
           {props.config.registro_profissional ? (
             <span>{props.config.registro_profissional}</span>
           ) : null}

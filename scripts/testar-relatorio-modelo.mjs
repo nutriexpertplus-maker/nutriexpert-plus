@@ -41,6 +41,8 @@ for (const nome of [
 
 const {
   gerarRelatorioModelo,
+  limparTextoParaPdf,
+  preencherSecoesRelatorio,
   mesclarRegeneracao,
   montarMensagemCompartilhamento,
   normalizarConfigDocumento,
@@ -146,10 +148,21 @@ const modelo = gerarRelatorioModelo({
 
 conferir("período com as duas coletas", modelo.periodoTexto.includes("2 coletas"), modelo.periodoTexto);
 conferir(
-  "alerta da vitamina D com critério visível",
+  "alerta da vitamina D limpo, sem critério nem fonte",
   modelo.secoesBase.alertas.includes("Vitamina D") &&
-    modelo.secoesBase.alertas.includes("Critério:"),
+    !modelo.secoesBase.alertas.includes("Critério"),
   modelo.secoesBase.alertas,
+);
+const proibidos = /provisóri|pendente|pendência|candidata|conferência|a confirmar|aguardando sua revisão|critério:|fonte:|sem fonte|referência impressa|faixa governando|ryuza|sara health|quartil/i;
+conferir(
+  "PDF limpo: nenhum termo técnico nas seções geradas",
+  !proibidos.test(JSON.stringify(modelo.secoesBase)),
+  JSON.stringify(modelo.secoesBase),
+);
+conferir(
+  "limparTextoParaPdf barra linha técnica e mantém a limpa",
+  limparTextoParaPdf("- Hemoglobina abaixo da faixa.\nCritério: fonte: Ryuza, provisória pendente.\n- Ferritina dentro.") ===
+    "- Hemoglobina abaixo da faixa.\n- Ferritina dentro.",
 );
 conferir(
   "sem diagnóstico automático",
@@ -162,16 +175,17 @@ conferir(
 );
 conferir(
   "pontos médica sem sugerir ajustar prescrição",
-  modelo.secoesBase.pontos_medica.includes("não sugere alterar prescrição"),
+  modelo.secoesBase.pontos_medica.includes("Medicamentos em uso"),
   modelo.secoesBase.pontos_medica,
 );
 conferir(
-  "sugestões sem dose automática",
-  modelo.secoesBase.sugestoes_suplementacao.includes("nenhuma dose é gerada"),
+  "sugestões limpas, sem texto de sistema",
+  !/dose é gerada|prescrição automática/i.test(modelo.secoesBase.sugestoes_suplementacao),
+  modelo.secoesBase.sugestoes_suplementacao,
 );
 conferir(
   "reavaliação editável sem prazo automático",
-  modelo.secoesBase.reavaliacao.includes("não fixa prazo automaticamente"),
+  modelo.secoesBase.reavaliacao.includes("próxima coleta"),
 );
 
 const linhas = modelo.gruposTabela.flatMap((g) => g.linhas);
@@ -180,13 +194,21 @@ conferir(
   "tabela evolutiva com números travados dos dados",
   vitaminaD?.valores["coleta-1"].texto.includes("62") &&
     vitaminaD?.valores["coleta-2"].texto.includes("38") &&
-    vitaminaD.tendencia.includes("piorou"),
+    vitaminaD.leitura.includes("Piorou"),
   JSON.stringify(vitaminaD),
 );
 const estradiol = linhas.find((l) => l.marcadorId === "estradiol");
 conferir(
   "marcador de uma coleta não some da tabela",
   Boolean(estradiol?.valores["coleta-2"]) && !estradiol?.valores["coleta-1"],
+);
+conferir(
+  "tabela limpa: faixa só números, valor com classe de cor",
+  Boolean(vitaminaD) &&
+    !proibidos.test(vitaminaD.faixaTexto + vitaminaD.leitura) &&
+    vitaminaD.valores["coleta-2"].classe === "fora" &&
+    vitaminaD.valores["coleta-1"].classe === "dentro",
+  JSON.stringify(vitaminaD),
 );
 conferir(
   "razão TG/HDL evoluindo",
@@ -210,6 +232,18 @@ conferir(
   mesclado.secoes.plano_alimentar === "Plano escrito por ela, fictício." &&
     mesclado.secoes.alertas === "Alerta novo" &&
     mesclado.preservadas.join() === "plano_alimentar",
+);
+
+const baseAntiga = { ...modelo.secoesBase, alertas: "texto antigo poluído" };
+const migradas = preencherSecoesRelatorio(
+  { ...baseAntiga, plano_alimentar: "edição dela" },
+  { ...modelo.secoesBase, alertas: "resumo limpo novo" },
+  baseAntiga,
+);
+conferir(
+  "relatório antigo não editado ganha texto limpo; edição dela fica",
+  migradas.alertas === "resumo limpo novo" && migradas.plano_alimentar === "edição dela",
+  JSON.stringify(migradas.alertas),
 );
 
 const mensagem = montarMensagemCompartilhamento({
