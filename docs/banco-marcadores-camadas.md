@@ -93,3 +93,12 @@ rotulada como normal na tela técnica e sem poluir o PDF
 (`faixaAnalisePara` em `lib/marcadores.ts`, usada no relatório e
 na leitura do resultado). Teste em
 `scripts/testar-banco-marcadores.mjs`.
+
+## Cópia da tabela Ryuza recebida (30/12/2026)
+
+A proprietária enviou novamente a Tabela de Valores Ideais da
+Dra. Ryuza Gonçalves (5 páginas). Conferência item a item contra
+a tabela adulta já registrada e contra a extração completa de
+107 itens + 9 razões: mesmos marcadores e faixas, sem acréscimo
+nem divergência nova. Descartada como repetida, sem alterar o
+banco nem qualquer faixa governante ou decidida.
