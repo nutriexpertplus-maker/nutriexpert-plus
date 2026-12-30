@@ -14,6 +14,10 @@ import {
   type ProtocoloFavorito,
 } from "@/lib/meus-protocolos";
 import {
+  NOME_MODELO_MURILO,
+  copiaModeloMurilo,
+} from "@/lib/modelo-murilo-intestinal";
+import {
   atualizarMeuProtocolo,
   criarMeuProtocolo,
   desfavoritarProtocolo,
@@ -69,6 +73,28 @@ export default function MeusProtocolos({
   useEffect(() => {
     void carregar();
   }, [carregar]);
+
+  const [criandoModelo, setCriandoModelo] = useState(false);
+  const copiaModeloExistente = personalizados?.find(
+    (p) => p.nome === NOME_MODELO_MURILO,
+  );
+
+  async function criarCopiaModeloMurilo() {
+    setCriandoModelo(true);
+    setErro("");
+    try {
+      await criarMeuProtocolo(copiaModeloMurilo());
+      await carregar();
+    } catch (e) {
+      setErro(
+        e instanceof Error
+          ? `Não foi possível criar a cópia do modelo: ${e.message}`
+          : "Não foi possível criar a cópia do modelo.",
+      );
+    } finally {
+      setCriandoModelo(false);
+    }
+  }
 
   async function salvar(dados: DadosMeuProtocolo) {
     if (formulario === "novo" || formulario === null) {
@@ -137,6 +163,41 @@ export default function MeusProtocolos({
           </button>
         </div>
       )}
+
+      <article className="ativo-card" style={{ marginBottom: "1.2rem" }}>
+        <div className="ativo-card-topo">
+          <span className="selo selo-categoria">Modelo editável</span>
+          <span className="selo">Suplementação Oral</span>
+        </div>
+        <h2>{NOME_MODELO_MURILO}</h2>
+        <p className="ativo-descricao">
+          Quatro blocos — reduzir carga microbiana, digestão e proteção
+          gástrica, reparar barreira e repovoar a microbiota. Ativos com
+          ficha entram ligados; comerciais sem ficha ficam marcados e o
+          Intest Booster duplicado aparece como divergência para você
+          resolver. Doses entram na sua conferência.
+        </p>
+        <div className="card-acoes">
+          {copiaModeloExistente ? (
+            <Link
+              className="link-acao"
+              href={`/bibliotecas/protocolos/meus/${copiaModeloExistente.id}`}
+            >
+              <ScrollText size={16} aria-hidden /> Abrir minha cópia editável
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className="botao-primario"
+              onClick={() => void criarCopiaModeloMurilo()}
+              disabled={criandoModelo || carregando}
+            >
+              <Plus size={16} aria-hidden />
+              {criandoModelo ? "Criando..." : "Criar minha cópia editável"}
+            </button>
+          )}
+        </div>
+      </article>
 
       <h3 className="meus-secao-titulo">
         <FolderHeart size={18} aria-hidden /> Personalizados

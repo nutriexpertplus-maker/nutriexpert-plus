@@ -168,30 +168,44 @@ export default function DetalheMeuProtocolo({
           <p className="nao-informado">Nenhum ativo informado neste protocolo.</p>
         ) : (
           <>
-            <p>Ativo ligado à biblioteca abre a ficha completa dele; texto livre fica como você escreveu.</p>
-            <ul className="composicao-lista">
-              {protocolo.ativos.map((item, i) => (
-                <li key={`${item.nome}-${i}`} className="composicao-item">
-                  <span className="composicao-ativo">
-                    {item.ativo_id ? (
-                      <Link className="link-acao" href={`/bibliotecas/ativos/${item.ativo_id}`}>
-                        {item.nome}
-                      </Link>
-                    ) : (
-                      <span>{item.nome}</span>
-                    )}
-                    {(item.via || item.frequencia) && (
-                      <span className="composicao-via">
-                        {[item.via && `Via: ${item.via}`, item.frequencia && `Frequência: ${item.frequencia}`]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
-                    )}
-                  </span>
-                  <span className="composicao-dose">{item.dose || "Dose não informada"}</span>
-                </li>
-              ))}
-            </ul>
+            <p>Ativo ligado à biblioteca abre a ficha completa dele; item sem ficha fica marcado para sua revisão.</p>
+            {[...new Set(protocolo.ativos.map((a) => a.bloco ?? ""))].map((bloco) => (
+              <div key={bloco || "sem-bloco"}>
+                {bloco && <h3>{bloco}</h3>}
+                <ul className="composicao-lista">
+                  {protocolo.ativos
+                    .map((item, i) => ({ item, i }))
+                    .filter(({ item }) => (item.bloco ?? "") === bloco)
+                    .map(({ item, i }) => (
+                      <li key={`${item.nome}-${i}`} className="composicao-item">
+                        <span className="composicao-ativo">
+                          {item.ativo_id ? (
+                            <Link className="link-acao" href={`/bibliotecas/ativos/${item.ativo_id}`}>
+                              {item.nome}
+                            </Link>
+                          ) : (
+                            <span>
+                              {item.nome}{" "}
+                              <span className="selo">sem ficha na biblioteca</span>
+                            </span>
+                          )}
+                          {(item.via || item.frequencia) && (
+                            <span className="composicao-via">
+                              {[item.via && `Via: ${item.via}`, item.frequencia && `Frequência: ${item.frequencia}`]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </span>
+                          )}
+                          {item.observacao && (
+                            <span className="composicao-nota">{item.observacao}</span>
+                          )}
+                        </span>
+                        <span className="composicao-dose">{item.dose || "Dose a conferir"}</span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
           </>
         )}
       </section>

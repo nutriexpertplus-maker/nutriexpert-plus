@@ -221,8 +221,16 @@ export default function FormularioMeuProtocolo({
                   placeholder="Nome"
                   aria-label={`Nome do ativo ${indice + 1}`}
                 />
-                {item.ativo_id && (
+                {item.ativo_id ? (
                   <span className="selo form-ativo-ligado">ligado à ficha da biblioteca</span>
+                ) : (
+                  item.nome.trim() && (
+                    <span className="selo">sem ficha na biblioteca</span>
+                  )
+                )}
+                {item.bloco && <span className="selo">{item.bloco}</span>}
+                {item.observacao && (
+                  <span className="composicao-nota">{item.observacao}</span>
                 )}
                 {linhaSugerindo === indice && sugestoes.length > 0 && (
                   <span className="sugestoes" role="listbox" aria-label="Sugestões da biblioteca">

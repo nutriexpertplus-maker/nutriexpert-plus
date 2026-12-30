@@ -110,6 +110,14 @@ Tudo nas contas da proprietária do sistema.
   como camada técnica (63 marcadores, 13 padrões, divergências
   sinalizadas, complementares candidatos), sem governar faixa
   alguma e fora do PDF; registro em `docs/calixto-lima-banco.md`.
+  **Modulação Intestinal Murilo Pereira (30/12/2026):** protocolo do
+  Murilo aprovado como Meu Protocolo modelo editável em quatro
+  blocos, ativos ligados às fichas, comerciais sem ficha marcados,
+  Intest Booster duplicado como divergência visível e doses a
+  conferir por ela; relatório sugere o modelo em uma linha, sem
+  dose, só com marcador/queixa intestinal. Registro em
+  `docs/murilo-modulacao-intestinal.md`; testes em
+  `scripts/testar-murilo-intestinal.mjs`.
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada

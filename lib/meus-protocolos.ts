@@ -29,6 +29,10 @@ export type ItemMeuProtocolo = {
   frequencia: string;
   /** Apresentação escolhida na sugestão da biblioteca; null = texto livre. */
   ativo_id: string | null;
+  /** Bloco/fase do item, quando o protocolo é organizado em blocos. */
+  bloco?: string;
+  /** Nota do item: sem ficha, divergência a resolver, cuidado etc. */
+  observacao?: string;
 };
 
 /** Linha de public.meus_protocolos (campos de texto podem vir null). */
@@ -117,6 +121,10 @@ export function prepararParaSalvar(dados: DadosMeuProtocolo): DadosMeuProtocolo 
         via: item.via.trim(),
         frequencia: item.frequencia.trim(),
         ativo_id: item.ativo_id,
+        ...(item.bloco?.trim() ? { bloco: item.bloco.trim() } : {}),
+        ...(item.observacao?.trim()
+          ? { observacao: item.observacao.trim() }
+          : {}),
       })),
     modo_uso: dados.modo_uso.trim(),
     descricao: dados.descricao.trim(),

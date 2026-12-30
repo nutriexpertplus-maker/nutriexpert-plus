@@ -18,6 +18,7 @@ import {
 import { buscarMarcador, faixaAnalisePara, type Marcador } from "@/lib/marcadores";
 import { contextoCicloDaAnalise } from "@/lib/ciclo";
 import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
+import { sugestaoMuriloRelatorio } from "@/lib/modelo-murilo-intestinal";
 
 /**
  * Relatório modelo editável — Fase 3 do relatório comparativo,
@@ -538,8 +539,28 @@ export function gerarRelatorioModelo(params: {
       }
     }
   }
-  const textoSugestoes = sugestoes.size
-    ? [...sugestoes.values()].slice(0, 12).join("\n")
+  const respostasAnamnese = paciente.anamnese?.completa?.respostas ?? {};
+  const textoResposta = (id: string) => {
+    const r = respostasAnamnese[id];
+    return typeof r === "string" ? r : "";
+  };
+  const linhaMurilo = sugestaoMuriloRelatorio({
+    marcadoresAlterados: atencao.map((i) => ({
+      id: i.marcador.id,
+      nome: i.marcador.nome,
+      grupo: i.marcador.grupo,
+    })),
+    queixas,
+    habitosIntestino: anamneseCompleta(paciente.anamnese).habitos_sono_intestino,
+    funcionamentoIntestinal: textoResposta("funcionamento_intestinal"),
+    detalheIntestino: textoResposta("detalhe_intestino"),
+  });
+  const linhasSugestoes = [
+    ...(linhaMurilo ? [linhaMurilo] : []),
+    ...[...sugestoes.values()].slice(0, 12),
+  ];
+  const textoSugestoes = linhasSugestoes.length
+    ? linhasSugestoes.join("\n")
     : "A definir na avaliação.";
 
   const planoMontado = textoPlanoAlimentar(paciente.anamnese?.plano_alimentar);
