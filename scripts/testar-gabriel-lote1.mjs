@@ -46,14 +46,14 @@ function conferir(rotulo, condicao, detalhe = "") {
 }
 
 const c = BANCO_MARCADORES_DADOS.contagens;
-conferir("lote 1: 47 itens do painel, 41 identidades novas lançáveis, 941 no total",
+conferir("lote 1: 47 itens do painel, 41 identidades novas lançáveis, 949 no total (com lote Pujol)",
   c.gabriel_curso_lote1_itens === 47 && c.gabriel_curso_lote1_novos === 41 &&
-  c.total_identidades === 941 &&
+  c.total_identidades === 949 &&
   MARCADORES_LANCAVEIS.some((m) => m.id === "zonulina-fecal") &&
   MARCADORES_LANCAVEIS.some((m) => m.id === "dhea-salivar"));
-conferir("lote 1: 14 governando provisórias rotuladas; total 71 provisórias + 1 decidida",
+conferir("lote 1: 14 governando provisórias rotuladas; total 90 provisórias (com lote Pujol) + 1 decidida",
   c.gabriel_curso_lote1_governando === 14 &&
-  c.com_provisoria_governando === 71 && c.com_faixa_decidida === 1,
+  c.com_provisoria_governando === 90 && c.com_faixa_decidida === 1,
   JSON.stringify(c));
 
 const iga = buscarMarcador("iga-secretora-fecal");
@@ -113,9 +113,9 @@ conferir("cortisol: soro 1h após acordar, saliva em curva, urina produção tot
   buscarMarcador("cat-cortisol-livre-salivar").camadas.especime.amostra.includes("saliva") &&
   buscarMarcador("cat-cortisol-livre-salivar").camadas.especime.orientacao.toLowerCase().includes("curva") &&
   buscarMarcador("cat-cortisol-livre-urinario").camadas.especime.orientacao.includes("produção diária total"));
-conferir("cortisol/DHEA sem governante novo: limiares só como candidata na técnica",
+conferir("cortisol basal/DHEA salivar sem governante do curso; DHEA-S governa pela Pujol",
   buscarMarcador("cortisol-basal").faixa_governante === null &&
-  buscarMarcador("dhea-s").faixa_governante === null &&
+  buscarMarcador("dhea-s").faixa_governante.fonte_id === "pujol_valores_otimos_hormonais" &&
   buscarMarcador("dhea-salivar").faixa_governante === null &&
   buscarMarcador("dhea-salivar").camadas.especime.amostra.includes("saliva"));
 conferir("razão cortisol/DHEA 2:1–3:1 registrada como candidata, sem governar",

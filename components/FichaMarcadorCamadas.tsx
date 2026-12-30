@@ -159,6 +159,8 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
                 : `Governa alertas e leitura como provisória, aguardando sua revisão. ${governante.escolha_provisoria_motivo}`}
               {governante.variantes_por_sexo.length > 0 &&
                 " Faixa por sexo: só governa com o sexo conhecido na leitura."}
+              {(governante.variantes_contexto?.length ?? 0) > 0 &&
+                " Faixa por contexto (sexo, fase do ciclo/menopausa, idade ou horário de coleta): só governa com o contexto conhecido na leitura; sem ele, vale a referência do laudo."}
             </span>
           </p>
         ) : (

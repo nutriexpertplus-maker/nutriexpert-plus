@@ -48,7 +48,7 @@ const c = BANCO_MARCADORES_DADOS.contagens;
 conferir("92 de análise principal intactos", MARCADORES.length === 92 && c.analise_principal === 92);
 conferir("catálogo fundido sem duplicar identidade",
   c.catalogo_original === 831 && c.catalogo_fundido_em_marcador === 50 &&
-  c.total_identidades === 941 && BANCO_MARCADORES.length === 941,
+  c.total_identidades === 949 && BANCO_MARCADORES.length === 949,
   JSON.stringify(c));
 conferir("ids únicos", new Set(BANCO_MARCADORES.map((m) => m.id)).size === BANCO_MARCADORES.length);
 conferir("406 dos livros: 83 dos 92 + 323 do catálogo",
@@ -183,11 +183,15 @@ conferir("Gabriel não troca provisória nem decidida; divergência visível",
   vitD.faixa_governante.estado === "decidida" && vitD.faixa_governante.min === 50 &&
   vitD.camadas.integrativa.candidatas.some((cand) =>
     cand.fonte_id === "gabriel_carvalho_tabela_ideais" && cand.min === 40));
-conferir("Gabriel ambíguo/qualitativo não governa (insulina, albumina, T3 total, cortisol)",
-  ["insulina-basal", "albumina", "t3-total", "cortisol-basal"].every((id) =>
+conferir("Gabriel ambíguo/qualitativo não governa (albumina, T3 total, cortisol)",
+  ["albumina", "t3-total", "cortisol-basal"].every((id) =>
     buscarMarcador(id).faixa_governante === null &&
     buscarMarcador(id).camadas.integrativa.candidatas.some((cand) =>
       cand.fonte_id === "gabriel_carvalho_tabela_ideais" && cand.pagina_pdf >= 1)));
+conferir("insulina: Gabriel ambíguo segue candidata; quem governa é a Pujol (<10)",
+  buscarMarcador("insulina-basal").faixa_governante.fonte_id === "pujol_valores_otimos_hormonais" &&
+  buscarMarcador("insulina-basal").camadas.integrativa.candidatas.some((cand) =>
+    cand.fonte_id === "gabriel_carvalho_tabela_ideais" && !cand.governante_provisoria));
 
 if (falhas) { console.error(`${falhas} teste(s) falharam`); process.exit(1); }
 console.log("Todos os testes do banco de marcadores em camadas passaram.");

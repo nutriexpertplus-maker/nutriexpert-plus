@@ -134,6 +134,7 @@ export function aplicarNovaFonteAprovada(
       max: item.max,
       unidade: item.unidade,
       variantes_por_sexo: [],
+      variantes_contexto: [],
       contexto: item.contexto ?? "",
       estado: "provisoria_governando",
       governante_provisoria: true,
@@ -154,6 +155,7 @@ export function aplicarNovaFonteAprovada(
       texto_original: item.texto_original,
       contexto: item.contexto ?? "",
       variantes_por_sexo: [],
+      variantes_contexto: [],
       escolha_provisoria_motivo: nova.escolha_provisoria_motivo,
     };
     return {

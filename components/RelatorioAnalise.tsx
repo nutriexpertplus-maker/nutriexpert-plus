@@ -14,6 +14,7 @@ import {
 import {
   formatarData,
   formatarNumero,
+  idadeEmAnos,
   lerResultado,
   rotuloServico,
   type Analise,
@@ -118,7 +119,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
         .map((resultado) => {
           const marcador = buscarMarcador(resultado.marcador_id);
           return marcador
-            ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo, paciente?.sexo) }
+            ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo, paciente?.sexo, idadeEmAnos(paciente?.data_nascimento)) }
             : null;
         })
         .filter((item) => item !== null)

@@ -345,7 +345,7 @@ export function gerarRelatorioModelo(params: {
     .map((resultado) => {
       const marcador = buscarMarcador(resultado.marcador_id);
       return marcador
-        ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo, paciente.sexo) }
+        ? { marcador, resultado, leitura: lerResultado(marcador, resultado, contextoCiclo, paciente.sexo, idadeEmAnos(paciente.data_nascimento)) }
         : null;
     })
     .filter((item) => item !== null);

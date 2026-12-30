@@ -382,7 +382,15 @@ export function lerResultado(
   resultado: { valor: number | null; valor_texto: string | null; unidade: string | null },
   contextoCiclo?: ContextoCicloAnalise | null,
   sexo?: string | null,
+  idade?: number | null,
 ): LeituraResultado {
+  // Faixas por contexto (lote Pujol): fase/menopausa vêm do passo
+  // DUM obrigatório; idade, do cadastro. Sem contexto, não governa.
+  const contextoFaixa = contextoCiclo
+    ? { situacao: contextoCiclo.situacao, fase: contextoCiclo.fase, idade: idade ?? null }
+    : idade != null
+      ? { idade }
+      : null;
   if (marcador.tipo_resultado !== "quantitativo" || resultado.valor === null) {
     const esperado =
       marcador.referencia_relatorio.esperado ?? marcador.referencia_relatorio.texto;
@@ -401,10 +409,10 @@ export function lerResultado(
 
   const valor = resultado.valor;
   const unidade = resultado.unidade || marcador.unidade_padrao;
-  const leitura = lerValor(marcador, valor, contextoCiclo ?? null, sexo);
+  const leitura = lerValor(marcador, valor, contextoCiclo ?? null, sexo, idade);
   const funcional = marcador.faixa_funcional;
   const laboratorial = marcador.faixa_laboratorial;
-  const governante = faixaGovernantePara(marcador, sexo);
+  const governante = faixaGovernantePara(marcador, sexo, contextoFaixa);
 
   if (governante && governante.estado === "provisoria") {
     const dentro =
@@ -413,19 +421,19 @@ export function lerResultado(
     return {
       situacao: dentro ? "dentro_funcional" : "fora_funcional",
       titulo: leitura?.titulo ?? (dentro ? "Dentro da integrativa provisória" : "Fora da integrativa provisória"),
-      texto: `${formatarNumero(valor)} ${unidade}. Faixa governando a leitura: ${textoFaixaGovernante(marcador, sexo)}. Referência impressa no relatório: ${marcador.referencia_relatorio.texto} (a confirmar contra o laudo).`,
+      texto: `${formatarNumero(valor)} ${unidade}. Faixa governando a leitura: ${textoFaixaGovernante(marcador, sexo, contextoFaixa)}. Referência impressa no relatório: ${marcador.referencia_relatorio.texto} (a confirmar contra o laudo).`,
       quartil: leitura?.quartil ?? null,
       rotuloQuartil: leitura?.textoDirecional ?? null,
     };
   }
 
-  const faixaAnalise = faixaAnalisePara(marcador, sexo);
+  const faixaAnalise = faixaAnalisePara(marcador, sexo, contextoFaixa);
   if (faixaAnalise?.tipo === "normal_livros") {
     const dentro = (faixaAnalise.min === null || valor >= faixaAnalise.min) && (faixaAnalise.max === null || valor <= faixaAnalise.max);
     return {
       situacao: dentro ? "dentro_normal" : "fora_normal",
       titulo: leitura?.titulo ?? (dentro ? "Dentro da referência normal" : "Fora da referência normal"),
-      texto: `${formatarNumero(valor)} ${unidade}. Sem integrativa cadastrada, faixa da leitura: ${textoFaixaAnalise(marcador, sexo)}.`,
+      texto: `${formatarNumero(valor)} ${unidade}. Sem integrativa cadastrada, faixa da leitura: ${textoFaixaAnalise(marcador, sexo, contextoFaixa)}.`,
       quartil: leitura?.quartil ?? null,
       rotuloQuartil: leitura?.textoDirecional ?? null,
     };

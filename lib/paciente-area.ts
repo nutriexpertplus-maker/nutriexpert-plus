@@ -257,6 +257,18 @@ export const PAINEIS_EXAMES: { id: string; titulo: string; descricao: string; ex
     exames: ["TRAb (anticorpo antirreceptor de TSH)", "TSH", "T4 livre", "T3 total", "Anti-TPO"],
   },
   {
+    id: "hormonal-fase-ciclo-pujol",
+    titulo: "Painel Hormonal Feminino — por Fase do Ciclo",
+    descricao: "Hormônios com faixa provisória por fase/menopausa (fonte Pujol, síntese própria): anotar DUM e dia do ciclo na solicitação; coleta ideal conforme a pergunta clínica (folicular inicial para FSH/LH/estradiol, meio do ciclo para pico, lútea para progesterona).",
+    exames: ["Estradiol (anotar fase do ciclo)", "FSH (anotar fase do ciclo)", "LH (anotar fase do ciclo)", "Progesterona (fase lútea, ~7 dias após ovulação)", "Prolactina", "Testosterona livre", "SHBG", "DHEA-S", "DHT (di-hidrotestosterona)", "Cortisol salivar em curva (7–9h, 16–17h e 23–24h)", "TSH", "T4 livre", "T3 livre"],
+  },
+  {
+    id: "hormonal-masculino-idade-pujol",
+    titulo: "Painel Hormonal Masculino — por Idade",
+    descricao: "Hormônios com faixa provisória por idade (fonte Pujol, síntese própria): coleta matinal para testosterona; SHBG e prolactina para ler a fração livre.",
+    exames: ["Testosterona total (manhã)", "Testosterona livre (manhã)", "SHBG", "Estradiol", "LH", "FSH", "Prolactina", "DHEA-S", "DHT (di-hidrotestosterona)", "Cortisol salivar em curva (7–9h, 16–17h e 23–24h)", "TSH", "T4 livre"],
+  },
+  {
     id: "queda-capilar",
     titulo: "Investigação de Queda Capilar",
     descricao: "Reservas de ferro, tireoide, vitaminas e eixo androgênico na queda de cabelo.",

@@ -49,6 +49,7 @@ import {
   avisoValorAbsurdo,
   formatarNumero,
   gerarTextoRelatorio,
+  idadeEmAnos,
   lerResultado,
   resumoAnamnese,
   secoesAnamnesePreenchidas,
@@ -990,7 +991,7 @@ export default function FluxoNovaAnalise({
               ? {
                   marcador,
                   resultado,
-                  leitura: lerResultado(marcador, resultado, contextoPrevia, paciente.sexo),
+                  leitura: lerResultado(marcador, resultado, contextoPrevia, paciente.sexo, idadeEmAnos(paciente.data_nascimento)),
                 }
               : null;
           })
@@ -1699,7 +1700,7 @@ export default function FluxoNovaAnalise({
                     {coleta.resultados.map((resultado) => {
                       const marcador = buscarMarcador(resultado.marcador_id);
                       if (!marcador) return null;
-                      const leitura = lerResultado(marcador, resultado, contextoPrevia, paciente?.sexo);
+                      const leitura = lerResultado(marcador, resultado, contextoPrevia, paciente?.sexo, idadeEmAnos(paciente?.data_nascimento));
                       return (
                         <LinhaResultadoEditavel
                           key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}
@@ -2036,7 +2037,7 @@ export default function FluxoNovaAnalise({
                   {grupo.resultados.map((resultado) => {
                     const marcador = buscarMarcador(resultado.marcador_id);
                     if (!marcador) return null;
-                    const leitura = lerResultado(marcador, resultado, contextoPrevia, paciente?.sexo);
+                    const leitura = lerResultado(marcador, resultado, contextoPrevia, paciente?.sexo, idadeEmAnos(paciente?.data_nascimento));
                     return (
                       <LinhaResultadoEditavel
                         key={`${resultado.marcador_id}-${resultado.valor ?? resultado.valor_texto}-${resultado.unidade}`}

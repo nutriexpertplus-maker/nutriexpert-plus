@@ -17,7 +17,10 @@ import { normalizar } from "@/lib/texto";
  *   longo/atraso, sem inventar fase;
  * - os textos de contexto por fase são síntese própria do que sobe e
  *   desce em cada fase — nunca faixa funcional inventada por fase.
- *   Faixa por fase só entra quando a proprietária definir com fonte.
+ * - lote Pujol (30/12/2026, aprovado): estradiol, FSH, LH e
+ *   testosterona livre ganharam faixa integrativa provisória por
+ *   fase/menopausa, resolvida a partir deste contexto (DUM). Sem
+ *   fase conhecida, a faixa por fase não governa.
  */
 
 export type FaseCicloId = "menstrual" | "folicular" | "ovulatoria" | "lutea";
@@ -250,12 +253,12 @@ export const HORMONIOS_FEMININOS: Record<string, string> = {
   androstenediona:
     "Androstenediona: precursor androgênico ovariano e adrenal; a leitura considera a fase, sem faixa por fase definida no sistema.",
   "dhea-s":
-    "DHEA-S: androgênio de origem principalmente adrenal; entra na leitura hormonal com a fase ao lado, sem faixa por fase definida no sistema.",
+    "DHEA-S: androgênio de origem principalmente adrenal; a faixa provisória da fonte Pujol é por sexo e idade, com a fase registrada ao lado.",
   "di-hidrotestosterona-dht":
-    "DHT: androgênio derivado da testosterona; entra na leitura hormonal com a fase ao lado, sem faixa por fase definida no sistema.",
+    "DHT: androgênio derivado da testosterona; a faixa provisória da fonte Pujol separa pré e pós-menopausa, com a fase registrada ao lado.",
   prolactina:
     "Prolactina: não segue a curva clássica do ciclo como estradiol e progesterona; a fase fica registrada ao lado para a avaliação clínica.",
-  shbg: "SHBG: proteína transportadora dos hormônios sexuais; ajuda a interpretar quanto do hormônio está livre, com a fase registrada ao lado.",
+  shbg: "SHBG: proteína transportadora dos hormônios sexuais; ajuda a interpretar quanto do hormônio está livre (SHBG alto reduz a testosterona livre disponível). A faixa provisória da fonte Pujol separa pré e pós-menopausa.",
 };
 
 export function ehHormonioFeminino(marcadorId: string): boolean {
@@ -267,23 +270,33 @@ export function ehHormonioFeminino(marcadorId: string): boolean {
  * menopausa/não se aplica) + movimento esperado do hormônio, em
  * síntese própria. Nunca afirma faixa ideal por fase.
  */
+/** Marcadores com faixa provisória por fase/menopausa (lote Pujol). */
+const COM_FAIXA_POR_FASE = new Set(["estradiol", "fsh", "lh"]);
+
 export function contextoHormonioNaAnalise(
   marcadorId: string,
   contexto: ContextoCicloAnalise | null,
 ): string | null {
   const movimento = HORMONIOS_FEMININOS[marcadorId];
   if (!movimento || !contexto) return null;
+  const faixaFase = COM_FAIXA_POR_FASE.has(marcadorId)
+    ? " A faixa integrativa provisória da fonte Pujol para este hormônio é por fase/menopausa e governa a leitura com este contexto, aguardando a sua revisão."
+    : "";
   if (contexto.situacao === "menopausa") {
-    return `${movimento} Nesta análise foi marcado que a mulher já fez menopausa: leitura sem fase do ciclo, e sem faixa funcional por fase definida no sistema.`;
+    return `${movimento} Nesta análise foi marcado que a mulher já fez menopausa: leitura sem fase do ciclo.${faixaFase}`;
   }
   if (contexto.situacao === "nao_aplica") {
-    return `${movimento} Nesta análise o ciclo foi marcado como “não se aplica”: leitura sem fase do ciclo, e sem faixa funcional por fase definida no sistema.`;
+    return `${movimento} Nesta análise o ciclo foi marcado como “não se aplica”: leitura sem fase do ciclo, e a faixa por fase não governa sem esse contexto.`;
   }
   const fase = contexto.fase ? FASES_CICLO.find((f) => f.id === contexto.fase) : null;
   if (fase) {
-    return `${movimento} Coleta no dia ${contexto.dia_ciclo} do ciclo, fase ${fase.rotulo.toLowerCase()}: ${fase.contexto} Sem faixa funcional por fase definida no sistema — a referência mostrada é a do relatório/laudo, a confirmar.`;
+    const semFaixaMenstrual =
+      fase.id === "menstrual" && COM_FAIXA_POR_FASE.has(marcadorId)
+        ? " A fonte Pujol não traz faixa para a fase menstrual: nesta coleta a faixa por fase não governa, sem faixa inventada."
+        : faixaFase;
+    return `${movimento} Coleta no dia ${contexto.dia_ciclo} do ciclo, fase ${fase.rotulo.toLowerCase()}: ${fase.contexto}${semFaixaMenstrual}`;
   }
-  return `${movimento} Coleta no dia ${contexto.dia_ciclo} do ciclo, acima dos 28 dias do ciclo médio de referência: nenhuma fase é atribuída, e não há faixa funcional por fase definida no sistema.`;
+  return `${movimento} Coleta no dia ${contexto.dia_ciclo} do ciclo, acima dos 28 dias do ciclo médio de referência: nenhuma fase é atribuída, e a faixa por fase não governa sem fase conhecida.`;
 }
 
 /**

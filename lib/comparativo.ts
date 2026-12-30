@@ -214,7 +214,8 @@ function posicaoPonto(
 ): { quartil: number | null; posicao: string | null; foraDaFaixa: boolean; quartilIndesejado: boolean } {
   const leitura = lerValor(marcador, valor, ciclo, sexo);
   const quartil = leitura?.quartil ?? null;
-  const funcional = faixaGovernantePara(marcador, sexo);
+  const funcional = faixaGovernantePara(marcador, sexo,
+    ciclo ? { situacao: ciclo.situacao, fase: ciclo.fase } : null);
   const lab = marcador.faixa_laboratorial;
   let posicao: string | null = quartil ? `${quartil}º quartil` : null;
   let foraDaFaixa = false;

@@ -114,3 +114,17 @@ soro/urina/saliva na ficha e painéis autoimunes. Banco:
 941 identidades, 71 provisórias governando + 1 decidida
 (Vitamina D 50–70 intacta). Detalhe, divergências e
 pendências em `docs/gabriel-curso-lote1-exames.md`.
+
+## Lote Pujol — valores ótimos + hormônios (30/12/2026)
+
+Aprovado pela proprietária após os lotes Gabriel: terceira fonte
+integrativa provisória (70 itens, 8 identidades novas, 19
+governando rotuladas; confirmação onde coincide, divergência
+visível sem troca silenciosa, unidade ambígua sem governar).
+Hormônios por sexo/idade/fase do ciclo ligados ao passo
+DUM/menopausa (`variantes_contexto`: só governa com o contexto
+conhecido) e cortisol salivar em curva por horário. Do documento
+hormonal entrou só o acréscimo hormonal; repetições viraram
+divergência interna visível (17). Banco: 949 identidades,
+90 provisórias governando + 1 decidida (Vitamina D 50–70
+intacta). Detalhe em `docs/pujol-valores-otimos-hormonais.md`.

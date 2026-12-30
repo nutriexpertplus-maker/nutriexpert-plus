@@ -36,6 +36,31 @@ export type ReferenciaRelatorio = {
   origem: string;
 };
 
+/** Variante de faixa por contexto (lote Pujol): sexo, fase do
+ * ciclo, menopausa, idade ou horário de coleta. Só governa com o
+ * contexto conhecido na leitura — sem contexto, não inventa faixa. */
+export type VarianteContexto = {
+  rotulo: string;
+  sexo: "masculino" | "feminino" | null;
+  fases_ciclo: string[];
+  situacao_ciclo: "menopausa" | "pre_menopausa" | null;
+  idade_min: number | null;
+  idade_max: number | null;
+  horario_coleta: string | null;
+  min: number | null;
+  max: number | null;
+  unidade: string;
+};
+
+/** Contexto da leitura para resolver variante: DUM/menopausa da
+ * análise, idade da paciente e horário de coleta (curva salivar). */
+export type ContextoLeituraFaixa = {
+  situacao?: "dum" | "menopausa" | "nao_aplica" | null;
+  fase?: string | null;
+  idade?: number | null;
+  horario_coleta?: string | null;
+} | null;
+
 export type FaixaGovernante = {
   min: number | null;
   max: number | null;
@@ -47,6 +72,7 @@ export type FaixaGovernante = {
   texto_original: string;
   contexto: string;
   variantes_por_sexo: { sexo: "masculino" | "feminino"; min: number | null; max: number | null; unidade: string }[];
+  variantes_contexto: VarianteContexto[];
   escolha_provisoria_motivo: string;
 };
 
@@ -59,6 +85,7 @@ export type CandidataIntegrativa = {
   max: number | null;
   unidade: string;
   variantes_por_sexo: FaixaGovernante["variantes_por_sexo"];
+  variantes_contexto: VarianteContexto[];
   contexto: string;
   estado: string;
   governante_provisoria: boolean;
@@ -195,6 +222,11 @@ type DadosBanco = {
     nome: string; ideal_texto: string; modulo: number; pagina_pdf: number;
     contexto: string; marcadores: string[];
   }[];
+  pujol_razoes: {
+    nome: string; ideal_texto: string; documento: string; pagina_pdf: number;
+    marcadores: string[]; contexto: string;
+  }[];
+  pujol_nao_importados_doc2: { nome: string; pagina_pdf: number; motivo: string }[];
   marcadores: Marcador[];
 };
 
@@ -234,20 +266,49 @@ export function rotuloSituacao(marcador: Marcador): string {
 
 export type FaixaGovernanteResolvida = FaixaGovernante & { min: number | null; max: number | null };
 
-/** Resolve a governante; por sexo, só com o sexo conhecido. */
+function sexoChave(sexo?: string | null): "masculino" | "feminino" | null {
+  const normalizado = (sexo ?? "").toLowerCase();
+  return normalizado.startsWith("masc") || normalizado === "m" || normalizado === "homem"
+    ? "masculino"
+    : normalizado.startsWith("fem") || normalizado === "f" || normalizado === "mulher"
+      ? "feminino"
+      : null;
+}
+
+/**
+ * Resolve a governante; por sexo/contexto, só com o contexto
+ * conhecido. Variante por fase do ciclo exige a fase vinda do
+ * passo DUM/menopausa; por idade, a idade; curva salivar, o
+ * horário de coleta. Sem o contexto, devolve null — a leitura cai
+ * para a referência normal/laudo, sem inventar faixa.
+ */
 export function faixaGovernantePara(
   marcador: Marcador,
   sexo?: string | null,
+  contexto?: ContextoLeituraFaixa,
 ): FaixaGovernanteResolvida | null {
   const governante = marcador.faixa_governante;
   if (!governante) return null;
+  if (governante.variantes_contexto?.length > 0) {
+    const chave = sexoChave(sexo);
+    const variante = governante.variantes_contexto.find((v) => {
+      if (v.sexo && v.sexo !== chave) return false;
+      if (v.fases_ciclo.length > 0 && !(contexto?.fase && v.fases_ciclo.includes(contexto.fase))) return false;
+      if (v.situacao_ciclo === "menopausa" && contexto?.situacao !== "menopausa") return false;
+      if (v.situacao_ciclo === "pre_menopausa" && contexto?.situacao !== "dum") return false;
+      if (v.idade_min !== null && (contexto?.idade == null || contexto.idade < v.idade_min)) return false;
+      if (v.idade_max !== null && (contexto?.idade == null || contexto.idade > v.idade_max)) return false;
+      if (v.horario_coleta && contexto?.horario_coleta !== v.horario_coleta) return false;
+      return true;
+    });
+    if (!variante) return null;
+    return {
+      ...governante, min: variante.min, max: variante.max, unidade: variante.unidade,
+      texto_original: `${variante.rotulo}: ${governante.texto_original}`,
+    };
+  }
   if (governante.variantes_por_sexo.length > 0) {
-    const normalizado = (sexo ?? "").toLowerCase();
-    const chave = normalizado.startsWith("masc") || normalizado === "m" || normalizado === "homem"
-      ? "masculino"
-      : normalizado.startsWith("fem") || normalizado === "f" || normalizado === "mulher"
-        ? "feminino"
-        : null;
+    const chave = sexoChave(sexo);
     const variante = governante.variantes_por_sexo.find((v) => v.sexo === chave);
     if (!variante) return null;
     return { ...governante, min: variante.min, max: variante.max, unidade: variante.unidade };
@@ -268,8 +329,8 @@ export type FaixaAnalise = {
  * conferida dos livros — rotulada como normal na tela técnica,
  * nunca misturada como se fosse integrativa.
  */
-export function faixaAnalisePara(marcador: Marcador, sexo?: string | null): FaixaAnalise | null {
-  const governante = faixaGovernantePara(marcador, sexo);
+export function faixaAnalisePara(marcador: Marcador, sexo?: string | null, contexto?: ContextoLeituraFaixa): FaixaAnalise | null {
+  const governante = faixaGovernantePara(marcador, sexo, contexto);
   if (governante) {
     return {
       min: governante.min, max: governante.max, unidade: governante.unidade,
@@ -311,8 +372,8 @@ export function faixaAnalisePara(marcador: Marcador, sexo?: string | null): Faix
   };
 }
 
-export function textoFaixaAnalise(marcador: Marcador, sexo?: string | null): string | null {
-  const faixa = faixaAnalisePara(marcador, sexo);
+export function textoFaixaAnalise(marcador: Marcador, sexo?: string | null, contexto?: ContextoLeituraFaixa): string | null {
+  const faixa = faixaAnalisePara(marcador, sexo, contexto);
   if (!faixa) return null;
   const numeros = faixa.min !== null && faixa.max !== null
     ? `${formatar(faixa.min)}–${formatar(faixa.max)} ${faixa.unidade}`
@@ -320,10 +381,10 @@ export function textoFaixaAnalise(marcador: Marcador, sexo?: string | null): str
   return `${numeros} (${faixa.rotulo}; fonte: ${faixa.fonte})`;
 }
 
-export function textoFaixaGovernante(marcador: Marcador, sexo?: string | null): string | null {
+export function textoFaixaGovernante(marcador: Marcador, sexo?: string | null, contexto?: ContextoLeituraFaixa): string | null {
   const governante = marcador.faixa_governante;
   if (!governante) return null;
-  const resolvida = faixaGovernantePara(marcador, sexo);
+  const resolvida = faixaGovernantePara(marcador, sexo, contexto);
   const faixa = resolvida
     ? resolvida.min !== null && resolvida.max !== null
       ? `${formatar(resolvida.min)}–${formatar(resolvida.max)} ${resolvida.unidade}`
@@ -377,7 +438,13 @@ export function lerValor(
   valor: number,
   contextoCiclo?: ContextoCicloLeitura,
   sexo?: string | null,
+  idade?: number | null,
 ): LeituraValor | null {
+  const contextoFaixa: ContextoLeituraFaixa = contextoCiclo
+    ? { situacao: contextoCiclo.situacao, fase: contextoCiclo.fase, idade: idade ?? null }
+    : idade != null
+      ? { idade }
+      : null;
   const unidade = marcador.unidade_padrao;
   const lab = marcador.faixa_laboratorial;
   const funcional = marcador.faixa_funcional;
@@ -420,7 +487,7 @@ export function lerValor(
   }
 
   const ref = marcador.referencia_relatorio;
-  const governante = faixaGovernantePara(marcador, sexo);
+  const governante = faixaGovernantePara(marcador, sexo, contextoFaixa);
   if (governante && marcador.faixa_governante?.estado === "provisoria") {
     const dentro =
       (governante.min === null || valor >= governante.min) &&
@@ -448,7 +515,7 @@ export function lerValor(
       titulo: dentro
         ? "Dentro da integrativa provisória"
         : "Fora da integrativa provisória",
-      texto: `O valor testado (${formatar(valor)} ${unidade}) está ${dentro ? "dentro" : "fora"} da faixa ${textoFaixaGovernante(marcador, sexo)}. Ela governa a leitura como provisória até a sua revisão; referência normal do laudo continua sendo a impressa no exame.`,
+      texto: `O valor testado (${formatar(valor)} ${unidade}) está ${dentro ? "dentro" : "fora"} da faixa ${textoFaixaGovernante(marcador, sexo, contextoFaixa)}. Ela governa a leitura como provisória até a sua revisão; referência normal do laudo continua sendo a impressa no exame.`,
       quartil,
       textoDirecional: leituraDirecional(marcador, quartil, contextoCiclo),
       rotuloFaixaBase:
@@ -457,7 +524,7 @@ export function lerValor(
           : "Sem quartil nesta leitura",
     };
   }
-  const faixaAnalise = faixaAnalisePara(marcador, sexo);
+  const faixaAnalise = faixaAnalisePara(marcador, sexo, contextoFaixa);
   if (faixaAnalise?.tipo === "normal_livros") {
     const dentro = (faixaAnalise.min === null || valor >= faixaAnalise.min) && (faixaAnalise.max === null || valor <= faixaAnalise.max);
     const baseMin = faixaAnalise.min ?? Math.min(0, valor, (faixaAnalise.max as number) * 0.5);
@@ -474,7 +541,7 @@ export function lerValor(
       ] as SegmentoBarra[]).filter((segmento) => segmento.ate > segmento.de),
       posicaoPct: Math.min(100, Math.max(0, ((valor - escalaMin) / (escalaMax - escalaMin)) * 100)),
       titulo: dentro ? "Dentro da referência normal" : "Fora da referência normal",
-      texto: `O valor testado (${formatar(valor)} ${unidade}) está ${dentro ? "dentro" : "fora"} da faixa ${textoFaixaAnalise(marcador, sexo)}. Sem integrativa cadastrada, a leitura usa a melhor referência normal conferida dos livros.`,
+      texto: `O valor testado (${formatar(valor)} ${unidade}) está ${dentro ? "dentro" : "fora"} da faixa ${textoFaixaAnalise(marcador, sexo, contextoFaixa)}. Sem integrativa cadastrada, a leitura usa a melhor referência normal conferida dos livros.`,
       quartil: quartilNaFaixa(valor, baseMin, baseMax),
       textoDirecional: leituraDirecional(marcador, quartilNaFaixa(valor, baseMin, baseMax), contextoCiclo),
       rotuloFaixaBase: "Quartil dentro da referência normal dos livros",

@@ -104,7 +104,8 @@ def parse_por_sexo(texto, unidade_padrao):
 
 
 def candidata(fonte_id, fonte, texto, unidade, contexto="", governante=False, motivo="",
-              min_explicito="parse", max_explicito="parse", variantes_explicitas=None, pagina_pdf=None):
+              min_explicito="parse", max_explicito="parse", variantes_explicitas=None, pagina_pdf=None,
+              variantes_contexto=None):
     faixa = parse_faixa(texto, unidade) if texto else None
     variantes = variantes_explicitas if variantes_explicitas is not None else (
         parse_por_sexo(texto, unidade) if texto else [])
@@ -117,6 +118,9 @@ def candidata(fonte_id, fonte, texto, unidade, contexto="", governante=False, mo
         "max": (faixa["max"] if faixa and not variantes else None) if max_explicito == "parse" else max_explicito,
         "unidade": unidade,
         "variantes_por_sexo": variantes,
+        # Variantes por sexo/fase do ciclo/menopausa/idade/horário
+        # (lote Pujol): só governam com o contexto conhecido.
+        "variantes_contexto": variantes_contexto or [],
         "contexto": contexto,
         "estado": "provisoria_governando" if governante else "candidata_aguardando_revisao",
         "governante_provisoria": governante,
@@ -136,6 +140,7 @@ def governante_de(cand, estado="provisoria"):
         "texto_original": cand["texto_original"],
         "contexto": cand["contexto"],
         "variantes_por_sexo": cand["variantes_por_sexo"],
+        "variantes_contexto": cand.get("variantes_contexto", []),
         "escolha_provisoria_motivo": cand["escolha_provisoria_motivo"],
     }
 
@@ -159,6 +164,12 @@ def main():
     # autoimunes e matriz por sistemas, em síntese própria.
     lote1 = json.loads((FONTES / "gabriel-curso-lote1-exames.json").read_text())
     lote1_por_id = {item["marcador_id"]: item for item in lote1["painel_intestinal"]}
+    # Lote Pujol (aprovado após os lotes Gabriel): 3ª fonte
+    # integrativa provisória + acréscimo hormonal por fase/idade.
+    pujol = json.loads((FONTES / "pujol-valores-otimos-hormonais.json").read_text())
+    pujol_por_id = {}
+    for item in pujol["itens"]:
+        pujol_por_id.setdefault(item["marcador_id"], []).append(item)
     especime_por_id = {item["marcador_id"]: item for item in lote1["especime_hormonal"]}
     interpretacao_por_id = {
         mid: item
@@ -304,6 +315,47 @@ def main():
         ident = entrada["camadas"]["identidade"]
         ident["origens"] = ["gabriel_curso_lote1"]
         ident["amostra"] = item["amostra"]
+
+    # Lote Pujol: identidades novas lançáveis (folato eritrocitário,
+    # holotranscobalamina, saturação/TIBC, espécimes eritrocitários
+    # e urinário), sem duplicar quem já existe.
+    for item in pujol["itens"]:
+        if not item["novo"]:
+            continue
+        novo = item["novo"]
+        pendencias = []
+        if not item["governavel"]:
+            pendencias.append(
+                "Conferir unidade/método do laudo: faixa da fonte Pujol registrada como candidata, sem governar."
+            )
+        entrada = nova_entrada(
+            {
+                "id": item["marcador_id"],
+                "nome": novo["nome"],
+                "sinonimos": list(novo["sinonimos"]),
+                "grupo": novo["grupo"],
+                "unidade_padrao": novo["unidade_padrao"],
+                "tipo_resultado": "quantitativo",
+                "referencia_relatorio": {
+                    "texto": item["ideal_texto"],
+                    "tipo": "texto",
+                    "origem": (
+                        f"{pujol['fonte']['titulo']}, pág. PDF {item['pagina_pdf']} "
+                        "(síntese própria): valor ótimo da fonte, a confirmar contra a referência do laudo."
+                    ),
+                },
+                "faixa_laboratorial": None,
+                "faixa_funcional": None,
+                "capitulo_livro_vol1": None,
+                "ativos_relacionados": [],
+                "categorias_protocolos_relacionadas": [],
+                "pendencias": pendencias,
+            },
+            "catalogo_expandido",
+        )
+        ident = entrada["camadas"]["identidade"]
+        ident["origens"] = ["pujol_valores_otimos_hormonais"]
+        ident["amostra"] = novo["amostra"]
 
     # Índice por nome/sinônimo para casar livros e novos.
     def indice_nomes():
@@ -590,6 +642,7 @@ def main():
             and marcador_id not in gabriel_por_id
             and marcador_id not in lote1_por_id
             and marcador_id not in especime_por_id
+            and marcador_id not in pujol_por_id
         ):
             continue
         unidade = entrada["unidade_padrao"]
@@ -603,7 +656,7 @@ def main():
                 "fonte": f["fonte"], "fonte_id": "decisao_proprietaria",
                 "estado": "decidida", "rotulo": ROTULO_DECIDIDA,
                 "texto_original": f"{f['min']}–{f['max']} {f['unidade']}",
-                "contexto": "", "variantes_por_sexo": [],
+                "contexto": "", "variantes_por_sexo": [], "variantes_contexto": [],
                 "escolha_provisoria_motivo": "Faixa já decidida pela proprietária; manda acima de qualquer provisória.",
             }
 
@@ -725,6 +778,58 @@ def main():
                 governante = governante_de(cand)
             candidatas.append(cand)
 
+        # Pujol — valores ótimos + hormônios (3ª fonte integrativa):
+        # governa rotulada onde é a melhor/única utilizável; onde já
+        # há governante, candidata (confirmação ou divergência
+        # visível); unidade ambígua/método/risco não governa.
+        for item in pujol_por_id.get(marcador_id, []):
+            cand = candidata(
+                pujol["fonte"]["id"], pujol["fonte"]["titulo"],
+                item["ideal_texto"], item["unidade"] or unidade,
+                contexto=item["contexto"], governante=False,
+                min_explicito=item["min"], max_explicito=item["max"],
+                variantes_explicitas=item["variantes_por_sexo"],
+                variantes_contexto=item["variantes_contexto"],
+                pagina_pdf=item["pagina_pdf"],
+            )
+            numerica = (
+                cand["min"] is not None or cand["max"] is not None
+                or cand["variantes_por_sexo"] or cand["variantes_contexto"]
+            )
+            if governante is None and item["governavel"] and numerica:
+                cand["governante_provisoria"] = True
+                cand["estado"] = "provisoria_governando"
+                cand["escolha_provisoria_motivo"] = (
+                    "Escolha provisória declarada: Pujol é a integrativa utilizável "
+                    "deste marcador (3ª fonte, aprovada pela proprietária); governa "
+                    "rotulada e trocável na sua revisão."
+                    + (" Faixa por contexto (sexo/fase do ciclo/menopausa/idade/horário): "
+                       "só governa com o contexto conhecido na leitura."
+                       if cand["variantes_contexto"] else "")
+                )
+                governante = governante_de(cand)
+            candidatas.append(cand)
+        # Candidatos do Gabriel que ganharam identidade neste lote
+        # (saturação, TIBC, holotranscobalamina): segunda fonte
+        # registrada na mesma ficha, sem apagar o histórico.
+        mapa_gabriel_novo = {
+            "saturacao-transferrina": "Saturação de transferrina",
+            "capacidade-ligacao-ferro-tibc": "TIBC (capacidade total de ligação de ferro)",
+            "holotranscobalamina": "Holotranscobalamina",
+        }
+        if marcador_id in mapa_gabriel_novo:
+            for item in gabriel["itens"]:
+                if not item["marcador_id"] and item["nome"] == mapa_gabriel_novo[marcador_id]:
+                    candidatas.append(candidata(
+                        gabriel["fonte"]["id"], gabriel["fonte"]["titulo"],
+                        item["ideal_texto"], item["unidade"] or unidade,
+                        contexto="Candidato do Gabriel que ganhou identidade no lote Pujol: segunda fonte, divergência visível.",
+                        governante=False,
+                        min_explicito=item["min"], max_explicito=item["max"],
+                        variantes_explicitas=item["variantes_por_sexo"],
+                        pagina_pdf=item["pagina_pdf"],
+                    ))
+
         # Gabriel de Carvalho (slides): olhar de interpretação.
         if any(l["fonte_id"] == "gabriel-carvalho" for l in entrada["camadas"]["referencia_normal_livros"]):
             entrada["camadas"]["interpretacao"]["fontes"].append(
@@ -734,6 +839,9 @@ def main():
 
         divergencias = []
         def assinatura(c):
+            if c.get("variantes_contexto"):
+                return tuple(sorted(
+                    (v["rotulo"], v["min"], v["max"]) for v in c["variantes_contexto"]))
             if c["variantes_por_sexo"]:
                 return tuple(sorted((v["sexo"], v["min"], v["max"]) for v in c["variantes_por_sexo"]))
             if c["min"] is not None or c["max"] is not None:
@@ -748,6 +856,9 @@ def main():
             )
         if item_lote1 and item_lote1.get("divergencia"):
             divergencias.append(item_lote1["divergencia"])
+        for item in pujol_por_id.get(marcador_id, []):
+            if item.get("divergencia_interna"):
+                divergencias.append(item["divergencia_interna"])
         entrada["camadas"]["integrativa"] = {
             "candidatas": candidatas,
             "governante": governante,
@@ -825,6 +936,30 @@ def main():
             if entrada and sistema["id"] not in entrada["camadas"]["matriz"]["sistemas"]:
                 entrada["camadas"]["matriz"]["sistemas"].append(sistema["id"])
 
+    # Lote Pujol: notas clínicas curtas na interpretação (síntese
+    # própria), origem registrada e unidade/amostra definidas onde
+    # o catálogo ainda dizia "a confirmar no laudo".
+    for item in pujol["itens"]:
+        entrada = entradas.get(item["marcador_id"])
+        if not entrada:
+            continue
+        ident = entrada["camadas"]["identidade"]
+        if "pujol_valores_otimos_hormonais" not in ident["origens"]:
+            ident["origens"].append("pujol_valores_otimos_hormonais")
+        if item.get("amostra"):
+            ident["amostra"] = ident["amostra"] or item["amostra"]
+        if item.get("unidade_padrao_definir") and entrada["unidade_padrao"] == "a confirmar no laudo":
+            entrada["unidade_padrao"] = item["unidade_padrao_definir"]
+        if item.get("nota_clinica"):
+            fontes_interp = entrada["camadas"]["interpretacao"]["fontes"]
+            if not any(f["fonte_id"] == pujol["fonte"]["id"] and f["uso"] == item["nota_clinica"]
+                       for f in fontes_interp):
+                fontes_interp.append({
+                    "fonte_id": pujol["fonte"]["id"],
+                    "fonte": pujol["fonte"]["titulo"],
+                    "uso": item["nota_clinica"],
+                })
+
     sem_cobertura = [m["nome"] for m in analise if m["id"] not in presentes_analise_livros]
     for m in analise:
         if m["id"] not in presentes_analise_livros and m["id"] not in calixto_marcadores:
@@ -896,6 +1031,22 @@ def main():
         "paineis_autoimunes": len(lote1["paineis_autoimunes"]),
         "especime_hormonal_marcadores": sum(
             1 for e in lista if e["camadas"]["especime"]),
+        "pujol_itens": len(pujol["itens"]),
+        "pujol_valores_otimos_itens": sum(
+            1 for i in pujol["itens"] if i["documento"] == "valores_otimos"),
+        "pujol_hormonais_itens": sum(
+            1 for i in pujol["itens"] if i["documento"] == "exames_hormonais"),
+        "pujol_novos": sum(1 for i in pujol["itens"] if i["novo"]),
+        "pujol_governando": sum(
+            1 for e in lista if e["faixa_governante"]
+            and e["faixa_governante"]["fonte_id"] == pujol["fonte"]["id"]),
+        "pujol_confirmacoes": sum(
+            1 for i in pujol["itens"] if i["relacao_governante"] == "confirma"),
+        "pujol_candidatas_sem_governar": sum(
+            1 for i in pujol["itens"] if not i["governavel"]),
+        "pujol_divergencias_internas": sum(
+            1 for i in pujol["itens"] if i.get("divergencia_interna")),
+        "pujol_nao_importados_doc2": len(pujol["nao_importados_doc2"]),
     }
 
     dados = {
@@ -916,6 +1067,7 @@ def main():
             {"id": "gabriel-carvalho", "titulo": LIVROS["gabriel-carvalho"], "tipo": "interpretacao", "versao": 1, "estado": "candidata"},
             {"id": gabriel["fonte"]["id"], "titulo": gabriel["fonte"]["titulo"], "tipo": "integrativa", "versao": 1, "estado": "provisoria_governando_com_rotulo"},
             {"id": lote1["fonte"]["id"], "titulo": lote1["fonte"]["titulo"], "tipo": lote1["fonte"]["tipo"], "versao": 1, "estado": lote1["fonte"]["estado"]},
+            {"id": pujol["fonte"]["id"], "titulo": pujol["fonte"]["titulo"], "tipo": pujol["fonte"]["tipo"], "versao": 1, "estado": pujol["fonte"]["estado"]},
             {"id": calixto["fonte"]["id"], "titulo": calixto["fonte"]["titulo"], "tipo": calixto["fonte"]["tipo"], "versao": 1, "estado": calixto["fonte"]["estado"]},
             *[
                 {"id": livro_id, "titulo": titulo, "tipo": "referencia_normal_livro", "versao": 1,
@@ -933,6 +1085,8 @@ def main():
         "especime_hormonal": lote1["especime_hormonal"],
         "especime_geral": lote1["especime_geral"],
         "gabriel_curso_razoes_candidatas": lote1["razoes_candidatas"],
+        "pujol_razoes": pujol["razoes"],
+        "pujol_nao_importados_doc2": pujol["nao_importados_doc2"],
         "calixto_anexos": calixto["anexos"],
         "importacao_fontes_futuras": {
             "descricao": (
