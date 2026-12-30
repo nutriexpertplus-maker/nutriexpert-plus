@@ -79,3 +79,7 @@ Publicar (aprovação) e testar logada; conferir referência normal
 dos livros em lotes (começar pelos 83 dos 92); revisar as 37
 provisórias grupo a grupo (hemograma primeiro); decidir os 27
 novos; anexar o material integrativo completo quando conseguir.
+Calixto-Lima obra completa encaixado em 30/12/2026 como camada
+técnica (ver `docs/calixto-lima-banco.md`): 63 marcadores, 13
+padrões, 5 divergências, página da edição completa a registrar
+antes de qualquer faixa virar utilizável.

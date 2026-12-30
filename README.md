@@ -105,7 +105,11 @@ Tudo nas contas da proprietária do sistema.
   Análise e leitor de laudos no banco expandido em lote conferido;
   importador de fonte futura versionado sem apagar histórico.
   Registro em `docs/banco-marcadores-camadas.md`; testes em
-  `scripts/testar-banco-marcadores.mjs`.
+  `scripts/testar-banco-marcadores.mjs`. **Calixto-Lima obra
+  completa (30/12/2026):** livro escaneado do Drive dela encaixado
+  como camada técnica (63 marcadores, 13 padrões, divergências
+  sinalizadas, complementares candidatos), sem governar faixa
+  alguma e fora do PDF; registro em `docs/calixto-lima-banco.md`.
 - **Tela de login** (`/login`) em verde, com e-mail e senha,
   mostrar/ocultar senha e mensagens de erro em português.
   O login é feito pelo Supabase Auth, então cada pessoa autorizada

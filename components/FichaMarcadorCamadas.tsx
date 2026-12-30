@@ -214,6 +214,41 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
         </section>
       )}
 
+
+      {camadas.calixto_lima && (
+        <section className="ficha-secao" aria-labelledby="camada-calixto">
+          <h3 id="camada-calixto">Calixto-Lima — obra completa (só nesta ficha)</h3>
+          <p className="dose-legenda">
+            {camadas.calixto_lima.fonte}. {camadas.calixto_lima.regra}
+          </p>
+          {camadas.calixto_lima.referencia_normal.map((ref) => (
+            <p key={ref.texto_original}>
+              <strong>Referência normal candidata:</strong> {ref.texto_original} ({ref.localizacao}
+              {ref.pagina_pdf ? `, pág. PDF ${ref.pagina_pdf}` : ", página a registrar"}) —{" "}
+              {ref.utilizavel ? "utilizável" : "ainda não utilizável"}. {ref.observacao}
+            </p>
+          ))}
+          <ul className="ficha-lista">
+            {camadas.calixto_lima.padroes.map((padrao) => (
+              <li key={padrao.id}>
+                <strong>{padrao.titulo}</strong> ({padrao.localizacao}): {padrao.leitura}{" "}
+                <em>Cuidados:</em> {padrao.cuidados}
+              </li>
+            ))}
+          </ul>
+          {camadas.calixto_lima.divergencias.map((div) => (
+            <p className="nota-honesta" key={div.titulo}>
+              <strong>{div.titulo}:</strong> {div.detalhe}
+            </p>
+          ))}
+          <ul className="ficha-lista">
+            {camadas.calixto_lima.anexos.map((anexo) => (
+              <li key={anexo.id}><strong>{anexo.titulo}:</strong> {anexo.uso}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <TesteValorMarcador marcador={marcador} />
 
       {(ativosRelacionados.length > 0 || marcador.categorias_protocolos_relacionadas.length > 0) && (

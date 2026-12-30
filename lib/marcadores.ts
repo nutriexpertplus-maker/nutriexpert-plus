@@ -108,6 +108,18 @@ export type CamadasMarcador = {
     divergencias: string[];
   };
   quartil: { direcao: DirecaoQuartil | null; estado: string | null; origem: string | null };
+  /** Calixto-Lima obra completa: só ficha técnica, nunca PDF. */
+  calixto_lima: {
+    fonte_id: string; fonte: string; estado: string; metodo: string; regra: string;
+    padroes: { id: string; titulo: string; localizacao: string; leitura: string; cuidados: string }[];
+    referencia_normal: {
+      marcador_id: string; texto_original: string; min: number | null; max: number | null;
+      unidade: string; localizacao: string; pagina_pdf: number | null; estado: string;
+      utilizavel: boolean; observacao: string;
+    }[];
+    divergencias: { titulo: string; detalhe: string }[];
+    anexos: { id: string; titulo: string; uso: string }[];
+  } | null;
   interpretacao: {
     estado: string; resumo: string | null;
     fontes: { fonte_id: string; fonte: string; uso: string }[];

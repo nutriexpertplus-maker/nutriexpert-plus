@@ -101,6 +101,29 @@ conferir("contagem governante: 1 decidida + provisórias rotuladas",
   c.com_faixa_decidida === 1 && c.com_provisoria_governando >= 30,
   JSON.stringify(c));
 
+
+// Calixto-Lima obra completa: camada técnica, sem governar nada.
+conferir("Calixto completo ligado a 63 marcadores, 13 padrões, 5 divergências",
+  c.calixto_completo_marcadores === 63 && c.calixto_completo_padroes === 13 &&
+  c.calixto_completo_divergencias === 5 && c.calixto_complementares_candidatos === 9,
+  JSON.stringify(c));
+conferir("plaquetas: normal Calixto 150–400 mil candidata, provisória Ryuza intacta",
+  plaquetas.camadas.calixto_lima.referencia_normal[0].min === 150000 &&
+  plaquetas.camadas.calixto_lima.referencia_normal[0].max === 400000 &&
+  plaquetas.camadas.calixto_lima.referencia_normal[0].utilizavel === false &&
+  plaquetas.faixa_governante.max === 250000);
+conferir("Vitamina D: divergência Calixto sinalizada, decidida 50–70 intacta",
+  vitD.camadas.calixto_lima.divergencias.length >= 1 &&
+  vitD.faixa_governante.estado === "decidida" && vitD.faixa_governante.min === 50);
+conferir("diferencial absoluto e índices em conjunto nos padrões",
+  buscarMarcador("segmentados").camadas.calixto_lima.padroes.some((x) => x.id === "diferencial-absoluto") &&
+  buscarMarcador("rdw").camadas.calixto_lima.padroes.some((x) => x.id === "indices-hemacias-conjunto"));
+conferir("complementares candidatos registrados sem virar governante",
+  BANCO_MARCADORES_DADOS.calixto_complementares_candidatos.some((x) => x.nome.includes("Transferrina")) &&
+  BANCO_MARCADORES_DADOS.calixto_complementares_candidatos.some((x) => x.nome.includes("eTFG")));
+conferir("anexos Calixto registrados (interferentes, referência, conversões)",
+  BANCO_MARCADORES_DADOS.calixto_anexos.length === 3);
+
 // Busca por sinônimo novo funde na identidade existente.
 const pth = BANCO_MARCADORES.find((m) => m.sinonimos.includes("Paratormônio"));
 conferir("sinônimo novo Paratormônio aponta para PTH sem ficha nova", Boolean(pth));

@@ -145,6 +145,7 @@ def main():
     sara = json.loads((FONTES / "sara-candidatos.json").read_text())
     conferencia = json.loads((FONTES / "referencia-normal-conferida.json").read_text())
     interpretacao = json.loads((FONTES / "interpretacao-marcadores.json").read_text())
+    calixto = json.loads((FONTES / "calixto-lima-completo.json").read_text())
     interpretacao_por_id = {
         mid: item
         for grupo in interpretacao["grupos"].values()
@@ -179,6 +180,7 @@ def main():
                 "origem": base.get("direcao_quartil_origem"),
             },
             "interpretacao": {"estado": "pendente_revisao", "resumo": None, "fontes": []},
+            "calixto_lima": None,
         }
         entrada["faixa_governante"] = None
         entradas[entrada["id"]] = entrada
@@ -428,6 +430,66 @@ def main():
         interp["resumo"] = item["o_que_avalia"]
         interp["texto"] = item
 
+    # --- Calixto-Lima obra completa (Drive, escaneado) ---
+    # Referência normal candidata e padrões em síntese própria, só na
+    # ficha técnica: não governa, não troca decidida/provisória e
+    # nunca aparece no relatório baixado.
+    calixto_marcadores = set()
+    for padrao in calixto["padroes"]:
+        for mid in padrao["marcadores"]:
+            if mid not in entradas:
+                continue
+            calixto_marcadores.add(mid)
+            cam = entradas[mid]["camadas"]
+            if cam["calixto_lima"] is None:
+                cam["calixto_lima"] = {
+                    "fonte_id": calixto["fonte"]["id"],
+                    "fonte": calixto["fonte"]["titulo"],
+                    "estado": calixto["fonte"]["estado"],
+                    "metodo": calixto["fonte"]["metodo"],
+                    "regra": calixto["fonte"]["regra"],
+                    "padroes": [],
+                    "referencia_normal": [],
+                    "divergencias": [],
+                    "anexos": calixto["anexos"],
+                }
+            cam["calixto_lima"]["padroes"].append({
+                "id": padrao["id"], "titulo": padrao["titulo"],
+                "localizacao": padrao["localizacao"],
+                "leitura": padrao["leitura"], "cuidados": padrao["cuidados"],
+            })
+            uso = f"{padrao['titulo']}: {padrao['leitura']} Cuidados: {padrao['cuidados']}"
+            fontes_interp = cam["interpretacao"]["fontes"]
+            if not any(f["fonte_id"] == calixto["fonte"]["id"] and f["uso"] == uso for f in fontes_interp):
+                fontes_interp.append({"fonte_id": calixto["fonte"]["id"], "fonte": calixto["fonte"]["titulo"], "uso": uso})
+    for ref in calixto["referencia_normal"]:
+        mid = ref["marcador_id"]
+        if mid not in entradas or entradas[mid]["camadas"]["calixto_lima"] is None:
+            continue
+        entradas[mid]["camadas"]["calixto_lima"]["referencia_normal"].append(ref)
+        registro = {
+            "fonte_id": calixto["fonte"]["id"],
+            "fonte": calixto["fonte"]["titulo"],
+            "paginas_pdf": [ref["pagina_pdf"]] if ref["pagina_pdf"] else [],
+            "faixas_candidatas": [{
+                "texto_original": ref["texto_original"], "estado": ref["estado"],
+                "utilizavel": ref["utilizavel"], "conversao": None,
+            }],
+            "estado": ref["estado"], "utilizavel": ref["utilizavel"],
+        }
+        livros_ref = entradas[mid]["camadas"]["referencia_normal_livros"]
+        if registro not in livros_ref:
+            livros_ref.append(registro)
+    for div in calixto["divergencias"]:
+        for mid in div["marcadores"]:
+            if mid in entradas and entradas[mid]["camadas"]["calixto_lima"] is not None:
+                entradas[mid]["camadas"]["calixto_lima"]["divergencias"].append(
+                    {"titulo": div["titulo"], "detalhe": div["detalhe"]})
+    for mid in calixto_marcadores:
+        ident = entradas[mid]["camadas"]["identidade"]
+        if "calixto_lima_completo" not in ident["origens"]:
+            ident["origens"].append("calixto_lima_completo")
+
     # --- Base integrativa provisória governando com rótulo ---
     # Ryuza livro (hemograma) tem prioridade provisória sobre a tabela;
     # divergência continua registrada nas candidatas.
@@ -558,7 +620,7 @@ def main():
 
     sem_cobertura = [m["nome"] for m in analise if m["id"] not in presentes_analise_livros]
     for m in analise:
-        if m["id"] not in presentes_analise_livros:
+        if m["id"] not in presentes_analise_livros and m["id"] not in calixto_marcadores:
             pend = "Sem cobertura nos 14 livros enviados: referência normal segue pendente de outra fonte."
             if pend not in entradas[m["id"]]["pendencias"]:
                 entradas[m["id"]]["pendencias"].append(pend)
@@ -597,6 +659,10 @@ def main():
             if not any(f["utilizavel"] for f in c["faixas_conferidas"])
         ),
         "interpretacao_92": len(interpretacao_por_id),
+        "calixto_completo_marcadores": len(calixto_marcadores),
+        "calixto_completo_padroes": len(calixto["padroes"]),
+        "calixto_completo_divergencias": len(calixto["divergencias"]),
+        "calixto_complementares_candidatos": len(calixto["complementares_candidatos"]),
         "referencia_normal_candidata": sum(
             1 for e in lista if e["camadas"]["referencia_normal_estado"].startswith(("candidata", "divergente"))
         ),
@@ -618,6 +684,7 @@ def main():
             {"id": "ryuza_pediatrico", "titulo": "Ryuza Gonçalves — guia pediátrico", "tipo": "integrativa_contexto_separado", "versao": 1, "estado": "candidata"},
             {"id": "sara_health", "titulo": "SARA Health — faixas funcionais (dez/2026)", "tipo": "integrativa", "versao": 1, "estado": "candidata_divergencia_visivel"},
             {"id": "gabriel-carvalho", "titulo": LIVROS["gabriel-carvalho"], "tipo": "interpretacao", "versao": 1, "estado": "candidata"},
+            {"id": calixto["fonte"]["id"], "titulo": calixto["fonte"]["titulo"], "tipo": calixto["fonte"]["tipo"], "versao": 1, "estado": calixto["fonte"]["estado"]},
             *[
                 {"id": livro_id, "titulo": titulo, "tipo": "referencia_normal_livro", "versao": 1,
                  "estado": "candidata_pendente_conferencia"}
@@ -626,6 +693,8 @@ def main():
             {"id": "hermes_pardini_2015_2016", "titulo": "Manual de Exames Hermes Pardini 2015/2016", "tipo": "catalogo", "versao": 1, "estado": "vigente"},
         ],
         "novos_classificados": novos_classificados,
+        "calixto_complementares_candidatos": calixto["complementares_candidatos"],
+        "calixto_anexos": calixto["anexos"],
         "importacao_fontes_futuras": {
             "descricao": (
                 "Material integrativo completo entra como fonte nova versionada: extração com "
