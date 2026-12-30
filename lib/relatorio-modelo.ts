@@ -19,6 +19,7 @@ import { buscarMarcador, faixaAnalisePara, type Marcador } from "@/lib/marcadore
 import { contextoCicloDaAnalise } from "@/lib/ciclo";
 import { textoPlanoAlimentar } from "@/lib/plano-alimentar";
 import { sugestaoMuriloRelatorio } from "@/lib/modelo-murilo-intestinal";
+import { linhasSistemasAlterados } from "@/lib/matriz-sistemas";
 
 /**
  * Relatório modelo editável — Fase 3 do relatório comparativo,
@@ -484,6 +485,15 @@ export function gerarRelatorioModelo(params: {
       linhasIntegrada.push(`- **Melhoraram:** ${melhoraram.map((l) => l.nome).join(", ")}.`);
     if (pioraram.length)
       linhasIntegrada.push(`- **Pioraram:** ${pioraram.map((l) => l.nome).join(", ")}.`);
+  }
+  // Matriz por sistemas funcionais (curso Gabriel, lote 1):
+  // alterados agrupados por sistema, texto limpo para o PDF.
+  if (atencao.length) {
+    if (linhasIntegrada.length) linhasIntegrada.push("");
+    linhasIntegrada.push(
+      "Leitura por sistemas funcionais:",
+      ...linhasSistemasAlterados(atencao),
+    );
   }
   const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
   if (queixas && atencao.length) {

@@ -54,6 +54,7 @@ export type CandidataIntegrativa = {
   fonte_id: string;
   fonte: string;
   texto_original: string;
+  pagina_pdf?: number | null;
   min: number | null;
   max: number | null;
   unidade: string;
@@ -129,6 +130,13 @@ export type CamadasMarcador = {
       cuidados_interferencias: string; revisavel: boolean; status: string;
     };
   };
+  /** Matriz da Nutrição Funcional (curso Gabriel, módulo 1). */
+  matriz: { sistemas: string[] };
+  /** Espécime hormonal soro/urina/saliva (curso Gabriel, módulo 3). */
+  especime: {
+    fonte_id: string; fonte: string; amostra: string;
+    orientacao: string; modulo: number; pagina_pdf: number;
+  } | null;
 };
 
 export type SituacaoMarcador =
@@ -165,10 +173,28 @@ export type Marcador = {
   faixa_governante: FaixaGovernante | null;
 };
 
+export type SistemaMatriz = {
+  id: string; titulo: string; descricao: string;
+  modulo: number; pagina_pdf: number; marcadores_ids: string[];
+};
+
+export type PainelAutoimune = {
+  id: string; titulo: string; modulo: number; pagina_pdf: number;
+  exames_ids: string[]; exames_nomes: string[];
+  complementares_nomes: string[]; nota: string;
+};
+
 type DadosBanco = {
   contagens: Record<string, unknown>;
   fontes: { id: string; titulo: string; tipo: string; versao: number; estado: string }[];
   novos_classificados: { nome: string; classificacao: string; alvo_ids: string[]; pendencia: string | null }[];
+  matriz_sistemas: SistemaMatriz[];
+  paineis_autoimunes: PainelAutoimune[];
+  especime_geral: { modulo: number; pagina_pdf: number; soro: string; urina: string; saliva: string };
+  gabriel_curso_razoes_candidatas: {
+    nome: string; ideal_texto: string; modulo: number; pagina_pdf: number;
+    contexto: string; marcadores: string[];
+  }[];
   marcadores: Marcador[];
 };
 

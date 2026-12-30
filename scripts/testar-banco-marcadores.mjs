@@ -48,7 +48,7 @@ const c = BANCO_MARCADORES_DADOS.contagens;
 conferir("92 de análise principal intactos", MARCADORES.length === 92 && c.analise_principal === 92);
 conferir("catálogo fundido sem duplicar identidade",
   c.catalogo_original === 831 && c.catalogo_fundido_em_marcador === 50 &&
-  c.total_identidades === 900 && BANCO_MARCADORES.length === 900,
+  c.total_identidades === 941 && BANCO_MARCADORES.length === 941,
   JSON.stringify(c));
 conferir("ids únicos", new Set(BANCO_MARCADORES.map((m) => m.id)).size === BANCO_MARCADORES.length);
 conferir("406 dos livros: 83 dos 92 + 323 do catálogo",
@@ -166,10 +166,10 @@ conferir("fonte futura não toca faixa decidida nem aprovando",
 }
 
 // Gabriel de Carvalho — tabela de valores ideais (integrativa).
-conferir("Gabriel: 107 itens, 47 dos 92, 18 novos sem identidade, 9 razões",
+conferir("Gabriel: 107 itens, 47 dos 92, 14 novos sem identidade (4 de microbiota ganharam identidade no lote 1), 9 razões",
   c.gabriel_itens === 107 && c.gabriel_dos_92 === 47 &&
-  c.gabriel_novos_sem_identidade === 18 && c.gabriel_razoes === 9 &&
-  BANCO_MARCADORES_DADOS.gabriel_novos_candidatos.length === 18);
+  c.gabriel_novos_sem_identidade === 14 && c.gabriel_razoes === 9 &&
+  BANCO_MARCADORES_DADOS.gabriel_novos_candidatos.length === 14);
 conferir("Gabriel governa onde é a única integrativa utilizável (20)",
   c.gabriel_governando === 20 &&
   buscarMarcador("bilirrubina-total").faixa_governante.fonte_id === "gabriel_carvalho_tabela_ideais" &&

@@ -23,7 +23,7 @@ for (const nome of [
   "fase-b",
   "comparativo",
   "plano-alimentar",
-  "meus-protocolos", "modelo-murilo-intestinal", "relatorio-modelo",
+  "meus-protocolos", "modelo-murilo-intestinal", "matriz-sistemas", "relatorio-modelo",
 ]) {
   const fonte = readFileSync(`${raiz}lib/${nome}.ts`, "utf8");
   const saida = ts
@@ -171,6 +171,13 @@ conferir(
 conferir(
   "análise integrada só correlaciona queixas com alterados",
   modelo.secoesBase.analise_integrada.includes("cansaço fictício") &&
+    modelo.secoesBase.analise_integrada.includes("Vitamina D"),
+  modelo.secoesBase.analise_integrada,
+);
+conferir(
+  "alterados agrupados por sistema funcional na análise integrada",
+  modelo.secoesBase.analise_integrada.includes("Leitura por sistemas funcionais:") &&
+    modelo.secoesBase.analise_integrada.includes("**Estrutural:**") &&
     modelo.secoesBase.analise_integrada.includes("Vitamina D"),
   modelo.secoesBase.analise_integrada,
 );

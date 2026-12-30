@@ -3,6 +3,7 @@ import TesteValorMarcador from "@/components/TesteValorMarcador";
 import { rotuloSituacao, textoFaixaGovernante, type Marcador } from "@/lib/marcadores";
 import { ROTULO_DIRECAO } from "@/lib/quartis";
 import { buscarAtivo, rotuloVia } from "@/lib/ativos";
+import { titulosSistemasDoMarcador } from "@/lib/matriz-sistemas";
 
 /**
  * Ficha do marcador em camadas separadas e rotuladas: identidade,
@@ -30,6 +31,9 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
         <div className="ficha-selos">
           <span className="selo selo-categoria">{marcador.grupo}</span>
           <span className="selo">{rotuloSituacao(marcador)}</span>
+          {titulosSistemasDoMarcador(marcador).map((titulo) => (
+            <span className="selo" key={titulo}>Sistema funcional: {titulo}</span>
+          ))}
           {governante ? (
             <span className="selo">
               {governante.estado === "decidida"
@@ -52,6 +56,9 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
         <dl className="ficha-resumo">
           <div><dt>Unidade padrão</dt><dd>{marcador.unidade_padrao}</dd></div>
           <div><dt>Situação no banco</dt><dd>{rotuloSituacao(marcador)}</dd></div>
+          {camadas.identidade.amostra && (
+            <div><dt>Amostra / espécime</dt><dd>{camadas.identidade.amostra}</dd></div>
+          )}
           {camadas.identidade.codigo_tuss && (
             <div><dt>Código TUSS</dt><dd>{camadas.identidade.codigo_tuss}</dd></div>
           )}
@@ -162,6 +169,7 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
             {camadas.integrativa.candidatas.map((candidata, indice) => (
               <li key={`${candidata.fonte_id}-${indice}`}>
                 <strong>{candidata.fonte}:</strong> {candidata.texto_original}
+                {candidata.pagina_pdf ? <> (pág. PDF {candidata.pagina_pdf})</> : null}
                 {candidata.governante_provisoria
                   ? " — provisória governando com rótulo"
                   : " — candidata aguardando sua revisão"}
@@ -174,6 +182,22 @@ export default function FichaMarcadorCamadas({ marcador }: { marcador: Marcador 
           <p className="nota-honesta" key={divergencia}>{divergencia}</p>
         ))}
       </section>
+
+      {camadas.especime && (
+        <section className="ficha-secao" aria-labelledby="camada-especime">
+          <h3 id="camada-especime">Espécime: soro, urina ou saliva</h3>
+          <p>
+            <strong>Amostra indicada:</strong> {camadas.especime.amostra}.{" "}
+            {camadas.especime.orientacao}
+          </p>
+          <p className="dose-legenda">
+            Orientação de coleta/leitura em síntese própria a partir de{" "}
+            {camadas.especime.fonte} (módulo {camadas.especime.modulo}, pág. PDF{" "}
+            {camadas.especime.pagina_pdf}); aguardando a sua revisão. Não é
+            prescrição nem diagnóstico automático.
+          </p>
+        </section>
+      )}
 
       {marcador.direcao_quartil && (
         <section className="ficha-secao" aria-labelledby="camada-quartil">

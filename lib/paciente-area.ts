@@ -215,6 +215,48 @@ export const PAINEIS_EXAMES: { id: string; titulo: string; descricao: string; ex
     exames: ["Hemograma completo", "Glicemia de jejum", "Hemoglobina glicada", "Colesterol total e frações", "Triglicerídeos", "TGO/AST", "TGP/ALT", "GGT", "Creatinina", "Ureia", "Ferritina", "Vitamina D 25-hidroxi", "Vitamina B12", "TSH", "T4 livre", "Magnésio sérico", "Zinco sérico", "PCR ultrassensível"],
   },
   {
+    id: "painel-intestinal-coprologico",
+    titulo: "Painel Intestinal — Coprológico Funcional",
+    descricao: "Digestão, inflamação, barreira e fermentação pelo coprológico funcional (lote 1 do curso Gabriel de Carvalho, síntese própria).",
+    exames: ["Coprológico funcional completo", "Calprotectina fecal", "Zonulina fecal", "IgA secretora fecal", "pH fecal", "Elastase pancreática fecal", "Ácidos graxos de cadeia curta fecais", "Butirato fecal", "Betaglicuronidase fecal", "Alfa-1-antitripsina fecal", "Lactoferrina fecal", "Exame parasitológico de fezes", "Pesquisa de sangue oculto nas fezes"],
+  },
+  {
+    id: "microbioma-sibo",
+    titulo: "Microbioma e SIBO",
+    descricao: "Diversidade/riqueza do microbioma e investigação de supercrescimento bacteriano no intestino delgado.",
+    exames: ["Sequenciamento de microbioma intestinal (diversidade, riqueza, Firmicutes/Bacteroidetes, Akkermansia, F. prausnitzii)", "Teste do hidrogênio expirado pós-glicose (SIBO)", "Teste do hidrogênio expirado pós-lactulose (SIBO/trânsito)", "Citrulina plasmática", "Teste lactulose/manitol urinário (permeabilidade)"],
+  },
+  {
+    id: "curva-salivar-adrenal",
+    titulo: "Cortisol e DHEA Salivares em Curva",
+    descricao: "Fração livre e ritmo ao longo do dia: saliva em curva, com o sérico como produção/reserva (espécime certo para cada pergunta).",
+    exames: ["Cortisol salivar em curva (ao acordar/1h após, tarde e noite)", "DHEA salivar em curva (manhã, tarde e noite)", "Cortisol sérico 1 hora após acordar", "DHEA-S sérico", "Cortisol livre urinário 24h"],
+  },
+  {
+    id: "autoimune-hashimoto",
+    titulo: "Autoimune — Hashimoto",
+    descricao: "Anticorpos tireoidianos, função e cofatores, com avaliação intestinal associada.",
+    exames: ["Anti-TPO", "Anti-tireoglobulina", "TSH", "T4 livre", "T3 livre", "Vitamina D 25-hidroxi", "Zinco sérico", "Selênio sérico", "Ferritina", "Coprológico funcional"],
+  },
+  {
+    id: "autoimune-celiaca",
+    titulo: "Autoimune — Doença Celíaca",
+    descricao: "Sorologia celíaca com IgA total; diagnóstico é por biópsia, exame laboratorial orienta a investigação.",
+    exames: ["Anti-transglutaminase tecidual IgA", "Anti-endomísio IgA", "IgA total", "Anti-gliadina IgA", "Hemograma completo", "Ferritina", "Vitamina B12", "Folato sérico", "Vitamina D 25-hidroxi"],
+  },
+  {
+    id: "autoimune-artrite-reumatoide",
+    titulo: "Autoimune — Artrite Reumatoide",
+    descricao: "Sorologia reumatoide e inflamação sistêmica para leitura conjunta.",
+    exames: ["Fator reumatoide (soro)", "Anticorpos anti-CCP", "VHS", "PCR ultrassensível", "Complemento C3 e C4", "Hemograma completo", "Vitamina D 25-hidroxi", "Perfil tireoidiano"],
+  },
+  {
+    id: "autoimune-graves",
+    titulo: "Autoimune — Doença de Graves",
+    descricao: "TRAb com função tireoidiana para leitura conjunta.",
+    exames: ["TRAb (anticorpo antirreceptor de TSH)", "TSH", "T4 livre", "T3 total", "Anti-TPO"],
+  },
+  {
     id: "queda-capilar",
     titulo: "Investigação de Queda Capilar",
     descricao: "Reservas de ferro, tireoide, vitaminas e eixo androgênico na queda de cabelo.",

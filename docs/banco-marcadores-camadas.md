@@ -102,3 +102,15 @@ a tabela adulta já registrada e contra a extração completa de
 107 itens + 9 razões: mesmos marcadores e faixas, sem acréscimo
 nem divergência nova. Descartada como repetida, sem alterar o
 banco nem qualquer faixa governante ou decidida.
+
+## Lote 1 do curso Gabriel de Carvalho — exames (30/12/2026)
+
+Aprovado pela proprietária junto dos demais lotes do curso.
+Painel intestinal (47 itens, 41 identidades novas lançáveis,
+14 provisórias governando rotuladas; unidade ausente fica
+candidata sem governar), matriz por 8 sistemas funcionais
+agrupando alterados no relatório, espécime hormonal
+soro/urina/saliva na ficha e painéis autoimunes. Banco:
+941 identidades, 71 provisórias governando + 1 decidida
+(Vitamina D 50–70 intacta). Detalhe, divergências e
+pendências em `docs/gabriel-curso-lote1-exames.md`.

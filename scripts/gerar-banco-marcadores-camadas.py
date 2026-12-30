@@ -154,6 +154,12 @@ def main():
     for item in gabriel["itens"]:
         if item["marcador_id"]:
             gabriel_por_id.setdefault(item["marcador_id"], []).append(item)
+    # Lote 1 do curso Gabriel de Carvalho (exames), aprovado pela
+    # proprietária: painel intestinal, espécime hormonal, painéis
+    # autoimunes e matriz por sistemas, em síntese própria.
+    lote1 = json.loads((FONTES / "gabriel-curso-lote1-exames.json").read_text())
+    lote1_por_id = {item["marcador_id"]: item for item in lote1["painel_intestinal"]}
+    especime_por_id = {item["marcador_id"]: item for item in lote1["especime_hormonal"]}
     interpretacao_por_id = {
         mid: item
         for grupo in interpretacao["grupos"].values()
@@ -189,6 +195,11 @@ def main():
             },
             "interpretacao": {"estado": "pendente_revisao", "resumo": None, "fontes": []},
             "calixto_lima": None,
+            # Matriz da Nutrição Funcional (curso, módulo 1): sistemas
+            # funcionais do marcador, para agrupar alterados.
+            "matriz": {"sistemas": []},
+            # Espécime hormonal (curso, módulo 3): soro/urina/saliva.
+            "especime": None,
         }
         entrada["faixa_governante"] = None
         entradas[entrada["id"]] = entrada
@@ -252,6 +263,47 @@ def main():
         ident["componentes_ids"] = list(ligados)
         ident["origens"] = ["catalogo_hermes_pardini"]
         catalogo_para_entrada[exame["id"]] = entrada["id"]
+
+    # Lote 1 do curso: identidades novas do painel intestinal e do
+    # DHEA salivar entram lançáveis (catálogo expandido), ligadas ao
+    # bloco intestino/fungos existente sem duplicar quem já existe.
+    for item in lote1["painel_intestinal"]:
+        if not item["novo"]:
+            continue
+        pendencias = []
+        if item["tipo_resultado"] == "quantitativo" and not item["governavel"]:
+            pendencias.append(
+                "Conferir unidade/método do laudo: faixa do curso registrada como candidata, sem governar."
+            )
+        entrada = nova_entrada(
+            {
+                "id": item["marcador_id"],
+                "nome": item["nome"],
+                "sinonimos": list(item["sinonimos"]),
+                "grupo": item["grupo"],
+                "unidade_padrao": item["unidade_padrao"],
+                "tipo_resultado": item["tipo_resultado"],
+                "referencia_relatorio": {
+                    "texto": item["ideal_texto"],
+                    "tipo": "qualitativo" if item["tipo_resultado"] == "qualitativo" else "texto",
+                    "origem": (
+                        f"Curso Gabriel de Carvalho, módulo {item['modulo']}, pág. PDF "
+                        f"{item['pagina_pdf']} (síntese própria): ideal/esperado do curso, "
+                        "a confirmar contra a referência do laudo."
+                    ),
+                },
+                "faixa_laboratorial": None,
+                "faixa_funcional": None,
+                "capitulo_livro_vol1": None,
+                "ativos_relacionados": [],
+                "categorias_protocolos_relacionadas": [],
+                "pendencias": pendencias,
+            },
+            "catalogo_expandido",
+        )
+        ident = entrada["camadas"]["identidade"]
+        ident["origens"] = ["gabriel_curso_lote1"]
+        ident["amostra"] = item["amostra"]
 
     # Índice por nome/sinônimo para casar livros e novos.
     def indice_nomes():
@@ -533,7 +585,12 @@ def main():
         return f"H {m.group(2)}; M {m.group(1)}" if m else texto
 
     for marcador_id, entrada in entradas.items():
-        if marcador_id not in analise_ids and marcador_id not in gabriel_por_id:
+        if (
+            marcador_id not in analise_ids
+            and marcador_id not in gabriel_por_id
+            and marcador_id not in lote1_por_id
+            and marcador_id not in especime_por_id
+        ):
             continue
         unidade = entrada["unidade_padrao"]
         candidatas = []
@@ -608,6 +665,43 @@ def main():
                     unidade, contexto="Só criança/adolescente; nunca governa leitura adulta.",
                 ))
 
+        # Gabriel de Carvalho — curso, lote 1 (painel intestinal):
+        # governa rotulada onde a unidade é clara e não há
+        # governante; unidade ausente/qualitativo fica candidata.
+        item_lote1 = lote1_por_id.get(marcador_id)
+        if item_lote1:
+            cand = candidata(
+                lote1["fonte"]["id"], lote1["fonte"]["titulo"],
+                item_lote1["ideal_texto"], item_lote1["unidade"] or unidade,
+                contexto=item_lote1["contexto"], governante=False,
+                min_explicito=item_lote1["min"], max_explicito=item_lote1["max"],
+                variantes_explicitas=[], pagina_pdf=item_lote1["pagina_pdf"],
+            )
+            numerica = cand["min"] is not None or cand["max"] is not None
+            if governante is None and item_lote1["governavel"] and numerica:
+                cand["governante_provisoria"] = True
+                cand["estado"] = "provisoria_governando"
+                cand["escolha_provisoria_motivo"] = (
+                    "Escolha provisória declarada: painel intestinal do curso Gabriel de "
+                    f"Carvalho (módulo {item_lote1['modulo']}, pág. PDF {item_lote1['pagina_pdf']}) "
+                    "é a integrativa deste marcador; governa rotulada e trocável na sua revisão."
+                )
+                governante = governante_de(cand)
+            candidatas.append(cand)
+
+        # Espécime hormonal do curso: limiares registrados como
+        # candidata na técnica, sem governar leitura automática.
+        especime = especime_por_id.get(marcador_id)
+        if especime and especime.get("faixa_candidata"):
+            faixa = especime["faixa_candidata"]
+            candidatas.append(candidata(
+                lote1["fonte"]["id"], lote1["fonte"]["titulo"],
+                faixa["ideal_texto"], faixa["unidade"] or unidade,
+                contexto=faixa["contexto"], governante=False,
+                min_explicito=faixa["min"], max_explicito=faixa["max"],
+                variantes_explicitas=[], pagina_pdf=especime["pagina_pdf"],
+            ))
+
         # Gabriel de Carvalho — tabela de valores ideais (integrativa):
         # governa rotulada onde é a única integrativa utilizável; onde
         # já há provisória/decidida, candidata com divergência visível.
@@ -652,12 +746,84 @@ def main():
                 " × ".join(f"{c['fonte'].split(' — ')[0]}: {c['texto_original']}" for c in numericas) +
                 ". A provisória governando está rotulada e é trocável na sua revisão."
             )
+        if item_lote1 and item_lote1.get("divergencia"):
+            divergencias.append(item_lote1["divergencia"])
         entrada["camadas"]["integrativa"] = {
             "candidatas": candidatas,
             "governante": governante,
             "divergencias": divergencias,
         }
         entrada["faixa_governante"] = governante
+
+    # --- Lote 1: interpretação, amostra, espécime e matriz ---
+    for item in lote1["painel_intestinal"]:
+        entrada = entradas.get(item["marcador_id"])
+        if not entrada:
+            continue
+        ident = entrada["camadas"]["identidade"]
+        if "gabriel_curso_lote1" not in ident["origens"]:
+            ident["origens"].append("gabriel_curso_lote1")
+        ident["amostra"] = ident["amostra"] or item["amostra"]
+        for sin in item["sinonimos"]:
+            if sin not in entrada["sinonimos"]:
+                entrada["sinonimos"].append(sin)
+        interp = entrada["camadas"]["interpretacao"]
+        uso = (
+            f"Painel intestinal do curso (módulo {item['modulo']}, pág. PDF "
+            f"{item['pagina_pdf']}): {item['interpretacao']['o_que_avalia']}"
+        )
+        if not any(f["fonte_id"] == lote1["fonte"]["id"] for f in interp["fontes"]):
+            interp["fontes"].append(
+                {"fonte_id": lote1["fonte"]["id"], "fonte": lote1["fonte"]["titulo"], "uso": uso}
+            )
+        if not interp.get("texto"):
+            interp["estado"] = "aguardando_revisao"
+            interp["resumo"] = item["interpretacao"]["o_que_avalia"]
+            interp["texto"] = item["interpretacao"]
+    # Bloco intestino/fungos já existente ligado ao painel, sem
+    # faixa inventada para qualitativo.
+    for mid in (
+        "anticorpos-iga-anti-helicobacter-pylori", "helicobacter-pylori-igg",
+        "anticorpos-igm-anti-candida-albicans", "candida-albicans-iga-anticorpos-anti",
+        "candida-albicans-igg-anticorpos-anti", "titulo-igm-anti-candida-albicans",
+        "indican-pesquisa", "pesquisa-de-fungos", "sangue-oculto-pesquisa",
+    ):
+        entrada = entradas.get(mid)
+        if not entrada:
+            continue
+        interp = entrada["camadas"]["interpretacao"]
+        if not any(f["fonte_id"] == lote1["fonte"]["id"] for f in interp["fontes"]):
+            interp["fontes"].append({
+                "fonte_id": lote1["fonte"]["id"], "fonte": lote1["fonte"]["titulo"],
+                "uso": "Bloco intestino/fungos ligado ao painel intestinal do curso (módulo 3, págs. PDF 21–26): ler junto de zonulina, IgA secretora, pH fecal e coprológico; sem faixa nova para este marcador.",
+            })
+    for item in lote1["especime_hormonal"]:
+        entrada = entradas.get(item["marcador_id"])
+        if not entrada:
+            continue
+        entrada["camadas"]["especime"] = {
+            "fonte_id": lote1["fonte"]["id"], "fonte": lote1["fonte"]["titulo"],
+            "amostra": item["amostra"], "orientacao": item["orientacao"],
+            "modulo": item["modulo"], "pagina_pdf": item["pagina_pdf"],
+        }
+        ident = entrada["camadas"]["identidade"]
+        ident["amostra"] = ident["amostra"] or item["amostra"]
+        if item["orientacao"] not in ident["contextos"]:
+            ident["contextos"].append(item["orientacao"])
+    geral = lote1["especime_geral"]
+    for mid in geral["marcadores_soro_ids"]:
+        entrada = entradas.get(mid)
+        if entrada and entrada["camadas"]["especime"] is None:
+            entrada["camadas"]["especime"] = {
+                "fonte_id": lote1["fonte"]["id"], "fonte": lote1["fonte"]["titulo"],
+                "amostra": "soro", "orientacao": geral["soro"],
+                "modulo": geral["modulo"], "pagina_pdf": geral["pagina_pdf"],
+            }
+    for sistema in lote1["matriz_sistemas"]:
+        for mid in sistema["marcadores_ids"]:
+            entrada = entradas.get(mid)
+            if entrada and sistema["id"] not in entrada["camadas"]["matriz"]["sistemas"]:
+                entrada["camadas"]["matriz"]["sistemas"].append(sistema["id"])
 
     sem_cobertura = [m["nome"] for m in analise if m["id"] not in presentes_analise_livros]
     for m in analise:
@@ -717,6 +883,19 @@ def main():
         "referencia_normal_candidata": sum(
             1 for e in lista if e["camadas"]["referencia_normal_estado"].startswith(("candidata", "divergente"))
         ),
+        "gabriel_curso_lote1_itens": len(lote1["painel_intestinal"]),
+        "gabriel_curso_lote1_novos": sum(1 for i in lote1["painel_intestinal"] if i["novo"]),
+        "gabriel_curso_lote1_governando": sum(
+            1 for e in lista if e["faixa_governante"]
+            and e["faixa_governante"]["fonte_id"] == lote1["fonte"]["id"]),
+        "gabriel_curso_lote1_candidatas_sem_governar": sum(
+            1 for i in lote1["painel_intestinal"] if not i["governavel"]),
+        "matriz_sistemas": len(lote1["matriz_sistemas"]),
+        "matriz_marcadores_classificados": sum(
+            1 for e in lista if e["camadas"]["matriz"]["sistemas"]),
+        "paineis_autoimunes": len(lote1["paineis_autoimunes"]),
+        "especime_hormonal_marcadores": sum(
+            1 for e in lista if e["camadas"]["especime"]),
     }
 
     dados = {
@@ -736,6 +915,7 @@ def main():
             {"id": "sara_health", "titulo": "SARA Health — faixas funcionais (dez/2026)", "tipo": "integrativa", "versao": 1, "estado": "candidata_divergencia_visivel"},
             {"id": "gabriel-carvalho", "titulo": LIVROS["gabriel-carvalho"], "tipo": "interpretacao", "versao": 1, "estado": "candidata"},
             {"id": gabriel["fonte"]["id"], "titulo": gabriel["fonte"]["titulo"], "tipo": "integrativa", "versao": 1, "estado": "provisoria_governando_com_rotulo"},
+            {"id": lote1["fonte"]["id"], "titulo": lote1["fonte"]["titulo"], "tipo": lote1["fonte"]["tipo"], "versao": 1, "estado": lote1["fonte"]["estado"]},
             {"id": calixto["fonte"]["id"], "titulo": calixto["fonte"]["titulo"], "tipo": calixto["fonte"]["tipo"], "versao": 1, "estado": calixto["fonte"]["estado"]},
             *[
                 {"id": livro_id, "titulo": titulo, "tipo": "referencia_normal_livro", "versao": 1,
@@ -748,6 +928,11 @@ def main():
         "calixto_complementares_candidatos": calixto["complementares_candidatos"],
         "gabriel_novos_candidatos": [i for i in gabriel["itens"] if not i["marcador_id"]],
         "gabriel_razoes": gabriel["razoes"],
+        "matriz_sistemas": lote1["matriz_sistemas"],
+        "paineis_autoimunes": lote1["paineis_autoimunes"],
+        "especime_hormonal": lote1["especime_hormonal"],
+        "especime_geral": lote1["especime_geral"],
+        "gabriel_curso_razoes_candidatas": lote1["razoes_candidatas"],
         "calixto_anexos": calixto["anexos"],
         "importacao_fontes_futuras": {
             "descricao": (

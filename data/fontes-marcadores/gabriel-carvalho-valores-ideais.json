@@ -1454,7 +1454,7 @@
   },
   {
    "nome": "Índice de Simpson (microbiota)",
-   "marcador_id": null,
+   "marcador_id": "indice-simpson-microbiota",
    "pagina_pdf": 5,
    "perfil": "Metais tóxicos/urina/saúde intestinal",
    "ideal_texto": ">7 (microbiota rica)",
@@ -1463,11 +1463,11 @@
    "max": null,
    "variantes_por_sexo": [],
    "governavel": true,
-   "contexto": "Sem identidade no banco: candidato novo."
+   "contexto": "Identidade criada no lote 1 do curso (módulo 3, pág. 22), com os mesmos valores: confirmação da mesma fonte, não independente."
   },
   {
    "nome": "Indicador de riqueza (microbiota)",
-   "marcador_id": null,
+   "marcador_id": "indicador-riqueza-microbiota",
    "pagina_pdf": 5,
    "perfil": "Metais tóxicos/urina/saúde intestinal",
    "ideal_texto": ">400 espécies",
@@ -1476,11 +1476,11 @@
    "max": null,
    "variantes_por_sexo": [],
    "governavel": true,
-   "contexto": "Sem identidade no banco: candidato novo."
+   "contexto": "Identidade criada no lote 1 do curso (módulo 3, pág. 22), com os mesmos valores: confirmação da mesma fonte, não independente."
   },
   {
    "nome": "Razão Firmicutes/Bacteroidetes",
-   "marcador_id": null,
+   "marcador_id": "razao-firmicutes-bacteroidetes",
    "pagina_pdf": 5,
    "perfil": "Metais tóxicos/urina/saúde intestinal",
    "ideal_texto": "0,7–1",
@@ -1489,11 +1489,11 @@
    "max": 1,
    "variantes_por_sexo": [],
    "governavel": true,
-   "contexto": "Sem identidade no banco: candidato novo."
+   "contexto": "Identidade criada no lote 1 do curso (módulo 3, pág. 22), com os mesmos valores: confirmação da mesma fonte, não independente."
   },
   {
    "nome": "Índice Firmicutes + Bacteroidetes",
-   "marcador_id": null,
+   "marcador_id": "indice-firmicutes-bacteroidetes",
    "pagina_pdf": 5,
    "perfil": "Metais tóxicos/urina/saúde intestinal",
    "ideal_texto": "85–95%",
@@ -1502,7 +1502,7 @@
    "max": 95,
    "variantes_por_sexo": [],
    "governavel": true,
-   "contexto": "Sem identidade no banco: candidato novo."
+   "contexto": "Identidade criada no lote 1 do curso (módulo 3, pág. 22), com os mesmos valores: confirmação da mesma fonte, não independente."
   }
  ],
  "razoes": [
