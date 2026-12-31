@@ -133,6 +133,12 @@ export function PacienteVisaoGeral(props: Props & { irParaAba: (aba: string) => 
           </p>
         </section>
       )}
+      {paciente.observacoes && (
+        <section className="ficha-secao">
+          <h3>Observações do cadastro</h3>
+          <p>{paciente.observacoes}</p>
+        </section>
+      )}
       <section className="ficha-secao" aria-labelledby="linha-tempo-titulo">
         <h3 id="linha-tempo-titulo">Linha do tempo</h3>
         <ol className="linha-tempo">

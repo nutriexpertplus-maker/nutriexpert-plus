@@ -58,8 +58,8 @@ const pacientes = readFileSync(`${raiz}components/Pacientes.tsx`, "utf8");
 const detalhe = readFileSync(`${raiz}components/DetalhePaciente.tsx`, "utf8");
 const dashboard = readFileSync(`${raiz}components/DashboardResumo.tsx`, "utf8");
 const relatorio = readFileSync(`${raiz}components/RelatorioAnalise.tsx`, "utf8");
-ok(pacientes.includes("Abrir relatório") && pacientes.includes("Procurando um relatório?"), "Pacientes com Abrir relatório e guia");
-ok(detalhe.includes("Exames e Relatórios") && detalhe.includes("Baixar PDF"), "ficha aba Exames e Relatórios com PDF");
+ok(pacientes.includes("Abrir paciente") && !pacientes.includes("anamnese[0]"), "Pacientes cartão limpo abre nos históricos");
+ok(detalhe.includes("Histórico de relatórios gerados") && detalhe.includes("Baixar PDF"), "ficha históricos com PDF");
 ok(dashboard.includes("Relatórios recentes") && dashboard.includes("Abrir relatório"), "Dashboard relatórios recentes");
 for (const aba of ["Marcadores", "Resumo", "Plano Alimentar", "Suplementação Oral", "Injetáveis", "Peptídeos"]) {
   ok(relatorio.includes(`rotulo: "${aba}"`), `aba de edição ${aba}`);

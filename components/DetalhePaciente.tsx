@@ -67,8 +67,8 @@ import type { AnamneseLink } from "@/lib/anamnese-link";
 import { contextoCicloDaAnalise, resumoContextoCiclo } from "@/lib/ciclo";
 
 const ABAS = [
+  { id: "exames", rotulo: "Históricos", Icone: FileSearch },
   { id: "geral", rotulo: "Visão geral", Icone: LayoutDashboard },
-  { id: "exames", rotulo: "Exames e Relatórios", Icone: FileSearch },
   { id: "anamnese", rotulo: "Anamnese", Icone: ClipboardList },
   { id: "prontuario", rotulo: "Prontuário", Icone: Activity },
   { id: "prescricoes", rotulo: "Prescrições", Icone: Pill },
@@ -80,9 +80,9 @@ const ABAS = [
 type AbaId = (typeof ABAS)[number]["id"];
 
 /**
- * Ficha do paciente em abas, como nos prints dela: visão geral com
- * linha do tempo, exames, anamnese, prontuário, prescrições,
- * solicitar exames e comparativo — cada coisa no seu lugar.
+ * Ficha da paciente: ao abrir, direto os dois históricos — exames
+ * analisados e relatórios gerados — com Analisar exame e Gerar
+ * relatório visíveis. O resto fica nas abas.
  */
 export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) {
   const [paciente, setPaciente] = useState<Paciente | null | undefined>(undefined);
@@ -93,7 +93,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
   const [editando, setEditando] = useState(false);
   const [excluindoAnalise, setExcluindoAnalise] = useState<Analise | null>(null);
   const [ocupado, setOcupado] = useState(false);
-  const [aba, setAba] = useState<AbaId>("geral");
+  const [aba, setAba] = useState<AbaId>("exames");
   const [selecionadas, setSelecionadas] = useState<string[]>([]);
   const [itensConjunto, setItensConjunto] = useState<string[]>(["exame"]);
   const [objetivosConjunto, setObjetivosConjunto] = useState<string[]>([]);
@@ -255,70 +255,59 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
     }
   }
 
+  function irParaGerarRelatorio() {
+    setAba("exames");
+    requestAnimationFrame(() => {
+      document
+        .getElementById("gerar-relatorio")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   return (
     <>
       <Link className="voltar" href="/pacientes">
         <ArrowLeft size={17} aria-hidden /> Voltar para Pacientes
       </Link>
-      <div className="meus-cabecalho">
-        <div>
-          <h1>{paciente.nome}</h1>
-          <p className="descricao">Detalhes do paciente, exames, anamnese e prontuário.</p>
+      <div className="paciente-cabecalho">
+        <div className="paciente-cabecalho-info">
+          <span className="paciente-avatar paciente-avatar-pequeno" aria-hidden>{iniciais || "P"}</span>
+          <div>
+            <h1>{paciente.nome}</h1>
+            <p className="paciente-cabecalho-meta">
+              {idade !== null ? `${idade} anos` : "Idade não informada"}
+              {paciente.sexo ? ` · ${paciente.sexo}` : ""}
+              {paciente.data_nascimento
+                ? ` · Nascimento ${formatarData(paciente.data_nascimento)}`
+                : ""}
+              {[paciente.telefone, paciente.email, cadastro.cidade && cadastro.estado ? `${cadastro.cidade}/${cadastro.estado}` : cadastro.cidade]
+                .filter(Boolean)
+                .map((parte) => ` · ${parte}`)
+                .join("")}
+            </p>
+          </div>
         </div>
-        <span className="card-acoes-botoes">
-          <button type="button" className="botao-secundario" onClick={() => setEditando(true)}>
-            <Pencil size={16} aria-hidden /> Editar cadastro
+        <span className="paciente-cabecalho-acoes">
+          <Link className="botao-primario" href={`/nova-analise?paciente=${paciente.id}`}>
+            <Plus size={15} aria-hidden /> Analisar exame
+          </Link>
+          <button type="button" className="botao-secundario" onClick={irParaGerarRelatorio}>
+            <FileText size={15} aria-hidden /> Gerar relatório
           </button>
           <button type="button" className="botao-secundario" onClick={() => setAba("anamnese")}>
-            <Send size={16} aria-hidden /> Enviar anamnese
+            <Send size={15} aria-hidden /> Enviar anamnese
           </button>
-          {analises[0] && (
-            <Link className="botao-primario" href={`/analises/${analises[0].id}`}>
-              <FileText size={17} aria-hidden /> Abrir relatório
-            </Link>
-          )}
-          <Link className="botao-secundario" href={`/nova-analise?paciente=${paciente.id}`}>
-            <Plus size={16} aria-hidden /> Analisar exame
-          </Link>
+          <button type="button" className="botao-secundario" onClick={() => setEditando(true)}>
+            <Pencil size={15} aria-hidden /> Editar cadastro
+          </button>
         </span>
       </div>
-
-      <p className="form-dica guia-simples">
-        <strong>Analisar exame</strong> salva um por vez no histórico, sem escolher itens. Depois selecione um ou vários exames e gere o relatório escolhendo os itens.
-      </p>
 
       {erro && (
         <div className="aviso aviso-erro mensagem-erro" role="alert">
           <p>{erro}</p>
         </div>
       )}
-
-      <section className="ficha-secao paciente-informacoes" aria-labelledby="info-paciente-titulo">
-        <h3 id="info-paciente-titulo">Informações do paciente</h3>
-        <div className="paciente-info-grade">
-          <span className="paciente-avatar" aria-hidden>{iniciais || "P"}</span>
-          <div>
-            <strong>{paciente.nome}</strong>
-            <p className="card-texto">
-              {paciente.sexo ? `${paciente.sexo} · ` : ""}
-              {idade !== null ? `${idade} anos · ` : ""}
-              {paciente.data_nascimento
-                ? `Nascimento ${formatarData(paciente.data_nascimento)}`
-                : "Nascimento não informado"}
-            </p>
-            <p className="card-texto">
-              {[paciente.telefone, paciente.email, cadastro.cidade && cadastro.estado ? `${cadastro.cidade}/${cadastro.estado}` : cadastro.cidade]
-                .filter(Boolean)
-                .join(" · ") || "Contato não informado"}
-            </p>
-          </div>
-          <div>
-            <span className="composicao-nota">Cadastrado em</span>
-            <p>{formatarData(paciente.created_at)}</p>
-          </div>
-        </div>
-        {paciente.observacoes && <p>{paciente.observacoes}</p>}
-      </section>
 
       <div className="abas paciente-abas" role="tablist" aria-label="Área do paciente">
         {ABAS.map(({ id, rotulo, Icone }) => (
@@ -412,15 +401,15 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                         </span>
                       </td>
                       <td>
-                        <span className="card-acoes-botoes">
+                        <span className="historico-acoes">
                           <Link className="botao-primario" href={`/analises/${analise.id}`}>
-                            <FileText size={15} aria-hidden /> Abrir relatório
+                            <FileText size={14} aria-hidden /> Abrir
                           </Link>
                           <Link className="botao-secundario" href={`/analises/${analise.id}?editar=1`}>
                             <Pencil size={15} aria-hidden /> Editar
                           </Link>
                           <Link className="botao-secundario" href={`/analises/${analise.id}?pdf=1`}>
-                            <FileDown size={15} aria-hidden /> Baixar PDF
+                            <FileDown size={14} aria-hidden /> PDF
                           </Link>
                           <button
                             type="button"
@@ -438,14 +427,19 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
               </table>
             </div>
           )}
-          {analises.length > 0 && (
-            <>
-              <div className="conjunto-montar">
+          <div className="conjunto-montar" id="gerar-relatorio">
                 <h4>Gerar relatório</h4>
                 <p className="form-dica">
                   {selecionadas.length} exame(s) marcado(s) — um só já gera, vários geram o descritivo temporal. Agora sim escolha os itens e objetivos; desfazer depois não apaga nenhum exame do histórico.
                 </p>
                 <p className="form-dica">{textoAnamneseConjunto}</p>
+                {analises.length === 0 ? (
+                  <p className="form-dica">
+                    Analise um exame primeiro: ele entra no histórico acima e aí você
+                    marca um ou vários para gerar o relatório.
+                  </p>
+                ) : (
+                  <>
                 <fieldset className="itens-conjunto">
                   <legend>Itens para gerar</legend>
                   <div className="objetivos-grade">
@@ -486,7 +480,9 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                     </button>
                   )}
                 </span>
-              </div>
+                  </>
+                )}
+          </div>
               {avisoConjunto && (
                 <div className="aviso" role="status"><p>{avisoConjunto}</p></div>
               )}
@@ -501,7 +497,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                   Nenhum ainda: marque os exames acima e gere o primeiro.
                 </p>
               ) : (
-                <ul className="ficha-lista">
+                <ul className="ficha-lista historico-relatorios">
                   {[...conjuntos].reverse().map((conjunto) => {
                     const desatualizado = conjuntoDesatualizado(conjunto, analises);
                     const examesDoRelatorio = analises.filter((a) =>
@@ -530,7 +526,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                         {desatualizado
                           ? <><br />Uma análise individual foi corrigida depois: regenere para atualizar, sem perder suas edições de texto.</>
                           : null}
-                        <span className="card-acoes-botoes">
+                        <span className="historico-acoes">
                           <Link className="botao-primario" href={`/pacientes/${paciente.id}/conjunto/${conjunto.id}`}>
                             <FileText size={15} aria-hidden /> Abrir
                           </Link>
@@ -597,8 +593,6 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                   })}
                 </ul>
               )}
-            </>
-          )}
         </section>
       )}
 

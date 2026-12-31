@@ -1003,3 +1003,37 @@ h1, h2, h3, .login-marca h1, .menu-marca strong { font-family: var(--fonte-titul
   .fluxo-simples { padding: .8rem; }
   .fluxo-simples .servicos { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 }
+
+/* Pacientes limpo + históricos primeiro (30/12/2026, noite):
+   cartão sem despejo de queixas, botões sem quebra; ao abrir a
+   paciente, histórico de exames e de relatórios direto. */
+.paciente-card { display: flex; flex-direction: column; gap: .45rem; padding: 1rem; font-size: .9rem; }
+.paciente-card-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; }
+.paciente-card-nome { margin: 0; font-size: 1rem; line-height: 1.3; color: var(--verde-escuro); }
+.paciente-card-nome a:hover { text-decoration: underline; }
+.paciente-card-meta, .paciente-card-contadores { margin: 0; color: var(--texto-suave); font-size: .86rem; line-height: 1.4; }
+.paciente-card-contadores { font-weight: 650; color: var(--verde-escuro); }
+.paciente-card-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .35rem; }
+.paciente-card-acoes .botao-primario, .paciente-card-acoes .botao-secundario { font-size: .86rem; padding: .5rem .8rem; white-space: nowrap; }
+.paciente-card-icones { display: inline-flex; gap: .35rem; margin-left: auto; }
+.paciente-cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.paciente-cabecalho-info { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.paciente-cabecalho h1 { margin: 0; font-size: 1.35rem; line-height: 1.25; color: var(--verde-escuro); }
+.paciente-cabecalho-meta { margin: .15rem 0 0; color: var(--texto-suave); font-size: .86rem; line-height: 1.4; }
+.paciente-avatar-pequeno { width: 44px; height: 44px; font-size: 1rem; flex: none; }
+.paciente-cabecalho-acoes { display: flex; flex-wrap: wrap; gap: .45rem; }
+.paciente-cabecalho-acoes .botao-primario, .paciente-cabecalho-acoes .botao-secundario { font-size: .86rem; padding: .5rem .8rem; white-space: nowrap; }
+.paciente-abas { font-size: .88rem; }
+.paciente-abas .aba { padding: .45rem .8rem; white-space: nowrap; }
+.historico-simples .meus-cabecalho h3 { display: flex; align-items: center; gap: .45rem; }
+.historico-acoes { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.historico-acoes .botao-primario, .historico-acoes .botao-secundario { font-size: .82rem; padding: .4rem .65rem; white-space: nowrap; }
+.historico-relatorios { list-style: none; padding-left: 0; font-size: .88rem; }
+.historico-relatorios li { border: 1px solid var(--borda); border-radius: 12px; padding: .75rem .85rem; line-height: 1.5; }
+.historico-relatorios .historico-acoes { display: flex; margin-top: .5rem; }
+.conjunto-montar { scroll-margin-top: 1rem; }
+@media (max-width: 640px) {
+  .paciente-card-acoes .botao-primario, .paciente-card-acoes .botao-secundario { flex: 1 1 auto; justify-content: center; }
+  .paciente-card-icones { margin-left: 0; }
+  .paciente-cabecalho-acoes .botao-primario, .paciente-cabecalho-acoes .botao-secundario { flex: 1 1 auto; justify-content: center; }
+}

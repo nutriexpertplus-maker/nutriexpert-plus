@@ -487,10 +487,10 @@ ok(
 );
 const pacientesFonte = readFileSync(`${raiz}components/Pacientes.tsx`, "utf8");
 ok(
-  pacientesFonte.includes("Abrir relatório") &&
-    pacientesFonte.includes("relatorioRecentePorPaciente") &&
-    pacientesFonte.includes("/analises/${recentes.get(paciente.id)!.id}"),
-  "tela: cartão em Pacientes abre o relatório mais recente",
+  pacientesFonte.includes("Abrir paciente") &&
+    pacientesFonte.includes("relatório(s) gerado(s)") &&
+    !pacientesFonte.includes("anamnese[0]"),
+  "tela: cartão limpo abre a paciente nos históricos, sem despejo",
 );
 const relatorioFonte = readFileSync(`${raiz}components/RelatorioAnalise.tsx`, "utf8");
 ok(

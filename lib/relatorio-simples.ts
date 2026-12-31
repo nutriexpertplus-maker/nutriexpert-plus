@@ -124,6 +124,6 @@ export function validarEdicaoResultado(edicao: EdicaoResultado): {
 export const GUIA_RELATORIO = [
   "Pacientes",
   "nome da paciente",
-  "aba Exames e Relatórios",
+  "aba Históricos",
   "Abrir relatório",
 ] as const;

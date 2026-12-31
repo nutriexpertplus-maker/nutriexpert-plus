@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { FileText, Pencil, Plus, Trash2, UserRound } from "lucide-react";
+import { FlaskConical, FolderOpen, Pencil, Plus, Trash2 } from "lucide-react";
 import FormularioPaciente from "@/components/FormularioPaciente";
 import {
   formatarData,
@@ -11,13 +11,13 @@ import {
   type Paciente,
 } from "@/lib/fase-b";
 import { excluirPaciente, listarAnalises, listarPacientes } from "@/lib/fase-b-dados";
-import { relatorioRecentePorPaciente } from "@/lib/relatorio-simples";
 import type { Analise } from "@/lib/fase-b";
 import { normalizar } from "@/lib/texto";
 
 /**
- * Lista de pacientes da usuária logada (Supabase + RLS), com busca,
- * cadastro/edição/exclusão e resumo da anamnese em cada card.
+ * Lista de pacientes da usuária logada (Supabase + RLS), com busca e
+ * cadastro/edição/exclusão. Cartão limpo: nome, dados básicos e
+ * contadores — queixas/anamnese ficam dentro da ficha, sem despejo.
  * Estado vazio honesto: nenhum paciente de demonstração.
  */
 export default function Pacientes() {
@@ -68,7 +68,10 @@ export default function Pacientes() {
       return true;
     });
   }, [pacientes, busca, filtroSexo, filtroAnamnese]);
-  const recentes = relatorioRecentePorPaciente(analises);
+  const examesPorPaciente = new Map<string, number>();
+  for (const analise of analises) {
+    examesPorPaciente.set(analise.paciente_id, (examesPorPaciente.get(analise.paciente_id) ?? 0) + 1);
+  }
   const comAnamnese = (pacientes ?? []).filter(
     (paciente) => resumoAnamnese(paciente.anamnese).length > 0,
   ).length;
@@ -93,8 +96,7 @@ export default function Pacientes() {
         <div>
           <h1>Pacientes</h1>
           <p className="descricao">
-            Cadastro com anamnese resumida, salvo no seu Supabase. Cada usuária vê só os
-            próprios pacientes.
+            Abra a paciente para ver o histórico de exames e o histórico de relatórios.
           </p>
         </div>
         <button
@@ -104,14 +106,6 @@ export default function Pacientes() {
         >
           <Plus size={17} aria-hidden /> Novo paciente
         </button>
-      </div>
-
-      <div className="aviso guia-relatorio" role="note">
-        <p>
-          <strong>Procurando um relatório?</strong> Busque a paciente abaixo e toque em{" "}
-          <strong>Abrir relatório</strong> no cartão dela. Caminho completo: Pacientes →
-          nome da paciente → aba Exames e Relatórios → Abrir relatório.
-        </p>
       </div>
 
       <div className="filtros">
@@ -172,85 +166,50 @@ export default function Pacientes() {
         </section>
       ) : (
         <>
-          <p className="descricao">
-            {filtrados.length} paciente(s) {busca ? "na busca" : "cadastrado(s)"}.
-          </p>
           <div className="grade-ativos">
             {filtrados.map((paciente) => {
               const idade = idadeEmAnos(paciente.data_nascimento);
               const anamnese = resumoAnamnese(paciente.anamnese);
+              const totalExames = examesPorPaciente.get(paciente.id) ?? 0;
+              const totalRelatorios = paciente.anamnese?.relatorios_conjuntos?.length ?? 0;
               return (
-                <article className="cartao card-ativo" key={paciente.id}>
-                  <div className="cartao-topo">
-                    <span className="rotulo">
-                      <UserRound size={16} aria-hidden /> Paciente
-                    </span>
+                <article className="cartao paciente-card" key={paciente.id}>
+                  <div className="paciente-card-topo">
+                    <h3 className="paciente-card-nome">
+                      <Link href={`/pacientes/${paciente.id}`}>{paciente.nome}</Link>
+                    </h3>
                     <span className="selo selo-categoria">
-                      {anamnese.length ? "Anamnese registrada" : "Sem anamnese ainda"}
+                      {anamnese.length ? "Anamnese registrada" : "Sem anamnese"}
                     </span>
                   </div>
-                  <h3 className="card-titulo">
-                    <Link href={`/pacientes/${paciente.id}`}>{paciente.nome}</Link>
-                  </h3>
-                  <p className="card-texto">
-                    {paciente.data_nascimento
-                      ? `Nascimento ${formatarData(paciente.data_nascimento)}${idade !== null ? ` · ${idade} anos` : ""}`
-                      : "Nascimento não informado"}
+                  <p className="paciente-card-meta">
+                    {idade !== null ? `${idade} anos` : "Idade não informada"}
                     {paciente.sexo ? ` · ${paciente.sexo}` : ""}
+                    {paciente.data_nascimento
+                      ? ` · Nascimento ${formatarData(paciente.data_nascimento)}`
+                      : ""}
                   </p>
-                  {anamnese[0] && (
-                    <p className="card-texto">
-                      <strong>{anamnese[0].rotulo}:</strong> {anamnese[0].texto}
-                    </p>
-                  )}
-                  {recentes.get(paciente.id) && (
-                    <p className="card-texto">
-                      <strong>Relatório mais recente:</strong>{" "}
-                      {formatarData(
-                        recentes.get(paciente.id)!.data_coleta ??
-                          recentes.get(paciente.id)!.created_at,
-                      )}{" "}
-                      ·{" "}
-                      {recentes.get(paciente.id)!.status === "concluido"
-                        ? "Concluído"
-                        : "Rascunho"}
-                    </p>
-                  )}
-                  <div className="card-acoes">
-                    <span className="card-acoes-botoes">
-                      {recentes.get(paciente.id) ? (
-                        <>
-                          <Link
-                            className="botao-primario"
-                            href={`/analises/${recentes.get(paciente.id)!.id}`}
-                          >
-                            <FileText size={16} aria-hidden /> Abrir relatório
-                          </Link>
-                          <Link
-                            className="link-acao"
-                            href={`/analises/${recentes.get(paciente.id)!.id}?editar=1`}
-                          >
-                            Editar
-                          </Link>
-                        </>
-                      ) : (
-                        <span className="composicao-nota">Sem relatório ainda</span>
-                      )}
-                      <Link className="link-acao" href={`/pacientes/${paciente.id}`}>
-                        Abrir ficha
-                      </Link>
-                      <Link className="link-acao" href={`/nova-analise?paciente=${paciente.id}`}>
-                        Nova Análise
-                      </Link>
-                    </span>
-                    <span className="card-acoes-botoes">
+                  <p className="paciente-card-contadores">
+                    {totalExames} exame(s) no histórico · {totalRelatorios} relatório(s) gerado(s)
+                  </p>
+                  <div className="paciente-card-acoes">
+                    <Link className="botao-primario" href={`/pacientes/${paciente.id}`}>
+                      <FolderOpen size={15} aria-hidden /> Abrir paciente
+                    </Link>
+                    <Link
+                      className="botao-secundario"
+                      href={`/nova-analise?paciente=${paciente.id}`}
+                    >
+                      <FlaskConical size={15} aria-hidden /> Analisar exame
+                    </Link>
+                    <span className="paciente-card-icones">
                       <button
                         type="button"
                         className="botao-icone"
                         aria-label={`Editar ${paciente.nome}`}
                         onClick={() => setFormulario({ paciente })}
                       >
-                        <Pencil size={16} aria-hidden />
+                        <Pencil size={15} aria-hidden />
                       </button>
                       <button
                         type="button"
@@ -258,7 +217,7 @@ export default function Pacientes() {
                         aria-label={`Excluir ${paciente.nome}`}
                         onClick={() => setExcluindo(paciente)}
                       >
-                        <Trash2 size={16} aria-hidden />
+                        <Trash2 size={15} aria-hidden />
                       </button>
                     </span>
                   </div>

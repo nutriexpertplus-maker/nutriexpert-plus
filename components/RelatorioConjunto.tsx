@@ -107,7 +107,7 @@ export default function RelatorioConjunto({
           <h1>Relatório conjunto não encontrado</h1>
           <p>
             {erro ??
-              "Esta seleção pode ter sido desfeita. As análises individuais continuam na ficha, em Exames e Relatórios — marque os exames e gere um novo conjunto, sem reconferir."}
+              "Esta seleção pode ter sido desfeita. As análises individuais continuam na ficha, na aba Históricos — marque os exames e gere um novo conjunto, sem reconferir."}
           </p>
         </section>
       </>
