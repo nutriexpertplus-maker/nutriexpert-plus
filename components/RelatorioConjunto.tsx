@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import RelatorioModelo from "@/components/RelatorioModelo";
@@ -35,6 +36,13 @@ export default function RelatorioConjunto({
   const [resultados, setResultados] = useState<ResultadoAnalise[]>([]);
   const [config, setConfig] = useState<ConfigDocumento>(CONFIG_DOCUMENTO_PADRAO);
   const [erro, setErro] = useState<string | null>(null);
+  const parametros = useSearchParams();
+  const autoBaixar = parametros.get("baixar") === "1";
+  const abrirEditando = parametros.get("editar") === "1";
+  useEffect(() => {
+    if (!abrirEditando || !paciente) return;
+    document.getElementById("relatorio-modelo-titulo")?.scrollIntoView({ behavior: "smooth" });
+  }, [abrirEditando, paciente]);
 
   useEffect(() => {
     let ativo = true;
@@ -78,8 +86,15 @@ export default function RelatorioConjunto({
   const selecionadas = conjunto
     ? analises.filter((a) => conjunto.analise_ids.includes(a.id))
     : [];
-  const maisRecente = [...selecionadas].sort((a, b) =>
-    (a.data_coleta ?? a.created_at).localeCompare(b.data_coleta ?? b.created_at),
+  const chaveData = (valor: string) => {
+    const br = valor.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    return br ? `${br[3]}-${br[2]}-${br[1]}` : valor.slice(0, 10);
+  };
+  const maisRecente = [...selecionadas].sort(
+    (a, b) =>
+      chaveData(a.data_coleta ?? a.created_at).localeCompare(
+        chaveData(b.data_coleta ?? b.created_at),
+      ) || a.created_at.localeCompare(b.created_at),
   )[selecionadas.length - 1];
 
   if (!paciente || !conjunto || !maisRecente) {
@@ -145,6 +160,7 @@ export default function RelatorioConjunto({
         aoSalvarPaciente={setPaciente}
         abaEdicao="resumo"
         relatorioId={conjunto.id}
+        autoBaixar={autoBaixar}
       />
       )}
     </>

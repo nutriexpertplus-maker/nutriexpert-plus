@@ -504,3 +504,34 @@ export async function salvarRelatoriosConjuntos(
   if (error) throw new Error(error.message);
   return data as Paciente;
 }
+
+/**
+ * Deleta UM relatório gerado do histórico da paciente: sai a seleção
+ * (relatorios_conjuntos) e o texto salvo dele (relatorios_modelo).
+ * Exames, resultados e os outros relatórios não são tocados.
+ */
+export async function excluirRelatorioGerado(
+  pacienteId: string,
+  conjuntoId: string,
+): Promise<Paciente> {
+  const atual = await buscarPaciente(pacienteId);
+  if (!atual) throw new Error("Paciente não encontrado nos seus cadastros.");
+  const { supabase } = await usuarioAtual();
+  const anamnese = {
+    ...(atual.anamnese ?? {}),
+    relatorios_conjuntos: (atual.anamnese?.relatorios_conjuntos ?? []).filter(
+      (c) => c.id !== conjuntoId,
+    ),
+    relatorios_modelo: (atual.anamnese?.relatorios_modelo ?? []).filter(
+      (r) => r.analise_id !== conjuntoId,
+    ),
+  };
+  const { data, error } = await supabase
+    .from("pacientes")
+    .update({ anamnese, updated_at: new Date().toISOString() })
+    .eq("id", pacienteId)
+    .select(COLUNAS_PACIENTE)
+    .single();
+  if (error) throw new Error(error.message);
+  return data as Paciente;
+}

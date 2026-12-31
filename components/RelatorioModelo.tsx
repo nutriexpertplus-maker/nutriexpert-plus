@@ -20,6 +20,7 @@ import {
 } from "@/lib/relatorio-modelo";
 import { salvarRelatorioModelo } from "@/lib/fase-b-dados";
 import { dividirColetasParaTabela } from "@/lib/analise-um-a-um";
+import { baixarPdfRelatorio } from "@/lib/pdf-relatorio";
 
 type Props = {
   paciente: Paciente;
@@ -35,6 +36,8 @@ type Props = {
   relatorioId?: string;
   /** Seleção do histórico: todas as análises passadas entram. */
   incluirTodasAnalises?: boolean;
+  /** Veio do histórico pedindo baixar: gera o PDF ao abrir. */
+  autoBaixar?: boolean;
 };
 
 function textoComNegrito(texto: string) {
@@ -136,6 +139,25 @@ export default function RelatorioModelo(props: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gerado.secoesBase]);
 
+  // Persistência (30/12/2026): relatório gerado se salva sozinho.
+  // Antes, sair sem tocar em Salvar fazia o relatório grande
+  // "virar pequeno" ao voltar — só o editor aparecia, sem o
+  // documento salvo. Agora a versão gerada grava no Supabase dela
+  // assim que nasce com resultados, preservando edições manuais.
+  const autosalvoRef = useRef<string>("");
+  useEffect(() => {
+    if (props.resultados.length === 0) return;
+    const chave = `${props.relatorioId ?? props.analise.id}|${JSON.stringify(gerado.secoesBase)}`;
+    if (autosalvoRef.current === chave) return;
+    if (salvoInicial && JSON.stringify(salvoInicial.secoes_base) === JSON.stringify(gerado.secoesBase)) {
+      autosalvoRef.current = chave;
+      return;
+    }
+    autosalvoRef.current = chave;
+    void salvar(secoes, gerado.secoesBase, emissoes, "Relatório salvo automaticamente.");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gerado.secoesBase, props.resultados.length]);
+
   const editadas = secoesEditadasManualmente({ secoes, secoes_base: base });
   const aba = props.abaEdicao ?? "resumo";
   const secoesDaAba: Record<string, string[]> = {
@@ -236,13 +258,66 @@ export default function RelatorioModelo(props: Props) {
   async function baixarPdf() {
     const modelo = await registrarEmissao("pdf_impressao");
     if (!modelo) return;
-    const tituloAnterior = document.title;
-    document.title = `Relatorio-${props.paciente.nome.replace(/[^\p{L}\p{N}]+/gu, "-")}-v${modelo.versao}`;
-    window.print();
-    window.setTimeout(() => {
-      document.title = tituloAnterior;
-    }, 1000);
+    // PDF gerado pelo sistema, modelo limpo: sem cabeçalho/rodapé
+    // do navegador, sem URL, data de impressão nem página.
+    const secoesPdf = SECOES_RELATORIO_MODELO.filter((secao) =>
+      secoesIncluidas.includes(secao.id),
+    ).map((secao) => ({
+      titulo: secao.titulo,
+      texto: limparTextoParaPdf(secoes[secao.id]),
+    }));
+    baixarPdfRelatorio(
+      {
+        marca: props.config.cabecalho_nome,
+        contato: props.config.cabecalho_contato,
+        titulo:
+          props.analises.length > 1
+            ? "Relatório descritivo temporal"
+            : "Relatório de Análise Laboratorial",
+        paciente: gerado.pacienteNome,
+        contexto: gerado.contextoPaciente,
+        periodo: gerado.periodoTexto,
+        secoes: secoesPdf,
+        tabela: mostrarExame
+          ? {
+              datas: coletas.map((coleta) => formatarData(coleta.data)),
+              linhas: gerado.gruposTabela.flatMap((grupo) =>
+                grupo.linhas.map((linha) => ({
+                  grupo: grupo.grupo,
+                  nome: linha.nome,
+                  valores: coletas.map(
+                    (coleta) => linha.valores[coleta.analiseId]?.texto ?? "—",
+                  ),
+                  faixa: linha.faixaTexto,
+                  leitura: linha.leitura,
+                })),
+              ),
+            }
+          : undefined,
+        assinaturaNome: props.config.profissional_nome || props.config.cabecalho_nome,
+        assinaturaRegistro: props.config.registro_profissional,
+        assinaturaTexto: props.config.assinatura_texto,
+      },
+      `Relatorio-${props.paciente.nome.replace(/[^\p{L}\p{N}]+/gu, "-")}-v${modelo.versao}.pdf`,
+    );
   }
+
+  // Botão "Baixar PDF" de fora (ficha/relatório) pede o mesmo PDF.
+  useEffect(() => {
+    const aoPedir = () => void baixarPdf();
+    window.addEventListener("nutriexpert-baixar-pdf", aoPedir);
+    return () => window.removeEventListener("nutriexpert-baixar-pdf", aoPedir);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secoes, base, emissoes, versao, gerado]);
+
+  const autoBaixadoRef = useRef(false);
+  useEffect(() => {
+    if (!props.autoBaixar || autoBaixadoRef.current || props.resultados.length === 0) return;
+    autoBaixadoRef.current = true;
+    const temporizador = window.setTimeout(() => void baixarPdf(), 600);
+    return () => window.clearTimeout(temporizador);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.autoBaixar, props.resultados.length]);
 
   const mensagem = montarMensagemCompartilhamento({
     pacienteNome: props.paciente.nome,
@@ -308,7 +383,7 @@ export default function RelatorioModelo(props: Props) {
 
         <div className="painel-rodape">
           <span>
-            Baixar abre a impressão do navegador: escolha “Salvar como PDF”. Compartilhar só
+            Baixar gera o PDF limpo do sistema, sem cabeçalho/rodapé do navegador. Compartilhar só
             abre a mensagem pronta no WhatsApp/e-mail, sem valores de exame no link — você
             confere, anexa o PDF baixado e envia. Nada sai sozinho.
           </span>
@@ -333,7 +408,7 @@ export default function RelatorioModelo(props: Props) {
               disabled={salvando}
               onClick={() => void baixarPdf()}
             >
-              <FileDown size={16} aria-hidden /> Baixar PDF / imprimir
+              <FileDown size={16} aria-hidden /> Baixar PDF
             </button>
             <a
               className="botao-secundario"
@@ -370,7 +445,7 @@ export default function RelatorioModelo(props: Props) {
 
       {/* Relatório limpo: idêntico na tela e no PDF baixado. */}
       <article
-        className={`relatorio-impressao ${aba !== "relatorio" ? "relatorio-so-impressao" : ""}`}
+        className="relatorio-impressao"
         aria-label="Relatório de análise laboratorial"
       >
         <header className="relatorio-cabecalho">
@@ -384,13 +459,7 @@ export default function RelatorioModelo(props: Props) {
             Paciente: <strong>{gerado.pacienteNome}</strong>
             {gerado.contextoPaciente ? ` · ${gerado.contextoPaciente}` : ""}
           </p>
-          <p className="relatorio-periodo">
-            {gerado.periodoTexto} · Emissão: {new Date().toLocaleDateString("pt-BR")}
-          </p>
-          <p className="relatorio-periodo">Itens: {gerado.servicosTexto}</p>
-          {gerado.objetivosTexto ? (
-            <p className="relatorio-periodo">Objetivos: {gerado.objetivosTexto}</p>
-          ) : null}
+          <p className="relatorio-periodo">{gerado.periodoTexto}</p>
         </header>
 
         {mostrarExame && (
@@ -486,9 +555,6 @@ export default function RelatorioModelo(props: Props) {
         ))}
 
         <footer className="relatorio-assinatura">
-          <p className="relatorio-nota">
-            Conduta proposta para avaliação da profissional responsável.
-          </p>
           <div className="relatorio-linha-assinatura" />
           <strong>{props.config.profissional_nome || props.config.cabecalho_nome}</strong>
           {props.config.registro_profissional ? (

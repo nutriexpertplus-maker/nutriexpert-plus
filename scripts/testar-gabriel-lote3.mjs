@@ -175,7 +175,7 @@ conferir(
 const relatorio = readFileSync(`${raiz}lib/relatorio-modelo.ts`, "utf8");
 conferir(
   "relatório ordena sugestões pela pirâmide",
-  /montarSugestoesPiramide\(itensSugestoes\)/.test(relatorio) &&
+  /montarSugestoesPiramide\(itens\)/.test(relatorio) &&
     /camadaDaSugestao/.test(relatorio),
 );
 const meus = readFileSync(`${raiz}components/MeusProtocolos.tsx`, "utf8");

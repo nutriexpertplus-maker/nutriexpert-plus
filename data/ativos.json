@@ -363,6 +363,11 @@
     "genisteina"
    ],
    "nota": "Descrição/indicação declaradas pelo autor/fornecedor, não evidência do sistema; doses não copiadas (dose a conferir). Wellmune, Exsynutriment e Nutricolin já tinham ficha e foram ligados sem duplicar; BioSil entrou como ficha própria marcada, relacionada ao Nutricolin/Exsynutriment/silício orgânico."
+  },
+  "iodo_solucao_2026_12_30": {
+   "fonte": "Fórmula ditada pela proprietária em 30/12/2026",
+   "apresentacao": "iodo-solucao-iodeto-potassio-ressublimado",
+   "nota": "Ligada à substância Iodo; cápsula preservada; cautela de dose concentrada registrada na ficha."
   }
  },
  "ativos": [
@@ -7790,6 +7795,88 @@
    "substancia_nome": "Iodo",
    "selos": [],
    "componentes": [],
+   "relacoes": []
+  },
+  {
+   "id": "iodo-solucao-iodeto-potassio-ressublimado",
+   "nome": "Iodo solução (Iodeto de Potássio 10% + Iodo Ressublimado 5%)",
+   "apelidos": [
+    "Solução de iodo 30 ml",
+    "Iodeto de Potássio 10% + Iodo Ressublimado 5%",
+    "Iodo em gotas"
+   ],
+   "via": "oral",
+   "categoria": "Oligoelemento",
+   "dose_tipica": "2 gotas em copo com água (mínimo de 300 ml), 1x/dia",
+   "evidencia": "Aprovado ANVISA",
+   "meia_vida": "Iodeto plasmatico com depuracao renal relativamente rapida; armazenamento e renovacao tireoidiana lentos (meia-vida do iodo organificado/tireoglobulina de semanas a meses). Iodeto inorganico circulante: horas.",
+   "completude": "completa",
+   "ficha": {
+    "descricao_curta": "Apresentação em solução do iodo, fórmula ditada pela proprietária em 30/12/2026.",
+    "o_que_e": "Fórmula: Iodeto de Potássio 10%; Iodo Ressublimado 5%; Água Bidestilada qsp 30 ml.",
+    "beneficios": [
+     "Sintese adequada de hormonios tireoidianos (T3/T4)",
+     "Suporte ao metabolismo basal e termogenese",
+     "Prevencao do bocio e do hipotireoidismo por deficiencia",
+     "Essencial para desenvolvimento neurologico fetal na gestacao",
+     "Suporte a saude da mama (tecido glandular)"
+    ],
+    "dose_por_indicacao": [
+     {
+      "indicacao": "Fórmula em solução definida pela proprietária",
+      "dose": "2 gotas em um copo com água, mínimo de 300 ml",
+      "frequencia": "1x/dia, uso diário e contínuo",
+      "via": "Oral",
+      "origem": "Fórmula ditada pela proprietária em 30/12/2026"
+     }
+    ],
+    "observacoes": "Posologia/Modo de Usar: pingar 2 gotas em um copo com água, mínimo de 300 ml, tomar 1x/dia. Uso diário e contínuo. ATENÇÃO: é apresentação concentrada, muito acima da dose nutricional em cápsula (130 mcg) e do limite superior usual de iodo para adultos (1.100 mcg/dia); só entra na prescrição quando a profissional escolher esta apresentação, com acompanhamento de TSH/T4 livre e do contexto tireoidiano.",
+    "contraindicacoes": "Hipertireoidismo / tireotoxicose; Tireoidite de Hashimoto e doenca tireoidiana autoimune (cautela - excesso pode agravar); Alergia/sensibilidade ao iodo; Dermatite herpetiforme; Uso concomitante de amiodarona, litio ou antitireoidianos (monitorar funcao tireoidiana); Doses elevadas e cronicas - risco de disfuncao tireoidiana",
+    "sinergias": "Selenio (cofator das deiodinases que convertem T4 em T3); Tirosina (substrato proteico para sintese dos hormonios tireoidianos); Zinco e ferro (cofatores da funcao tireoidiana); Vitamina A - metabolismo tireoidiano",
+    "mecanismo": "O iodo é substrato obrigatório para a síntese dos hormônios tireoidianos T3 e T4.",
+    "pesquisas": [
+     {
+      "titulo": "Iodine - Fact Sheet for Health Professionals",
+      "ano": "2024"
+     },
+     {
+      "titulo": "Iodine deficiency disorders and their elimination",
+      "ano": "2017"
+     },
+     {
+      "titulo": "Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron...",
+      "ano": "2001"
+     }
+    ],
+    "interacoes": [
+     {
+      "ativo": "Iodo + Selênio",
+      "descricao": "Sinergia: Selênio + Iodo. Iodo (saúde tireoidiana)"
+     },
+     {
+      "ativo": "Iodo + Selênio Quelado",
+      "descricao": "Sinergia: Selênio Quelado + Iodo. Iodo (eixo tireoidiano)"
+     },
+     {
+      "ativo": "Iodo + Tirosina",
+      "descricao": "Sinergia: Iodo + Tirosina. Tirosina (substrato proteico para sintese dos hormonios tireoidianos)"
+     }
+    ],
+    "notas_importacao": [
+     "Apresentação acrescentada a pedido da proprietária em 30/12/2026, ligada à substância Iodo já existente, sem substituir a cápsula."
+    ]
+   },
+   "protocolos_mencionados": [
+    "Hipotireoidismo Funcional"
+   ],
+   "substancia_id": "iodo",
+   "substancia_nome": "Iodo",
+   "selos": [],
+   "componentes": [
+    "Iodeto de Potássio 10%",
+    "Iodo Ressublimado 5%",
+    "Água Bidestilada qsp 30 ml"
+   ],
    "relacoes": []
   },
   {

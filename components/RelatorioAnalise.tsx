@@ -315,7 +315,7 @@ export default function RelatorioAnalise({ analiseId }: { analiseId: string }) {
           <button type="button" className="botao-primario" onClick={() => setAba("marcadores")}>
             <Pencil size={16} aria-hidden /> Editar relatório
           </button>
-          <button type="button" className="botao-secundario" onClick={() => { setAba("relatorio"); window.setTimeout(() => window.print(), 150); }}>
+          <button type="button" className="botao-secundario" onClick={() => { setAba("relatorio"); window.setTimeout(() => window.dispatchEvent(new Event("nutriexpert-baixar-pdf")), 250); }}>
             <FileDown size={16} aria-hidden /> Baixar PDF
           </button>
         </span>

@@ -50,6 +50,7 @@ import {
   excluirAnalise,
   listarAnalises,
   listarResultadosDeAnalises,
+  excluirRelatorioGerado,
   salvarRelatoriosConjuntos,
 } from "@/lib/fase-b-dados";
 import {
@@ -97,6 +98,7 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
   const [itensConjunto, setItensConjunto] = useState<string[]>(["exame"]);
   const [objetivosConjunto, setObjetivosConjunto] = useState<string[]>([]);
   const [avisoConjunto, setAvisoConjunto] = useState<string | null>(null);
+  const [confirmandoExcluirRelatorio, setConfirmandoExcluirRelatorio] = useState<string | null>(null);
 
   useEffect(() => {
     const abaPedida = new URLSearchParams(window.location.search).get("aba");
@@ -168,6 +170,22 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
       setAvisoConjunto(aviso);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível salvar o relatório conjunto.");
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function deletarRelatorioGerado(conjuntoId: string) {
+    setOcupado(true);
+    try {
+      const atualizado = await excluirRelatorioGerado(pacienteId, conjuntoId);
+      setPaciente(atualizado);
+      setConfirmandoExcluirRelatorio(null);
+      setAvisoConjunto(
+        "Relatório deletado do histórico. Os exames analisados continuam salvos, sem apagar nada.",
+      );
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível deletar o relatório.");
     } finally {
       setOcupado(false);
     }
@@ -472,31 +490,55 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
               {avisoConjunto && (
                 <div className="aviso" role="status"><p>{avisoConjunto}</p></div>
               )}
-              <h4>Relatórios gerados ({conjuntos.length})</h4>
+              <h4>Histórico de relatórios gerados ({conjuntos.length})</h4>
+              <p className="form-dica">
+                Cada relatório gerado fica aqui, com os exames analisados, os itens e as
+                metas/objetivos que entraram. Gerar outro, com outros exames, itens ou
+                metas, acrescenta um novo sem apagar os anteriores.
+              </p>
               {conjuntos.length === 0 ? (
                 <p className="form-dica">
-                  Nenhum ainda: marque os exames acima e gere o primeiro. Dá para gerar
-                  outro conjunto com outra seleção, sem refazer conferência.
+                  Nenhum ainda: marque os exames acima e gere o primeiro.
                 </p>
               ) : (
                 <ul className="ficha-lista">
-                  {conjuntos.map((conjunto) => {
+                  {[...conjuntos].reverse().map((conjunto) => {
                     const desatualizado = conjuntoDesatualizado(conjunto, analises);
-                    const datas = analises
-                      .filter((a) => conjunto.analise_ids.includes(a.id))
+                    const examesDoRelatorio = analises.filter((a) =>
+                      conjunto.analise_ids.includes(a.id),
+                    );
+                    const datas = examesDoRelatorio
                       .map((a) => formatarData(a.data_coleta ?? a.created_at))
                       .join(" · ");
+                    const confirmando = confirmandoExcluirRelatorio === conjunto.id;
                     return (
                       <li key={conjunto.id}>
-                        <strong>{conjunto.analise_ids.length > 1 ? "Temporal" : "Relatório"}</strong> — {datas}
-                        {conjunto.servicos?.length ? <> · {rotulosServicos(conjunto.servicos).join(" + ")}</> : null}
-                        {conjunto.objetivos?.length ? <> · Objetivos: {rotulosObjetivos(conjunto.objetivos).join("; ")}</> : null}
+                        <strong>
+                          {conjunto.analise_ids.length > 1
+                            ? "Relatório descritivo temporal"
+                            : "Relatório"}
+                        </strong>
+                        {conjunto.criado_em
+                          ? <> · gerado em {formatarData(conjunto.criado_em)}</>
+                          : null}
+                        <br />
+                        Exames analisados ({examesDoRelatorio.length}): {datas || "exame removido do histórico"}
+                        <br />
+                        Itens: {rotulosServicos(conjunto.servicos).join(" + ") || "todos"}
+                        <br />
+                        Metas/objetivos: {rotulosObjetivos(conjunto.objetivos).join("; ") || "nenhuma marcada"}
                         {desatualizado
-                          ? " · uma análise individual foi corrigida depois: regenere para atualizar, sem perder suas edições de texto."
-                          : ""}
+                          ? <><br />Uma análise individual foi corrigida depois: regenere para atualizar, sem perder suas edições de texto.</>
+                          : null}
                         <span className="card-acoes-botoes">
                           <Link className="botao-primario" href={`/pacientes/${paciente.id}/conjunto/${conjunto.id}`}>
-                            <FileText size={15} aria-hidden /> Abrir relatório
+                            <FileText size={15} aria-hidden /> Abrir
+                          </Link>
+                          <Link className="botao-secundario" href={`/pacientes/${paciente.id}/conjunto/${conjunto.id}?editar=1`}>
+                            <Pencil size={15} aria-hidden /> Editar
+                          </Link>
+                          <Link className="botao-secundario" href={`/pacientes/${paciente.id}/conjunto/${conjunto.id}?baixar=1`}>
+                            <FileDown size={15} aria-hidden /> Baixar PDF
                           </Link>
                           {desatualizado && (
                             <button
@@ -510,26 +552,45 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
                                       ? regenerarRelatorioConjunto(c, analises)
                                       : c,
                                   ),
-                                  "Relatório conjunto regenerado com as correções das análises individuais.",
+                                  "Relatório regenerado com as correções das análises individuais.",
                                 )
                               }
                             >
                               Regenerar
                             </button>
                           )}
-                          <button
-                            type="button"
-                            className="botao-secundario"
-                            disabled={ocupado}
-                            onClick={() =>
-                              void salvarConjuntos(
-                                desfazerRelatorioConjunto(conjuntos, conjunto.id),
-                                "Seleção desfeita: só o relatório conjunto saiu. As análises individuais continuam intactas.",
-                              )
-                            }
-                          >
-                            Desfazer seleção
-                          </button>
+                          {!confirmando ? (
+                            <button
+                              type="button"
+                              className="botao-secundario botao-perigo"
+                              disabled={ocupado}
+                              onClick={() => setConfirmandoExcluirRelatorio(conjunto.id)}
+                            >
+                              <Trash2 size={15} aria-hidden /> Deletar relatório
+                            </button>
+                          ) : (
+                            <>
+                              <span role="alert">
+                                Deletar só este relatório? Os exames do histórico continuam salvos.
+                              </span>
+                              <button
+                                type="button"
+                                className="botao-secundario botao-perigo"
+                                disabled={ocupado}
+                                onClick={() => void deletarRelatorioGerado(conjunto.id)}
+                              >
+                                Confirmar exclusão
+                              </button>
+                              <button
+                                type="button"
+                                className="botao-secundario"
+                                disabled={ocupado}
+                                onClick={() => setConfirmandoExcluirRelatorio(null)}
+                              >
+                                Cancelar
+                              </button>
+                            </>
+                          )}
                         </span>
                       </li>
                     );

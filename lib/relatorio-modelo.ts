@@ -76,8 +76,8 @@ export function normalizarConfigDocumento(
 export const SECOES_RELATORIO_MODELO = [
   { id: "alertas", titulo: "Resumo clínico e principais alertas" },
   { id: "analise_integrada", titulo: "Análise integrada" },
-  { id: "pontos_medica", titulo: "Conduta proposta" },
-  { id: "sugestoes_suplementacao", titulo: "Suplementação oral" },
+  { id: "pontos_medica", titulo: "Pontos de atenção e conduta" },
+  { id: "sugestoes_suplementacao", titulo: "Proposta de suplementação nutricional" },
   { id: "injetaveis", titulo: "Injetáveis" },
   { id: "peptideos", titulo: "Peptídeos" },
   { id: "plano_alimentar", titulo: "Plano alimentar" },
@@ -165,15 +165,27 @@ function dataAnalise(analise: Analise): string {
   return analise.data_coleta ?? analise.created_at;
 }
 
+/** Chave ordenável de data ISO ou dd/mm/aaaa (laudo pode vir assim). */
+export function chaveDataColeta(valor: string): string {
+  const texto = valor.trim();
+  const br = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+  return texto.slice(0, 10);
+}
+
+export function compararAnalisesPorColeta(a: Analise, b: Analise): number {
+  return (
+    chaveDataColeta(dataAnalise(a)).localeCompare(chaveDataColeta(dataAnalise(b))) ||
+    a.created_at.localeCompare(b.created_at)
+  );
+}
+
 /**
  * Coletas que entram no relatório desta análise: ela e as anteriores
  * (um relatório antigo não passa a incluir coleta futura sozinho).
  */
 export function analisesAteAtual(analises: Analise[], atual: Analise): Analise[] {
-  const ordenadas = [...analises].sort(
-    (a, b) =>
-      dataAnalise(a).localeCompare(dataAnalise(b)) || a.created_at.localeCompare(b.created_at),
-  );
+  const ordenadas = [...analises].sort(compararAnalisesPorColeta);
   const indice = ordenadas.findIndex((a) => a.id === atual.id);
   return indice === -1 ? [atual] : ordenadas.slice(0, indice + 1);
 }
@@ -272,6 +284,10 @@ export const TERMOS_FORA_DO_PDF = [
   "equipe medica",
   "encaminhamento",
   "anamnese",
+  // Conduta genérica rejeitada pela proprietária (30/12/2026):
+  "reduzir em direção à faixa",
+  "elevar em direção à faixa",
+  "conduta proposta para sua avaliação:",
 ] as const;
 
 /**
@@ -381,13 +397,21 @@ export function gerarRelatorioModelo(params: {
   const { paciente, analise } = params;
   const analises = params.incluirTodasAnalises
     ? [...new Map(params.analises.map((a) => [a.id, a])).values()].sort(
-        (a, b) =>
-          dataAnalise(a).localeCompare(dataAnalise(b)) ||
-          a.created_at.localeCompare(b.created_at),
+        compararAnalisesPorColeta,
       )
     : analisesAteAtual(params.analises, analise);
   const ids = new Set(analises.map((a) => a.id));
-  const resultados = params.resultados.filter((r) => ids.has(r.analise_id));
+  // Mesmo marcador lançado duas vezes na mesma coleta: vale o
+  // lançamento mais recente, nunca o primeiro que apareceu.
+  const porColetaMarcador = new Map<string, ResultadoAnalise>();
+  for (const resultado of params.resultados.filter((r) => ids.has(r.analise_id))) {
+    const chave = `${resultado.analise_id}|${resultado.marcador_id}`;
+    const anterior = porColetaMarcador.get(chave);
+    if (!anterior || resultado.created_at >= anterior.created_at) {
+      porColetaMarcador.set(chave, resultado);
+    }
+  }
+  const resultados = [...porColetaMarcador.values()];
   const comparativo = montarComparativoCompleto({ paciente, analises, resultados });
 
   // Leitura atual = resultado mais recente de CADA marcador entre as
@@ -517,34 +541,76 @@ export function gerarRelatorioModelo(params: {
       linhas: linhas.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
     }));
 
-  // ---- Resumo e alertas: frases curtas, sem técnica interna ----
-  const pioraramIds = new Set(comparativo.alertasPrioritarios.map((a) => a.marcadorId));
-  const alertas: string[] = [];
-  const atencao = itensAtuais.filter((item) => {
+  // ---- Resumo clínico: histórico, pesando o exame mais recente ----
+  // Correção 30/12/2026: o resumo citava valor de coleta antiga
+  // como se fosse o atual. Agora o ponto de atenção principal é o
+  // marcador alterado NA coleta mais recente selecionada, com a
+  // data ao lado; marcador alterado só em coleta antiga entra como
+  // contexto histórico datado, nunca como resultado de hoje.
+  const ultimaAnalise = analises[analises.length - 1];
+  const dataUltima = ultimaAnalise ? formatarData(dataAnalise(ultimaAnalise)) : "";
+  const idsUltimaColeta = new Set(
+    resultados.filter((r) => r.analise_id === ultimaAnalise?.id).map((r) => r.marcador_id),
+  );
+  const dataDoResultado = (resultado: ResultadoAnalise): string => {
+    const coleta = analises.find((a) => a.id === resultado.analise_id);
+    return coleta ? formatarData(dataAnalise(coleta)) : "";
+  };
+  const linhaTendencia = (marcadorId: string) =>
+    comparativo.grupos.flatMap((g) => g.linhas).find((l) => l.marcadorId === marcadorId);
+  const contextoTendencia = (marcadorId: string): string => {
+    const linha = linhaTendencia(marcadorId);
+    const numericos = linha?.pontos.filter((ponto) => ponto.valor !== null) ?? [];
+    if (!linha || numericos.length < 2) return "";
+    const primeiro = numericos[0];
+    const ultimo = numericos[numericos.length - 1];
+    const leitura =
+      linha.variacaoTotal?.leitura === "melhorou"
+        ? "melhorando no período"
+        : linha.variacaoTotal?.leitura === "piorou"
+          ? "piorando no período"
+          : linha.variacaoTotal?.leitura === "estavel"
+            ? "estável no período"
+            : "em acompanhamento no período";
+    return ` No histórico, saiu de ${formatarNumero(primeiro.valor as number)} em ${formatarData(primeiro.data)} para ${formatarNumero(ultimo.valor as number)} em ${formatarData(ultimo.data)} — ${leitura}.`;
+  };
+  const atencaoTodos = itensAtuais.filter((item) => {
     if (item.resultado.valor === null) return false;
     return posicaoLimpa(item.marcador, item.resultado.valor, paciente.sexo).classe === "fora";
   });
-  for (const item of atencao) {
+  // Alterados da coleta mais recente mandam no resumo e na conduta;
+  // os só históricos ficam como contexto, sem virar prescrição atual.
+  const atencao = atencaoTodos.filter((item) => idsUltimaColeta.has(item.marcador.id));
+  const atencaoHistorica = atencaoTodos.filter(
+    (item) => !idsUltimaColeta.has(item.marcador.id),
+  );
+  const alertas: string[] = atencao.map((item) => {
     const valor = item.resultado.valor as number;
     const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
     const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
-    alertas.push(
-      `- **${item.marcador.nome}** ${posicao.texto.toLowerCase()} da faixa: ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)})${pioraramIds.has(item.marcador.id) ? ", em piora no período" : ""}.`,
-    );
-  }
-  for (const alerta of comparativo.alertasPrioritarios) {
-    if (!atencao.some((i) => i.marcador.id === alerta.marcadorId)) {
-      alertas.push(`- **${alerta.nome}** em piora no período.`);
-    }
-  }
+    return `- **${item.marcador.nome}** ${posicao.texto.toLowerCase()} da faixa no exame mais recente (${dataUltima}): ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}).${contextoTendencia(item.marcador.id)}`;
+  });
   const totalMarcadoresPeriodo = new Set(resultados.map((r) => r.marcador_id)).size;
   const introResumo =
     analises.length > 1
-      ? `Análise de ${totalMarcadoresPeriodo} marcadores em ${analises.length} coletas, com leitura integrada dos resultados.`
-      : `Análise de ${totalMarcadoresPeriodo} marcadores desta coleta, com leitura integrada dos resultados.`;
-  const textoAlertas = alertas.length
-    ? [introResumo, "", "Pontos de atenção:", ...alertas].join("\n")
-    : `${introResumo}\n\nNenhum marcador fora da faixa nesta coleta.`;
+      ? `Leitura de ${totalMarcadoresPeriodo} marcadores em ${analises.length} coletas, com o exame mais recente (${dataUltima}) pesando na conduta e o histórico como contexto da evolução.`
+      : `Leitura de ${totalMarcadoresPeriodo} marcadores desta coleta (${dataUltima}), com leitura integrada dos resultados.`;
+  const partesResumo = [introResumo];
+  if (alertas.length) partesResumo.push("", "Pontos de atenção do exame mais recente:", ...alertas);
+  else partesResumo.push("", `Nenhum marcador fora da faixa no exame mais recente (${dataUltima}).`);
+  if (atencaoHistorica.length) {
+    partesResumo.push(
+      "",
+      "No histórico, sem resultado na coleta mais recente (acompanhar na próxima):",
+      ...atencaoHistorica.map((item) => {
+        const valor = item.resultado.valor as number;
+        const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
+        const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
+        return `- **${item.marcador.nome}** estava ${posicao.texto.toLowerCase()} da faixa em ${dataDoResultado(item.resultado)}: ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}).`;
+      }),
+    );
+  }
+  const textoAlertas = partesResumo.join("\n");
 
   // ---- Análise integrada: só correlação queixas × alterados ----
   const linhasIntegrada: string[] = [];
@@ -642,57 +708,48 @@ export function gerarRelatorioModelo(params: {
     linhasIntegrada.push("Sem marcadores alterados para correlacionar nesta coleta.");
   }
 
-  // ---- Conduta proposta, pronta para avaliação dela ----
-  // Material e referências do sistema bastam para propor a conduta;
-  // nada é deixado para o médico. Quando o sistema tiver perfil
-  // médico, a conduta segue o perfil de quem gera (30/12/2026).
+  // ---- Pontos de atenção e conduta, sem frase genérica ----
+  // Correção 30/12/2026: "reduzir em direção à faixa e reavaliar"
+  // não interessa. Cada ponto traz o valor do exame mais recente,
+  // a interpretação cadastrada e os suportes do banco de ativos
+  // com dose da ficha — conduta pronta para ela ajustar.
+  const doseDoAtivo = (ativo: NonNullable<ReturnType<typeof buscarAtivo>>): string => {
+    const porIndicacao = ativo.ficha.dose_por_indicacao?.find((d) => d.dose?.trim());
+    if (porIndicacao) {
+      return `${porIndicacao.dose.trim()}${porIndicacao.frequencia ? `, ${porIndicacao.frequencia.trim()}` : ""}`;
+    }
+    return ativo.dose_tipica?.trim() || "dose a conferir na ficha";
+  };
+  const suportesDoItem = (
+    item: (typeof atencao)[number],
+    via?: string,
+  ) =>
+    item.marcador.ativos_relacionados
+      .map((ativoId) => buscarAtivo(ativoId))
+      .filter((ativo): ativo is NonNullable<typeof ativo> => ativo !== undefined && (!via || ativo.via === via))
+      .slice(0, 4);
   const pontosMedica: string[] = atencao.map((item) => {
     const valor = item.resultado.valor as number;
     const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
     const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
-    const direcao =
+    const interpretacao = item.marcador.camadas?.interpretacao?.texto;
+    const leitura =
       posicao.texto === "Abaixo"
-        ? "elevar em direção à faixa"
-        : "reduzir em direção à faixa";
-    const suportes = item.marcador.ativos_relacionados
-      .map((ativoId) => buscarAtivo(ativoId))
-      .filter((ativo) => ativo !== undefined)
-      .slice(0, 3)
-      .map((ativo) => ativo.nome);
-    const suporte = suportes.length
-      ? `, com suporte de ${suportes.join(", ")}`
-      : "";
-    return `- **${item.marcador.nome}:** ${formatarNumero(valor)} ${unidade} (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}), ${posicao.texto.toLowerCase()} da faixa. Conduta proposta para sua avaliação: ${direcao}${suporte} e reavaliar na próxima coleta.`;
+        ? interpretacao?.leitura_baixo
+        : interpretacao?.leitura_alto;
+    const suportes = suportesDoItem(item)
+      .map((ativo) => `${ativo.nome} ${doseDoAtivo(ativo)}`)
+      .join("; ");
+    return `- **${item.marcador.nome} — ${formatarNumero(valor)} ${unidade} em ${dataUltima}** (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}), ${posicao.texto.toLowerCase()} da faixa.${leitura ? ` ${leitura}` : ""}${suportes ? ` Suportes do banco para este marcador: ${suportes}.` : ""}`;
   });
   const textoMedica = pontosMedica.length
     ? pontosMedica.join("\n")
-    : "Sem marcadores fora da faixa para conduta nesta coleta.";
+    : `Sem marcadores fora da faixa no exame mais recente (${dataUltima}) para conduta.`;
 
-  // ---- Sugestões de suplementação, sem dose automática ----
-  // Ordenadas pela pirâmide de prioridades (Gabriel de Carvalho,
-  // lote 3): base → sensibilidades/intestino/detox → inflamação/
-  // mitocôndria/estresse oxidativo → metilação/B/vitaminas/minerais.
-  // A pirâmide só ordena a leitura; quem decide e monta é ela.
-  const sugestoes = new Map<
-    string,
-    { camada: CamadaPiramide; linha: string }
-  >();
-  for (const item of atencao.length ? atencao : itensAtuais) {
-    for (const ativoId of item.marcador.ativos_relacionados) {
-      const ativo = buscarAtivo(ativoId);
-      if (ativo && !sugestoes.has(ativo.id)) {
-        sugestoes.set(ativo.id, {
-          camada: camadaDaSugestao({
-            ativoId: ativo.id,
-            ativoNome: ativo.nome,
-            marcadorGrupo: item.marcador.grupo,
-            marcadorId: item.marcador.id,
-          }),
-          linha: `- **${ativo.nome}** (${rotuloVia(ativo.via).toLowerCase()}) — ${item.marcador.nome}.`,
-        });
-      }
-    }
-  }
+  // ---- Proposta de suplementação, formato do relatório modelo ----
+  // Agrupada por sistema/grupo do marcador alterado, com ativo,
+  // dose e posologia vindos da ficha/protocolo do banco — nada
+  // inventado e tudo editável por ela antes de entregar.
   const respostasAnamnese = paciente.anamnese?.completa?.respostas ?? {};
   const textoResposta = (id: string) => {
     const r = respostasAnamnese[id];
@@ -709,34 +766,56 @@ export function gerarRelatorioModelo(params: {
     funcionamentoIntestinal: textoResposta("funcionamento_intestinal"),
     detalheIntestino: textoResposta("detalhe_intestino"),
   });
-  const itensSugestoes = [
-    ...(linhaMurilo
-      ? [{ camada: 2 as CamadaPiramide, linha: linhaMurilo }]
-      : []),
-    ...[...sugestoes.values()].slice(0, 12),
-  ];
-  const textoSugestoes =
-    montarSugestoesPiramide(itensSugestoes) || "Sem sugestão oral a partir dos marcadores desta coleta.";
-
-  const sugestoesPorVia = (via: string): string => {
-    const linhas: string[] = [];
+  const prescricaoPorVia = (via: string): string => {
+    const grupos = new Map<string, { camada: CamadaPiramide; linha: string }>();
     const vistos = new Set<string>();
-    for (const item of atencao.length ? atencao : itensAtuais) {
-      for (const ativoId of item.marcador.ativos_relacionados) {
-        const ativo = buscarAtivo(ativoId);
-        if (ativo && ativo.via === via && !vistos.has(ativo.id)) {
-          vistos.add(ativo.id);
-          linhas.push(
-            `- **${ativo.nome}** (${rotuloVia(ativo.via).toLowerCase()}) — ${item.marcador.nome}. Conduta proposta para sua avaliação.`,
-          );
-        }
-      }
+    for (const item of atencao) {
+      const ativos = suportesDoItem(item, via).filter((ativo) => !vistos.has(ativo.id));
+      if (!ativos.length) continue;
+      for (const ativo of ativos) vistos.add(ativo.id);
+      const formula = ativos
+        .map((ativo) => {
+          const notaIodo =
+            ativo.id === "iodo"
+              ? " (apresentação em solução do banco: Iodeto de Potássio 10% + Iodo Ressublimado 5% em Água Bidestilada qsp 30 ml — 2 gotas em copo com no mínimo 300 ml de água, 1x/dia, uso diário e contínuo, somente se esta for a apresentação escolhida)"
+              : "";
+          return `${ativo.nome} ${doseDoAtivo(ativo)}${notaIodo}`;
+        })
+        .join(" + ");
+      const grupo = item.marcador.grupo;
+      const existente = grupos.get(grupo);
+      const linhaGrupo = `- **${grupo}:** ${formula} — para ${item.marcador.nome} (${formatarNumero(item.resultado.valor as number)} ${item.resultado.unidade || item.marcador.unidade_padrao} em ${dataUltima}).`;
+      if (existente) existente.linha += `\n${linhaGrupo}`;
+      else
+        grupos.set(grupo, {
+          camada: camadaDaSugestao({
+            ativoId: ativos[0]!.id,
+            ativoNome: ativos[0]!.nome,
+            marcadorGrupo: grupo,
+            marcadorId: item.marcador.id,
+          }),
+          linha: linhaGrupo,
+        });
     }
-    return (
-      linhas.slice(0, 12).join("\n") ||
-      `Sem sugestão ${via === "injetavel" ? "injetável" : "de peptídeo"} a partir dos marcadores desta coleta.`
-    );
+    const itens = [
+      ...(via === "oral" && linhaMurilo
+        ? [{ camada: 2 as CamadaPiramide, linha: linhaMurilo }]
+        : []),
+      ...grupos.values(),
+    ];
+    if (!itens.length) {
+      return via === "oral"
+        ? "Sem proposta oral a partir dos marcadores alterados do exame mais recente."
+        : `Sem proposta ${via === "injetavel" ? "injetável" : "de peptídeo"} a partir dos marcadores alterados do exame mais recente.`;
+    }
+    const intro =
+      via === "oral"
+        ? `Proposta a partir dos marcadores alterados do exame mais recente (${dataUltima}), com doses das fichas e protocolos do banco de ativos. Ajuste dose, horário e duração antes de entregar:`
+        : `Proposta a partir dos marcadores alterados do exame mais recente (${dataUltima}), com doses das fichas do banco. Ajuste antes de entregar:`;
+    return [intro, "", montarSugestoesPiramide(itens)].join("\n");
   };
+  const textoSugestoes = prescricaoPorVia("oral");
+  const sugestoesPorVia = prescricaoPorVia;
 
   const planoMontado = textoPlanoAlimentar(paciente.anamnese?.plano_alimentar);
   const textoPlano = planoMontado

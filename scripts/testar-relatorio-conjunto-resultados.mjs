@@ -96,7 +96,7 @@ ok(/faixa/.test(secoes.analise_integrada), "faixa governante aparece na leitura"
 ok(secoes.analise_integrada.includes("cansaço fictício"), "queixa correlacionada com alterados");
 ok(!textoTodo.includes("não deve ir ao relatório"), "anamnese não despejada");
 ok(!/anamnese|alinhar conduta|equipe médica|encaminhamento/i.test(textoTodo), "sem anamnese nem deixar conduta para o médico");
-ok(secoes.pontos_medica.includes("Conduta proposta para sua avaliação"), "conduta pronta para avaliação dela");
+ok(secoes.pontos_medica.includes("Suportes do banco") && !/reduzir em direção|elevar em direção/.test(secoes.pontos_medica), "conduta específica, sem frase genérica");
 ok(gerado.servicosTexto.includes("Plano Alimentar") && gerado.servicosTexto.includes("Suplementação Oral"), "itens escolhidos no cabeçalho");
 ok(gerado.objetivosTexto.length > 0, "objetivos escolhidos no cabeçalho");
 const limpo = modelo.limparTextoParaPdf(textoTodo).toLowerCase();

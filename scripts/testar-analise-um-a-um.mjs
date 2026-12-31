@@ -158,7 +158,7 @@ const css = readFileSync(`${raiz}app/globals.css`, "utf8");
 const ocr = readFileSync(`${raiz}lib/laudo-ocr.ts`, "utf8");
 ok(fluxo.includes("Salvar exame no histórico") && fluxo.includes("Cobertura deste exame"), "fluxo gera um a um com cobertura na tela");
 ok(fluxo.includes("Esperado e não encontrado neste exame"), "esperado faltante aparece com lançamento à mão");
-ok(ficha.includes("Gerar relatório temporal") && ficha.includes("Desfazer seleção"), "ficha seleciona, junta e desfaz sem apagar individuais");
+ok(ficha.includes("Gerar relatório temporal") && ficha.includes("Deletar relatório"), "ficha seleciona, junta e desfaz sem apagar individuais");
 ok(relatorio.includes("dividirColetasParaTabela") && relatorio.includes("relatorio-col-faixa"), "tabela dividida com coluna Faixa própria");
 ok(css.includes("position: sticky") && css.includes("attr(data-rotulo)"), "faixa fixa na rolagem e cartões no celular");
 ok(css.includes("table-layout: fixed"), "PDF dimensionado para a página, sem corte");

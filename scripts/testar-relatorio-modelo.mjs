@@ -192,11 +192,11 @@ conferir(
 );
 conferir(
   "conduta pronta para avaliação dela, sem deixar para o médico",
-  modelo.secoesBase.pontos_medica.includes("Conduta proposta para sua avaliação") &&
+  modelo.secoesBase.pontos_medica.includes("Suportes do banco") && !/reduzir em direção|elevar em direção/.test(modelo.secoesBase.pontos_medica) &&
     modelo.secoesBase.pontos_medica.includes("Vitamina D") &&
     !/alinhar conduta|equipe médica|encaminhamento/i.test(JSON.stringify(modelo.secoesBase)) &&
     SECOES_RELATORIO_MODELO.find((secao) => secao.id === "pontos_medica").titulo ===
-      "Conduta proposta",
+      "Pontos de atenção e conduta",
   modelo.secoesBase.pontos_medica,
 );
 conferir(

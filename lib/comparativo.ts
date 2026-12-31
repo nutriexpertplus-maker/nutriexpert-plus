@@ -343,8 +343,15 @@ export function montarComparativoCompleto(params: {
 }): ComparativoCompleto {
   const { paciente, analises, resultados } = params;
   const ciclos = paciente.anamnese?.ciclos_analises;
-  const analisesOrdenadas = [...analises].sort((a, b) =>
-    (a.data_coleta ?? a.created_at).localeCompare(b.data_coleta ?? b.created_at),
+  const chaveData = (valor: string) => {
+    const br = valor.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    return br ? `${br[3]}-${br[2]}-${br[1]}` : valor.slice(0, 10);
+  };
+  const analisesOrdenadas = [...analises].sort(
+    (a, b) =>
+      chaveData(a.data_coleta ?? a.created_at).localeCompare(
+        chaveData(b.data_coleta ?? b.created_at),
+      ) || a.created_at.localeCompare(b.created_at),
   );
   const porAnalise = new Map(analisesOrdenadas.map((a) => [a.id, a]));
   const coletas: ColetaComparativo[] = analisesOrdenadas.map((analise) => {
@@ -376,7 +383,19 @@ export function montarComparativoCompleto(params: {
     const grupo = marcador?.grupo ?? "Outros";
     const unidadePadrao = marcador?.unidade_padrao ?? "";
 
-    const pontos: PontoComparativo[] = lista
+    // Duplicado na mesma coleta: vale o lançamento mais recente.
+    const semDuplicados = [
+      ...lista
+        .reduce((mapa, resultado) => {
+          const anterior = mapa.get(resultado.analise_id);
+          if (!anterior || resultado.created_at >= anterior.created_at) {
+            mapa.set(resultado.analise_id, resultado);
+          }
+          return mapa;
+        }, new Map<string, ResultadoAnalise>())
+        .values(),
+    ];
+    const pontos: PontoComparativo[] = semDuplicados
       .map((resultado) => {
         const coleta = coletaPorId.get(resultado.analise_id) as ColetaComparativo;
         const posicao =
@@ -392,7 +411,7 @@ export function montarComparativoCompleto(params: {
           ...posicao,
         };
       })
-      .sort((a, b) => a.data.localeCompare(b.data));
+      .sort((a, b) => chaveData(a.data).localeCompare(chaveData(b.data)));
 
     const numericos = pontos.filter((p) => p.valor !== null);
     const variacoes: VariacaoComparativo[] = [];
