@@ -81,7 +81,7 @@ const plaquetas = buscarMarcador("plaquetas");
 conferir("divergência não troca governante em silêncio (vcm/ferritina)",
   buscarMarcador("vcm").faixa_governante.fonte_id === "ryuza_livro_vol1" &&
   buscarMarcador("ferritina-serica").faixa_governante.fonte_id === "ryuza_tabela_adulta" &&
-  plaquetas.faixa_governante.min === 150000);
+  plaquetas.faixa_governante.min === 250000); // consenso integrativo, correção v5 30/12/2026
 
 const ferro = buscarMarcador("ferro-serico");
 conferir("única utilizável governa rotulada: ferro sérico 50–100",

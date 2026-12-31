@@ -27,8 +27,6 @@ import {
   montarSugestoesPiramide,
   type CamadaPiramide,
 } from "@/lib/modelos-gabriel-carvalho";
-import { linhasSistemasAlterados } from "@/lib/matriz-sistemas";
-import { linhasCorrelacaoQrm } from "@/lib/qrm";
 
 /**
  * Relatório modelo editável — Fase 3 do relatório comparativo,
@@ -551,8 +549,22 @@ export function gerarRelatorioModelo(params: {
   // contexto histórico datado, nunca como resultado de hoje.
   const ultimaAnalise = analises[analises.length - 1];
   const dataUltima = ultimaAnalise ? formatarData(dataAnalise(ultimaAnalise)) : "";
+  // Correção 30/12/2026 (v5): a coleta mais recente é a MAIOR DATA,
+  // com TODOS os exames daquela data — ela sobe um exame por vez e
+  // dois arquivos da mesma coleta (ex.: hemograma e tireoide de
+  // 22/12) são análises separadas. Antes só a última análise da
+  // lista contava, e o TSH do outro exame de 22/12 caía como
+  // "histórico" de janeiro no resumo.
+  const chaveUltima = ultimaAnalise ? chaveDataColeta(dataAnalise(ultimaAnalise)) : "";
+  const idsAnalisesUltimaData = new Set(
+    analises
+      .filter((a) => chaveDataColeta(dataAnalise(a)) === chaveUltima)
+      .map((a) => a.id),
+  );
   const idsUltimaColeta = new Set(
-    resultados.filter((r) => r.analise_id === ultimaAnalise?.id).map((r) => r.marcador_id),
+    resultados
+      .filter((r) => idsAnalisesUltimaData.has(r.analise_id))
+      .map((r) => r.marcador_id),
   );
   const dataDoResultado = (resultado: ResultadoAnalise): string => {
     const coleta = analises.find((a) => a.id === resultado.analise_id);
@@ -614,107 +626,12 @@ export function gerarRelatorioModelo(params: {
   }
   const textoAlertas = partesResumo.join("\n");
 
-  // ---- Análise integrada: só correlação queixas × alterados ----
-  const linhasIntegrada: string[] = [];
-  const tendencias = comparativo.grupos.flatMap((g) => g.linhas);
-  const melhoraram = tendencias.filter((l) => l.variacaoTotal?.leitura === "melhorou");
-  const pioraram = tendencias.filter((l) => l.variacaoTotal?.leitura === "piorou");
-  const estaveis = tendencias.filter((l) => l.variacaoTotal?.leitura === "estavel");
-  if (tendencias.length) {
-    linhasIntegrada.push(
-      "",
-      `Entre as datas, ${melhoraram.length} marcador(es) melhoraram, ${pioraram.length} pioraram e ${estaveis.length} ficaram estáveis.`,
-    );
-    if (melhoraram.length)
-      linhasIntegrada.push(`- **Melhoraram:** ${melhoraram.map((l) => l.nome).join(", ")}.`);
-    if (pioraram.length)
-      linhasIntegrada.push(`- **Pioraram:** ${pioraram.map((l) => l.nome).join(", ")}.`);
-  }
-  // Matriz por sistemas funcionais (curso Gabriel, lote 1):
-  // alterados agrupados por sistema, texto limpo para o PDF.
-  if (atencao.length) {
-    if (linhasIntegrada.length) linhasIntegrada.push("");
-    linhasIntegrada.push(
-      "Leitura por sistemas funcionais:",
-      ...linhasSistemasAlterados(atencao),
-    );
-  }
-  // Correlação queixa × marcador alterado (lote 2 do curso
-  // Gabriel): seções do QRM com maior carga cruzadas com os
-  // alterados do mesmo sistema funcional. Texto limpo para o PDF.
-  const correlacaoQrm = linhasCorrelacaoQrm(
-    paciente.anamnese?.completa?.respostas,
-    atencao,
-  );
-  if (correlacaoQrm.length) {
-    if (linhasIntegrada.length) linhasIntegrada.push("");
-    linhasIntegrada.push("Queixas e marcadores no mesmo sistema:", ...correlacaoQrm);
-  }
-  const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
-  if (queixas && atencao.length) {
-    if (linhasIntegrada.length) linhasIntegrada.push("");
-    linhasIntegrada.push(
-      `As queixas relatadas (${queixas}) conversam com os marcadores alterados desta coleta — ${atencao.map((i) => i.marcador.nome).join(", ")} —, que são os pontos a acompanhar na conduta.`,
-    );
-  }
-  if (comparativo.razoes.length) {
-    linhasIntegrada.push("", "Razões calculadas:");
-    for (const razao of comparativo.razoes) {
-      const pontos = razao.pontos
-        .map((p) => `${formatarData(p.data)}: ${formatarNumero(p.valor)}`)
-        .join(" → ");
-      linhasIntegrada.push(`- **${razao.nome}:** ${pontos}.`);
-    }
-  }
-  // Marcador por marcador (formato que ela aprovou no caderno):
-  // valores por data, faixa que governa a leitura (integrativa
-  // primeiro; sem ela, normal conferida dos livros), tendência e,
-  // quando fora, a interpretação alto/baixo já cadastrada.
-  const linhasMarcadores: string[] = [];
-  for (const grupo of gruposTabela) {
-    for (const linha of grupo.linhas) {
-      const valoresTexto = comparativo.coletas
-        .filter((coleta) => linha.valores[coleta.analiseId])
-        .map(
-          (coleta) =>
-            `${formatarData(coleta.data)}: ${linha.valores[coleta.analiseId].texto}`,
-        )
-        .join(" → ");
-      if (!valoresTexto) continue;
-      const marcador = buscarMarcador(linha.marcadorId);
-      const itemAtual = itensAtuais.find((i) => i.marcador.id === linha.marcadorId);
-      const posicao =
-        itemAtual && itemAtual.resultado.valor !== null
-          ? posicaoLimpa(marcador as Marcador, itemAtual.resultado.valor, paciente.sexo)
-          : null;
-      let textoLinha = `- **${linha.nome}:** ${valoresTexto} (faixa ${linha.faixaTexto})`;
-      if (analises.length > 1 && linha.leitura !== "—")
-        textoLinha += ` — ${linha.leitura.toLowerCase()}`;
-      if (posicao && posicao.classe === "fora") {
-        textoLinha += `, ${posicao.texto.toLowerCase()} da faixa`;
-        const interpretacao = marcador?.camadas?.interpretacao?.texto;
-        const leitura =
-          posicao.texto === "Abaixo"
-            ? interpretacao?.leitura_baixo
-            : interpretacao?.leitura_alto;
-        if (leitura) textoLinha += `. ${leitura}`;
-      }
-      linhasMarcadores.push(`${textoLinha}.`);
-    }
-  }
-  if (linhasMarcadores.length) {
-    if (linhasIntegrada.length) linhasIntegrada.push("");
-    linhasIntegrada.push("Marcador por marcador:", ...linhasMarcadores);
-  }
-  if (!linhasIntegrada.length) {
-    linhasIntegrada.push("Sem marcadores alterados para correlacionar nesta coleta.");
-  }
-
-  // ---- Pontos de atenção e conduta, sem frase genérica ----
-  // Correção 30/12/2026: "reduzir em direção à faixa e reavaliar"
-  // não interessa. Cada ponto traz o valor do exame mais recente,
-  // a interpretação cadastrada e os suportes do banco de ativos
-  // com dose da ficha — conduta pronta para ela ajustar.
+  // ---- Análise integrada: só alterações com condutas ----
+  // Correção 30/12/2026: a tabela já traz todos os marcadores;
+  // repetir marcador por marcador, tendências, matriz e razões
+  // poluía o relatório. Aqui entram só os alterados do exame mais
+  // recente, com interpretação e conduta, no formato limpo do
+  // relatório modelo — e a correlação das queixas, sem anamnese.
   const doseDoAtivo = (ativo: NonNullable<ReturnType<typeof buscarAtivo>>): string => {
     const porIndicacao = ativo.ficha.dose_por_indicacao?.find((d) => d.dose?.trim());
     if (porIndicacao) {
@@ -730,6 +647,41 @@ export function gerarRelatorioModelo(params: {
       .map((ativoId) => buscarAtivo(ativoId))
       .filter((ativo): ativo is NonNullable<typeof ativo> => ativo !== undefined && (!via || ativo.via === via))
       .slice(0, 4);
+  const linhasIntegrada: string[] = atencao.map((item) => {
+    const valor = item.resultado.valor as number;
+    const unidade = item.resultado.unidade || item.marcador.unidade_padrao;
+    const posicao = posicaoLimpa(item.marcador, valor, paciente.sexo);
+    const interpretacao = item.marcador.camadas?.interpretacao?.texto;
+    const leitura =
+      posicao.texto === "Abaixo"
+        ? interpretacao?.leitura_baixo
+        : interpretacao?.leitura_alto;
+    const suportes = suportesDoItem(item)
+      .map((ativo) => `${ativo.nome} ${doseDoAtivo(ativo)}`)
+      .join("; ");
+    return `- **${item.marcador.nome} — ${formatarNumero(valor)} ${unidade} em ${dataUltima}** (faixa ${faixaLimpaTexto(item.marcador, paciente.sexo)}), ${posicao.texto.toLowerCase()} da faixa.${leitura ? ` ${leitura}` : ""}${suportes ? ` Conduta: ${suportes}.` : ""}`;
+  });
+  if (atencaoHistorica.length) {
+    linhasIntegrada.push(
+      `- Alterados em coleta anterior, sem resultado em ${dataUltima}: ${atencaoHistorica.map((i) => `${i.marcador.nome} (${dataDoResultado(i.resultado)})`).join(", ")}.`,
+    );
+  }
+  const queixas = anamneseCompleta(paciente.anamnese).queixas_principais.trim();
+  if (queixas && atencao.length) {
+    linhasIntegrada.push(
+      "",
+      `As queixas relatadas (${queixas}) conversam com os marcadores alterados — ${atencao.map((i) => i.marcador.nome).join(", ")} —, que são os pontos a acompanhar na conduta.`,
+    );
+  }
+  if (!linhasIntegrada.length) {
+    linhasIntegrada.push(`Sem marcadores alterados no exame mais recente (${dataUltima}).`);
+  }
+
+  // ---- Pontos de atenção e conduta, sem frase genérica ----
+  // Correção 30/12/2026: "reduzir em direção à faixa e reavaliar"
+  // não interessa. Cada ponto traz o valor do exame mais recente,
+  // a interpretação cadastrada e os suportes do banco de ativos
+  // com dose da ficha — conduta pronta para ela ajustar.
   const pontosMedica: string[] = atencao.map((item) => {
     const valor = item.resultado.valor as number;
     const unidade = item.resultado.unidade || item.marcador.unidade_padrao;

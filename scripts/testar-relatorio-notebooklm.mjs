@@ -74,6 +74,39 @@ ok(/Selênio|Zinco|Iodo/.test(secoes.sugestoes_suplementacao), "prescrição vem
 ok(/\d+\s?(mcg|mg|UI|g)\b/.test(secoes.sugestoes_suplementacao), "prescrição com dose da ficha");
 ok(secoes.sugestoes_suplementacao.includes("Iodeto de Potássio 10%"), "apresentação de iodo em solução citada na prescrição");
 
+// Caso v5 (30/12/2026): dois exames da MESMA data mais recente,
+// passados fora de ordem — TSH num arquivo, plaquetas no outro.
+// O resumo tem de pesar os dois como exame mais recente.
+const analisesMesmaData = [
+  { id: "b3", user_id: "u1", paciente_id: "p1", data_coleta: "22/12/2026", laboratorio: "Lab", servicos: ["exame"], status: "rascunho", relatorio_texto: "", created_at: "2026-12-30T09:00:00Z", updated_at: "2026-12-30T09:00:00Z" },
+  { id: "b1", user_id: "u1", paciente_id: "p1", data_coleta: "2026-01-12", laboratorio: "Lab", servicos: ["exame"], status: "rascunho", relatorio_texto: "", created_at: "2026-12-30T12:00:00Z", updated_at: "2026-12-30T12:00:00Z" },
+  { id: "b2", user_id: "u1", paciente_id: "p1", data_coleta: "2026-12-22", laboratorio: "Lab", servicos: ["exame"], status: "rascunho", relatorio_texto: "", created_at: "2026-12-30T08:00:00Z", updated_at: "2026-12-30T08:00:00Z" },
+];
+const resultadosMesmaData = [
+  resultado("s1", "b1", "tsh-ultrassensivel", 2.9, "µIU/mL", "2026-12-30T12:00:00Z"),
+  resultado("s2", "b3", "tsh-ultrassensivel", 4.2, "µIU/mL", "2026-12-30T09:00:00Z"),
+  resultado("s3", "b2", "plaquetas", 337000, "/mm³", "2026-12-30T08:00:00Z"),
+  resultado("s4", "b2", "vitamina-d3-25-hidroxi", 62, "ng/mL", "2026-12-30T08:00:00Z"),
+];
+const geradoMesmaData = modelo.gerarRelatorioModelo({
+  paciente, analise: analisesMesmaData[0], analises: analisesMesmaData,
+  resultados: resultadosMesmaData, incluirTodasAnalises: true,
+});
+const alertasMesmaData = geradoMesmaData.secoesBase.alertas;
+ok(alertasMesmaData.includes("4,2") && alertasMesmaData.includes("22/12/2026"),
+  "TSH do outro exame da mesma data entra como mais recente", alertasMesmaData);
+ok(!alertasMesmaData.includes("estava acima da faixa em 12/01/2026"),
+  "valor antigo não vira ponto principal nem histórico indevido", alertasMesmaData);
+ok(alertasMesmaData.includes("337.000") && alertasMesmaData.includes("250.000–300.000"),
+  "plaquetas na faixa integrativa de consenso 250–300 mil", alertasMesmaData);
+const integradaMesmaData = geradoMesmaData.secoesBase.analise_integrada;
+ok(integradaMesmaData.includes("TSH") && integradaMesmaData.includes("Plaquetas"),
+  "integrada traz só as alterações", integradaMesmaData);
+ok(!integradaMesmaData.includes("Vitamina D"),
+  "marcador dentro da faixa não repete na integrada", integradaMesmaData);
+ok(!/Marcador por marcador|Leitura por sistemas|melhoraram|Razões calculadas/.test(integradaMesmaData),
+  "integrada limpa, sem poluição", integradaMesmaData);
+
 const iodoSolucao = ativos.buscarAtivo("iodo-solucao-iodeto-potassio-ressublimado");
 ok(Boolean(iodoSolucao), "iodo solução no banco de ativos");
 ok(iodoSolucao?.substancia_id === "iodo", "ligado à substância Iodo existente");

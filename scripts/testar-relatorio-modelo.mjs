@@ -177,10 +177,11 @@ conferir(
   modelo.secoesBase.analise_integrada,
 );
 conferir(
-  "alterados agrupados por sistema funcional na análise integrada",
-  modelo.secoesBase.analise_integrada.includes("Leitura por sistemas funcionais:") &&
-    modelo.secoesBase.analise_integrada.includes("**Estrutural:**") &&
-    modelo.secoesBase.analise_integrada.includes("Vitamina D"),
+  "análise integrada só alterações com condutas, sem repetir a tabela",
+  modelo.secoesBase.analise_integrada.includes("Vitamina D") &&
+    !/Marcador por marcador|Leitura por sistemas|melhoraram|pioraram|Razões calculadas/.test(
+      modelo.secoesBase.analise_integrada,
+    ),
   modelo.secoesBase.analise_integrada,
 );
 conferir(

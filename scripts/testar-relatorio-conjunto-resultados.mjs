@@ -90,8 +90,9 @@ ok(!textoTodo.includes("0 marcadores"), "nenhum zero marcador com resultados sal
 ok(secoes.alertas.includes("6 marcadores em 6 coletas"), "resumo conta marcadores e as 6 coletas selecionadas");
 ok(gerado.comparativo.coletas.length === 6, "as 6 coletas entram, mesmo com data empatada");
 ok(secoes.alertas.includes("Vitamina D"), "alerta da vitamina D fora da faixa dela (50–70)");
-ok(secoes.analise_integrada.includes("Marcador por marcador:"), "leitura marcador por marcador");
-ok(secoes.analise_integrada.includes("TSH"), "marcador só do exame antigo continua analisado");
+ok(!secoes.analise_integrada.includes("Marcador por marcador:"), "integrada sem repetir a tabela marcador por marcador");
+ok(!/melhoraram|pioraram|Leitura por sistemas|Razões calculadas/.test(secoes.analise_integrada), "integrada sem poluição de tendências/matriz/razões");
+ok(secoes.analise_integrada.includes("TSH"), "alterado histórico citado em uma linha, sem poluir");
 ok(/faixa/.test(secoes.analise_integrada), "faixa governante aparece na leitura");
 ok(secoes.analise_integrada.includes("cansaço fictício"), "queixa correlacionada com alterados");
 ok(!textoTodo.includes("não deve ir ao relatório"), "anamnese não despejada");

@@ -661,14 +661,26 @@ def main():
             }
 
         if marcador_id in livro_hemograma:
+            # Plaquetas (correção 30/12/2026, apontada pela
+            # proprietária): o livro diz 150–250 mil, mas a tabela
+            # da própria Ryuza, Gabriel de Carvalho e SARA (teto)
+            # convergem em 250–300 mil. O livro fica candidata com
+            # divergência visível; governa o consenso integrativo.
+            livro_nao_governa = marcador_id == "plaquetas"
             cand = candidata(
                 "ryuza_livro_vol1", "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
                 livro_hemograma[marcador_id], unidade,
-                governante=governante is None,
-                motivo="Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão.",
+                governante=governante is None and not livro_nao_governa,
+                motivo=(
+                    "Não governa: diverge do consenso integrativo de plaquetas "
+                    "(tabela Ryuza, Gabriel de Carvalho e SARA em 250.000–300.000/mm³); "
+                    "fica candidata com divergência visível na técnica."
+                    if livro_nao_governa else
+                    "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
+                ),
             )
             candidatas.append(cand)
-            if governante is None and (cand["min"] is not None or cand["max"] is not None or cand["variantes_por_sexo"]):
+            if governante is None and not livro_nao_governa and (cand["min"] is not None or cand["max"] is not None or cand["variantes_por_sexo"]):
                 governante = governante_de(cand)
 
         if marcador_id in tabela:

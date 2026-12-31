@@ -9270,9 +9270,9 @@
        "variantes_por_sexo": [],
        "variantes_contexto": [],
        "contexto": "",
-       "estado": "provisoria_governando",
-       "governante_provisoria": true,
-       "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
+       "estado": "candidata_aguardando_revisao",
+       "governante_provisoria": false,
+       "escolha_provisoria_motivo": "Não governa: diverge do consenso integrativo de plaquetas (tabela Ryuza, Gabriel de Carvalho e SARA em 250.000–300.000/mm³); fica candidata com divergência visível na técnica."
       },
       {
        "fonte_id": "ryuza_tabela_adulta",
@@ -9285,9 +9285,9 @@
        "variantes_por_sexo": [],
        "variantes_contexto": [],
        "contexto": "",
-       "estado": "candidata_aguardando_revisao",
-       "governante_provisoria": false,
-       "escolha_provisoria_motivo": ""
+       "estado": "provisoria_governando",
+       "governante_provisoria": true,
+       "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
       },
       {
        "fonte_id": "sara_health",
@@ -9334,18 +9334,18 @@
       }
      ],
      "governante": {
-      "min": 150000.0,
-      "max": 250000.0,
+      "min": 250000.0,
+      "max": 300000.0,
       "unidade": "/mm³",
-      "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
-      "fonte_id": "ryuza_livro_vol1",
+      "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
+      "fonte_id": "ryuza_tabela_adulta",
       "estado": "provisoria",
       "rotulo": "integrativa provisória, aguardando sua revisão",
-      "texto_original": "150.000–250.000/mm³",
+      "texto_original": "250.000–300.000/mm³",
       "contexto": "",
       "variantes_por_sexo": [],
       "variantes_contexto": [],
-      "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
+      "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
      },
      "divergencias": [
       "Fontes integrativas divergem: Ryuza Gonçalves: 150.000–250.000/mm³ × Ryuza Gonçalves: 250.000–300.000/mm³ × SARA Health: H 250.000–300.000/mm³; M 180.000–300.000/mm³ × Gabriel de Carvalho: 250.000–300.000/mm³. A provisória governando está rotulada e é trocável na sua revisão."
@@ -9447,18 +9447,18 @@
     "especime": null
    },
    "faixa_governante": {
-    "min": 150000.0,
-    "max": 250000.0,
+    "min": 250000.0,
+    "max": 300000.0,
     "unidade": "/mm³",
-    "fonte": "Ryuza Gonçalves — Exames Laboratoriais, vol. 1 (hemograma)",
-    "fonte_id": "ryuza_livro_vol1",
+    "fonte": "Ryuza Gonçalves — tabela adulta de valores ideais",
+    "fonte_id": "ryuza_tabela_adulta",
     "estado": "provisoria",
     "rotulo": "integrativa provisória, aguardando sua revisão",
-    "texto_original": "150.000–250.000/mm³",
+    "texto_original": "250.000–300.000/mm³",
     "contexto": "",
     "variantes_por_sexo": [],
     "variantes_contexto": [],
-    "escolha_provisoria_motivo": "Escolha provisória declarada: livro da Ryuza antes da tabela/SARA no hemograma; trocável na sua revisão."
+    "escolha_provisoria_motivo": "Escolha provisória declarada: tabela adulta da Ryuza como base integrativa inicial; trocável na sua revisão grupo a grupo."
    }
   },
   {

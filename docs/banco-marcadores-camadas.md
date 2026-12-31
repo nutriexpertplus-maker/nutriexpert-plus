@@ -49,8 +49,10 @@ ficaram sem governante por ambiguidade de unidade/valor. Faixa por
 sexo só governa com sexo conhecido. Vitamina D 50–70 ng/mL é a
 faixa decidida dela e manda acima de qualquer provisória
 (Ryuza 40–60 e SARA >50 ficam como divergência visível).
-Plaquetas: provisória Ryuza livro 150.000–250.000/mm³; tabela
-250.000–300.000 e SARA por sexo como divergências.
+Plaquetas: provisória de consenso integrativo 250.000–300.000/mm³
+(tabela Ryuza e Gabriel; teto SARA igual), corrigida em 30/12/2026
+a pedido dela; livro Ryuza 150.000–250.000 e SARA por sexo como
+divergências visíveis na técnica.
 
 ## Uso no sistema
 

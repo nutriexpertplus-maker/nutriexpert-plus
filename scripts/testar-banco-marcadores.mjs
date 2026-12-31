@@ -67,8 +67,9 @@ conferir("reconhecíveis do laudo excluem painel/novo e catálogo sem livro",
     (m.situacao === "catalogo_expandido" && m.camadas.referencia_normal_livros.length > 0)));
 
 const plaquetas = buscarMarcador("plaquetas");
-conferir("plaquetas: provisória Ryuza livro 150–250 mil governando com rótulo",
-  plaquetas.faixa_governante.min === 150000 && plaquetas.faixa_governante.max === 250000 &&
+conferir("plaquetas: consenso integrativo 250–300 mil governando com rótulo (livro 150–250 é divergência)",
+  plaquetas.faixa_governante.min === 250000 && plaquetas.faixa_governante.max === 300000 &&
+  plaquetas.camadas.integrativa.candidatas.some((cand) => cand.fonte_id === "ryuza_livro_vol1" && cand.max === 250000 && !cand.governante_provisoria) &&
   plaquetas.faixa_governante.estado === "provisoria" &&
   textoFaixaGovernante(plaquetas).includes("integrativa provisória, aguardando sua revisão"));
 conferir("plaquetas: divergências tabela/SARA visíveis, sem escolha silenciosa",
@@ -79,8 +80,8 @@ conferir("plaquetas: referência normal de livro candidata, não utilizável",
   plaquetas.camadas.referencia_normal_livros.every((l) => l.utilizavel === false) &&
   plaquetas.camadas.referencia_normal_livros.some((l) =>
     l.faixas_candidatas.some((f) => f.conversao?.estado === "pendente_conferencia")));
-conferir("plaquetas 300 mil fora da provisória na leitura",
-  lerValor(plaquetas, 300000).titulo.includes("provisória"));
+conferir("plaquetas 337 mil fora da provisória na leitura",
+  lerValor(plaquetas, 337000).titulo.includes("provisória"));
 
 const vitD = buscarMarcador("vitamina-d3-25-hidroxi");
 conferir("Vitamina D 50–70 decidida manda acima da provisória",
@@ -108,11 +109,11 @@ conferir("Calixto completo ligado a 63 marcadores, 13 padrões, 5 divergências"
   c.calixto_completo_marcadores === 63 && c.calixto_completo_padroes === 13 &&
   c.calixto_completo_divergencias === 5 && c.calixto_complementares_candidatos === 9,
   JSON.stringify(c));
-conferir("plaquetas: normal Calixto 150–400 mil candidata, provisória Ryuza intacta",
+conferir("plaquetas: normal Calixto 150–400 mil candidata, provisória integrativa intacta",
   plaquetas.camadas.calixto_lima.referencia_normal[0].min === 150000 &&
   plaquetas.camadas.calixto_lima.referencia_normal[0].max === 400000 &&
   plaquetas.camadas.calixto_lima.referencia_normal[0].utilizavel === false &&
-  plaquetas.faixa_governante.max === 250000);
+  plaquetas.faixa_governante.max === 300000);
 conferir("Vitamina D: divergência Calixto sinalizada, decidida 50–70 intacta",
   vitD.camadas.calixto_lima.divergencias.length >= 1 &&
   vitD.faixa_governante.estado === "decidida" && vitD.faixa_governante.min === 50);
@@ -159,7 +160,7 @@ conferir("fonte futura não toca faixa decidida nem aprovando",
 {
   const plaquetas = buscarMarcador("plaquetas");
   const faixaPlaquetas = faixaAnalisePara(plaquetas, "Feminino");
-  conferir("integrativa provisória tem prioridade sobre a normal", faixaPlaquetas?.tipo === "integrativa_provisoria" && faixaPlaquetas.max === 250000, JSON.stringify(faixaPlaquetas));
+  conferir("integrativa provisória tem prioridade sobre a normal", faixaPlaquetas?.tipo === "integrativa_provisoria" && faixaPlaquetas.max === 300000, JSON.stringify(faixaPlaquetas));
   const bastoes = buscarMarcador("bastoes");
   const faixaBastoes = faixaAnalisePara(bastoes, "Feminino");
   conferir("sem integrativa usa normal conferida rotulada", faixaBastoes?.tipo === "normal_livros" && faixaBastoes.min === 1 && faixaBastoes.max === 5 && /normal/.test(faixaBastoes.rotulo), JSON.stringify(faixaBastoes));
@@ -177,7 +178,7 @@ conferir("Gabriel governa onde é a única integrativa utilizável (20)",
   buscarMarcador("cat-t3-livre").faixa_governante.min === 3 &&
   buscarMarcador("cat-paratormonio-intacto-pth").faixa_governante.max === 40);
 conferir("Gabriel não troca provisória nem decidida; divergência visível",
-  plaquetas.faixa_governante.max === 250000 &&
+  plaquetas.faixa_governante.max === 300000 &&
   plaquetas.camadas.integrativa.candidatas.some((cand) =>
     cand.fonte_id === "gabriel_carvalho_tabela_ideais" && cand.max === 300000 && !cand.governante_provisoria) &&
   vitD.faixa_governante.estado === "decidida" && vitD.faixa_governante.min === 50 &&
