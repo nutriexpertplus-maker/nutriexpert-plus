@@ -156,6 +156,8 @@ export type RelatorioModeloGerado = {
   periodoTexto: string;
   servicosTexto: string;
   objetivosTexto: string;
+  /** Alterados do exame mais recente, para o gerador de plano. */
+  marcadoresAlterados: string[];
   comparativo: ComparativoCompleto;
   gruposTabela: { grupo: string; linhas: LinhaTabelaModelo[] }[];
   secoesBase: SecoesRelatorioModelo;
@@ -854,6 +856,7 @@ export function gerarRelatorioModelo(params: {
         paciente.anamnese?.objetivos_analises?.[analise.id] ??
         paciente.anamnese?.objetivos_paciente,
     ).join("; "),
+    marcadoresAlterados: atencao.map((item) => item.marcador.nome),
     comparativo,
     gruposTabela,
     secoesBase: {

@@ -5,6 +5,7 @@ import {
   FONTE_ALIMENTOS,
   SUBGRUPOS_ALIMENTOS,
   buscarNaBase,
+  gerarPlanoNaBase,
   substitutosNaBase,
 } from "@/lib/alimentos";
 
@@ -15,6 +16,7 @@ import {
  * GET ?q=arroz&categoria=&subgrupo=  -> busca por nome
  * GET ?substitutos=<id>&gramas=100&evitar=leite,ovo
  *   -> substitutos do mesmo subgrupo com porção equivalente
+ * POST { plano, contexto } -> plano simples gerado + texto dele
  */
 
 export const dynamic = "force-dynamic";
@@ -66,4 +68,23 @@ export async function GET(request: NextRequest) {
     subgrupos: SUBGRUPOS_ALIMENTOS,
     alimentos,
   });
+}
+
+export async function POST(request: NextRequest) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json(
+      { erro: "Sessão não reconhecida. Entre de novo para continuar." },
+      { status: 401 },
+    );
+  }
+  const corpo = (await request.json().catch(() => null)) as {
+    plano?: Parameters<typeof gerarPlanoNaBase>[0];
+    contexto?: Parameters<typeof gerarPlanoNaBase>[1];
+  } | null;
+  const resultado = gerarPlanoNaBase(corpo?.plano ?? null, corpo?.contexto ?? {});
+  return NextResponse.json(resultado);
 }

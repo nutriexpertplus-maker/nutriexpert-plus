@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { Apple, Plus, RefreshCw, Save, Search, ShoppingBasket, Trash2 } from "lucide-react";
-import { idadeEmAnos, type Paciente } from "@/lib/fase-b";
+import { anamneseCompleta, idadeEmAnos, rotulosObjetivos, type Analise, type Paciente, type ResultadoAnalise } from "@/lib/fase-b";
+import { buscarMarcador, faixaAnalisePara } from "@/lib/marcadores";
 import { salvarPlanoAlimentar } from "@/lib/fase-b-dados";
 import {
   CRITERIO_SUBGRUPO,
@@ -102,9 +103,13 @@ function novoIdItem(): string {
 
 export default function PlanoAlimentarPaciente({
   paciente,
+  analises = [],
+  resultados: resultadosExames = [],
   aoSalvar,
 }: {
   paciente: Paciente;
+  analises?: Analise[];
+  resultados?: ResultadoAnalise[];
   aoSalvar: (paciente: Paciente) => void;
 }) {
   const [plano, setPlano] = useState<PlanoAlimentarSalvo>(() => planoInicial(paciente));
@@ -119,6 +124,9 @@ export default function PlanoAlimentarPaciente({
   const [erro, setErro] = useState<string | null>(null);
   const [salvo, setSalvo] = useState(false);
   const [novoSuspeito, setNovoSuspeito] = useState("");
+  const [gerando, setGerando] = useState(false);
+  const [confirmandoGerar, setConfirmandoGerar] = useState(false);
+  const [avisoGeracao, setAvisoGeracao] = useState<string | null>(null);
 
   const todosItens = useMemo(
     () => plano.refeicoes.flatMap((refeicao) => refeicao.itens),
@@ -286,6 +294,74 @@ export default function PlanoAlimentarPaciente({
       nutrientes_100g: substituto.alimento.nutrientes_100g,
     });
     setSubstitutos((atual) => ({ ...atual, [item.id]: [] }));
+  }
+
+  // Marcadores fora da faixa na coleta mais recente, para o
+  // gerador ajustar escolhas (ex.: glicose alta -> integral).
+  function marcadoresAlteradosRecentes(): string[] {
+    if (!analises.length || !resultadosExames.length) return [];
+    const ordenadas = [...analises].sort((a, b) =>
+      (a.data_coleta ?? a.created_at).localeCompare(b.data_coleta ?? b.created_at),
+    );
+    const ultima = ordenadas[ordenadas.length - 1];
+    const nomes: string[] = [];
+    for (const resultado of resultadosExames.filter((r) => r.analise_id === ultima.id)) {
+      if (resultado.valor === null) continue;
+      const marcador = buscarMarcador(resultado.marcador_id);
+      if (!marcador) continue;
+      const faixa = faixaAnalisePara(marcador, paciente.sexo);
+      if (!faixa) continue;
+      if (
+        (faixa.min !== null && resultado.valor < faixa.min) ||
+        (faixa.max !== null && resultado.valor > faixa.max)
+      ) {
+        nomes.push(marcador.nome);
+      }
+    }
+    return nomes;
+  }
+
+  async function gerarPlanoSimples() {
+    if (todosItens.length > 0 && !confirmandoGerar) {
+      setConfirmandoGerar(true);
+      setAvisoGeracao(
+        "Já há refeições montadas. Gerar de novo substitui as refeições pelo plano simples (anamnese, modo e meta ficam). Toque de novo para confirmar.",
+      );
+      return;
+    }
+    setConfirmandoGerar(false);
+    setGerando(true);
+    setErro(null);
+    try {
+      const resposta = await fetch("/api/alimentos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          plano,
+          contexto: {
+            objetivos: rotulosObjetivos(paciente.anamnese?.objetivos_paciente),
+            queixas: anamneseCompleta(paciente.anamnese).queixas_principais,
+            marcadoresAlterados: marcadoresAlteradosRecentes(),
+          },
+        }),
+      });
+      const dados = (await resposta.json()) as {
+        plano?: PlanoAlimentarSalvo;
+        erro?: string;
+      };
+      if (!resposta.ok || !dados.plano) {
+        throw new Error(dados.erro ?? "Não foi possível gerar o plano simples.");
+      }
+      setPlano(normalizarPlano(dados.plano));
+      setSalvo(false);
+      setAvisoGeracao(
+        "Plano simples gerado com os usuais, objetivos, queixas e marcadores alterados. Personalize porções e trocas e toque em Salvar anamnese e plano.",
+      );
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível gerar o plano simples.");
+    } finally {
+      setGerando(false);
+    }
   }
 
   async function salvar() {
@@ -774,6 +850,37 @@ export default function PlanoAlimentarPaciente({
       )}
 
       <h4>Montar o plano</h4>
+      <div className="plano-busca">
+        <button
+          type="button"
+          className="botao-primario"
+          onClick={() => void gerarPlanoSimples()}
+          disabled={gerando}
+        >
+          <Apple size={16} aria-hidden />{" "}
+          {gerando
+            ? "Gerando..."
+            : confirmandoGerar
+              ? "Confirmar: gerar plano simples"
+              : "Gerar plano simples"}
+        </button>
+        <span className="form-dica">
+          O sistema monta com os alimentos usuais, objetivos, queixas e
+          marcadores alterados do exame mais recente — depois você personaliza.
+        </span>
+      </div>
+      {avisoGeracao && (
+        <div className="aviso" role="status">
+          <p>{avisoGeracao}</p>
+        </div>
+      )}
+      {plano.geracao && plano.geracao.notas.length > 0 && (
+        <div className="aviso" role="status">
+          {plano.geracao.notas.map((nota) => (
+            <p key={nota}>{nota}</p>
+          ))}
+        </div>
+      )}
       {(chipsUsuais.length > 0 || chipsAdicoes.length > 0) && (
         <div className="plano-chips">
           {chipsUsuais.map((chip) => (
@@ -981,6 +1088,11 @@ export default function PlanoAlimentarPaciente({
                         <Trash2 size={16} aria-hidden />
                       </button>
                     </div>
+                    {item.substituicoes && item.substituicoes.length > 0 && (
+                      <p className="composicao-nota plano-substituicoes-geradas">
+                        Substituições: {item.substituicoes.join("; ")}.
+                      </p>
+                    )}
                     {(substitutos[item.id] ?? []).length > 0 && (
                       <ul className="plano-substitutos">
                         {(substitutos[item.id] ?? []).map((substituto) => (
@@ -1042,6 +1154,37 @@ export default function PlanoAlimentarPaciente({
           </ul>
         </>
       )}
+
+      <h4>Meta do plano — só se você definir</h4>
+      <p className="form-dica">
+        O plano simples nasce sem meta fechada. Preencha quando decidir a meta
+        na consulta; ela entra no relatório do jeito que ficar aqui.
+      </p>
+      <div className="form-grade">
+        {(
+          [
+            ["energia_kcal", "Energia (kcal/dia)", "Ex.: 1800"],
+            ["proteina_g", "Proteína (g/dia)", "Ex.: 110"],
+            ["carboidrato_g", "Carboidrato (g/dia)", "Ex.: 180"],
+            ["observacao", "Observação da meta", "Ex.: revisar em 4 semanas"],
+          ] as const
+        ).map(([chave, rotulo, dica]) => (
+          <label key={chave} className="filtro">
+            {rotulo}
+            <input
+              value={plano.meta[chave]}
+              placeholder={dica}
+              onChange={(e) => {
+                setSalvo(false);
+                setPlano((atual) => ({
+                  ...atual,
+                  meta: { ...atual.meta, [chave]: e.target.value },
+                }));
+              }}
+            />
+          </label>
+        ))}
+      </div>
 
       <label className="filtro form-largo">
         Observações do plano

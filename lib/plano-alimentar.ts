@@ -130,6 +130,8 @@ export type ItemPlanoAlimentar = {
   medida_caseira: string;
   origem: OrigemItemPlano;
   observacao: string;
+  /** Substituições do mesmo subgrupo já calculadas (gerador simples). */
+  substituicoes?: string[];
   nutrientes_100g: Record<string, number | null>;
 };
 
@@ -276,6 +278,30 @@ export function eliminacaoPadrao(): EliminacaoReintroducao {
   };
 }
 
+/** Meta só existe se ela definir — nunca automática. */
+export type MetaPlanoAlimentar = {
+  energia_kcal: string;
+  proteina_g: string;
+  carboidrato_g: string;
+  observacao: string;
+};
+
+export const META_PLANO_VAZIA: MetaPlanoAlimentar = {
+  energia_kcal: "",
+  proteina_g: "",
+  carboidrato_g: "",
+  observacao: "",
+};
+
+/** Registro de como o plano simples foi gerado, para ela conferir. */
+export type GeracaoPlanoSimples = {
+  gerado_em: string;
+  objetivos: string[];
+  queixas: string;
+  marcadores_alterados: string[];
+  notas: string[];
+};
+
 export type PlanoAlimentarSalvo = {
   versao: number;
   atualizado_em: string;
@@ -284,6 +310,8 @@ export type PlanoAlimentarSalvo = {
   observacoes: string;
   modo: ModoPlanoAlimentar;
   eliminacao: EliminacaoReintroducao;
+  meta: MetaPlanoAlimentar;
+  geracao?: GeracaoPlanoSimples | null;
 };
 
 export const REFEICOES_PADRAO = [
@@ -309,6 +337,8 @@ export function planoVazio(): PlanoAlimentarSalvo {
     observacoes: "",
     modo: "usual",
     eliminacao: eliminacaoPadrao(),
+    meta: { ...META_PLANO_VAZIA },
+    geracao: null,
   };
 }
 
@@ -397,6 +427,8 @@ export function normalizarPlano(
     observacoes: valor.observacoes ?? "",
     modo: valor.modo ?? "usual",
     eliminacao: normalizarEliminacao(valor.eliminacao),
+    meta: { ...META_PLANO_VAZIA, ...(valor.meta ?? {}) },
+    geracao: valor.geracao ?? null,
   };
 }
 
@@ -887,7 +919,7 @@ export function textoPlanoAlimentar(
       linhas.push(
         `- ${item.nome}${item.preparacao && item.preparacao !== "Não se aplica" ? ` (${item.preparacao.toLowerCase()})` : ""}: ${formatar(item.gramas)} g${medida} [${ROTULO_ORIGEM[item.origem]}]${item.observacao ? ` — ${item.observacao}` : ""}`,
       );
-      const substitutos = substitutosPorItem[item.id];
+      const substitutos = substitutosPorItem[item.id] ?? item.substituicoes;
       if (substitutos?.length) {
         linhas.push(`  Substituições: ${substitutos.join("; ")}.`);
       }
@@ -928,9 +960,18 @@ export function textoPlanoAlimentar(
   if (normalizado.observacoes.trim()) {
     linhas.push("", `Observações: ${normalizado.observacoes.trim()}`);
   }
+  const meta = normalizado.meta;
+  const partesMeta = [
+    meta.energia_kcal.trim() ? `energia ${meta.energia_kcal.trim()} kcal/dia` : "",
+    meta.proteina_g.trim() ? `proteína ${meta.proteina_g.trim()} g/dia` : "",
+    meta.carboidrato_g.trim() ? `carboidrato ${meta.carboidrato_g.trim()} g/dia` : "",
+    meta.observacao.trim(),
+  ].filter(Boolean);
   linhas.push(
     "",
-    "Sem meta calórica automática: qualquer meta de energia/macros é decisão da profissional, registrada à parte.",
+    partesMeta.length
+      ? `Meta combinada na consulta: ${partesMeta.join(" · ")}.`
+      : "Plano simples, sem meta fechada. Sem meta calórica automática: a meta de energia/macros é definida e ajustada na consulta, conforme a evolução.",
   );
   return linhas.join("\n");
 }
@@ -955,5 +996,227 @@ export function tmbCandidata(params: {
     valor: Math.round(valor),
     rotulo:
       "TMB candidata (Mifflin-St Jeor, do kit de cálculo) — só cálculo opcional, não é meta sem sua decisão com fonte.",
+  };
+}
+
+/**
+ * Gerador de plano simples (30/12/2026): a Lucimar pediu que o
+ * sistema monte um plano com o que já temos hoje e depois ela
+ * personaliza. Regras sobre a base IBGE POF: alimentos usuais da
+ * anamnese primeiro, adições viáveis depois, candidatos simples
+ * por refeição na ordem normal do dia; objetivos, queixas e
+ * marcadores alterados ajustam escolhas e porções; aversões,
+ * alergias e suspeitos em retirada ficam fora. Sem meta
+ * inventada: o plano nasce sem meta fechada e o campo de meta é
+ * dela. Tudo editável depois, item a item.
+ */
+export type ContextoGeracaoPlano = {
+  objetivos?: string[];
+  queixas?: string;
+  marcadoresAlterados?: string[];
+};
+
+type SlotPlano = {
+  refeicao: string;
+  subgrupo: string;
+  gramas: number;
+  candidatos: string[];
+  motivo?: string;
+};
+
+const SLOTS_PLANO_SIMPLES: SlotPlano[] = [
+  { refeicao: "Café da manhã", subgrupo: "carboidratos", gramas: 50, candidatos: ["pao integral", "tapioca", "cuscuz", "aveia em flocos", "pao"] },
+  { refeicao: "Café da manhã", subgrupo: "proteinas", gramas: 100, candidatos: ["ovo de galinha", "iogurte natural", "queijo", "leite de vaca"] },
+  { refeicao: "Café da manhã", subgrupo: "frutas", gramas: 100, candidatos: ["banana", "mamao", "maca", "laranja"] },
+  { refeicao: "Lanche da manhã", subgrupo: "frutas", gramas: 100, candidatos: ["maca", "banana", "laranja", "mamao"] },
+  { refeicao: "Almoço", subgrupo: "carboidratos", gramas: 120, candidatos: ["arroz integral", "arroz (polido", "batata", "mandioca", "quinoa"] },
+  { refeicao: "Almoço", subgrupo: "leguminosas", gramas: 90, candidatos: ["feijao (preto", "lentilha", "feijao"] },
+  { refeicao: "Almoço", subgrupo: "proteinas", gramas: 120, candidatos: ["file de frango", "peixe", "carne bovina", "ovo de galinha", "tofu"] },
+  { refeicao: "Almoço", subgrupo: "folhosos", gramas: 30, candidatos: ["alface", "couve", "rucula", "agriao"] },
+  { refeicao: "Almoço", subgrupo: "gorduras", gramas: 10, candidatos: ["azeite de oliva"] },
+  { refeicao: "Lanche da tarde", subgrupo: "laticinios", gramas: 170, candidatos: ["iogurte natural", "leite de vaca", "queijo"] },
+  { refeicao: "Lanche da tarde", subgrupo: "frutas", gramas: 100, candidatos: ["banana", "maca", "mamao", "laranja"] },
+  { refeicao: "Jantar", subgrupo: "proteinas", gramas: 120, candidatos: ["peixe", "file de frango", "ovo de galinha", "carne bovina", "tofu"] },
+  { refeicao: "Jantar", subgrupo: "carboidratos", gramas: 100, candidatos: ["batata", "arroz integral", "arroz (polido", "mandioca", "quinoa"] },
+  { refeicao: "Jantar", subgrupo: "folhosos", gramas: 30, candidatos: ["couve", "alface", "rucula", "agriao"] },
+  { refeicao: "Jantar", subgrupo: "gorduras", gramas: 10, candidatos: ["azeite de oliva"] },
+];
+
+const EVITAR_GERADOR =
+  "refrigerante, suco artificial, achocolatado, leite condensado, salsicha, presunto, mortadela, bacon, linguiça, nuggets, miojo, biscoito recheado, salgadinho, fritura";
+
+function tokensTexto(texto: string): string[] {
+  return normalizar(texto)
+    .split(/[,;\n]/)
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 3);
+}
+
+function casaToken(nome: string, tokens: string[]): boolean {
+  const nomeNorm = normalizar(nome);
+  return tokens.some((token) => nomeNorm.includes(token) || token.includes(nomeNorm));
+}
+
+export function gerarPlanoSimples(
+  alimentos: Alimento[],
+  planoAtual: PlanoAlimentarSalvo | null | undefined,
+  contexto: ContextoGeracaoPlano = {},
+): PlanoAlimentarSalvo {
+  const plano = normalizarPlano(planoAtual);
+  const evitar = [termosEvitarDoPlano(plano), EVITAR_GERADOR].filter(Boolean).join(", ");
+  const usuais = tokensTexto(plano.anamnese.alimentos_frequentes);
+  const adicoes = tokensTexto(plano.anamnese.adicoes_possiveis);
+  const gostos = tokensTexto(plano.anamnese.gostos);
+  const objetivos = contexto.objetivos ?? [];
+  const marcadores = contexto.marcadoresAlterados ?? [];
+  const sinais = normalizar(
+    [objetivos.join(" "), contexto.queixas ?? "", marcadores.join(" "), plano.anamnese.objetivo].join(" "),
+  );
+  const tem = (...termos: string[]) => termos.some((t) => sinais.includes(normalizar(t)));
+  const glicemico = tem("controle glicemico", "glicose", "glicemia", "hemoglobina glicada", "hba1c", "triglicer", "insulina");
+  const perdaPeso = tem("perda de peso", "emagrec");
+  const ganhoMassa = tem("ganho de massa", "definicao muscular", "performance", "massa magra");
+  const intestinal = tem("saude intestinal", "intestino", "constipacao", "prisao de ventre", "distensao", "disbiose");
+  const cardiovascular = tem("cardiovascular", "colesterol", "ldl", "triglicer");
+  const ferroBaixo = tem("ferritina", "ferro", "anemia", "hemoglobina baixa");
+
+  const notas: string[] = [
+    "Plano simples montado pelo sistema a partir dos alimentos usuais e da base IBGE POF — personalize porções, trocas e horários na consulta.",
+  ];
+  if (glicemico) notas.push("Controle glicêmico no foco: carboidratos integrais e leguminosas nas refeições principais, fruta inteira nos lanches, sem açúcar e suco no plano.");
+  if (perdaPeso) notas.push("Perda de peso no foco: porções de carboidrato mais enxutas, proteína e folhosos mantidos para saciedade.");
+  if (ganhoMassa) notas.push("Massa magra/performance no foco: proteína em todas as refeições principais e porções de carboidrato maiores.");
+  if (intestinal) notas.push("Saúde intestinal no foco: fibra diária de leguminosas, fruta, folhosos e aveia quando couber; água ao longo do dia.");
+  if (cardiovascular) notas.push("Saúde cardiovascular no foco: peixe, azeite e aveia entram como candidatos; fritura e embutidos ficam fora.");
+  if (ferroBaixo) notas.push("Ferro em atenção: fonte de ferro no almoço acompanhada de fruta cítrica no dia, para ajudar a absorção.");
+  if (plano.modo === "eliminacao_reintroducao") notas.push("Modo eliminação/reintrodução ativo: suspeitos em retirada ficaram fora do plano gerado.");
+
+  const usados = new Map<string, number>();
+  const escolher = (slot: SlotPlano): { alimento: Alimento; origem: OrigemItemPlano } | null => {
+    const candidatos = alimentos.filter(
+      (a) =>
+        a.subgrupo === slot.subgrupo &&
+        !textoEvitarContem(a.nome, evitar) &&
+        !/organico|light|diet/.test(normalizar(a.nome)),
+    );
+    const pontuar = (a: Alimento): number => {
+      const nome = normalizar(a.nome);
+      const prep = normalizar(a.preparacao);
+      let pontos = 0;
+      const indiceCandidato = slot.candidatos.findIndex((c) => nome.includes(normalizar(c)));
+      if (indiceCandidato >= 0) pontos += 100 - indiceCandidato * 8;
+      if (casaToken(a.nome, usuais)) pontos += 60;
+      if (casaToken(a.nome, adicoes)) pontos += 35;
+      if (casaToken(a.nome, gostos)) pontos += 20;
+      if (/cozido|grelhado|assado|ensopado|refogado/.test(prep)) pontos += 12;
+      if (prep === "nao se aplica" || prep === "cru(a)") pontos += 8;
+      if (/frito|empanado|manteiga|alho e oleo|molho/.test(prep)) pontos -= 30;
+      if (glicemico && /integral|aveia|lentilha|feijao/.test(nome)) pontos += 15;
+      if (cardiovascular && /peixe|sardinha|atum|aveia|azeite/.test(nome)) pontos += 15;
+      if (intestinal && /aveia|feijao|lentilha|couve|mamao/.test(nome)) pontos += 10;
+      pontos -= (usados.get(nome) ?? 0) * 25;
+      // Nome curto e simples tende a ser o alimento básico da base.
+      pontos -= Math.min(15, a.nome.length / 4);
+      return pontos;
+    };
+    const ordenados = candidatos
+      .map((a) => ({ a, pontos: pontuar(a) }))
+      .filter((x) => x.pontos > 40)
+      .sort((x, y) => y.pontos - x.pontos);
+    const escolhido = ordenados[0]?.a;
+    if (!escolhido) return null;
+    usados.set(normalizar(escolhido.nome), (usados.get(normalizar(escolhido.nome)) ?? 0) + 1);
+    const origem: OrigemItemPlano = casaToken(escolhido.nome, usuais)
+      ? "usual"
+      : casaToken(escolhido.nome, adicoes)
+        ? "adicao_viavel"
+        : "ajuste";
+    return { alimento: escolhido, origem };
+  };
+
+  const refeicoes: RefeicaoPlano[] = REFEICOES_PADRAO.map((nome, indice) => ({
+    id: plano.refeicoes.find((r) => r.nome === nome)?.id ?? `refeicao-${indice + 1}`,
+    nome,
+    horario: plano.refeicoes.find((r) => r.nome === nome)?.horario ?? "",
+    itens: [],
+  }));
+  const porNome = new Map(refeicoes.map((r) => [r.nome, r]));
+
+  let contador = 0;
+  for (const slot of SLOTS_PLANO_SIMPLES) {
+    const escolha = escolher(slot);
+    if (!escolha) continue;
+    let gramas = slot.gramas;
+    if (slot.subgrupo === "carboidratos" && perdaPeso) gramas = Math.round(gramas * 0.8);
+    if (slot.subgrupo === "carboidratos" && ganhoMassa) gramas = Math.round(gramas * 1.3);
+    if (slot.subgrupo === "proteinas" && ganhoMassa) gramas = Math.round(gramas * 1.25);
+    const medida = escolha.alimento.medidas_caseiras[0];
+    contador += 1;
+    const item: ItemPlanoAlimentar = {
+      id: `gerado-${contador}`,
+      alimento_id: escolha.alimento.id,
+      nome: escolha.alimento.nome,
+      preparacao: escolha.alimento.preparacao,
+      categoria: escolha.alimento.categoria,
+      subgrupo: escolha.alimento.subgrupo,
+      gramas,
+      medida_caseira: medida
+        ? `≈ ${(gramas / medida.gramas).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} × ${medida.medida}`
+        : "",
+      origem: escolha.origem,
+      observacao: "",
+      nutrientes_100g: escolha.alimento.nutrientes_100g,
+      substituicoes: substitutosEquivalentes(alimentos, escolha.alimento, gramas, {
+        evitar,
+        limite: 3,
+      }).map(
+        (s) =>
+          `${s.alimento.nome}: ${formatar(s.gramasEquivalentes)} g${s.medidaSugerida ? ` (${s.medidaSugerida})` : ""}`,
+      ),
+    };
+    porNome.get(slot.refeicao)?.itens.push(item);
+  }
+
+  // Ceia só quando faz sentido: usual declarado ou ganho de massa.
+  if (ganhoMassa || /ceia/.test(normalizar(plano.anamnese.refeicoes_usuais))) {
+    const escolha = escolher({
+      refeicao: "Ceia",
+      subgrupo: "laticinios",
+      gramas: 170,
+      candidatos: ["iogurte natural", "leite de vaca", "queijo"],
+    });
+    if (escolha) {
+      contador += 1;
+      porNome.get("Ceia")?.itens.push({
+        id: `gerado-${contador}`,
+        alimento_id: escolha.alimento.id,
+        nome: escolha.alimento.nome,
+        preparacao: escolha.alimento.preparacao,
+        categoria: escolha.alimento.categoria,
+        subgrupo: escolha.alimento.subgrupo,
+        gramas: 170,
+        medida_caseira: "",
+        origem: escolha.origem,
+        observacao: "",
+        nutrientes_100g: escolha.alimento.nutrientes_100g,
+        substituicoes: substitutosEquivalentes(alimentos, escolha.alimento, 170, {
+          evitar,
+          limite: 3,
+        }).map((s) => `${s.alimento.nome}: ${formatar(s.gramasEquivalentes)} g`),
+      });
+    }
+  }
+
+  return {
+    ...plano,
+    atualizado_em: new Date().toISOString(),
+    refeicoes,
+    geracao: {
+      gerado_em: new Date().toISOString(),
+      objetivos,
+      queixas: contexto.queixas ?? "",
+      marcadores_alterados: marcadores,
+      notas,
+    },
   };
 }

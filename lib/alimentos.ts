@@ -1,8 +1,12 @@
 import dados from "@/data/alimentos.json";
 import {
   buscarAlimentos,
+  gerarPlanoSimples,
   substitutosEquivalentes,
+  textoPlanoAlimentar,
   type Alimento,
+  type ContextoGeracaoPlano,
+  type PlanoAlimentarSalvo,
   type Substituto,
 } from "@/lib/plano-alimentar";
 
@@ -56,4 +60,13 @@ export function substitutosNaBase(
       limite: 8,
     }),
   };
+}
+
+/** Plano simples gerado por regras sobre a base, para ela personalizar. */
+export function gerarPlanoNaBase(
+  plano: PlanoAlimentarSalvo | null | undefined,
+  contexto: ContextoGeracaoPlano,
+): { plano: PlanoAlimentarSalvo; texto: string } {
+  const gerado = gerarPlanoSimples(ALIMENTOS, plano, contexto);
+  return { plano: gerado, texto: textoPlanoAlimentar(gerado) };
 }

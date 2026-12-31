@@ -18,7 +18,9 @@ import {
   type SecaoRelatorioModelo,
   type SecoesRelatorioModelo,
 } from "@/lib/relatorio-modelo";
-import { salvarRelatorioModelo } from "@/lib/fase-b-dados";
+import { salvarPlanoAlimentar, salvarRelatorioModelo } from "@/lib/fase-b-dados";
+import { anamneseCompleta, rotulosObjetivos } from "@/lib/fase-b";
+import { normalizarPlano, type PlanoAlimentarSalvo } from "@/lib/plano-alimentar";
 import { dividirColetasParaTabela } from "@/lib/analise-um-a-um";
 import { baixarPdfRelatorio } from "@/lib/pdf-relatorio";
 
@@ -157,6 +159,65 @@ export default function RelatorioModelo(props: Props) {
     void salvar(secoes, gerado.secoesBase, emissoes, "Relatório salvo automaticamente.");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gerado.secoesBase, props.resultados.length]);
+
+  // Plano Alimentar escolhido e ainda sem plano montado: o
+  // sistema gera o plano simples (usuais, objetivos, queixas e
+  // marcadores alterados), salva na paciente e preenche a seção —
+  // ela personaliza depois na aba Plano alimentar ou aqui no texto.
+  // Edição manual da seção nunca é sobrescrita.
+  const planoGeradoRef = useRef<string>("");
+  useEffect(() => {
+    const incluidos = secoesDoRelatorio(props.analise.servicos);
+    if (!incluidos.includes("plano_alimentar")) return;
+    const planoSalvo = normalizarPlano(props.paciente.anamnese?.plano_alimentar);
+    const temItens = planoSalvo.refeicoes.some((r) => r.itens.length > 0);
+    if (temItens) return;
+    if (secoes.plano_alimentar !== base.plano_alimentar) return;
+    const chave = `${props.paciente.id}|${props.relatorioId ?? props.analise.id}`;
+    if (planoGeradoRef.current === chave) return;
+    planoGeradoRef.current = chave;
+    void (async () => {
+      try {
+        const resposta = await fetch("/api/alimentos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            plano: planoSalvo,
+            contexto: {
+              objetivos:
+                gerado.objetivosTexto.split("; ").filter(Boolean).length > 0
+                  ? gerado.objetivosTexto.split("; ").filter(Boolean)
+                  : rotulosObjetivos(props.paciente.anamnese?.objetivos_paciente),
+              queixas: anamneseCompleta(props.paciente.anamnese).queixas_principais,
+              marcadoresAlterados: gerado.marcadoresAlterados,
+            },
+          }),
+        });
+        const dados = (await resposta.json()) as {
+          plano?: PlanoAlimentarSalvo;
+          texto?: string;
+        };
+        if (!resposta.ok || !dados.plano || !dados.texto) return;
+        const pacienteAtualizada = await salvarPlanoAlimentar(
+          props.paciente.id,
+          normalizarPlano(dados.plano),
+        );
+        props.aoSalvarPaciente(pacienteAtualizada);
+        setSecoes((atual) =>
+          atual.plano_alimentar === base.plano_alimentar
+            ? { ...atual, plano_alimentar: dados.texto as string }
+            : atual,
+        );
+        setBase((atual) => ({ ...atual, plano_alimentar: dados.texto as string }));
+        setAviso(
+          "Plano alimentar simples gerado pelo sistema e salvo na paciente — personalize na aba Plano alimentar ou editando o texto aqui.",
+        );
+      } catch {
+        // Sem plano gerado, a seção fica como estava para ela montar.
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.analise.id, props.paciente.id]);
 
   const editadas = secoesEditadasManualmente({ secoes, secoes_base: base });
   const aba = props.abaEdicao ?? "resumo";

@@ -640,6 +640,8 @@ export default function DetalhePaciente({ pacienteId }: { pacienteId: string }) 
         <PlanoAlimentarPaciente
           key={paciente.updated_at}
           paciente={paciente}
+          analises={propsArea.analises}
+          resultados={propsArea.resultados}
           aoSalvar={setPaciente}
         />
       )}
